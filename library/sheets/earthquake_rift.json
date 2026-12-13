@@ -1,0 +1,30 @@
+{
+ "id": "earthquake_rift",
+ "name": "天崩地裂",
+ "category": "ultimate",
+ "tags": [
+  "大招",
+  "大地",
+  "地震",
+  "岩石",
+  "終極"
+ ],
+ "description": "一道發著岩漿紅光的裂縫從左到右撕開地面，沿著裂縫一根根尖岩柱接連衝出來，碎石往上噴、灰塵翻滾，最後岩柱碎掉沉回地下。",
+ "frameWidth": 480,
+ "frameHeight": 320,
+ "frames": 44,
+ "cols": 5,
+ "rows": 9,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.75
+ ],
+ "blend": "normal",
+ "image": "sheets/earthquake_rift.webp",
+ "imagePng": "sheets/earthquake_rift.png",
+ "imageHalf": "sheets/half/earthquake_rift.webp",
+ "seed": 2006,
+ "bytes": 1074722
+}

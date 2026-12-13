@@ -1,0 +1,30 @@
+{
+ "id": "black_hole",
+ "name": "黑洞",
+ "category": "ultimate",
+ "tags": [
+  "大招",
+  "黑洞",
+  "暗",
+  "重力",
+  "終極"
+ ],
+ "description": "中間撕開一個漆黑的洞，外面一圈紫藍色吸積盤高速旋轉，周圍的光點和碎塊被螺旋吸進去，最後黑洞一縮、炸出一圈白紫色的光環。",
+ "frameWidth": 416,
+ "frameHeight": 416,
+ "frames": 48,
+ "cols": 6,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/black_hole.webp",
+ "imagePng": "sheets/black_hole.png",
+ "imageHalf": "sheets/half/black_hole.webp",
+ "seed": 2003,
+ "bytes": 1273758
+}

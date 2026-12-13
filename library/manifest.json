@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.17.0",
- "count": 159,
+ "version": "0.18.0",
+ "count": 167,
  "categories": {
   "fire": [
    "fire_burst",
@@ -207,6 +207,16 @@
    "rainbow_arc",
    "love_hearts",
    "star_dash"
+  ],
+  "ultimate": [
+   "meteor_impact",
+   "judgment_sword",
+   "black_hole",
+   "supernova",
+   "blizzard_storm",
+   "earthquake_rift",
+   "thunder_god",
+   "phoenix_rise"
   ]
  },
  "rigs": [
@@ -5847,6 +5857,246 @@
    "imageHalf": "sheets/half/curse_mark.webp",
    "seed": 1908,
    "bytes": 543502
+  },
+  {
+   "id": "meteor_impact",
+   "name": "巨型隕石",
+   "category": "ultimate",
+   "tags": [
+    "大招",
+    "隕石",
+    "火",
+    "爆炸",
+    "終極"
+   ],
+   "description": "天空右上角一顆拖著長長火尾的巨大隕石斜斜砸下來，落地瞬間白光一閃、衝擊波往兩側擴散，接著炸出一大團卡通火球再慢慢變成煙。",
+   "frameWidth": 480,
+   "frameHeight": 416,
+   "frames": 48,
+   "cols": 6,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "blend": "normal",
+   "image": "sheets/meteor_impact.webp",
+   "imagePng": "sheets/meteor_impact.png",
+   "imageHalf": "sheets/half/meteor_impact.webp",
+   "seed": 2001,
+   "bytes": 1101012
+  },
+  {
+   "id": "judgment_sword",
+   "name": "天罰聖劍",
+   "category": "ultimate",
+   "tags": [
+    "大招",
+    "神聖",
+    "劍",
+    "天罰",
+    "終極"
+   ],
+   "description": "雲層打開一道金光，一把巨大的金色聖劍從天上直直插進地面，落地炸出十字形光芒和一圈金色衝擊波，地上浮出光柱，最後劍化成光點散掉。",
+   "frameWidth": 384,
+   "frameHeight": 480,
+   "frames": 44,
+   "cols": 6,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/judgment_sword.webp",
+   "imagePng": "sheets/judgment_sword.png",
+   "imageHalf": "sheets/half/judgment_sword.webp",
+   "seed": 2002,
+   "bytes": 438280
+  },
+  {
+   "id": "black_hole",
+   "name": "黑洞",
+   "category": "ultimate",
+   "tags": [
+    "大招",
+    "黑洞",
+    "暗",
+    "重力",
+    "終極"
+   ],
+   "description": "中間撕開一個漆黑的洞，外面一圈紫藍色吸積盤高速旋轉，周圍的光點和碎塊被螺旋吸進去，最後黑洞一縮、炸出一圈白紫色的光環。",
+   "frameWidth": 416,
+   "frameHeight": 416,
+   "frames": 48,
+   "cols": 6,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/black_hole.webp",
+   "imagePng": "sheets/black_hole.png",
+   "imageHalf": "sheets/half/black_hole.webp",
+   "seed": 2003,
+   "bytes": 1273758
+  },
+  {
+   "id": "supernova",
+   "name": "超新星",
+   "category": "ultimate",
+   "tags": [
+    "大招",
+    "爆炸",
+    "星",
+    "光",
+    "終極"
+   ],
+   "description": "先聚成一顆越縮越亮的小星，抖兩下之後整個炸開，白金色光芒和放射光束一路衝到畫面外，三圈彩色衝擊環接連擴散，最後灑下星屑。",
+   "frameWidth": 448,
+   "frameHeight": 448,
+   "frames": 44,
+   "cols": 5,
+   "rows": 9,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/supernova.webp",
+   "imagePng": "sheets/supernova.png",
+   "imageHalf": "sheets/half/supernova.webp",
+   "seed": 2004,
+   "bytes": 1657188
+  },
+  {
+   "id": "blizzard_storm",
+   "name": "暴風雪",
+   "category": "ultimate",
+   "tags": [
+    "大招",
+    "冰",
+    "雪",
+    "暴風",
+    "終極"
+   ],
+   "description": "一大片白藍色風雪斜斜橫掃整個範圍，雪片和冰晶高速飛過，地上漸漸結成一層冰，中間還有一團一團的寒氣捲著轉，最後風停雪散。",
+   "frameWidth": 480,
+   "frameHeight": 352,
+   "frames": 48,
+   "cols": 5,
+   "rows": 10,
+   "fps": 24,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/blizzard_storm.webp",
+   "imagePng": "sheets/blizzard_storm.png",
+   "imageHalf": "sheets/half/blizzard_storm.webp",
+   "seed": 2005,
+   "bytes": 1813204
+  },
+  {
+   "id": "earthquake_rift",
+   "name": "天崩地裂",
+   "category": "ultimate",
+   "tags": [
+    "大招",
+    "大地",
+    "地震",
+    "岩石",
+    "終極"
+   ],
+   "description": "一道發著岩漿紅光的裂縫從左到右撕開地面，沿著裂縫一根根尖岩柱接連衝出來，碎石往上噴、灰塵翻滾，最後岩柱碎掉沉回地下。",
+   "frameWidth": 480,
+   "frameHeight": 320,
+   "frames": 44,
+   "cols": 5,
+   "rows": 9,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.75
+   ],
+   "blend": "normal",
+   "image": "sheets/earthquake_rift.webp",
+   "imagePng": "sheets/earthquake_rift.png",
+   "imageHalf": "sheets/half/earthquake_rift.webp",
+   "seed": 2006,
+   "bytes": 1074722
+  },
+  {
+   "id": "thunder_god",
+   "name": "雷神降臨",
+   "category": "ultimate",
+   "tags": [
+    "大招",
+    "雷",
+    "閃電",
+    "終極",
+    "範圍"
+   ],
+   "description": "天空先壓下一片黑紫色雷雲，接著五道粗大的閃電一道接一道劈在不同位置，每一下都在地上炸出藍白火花，最後一道最粗的正中劈下，全畫面閃白。",
+   "frameWidth": 480,
+   "frameHeight": 448,
+   "frames": 48,
+   "cols": 6,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/thunder_god.webp",
+   "imagePng": "sheets/thunder_god.png",
+   "imageHalf": "sheets/half/thunder_god.webp",
+   "seed": 2007,
+   "bytes": 1632316
+  },
+  {
+   "id": "phoenix_rise",
+   "name": "鳳凰涅槃",
+   "category": "ultimate",
+   "tags": [
+    "大招",
+    "火",
+    "鳳凰",
+    "復活",
+    "終極"
+   ],
+   "description": "地上燒起一圈火，一隻由火焰組成的鳳凰從火中往上衝，張開大大的火焰翅膀拍一下，尾羽拖出長長火線，最後化成金色火羽四散飄落。",
+   "frameWidth": 448,
+   "frameHeight": 448,
+   "frames": 48,
+   "cols": 6,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "blend": "normal",
+   "image": "sheets/phoenix_rise.webp",
+   "imagePng": "sheets/phoenix_rise.png",
+   "imageHalf": "sheets/half/phoenix_rise.webp",
+   "seed": 2008,
+   "bytes": 1005574
   }
  ]
 }

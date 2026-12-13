@@ -1,0 +1,30 @@
+{
+ "id": "meteor_impact",
+ "name": "巨型隕石",
+ "category": "ultimate",
+ "tags": [
+  "大招",
+  "隕石",
+  "火",
+  "爆炸",
+  "終極"
+ ],
+ "description": "天空右上角一顆拖著長長火尾的巨大隕石斜斜砸下來，落地瞬間白光一閃、衝擊波往兩側擴散，接著炸出一大團卡通火球再慢慢變成煙。",
+ "frameWidth": 480,
+ "frameHeight": 416,
+ "frames": 48,
+ "cols": 6,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.86
+ ],
+ "blend": "normal",
+ "image": "sheets/meteor_impact.webp",
+ "imagePng": "sheets/meteor_impact.png",
+ "imageHalf": "sheets/half/meteor_impact.webp",
+ "seed": 2001,
+ "bytes": 1101012
+}

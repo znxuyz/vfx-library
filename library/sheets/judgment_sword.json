@@ -1,0 +1,30 @@
+{
+ "id": "judgment_sword",
+ "name": "天罰聖劍",
+ "category": "ultimate",
+ "tags": [
+  "大招",
+  "神聖",
+  "劍",
+  "天罰",
+  "終極"
+ ],
+ "description": "雲層打開一道金光，一把巨大的金色聖劍從天上直直插進地面，落地炸出十字形光芒和一圈金色衝擊波，地上浮出光柱，最後劍化成光點散掉。",
+ "frameWidth": 384,
+ "frameHeight": 480,
+ "frames": 44,
+ "cols": 6,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/judgment_sword.webp",
+ "imagePng": "sheets/judgment_sword.png",
+ "imageHalf": "sheets/half/judgment_sword.webp",
+ "seed": 2002,
+ "bytes": 438280
+}

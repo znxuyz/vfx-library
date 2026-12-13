@@ -158,3 +158,26 @@ EXTRA["taoist"] += [
 EXTRA["rogue"] += [
     dict(id="charm", name="魅惑之吻", anim="cast_forward", fx=[fx("charm_hearts", F_FWD + 2, at="target", dy=-60, scale=0.55, dur=2.2)]),
 ]
+
+# ---- batch 18: ultimates
+EXTRA["mage"] += [
+    dict(id="meteor", name="隕石天降", anim="cast_up", fx=[fx("meteor_impact", F_UP, at="target_ground", dy=10, scale=0.9)],
+         screen=[{"screen": "shake", "frame": F_UP + 15, "power": 6, "dur": 0.8}]),
+    dict(id="black_hole", name="黑洞", anim="cast_forward", fx=[fx("black_hole", F_FWD, at="target", scale=0.8)]),
+    dict(id="blizzard", name="暴風雪", anim="cast_up", fx=[fx("blizzard_storm", F_UP, at="target_ground", scale=1.0)]),
+]
+EXTRA["hero"] += [
+    dict(id="judgment", name="天罰聖劍", anim="cast_up", fx=[fx("judgment_sword", F_UP, at="target_ground", dy=10, scale=0.9)],
+         screen=[{"screen": "flash", "frame": F_UP + 9, "color": "#fff6d0", "alpha": 0.5, "dur": 0.2}, {"screen": "shake", "frame": F_UP + 9, "power": 5, "dur": 0.5}]),
+    dict(id="quake", name="天崩地裂", anim="cast_ground", fx=[fx("earthquake_rift", F_GND, at="tip_ground", dx=150, scale=0.9)],
+         screen=[{"screen": "shake", "frame": F_GND + 4, "power": 7, "dur": 1.2}]),
+]
+EXTRA["priest"] += [
+    dict(id="supernova", name="超新星", anim="cast_up", fx=[fx("supernova", F_UP, at="target", scale=0.9)],
+         screen=[{"screen": "flash", "frame": F_UP + 13, "color": "#fffbe8", "alpha": 0.5, "dur": 0.25}]),
+    dict(id="phoenix", name="鳳凰涅槃", anim="cast_up", fx=[fx("phoenix_rise", F_UP, at="self_ground", scale=0.9)]),
+]
+EXTRA["taoist"] += [
+    dict(id="thunder_god", name="五雷轟頂", anim="cast_up", fx=[fx("thunder_god", F_UP, at="target_ground", dy=10, scale=0.9)],
+         screen=[{"screen": "shake", "frame": F_UP + 30, "power": 6, "dur": 0.6}]),
+]

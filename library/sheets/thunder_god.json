@@ -1,0 +1,30 @@
+{
+ "id": "thunder_god",
+ "name": "雷神降臨",
+ "category": "ultimate",
+ "tags": [
+  "大招",
+  "雷",
+  "閃電",
+  "終極",
+  "範圍"
+ ],
+ "description": "天空先壓下一片黑紫色雷雲，接著五道粗大的閃電一道接一道劈在不同位置，每一下都在地上炸出藍白火花，最後一道最粗的正中劈下，全畫面閃白。",
+ "frameWidth": 480,
+ "frameHeight": 448,
+ "frames": 48,
+ "cols": 6,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/thunder_god.webp",
+ "imagePng": "sheets/thunder_god.png",
+ "imageHalf": "sheets/half/thunder_god.webp",
+ "seed": 2007,
+ "bytes": 1632316
+}

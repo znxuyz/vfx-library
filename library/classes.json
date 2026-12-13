@@ -297,6 +297,59 @@
        "dur": 0.3
       }
      ]
+    },
+    {
+     "id": "judgment",
+     "name": "天罰聖劍",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "judgment_sword",
+       "frame": 19,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 10,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "flash",
+       "frame": 28,
+       "color": "#fff6d0",
+       "alpha": 0.5,
+       "dur": 0.2
+      },
+      {
+       "screen": "shake",
+       "frame": 28,
+       "power": 5,
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "id": "quake",
+     "name": "天崩地裂",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "earthquake_rift",
+       "frame": 16,
+       "at": "tip_ground",
+       "dx": 150,
+       "dy": 0,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 20,
+       "power": 7,
+       "dur": 1.2
+      }
+     ]
     }
    ]
   },
@@ -666,6 +719,59 @@
        "dur": 2.0
       }
      ]
+    },
+    {
+     "id": "meteor",
+     "name": "隕石天降",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "meteor_impact",
+       "frame": 19,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 10,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 34,
+       "power": 6,
+       "dur": 0.8
+      }
+     ]
+    },
+    {
+     "id": "black_hole",
+     "name": "黑洞",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "black_hole",
+       "frame": 15,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "blizzard",
+     "name": "暴風雪",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "blizzard_storm",
+       "frame": 19,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 1.0
+      }
+     ]
     }
    ]
   },
@@ -878,6 +984,45 @@
        "dy": -50,
        "scale": 0.6,
        "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "supernova",
+     "name": "超新星",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "supernova",
+       "frame": 19,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "flash",
+       "frame": 32,
+       "color": "#fffbe8",
+       "alpha": 0.5,
+       "dur": 0.25
+      }
+     ]
+    },
+    {
+     "id": "phoenix",
+     "name": "鳳凰涅槃",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "phoenix_rise",
+       "frame": 19,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.9
       }
      ]
     }
@@ -1681,6 +1826,29 @@
        "dy": -60,
        "scale": 0.55,
        "dur": 2.2
+      }
+     ]
+    },
+    {
+     "id": "thunder_god",
+     "name": "五雷轟頂",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "thunder_god",
+       "frame": 19,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 10,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 49,
+       "power": 6,
+       "dur": 0.6
       }
      ]
     }

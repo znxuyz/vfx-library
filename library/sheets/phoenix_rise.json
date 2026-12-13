@@ -1,0 +1,30 @@
+{
+ "id": "phoenix_rise",
+ "name": "鳳凰涅槃",
+ "category": "ultimate",
+ "tags": [
+  "大招",
+  "火",
+  "鳳凰",
+  "復活",
+  "終極"
+ ],
+ "description": "地上燒起一圈火，一隻由火焰組成的鳳凰從火中往上衝，張開大大的火焰翅膀拍一下，尾羽拖出長長火線，最後化成金色火羽四散飄落。",
+ "frameWidth": 448,
+ "frameHeight": 448,
+ "frames": 48,
+ "cols": 6,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.82
+ ],
+ "blend": "normal",
+ "image": "sheets/phoenix_rise.webp",
+ "imagePng": "sheets/phoenix_rise.png",
+ "imageHalf": "sheets/half/phoenix_rise.webp",
+ "seed": 2008,
+ "bytes": 1005574
+}

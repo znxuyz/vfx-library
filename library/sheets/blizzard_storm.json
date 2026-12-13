@@ -1,0 +1,30 @@
+{
+ "id": "blizzard_storm",
+ "name": "暴風雪",
+ "category": "ultimate",
+ "tags": [
+  "大招",
+  "冰",
+  "雪",
+  "暴風",
+  "終極"
+ ],
+ "description": "一大片白藍色風雪斜斜橫掃整個範圍，雪片和冰晶高速飛過，地上漸漸結成一層冰，中間還有一團一團的寒氣捲著轉，最後風停雪散。",
+ "frameWidth": 480,
+ "frameHeight": 352,
+ "frames": 48,
+ "cols": 5,
+ "rows": 10,
+ "fps": 24,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/blizzard_storm.webp",
+ "imagePng": "sheets/blizzard_storm.png",
+ "imageHalf": "sheets/half/blizzard_storm.webp",
+ "seed": 2005,
+ "bytes": 1813204
+}

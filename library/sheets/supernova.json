@@ -1,0 +1,30 @@
+{
+ "id": "supernova",
+ "name": "超新星",
+ "category": "ultimate",
+ "tags": [
+  "大招",
+  "爆炸",
+  "星",
+  "光",
+  "終極"
+ ],
+ "description": "先聚成一顆越縮越亮的小星，抖兩下之後整個炸開，白金色光芒和放射光束一路衝到畫面外，三圈彩色衝擊環接連擴散，最後灑下星屑。",
+ "frameWidth": 448,
+ "frameHeight": 448,
+ "frames": 44,
+ "cols": 5,
+ "rows": 9,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/supernova.webp",
+ "imagePng": "sheets/supernova.png",
+ "imageHalf": "sheets/half/supernova.webp",
+ "seed": 2004,
+ "bytes": 1657188
+}
