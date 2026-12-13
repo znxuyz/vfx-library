@@ -1,0 +1,632 @@
+{
+ "format": "vfx-rig/1",
+ "id": "spider",
+ "name": "毒蜘蛛",
+ "description": "八隻腳的紫色毒蜘蛛，會吐蛛網定身、毒咬和噴毒液。",
+ "group": "monster",
+ "center": 28.6,
+ "units": "px, y down, degrees clockwise",
+ "frame": {
+  "width": 320,
+  "height": 256,
+  "anchor": [
+   0.4,
+   0.92
+  ]
+ },
+ "outline": 2.5,
+ "outlineColor": "#1b1730",
+ "palette": {
+  "main": {
+   "label": "身體",
+   "color": "#6a3fa0"
+  },
+  "dark": {
+   "label": "腳",
+   "color": "#3d2360"
+  },
+  "mark": {
+   "label": "花紋",
+   "color": "#ff5aa8"
+  },
+  "eye": {
+   "label": "眼睛",
+   "color": "#ffdf5a"
+  }
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 0,
+   "length": 0.0
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "x": -7.8,
+   "y": -26.0,
+   "angle": 180,
+   "length": 23.4
+  },
+  {
+   "name": "head",
+   "parent": "pelvis",
+   "x": -18.2,
+   "y": -0.0,
+   "angle": -180,
+   "length": 15.6
+  },
+  {
+   "name": "lb1",
+   "parent": "pelvis",
+   "x": 5.2,
+   "y": 0.0,
+   "angle": 20,
+   "length": 26.0
+  },
+  {
+   "name": "lb2",
+   "parent": "pelvis",
+   "x": -2.6,
+   "y": -0.0,
+   "angle": -20,
+   "length": 26.0
+  },
+  {
+   "name": "lf1",
+   "parent": "pelvis",
+   "x": -13.0,
+   "y": -0.0,
+   "angle": -200,
+   "length": 26.0
+  },
+  {
+   "name": "lf2",
+   "parent": "pelvis",
+   "x": -20.8,
+   "y": -0.0,
+   "angle": -160,
+   "length": 26.0
+  },
+  {
+   "name": "sword",
+   "parent": "head",
+   "x": 15.6,
+   "y": 2.6,
+   "angle": 0,
+   "length": 7.8
+  }
+ ],
+ "parts": [
+  {
+   "bone": "lb1",
+   "shape": "capsule",
+   "fill": "#3d2360",
+   "z": 0.5,
+   "a": [
+    -0.0,
+    0.0
+   ],
+   "b": [
+    21.55,
+    5.99
+   ],
+   "r": 2.6
+  },
+  {
+   "bone": "lb1",
+   "shape": "capsule",
+   "fill": "#3d2360",
+   "z": 0.55,
+   "a": [
+    21.55,
+    5.99
+   ],
+   "b": [
+    15.54,
+    -33.32
+   ],
+   "r": 2.34
+  },
+  {
+   "bone": "lb2",
+   "shape": "capsule",
+   "fill": "#3d2360",
+   "z": 0.6,
+   "a": [
+    0.0,
+    -0.0
+   ],
+   "b": [
+    6.88,
+    19.11
+   ],
+   "r": 2.6
+  },
+  {
+   "bone": "lb2",
+   "shape": "capsule",
+   "fill": "#3d2360",
+   "z": 0.65,
+   "a": [
+    6.88,
+    19.11
+   ],
+   "b": [
+    23.55,
+    -19.1
+   ],
+   "r": 2.34
+  },
+  {
+   "bone": "lf1",
+   "shape": "capsule",
+   "fill": "#3d2360",
+   "z": 0.7,
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    15.11,
+    -11.1
+   ],
+   "r": 2.6
+  },
+  {
+   "bone": "lf1",
+   "shape": "capsule",
+   "fill": "#3d2360",
+   "z": 0.75,
+   "a": [
+    15.11,
+    -11.1
+   ],
+   "b": [
+    3.32,
+    28.88
+   ],
+   "r": 2.34
+  },
+  {
+   "bone": "lf2",
+   "shape": "capsule",
+   "fill": "#3d2360",
+   "z": 0.8,
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    12.66,
+    -18.44
+   ],
+   "r": 2.6
+  },
+  {
+   "bone": "lf2",
+   "shape": "capsule",
+   "fill": "#3d2360",
+   "z": 0.8500000000000001,
+   "a": [
+    12.66,
+    -18.44
+   ],
+   "b": [
+    33.32,
+    15.54
+   ],
+   "r": 2.34
+  },
+  {
+   "bone": "pelvis",
+   "shape": "ellipse",
+   "fill": "#6a3fa0",
+   "z": 2,
+   "at": [
+    10.4,
+    5.2
+   ],
+   "rx": 19.5,
+   "ry": 15.6
+  },
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "fill": "#ff5aa8",
+   "z": 2.5,
+   "pts": [
+    [
+     13.0,
+     15.6
+    ],
+    [
+     7.8,
+     7.8
+    ],
+    [
+     13.0,
+     0.0
+    ],
+    [
+     18.2,
+     7.8
+    ]
+   ],
+   "outline": 0
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#6a3fa0",
+   "z": 3,
+   "at": [
+    2.6,
+    0.0
+   ],
+   "r": 11.7
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffdf5a",
+   "z": 4,
+   "at": [
+    6.5,
+    -5.2
+   ],
+   "outline": 0,
+   "r": 2.86
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffdf5a",
+   "z": 4,
+   "at": [
+    13.0,
+    -2.6
+   ],
+   "outline": 0,
+   "r": 2.34
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffdf5a",
+   "z": 4,
+   "at": [
+    3.9,
+    1.3
+   ],
+   "outline": 0,
+   "r": 1.82
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffdf5a",
+   "z": 4,
+   "at": [
+    10.4,
+    2.6
+   ],
+   "outline": 0,
+   "r": 1.69
+  },
+  {
+   "bone": "sword",
+   "shape": "capsule",
+   "fill": "#1b1730",
+   "z": 4,
+   "a": [
+    -3.9,
+    5.2
+   ],
+   "b": [
+    1.3,
+    10.4
+   ],
+   "r": 1.56
+  }
+ ],
+ "anims": {
+  "idle": {
+   "name": "爬動",
+   "frames": 24,
+   "fps": 24,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -180,
+      "lb1": 20,
+      "lb2": -20,
+      "lf1": -200,
+      "lf2": -160,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -180,
+      "lb1": 30,
+      "lb2": -20,
+      "lf1": -200,
+      "lf2": -170,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -1
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -180,
+      "lb1": 20,
+      "lb2": -20,
+      "lf1": -200,
+      "lf2": -160,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -180,
+      "lb1": 20,
+      "lb2": -30,
+      "lf1": -190,
+      "lf2": -160,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -1
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -180,
+      "lb1": 20,
+      "lb2": -20,
+      "lf1": -200,
+      "lf2": -160,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "spit": {
+   "name": "吐絲",
+   "frames": 30,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -180,
+      "lb1": 20,
+      "lb2": -20,
+      "lf1": -200,
+      "lf2": -160,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 186,
+      "head": -174,
+      "lb1": 14,
+      "lb2": -26,
+      "lf1": -226,
+      "lf2": -186,
+      "sword": -12
+     },
+     "root": [
+      -4,
+      2
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 172,
+      "head": -190,
+      "lb1": 28,
+      "lb2": -12,
+      "lf1": -192,
+      "lf2": -152,
+      "sword": 18
+     },
+     "root": [
+      6,
+      -6
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 174,
+      "head": -190,
+      "lb1": 26,
+      "lb2": -14,
+      "lf1": -194,
+      "lf2": -154,
+      "sword": 16
+     },
+     "root": [
+      6,
+      -6
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -180,
+      "lb1": 20,
+      "lb2": -20,
+      "lf1": -200,
+      "lf2": -160,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "bite": {
+   "name": "毒咬",
+   "frames": 26,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -180,
+      "lb1": 20,
+      "lb2": -20,
+      "lf1": -200,
+      "lf2": -160,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -164,
+      "lb1": 20,
+      "lb2": -20,
+      "lf1": -240,
+      "lf2": -210,
+      "sword": -16
+     },
+     "root": [
+      -6,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -190,
+      "lb1": 20,
+      "lb2": -20,
+      "lf1": -170,
+      "lf2": -140,
+      "sword": 10
+     },
+     "root": [
+      50,
+      -6
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -180,
+      "lb1": 20,
+      "lb2": -20,
+      "lf1": -200,
+      "lf2": -160,
+      "sword": 0
+     },
+     "root": [
+      50,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 180,
+      "head": -180,
+      "lb1": 20,
+      "lb2": -20,
+      "lf1": -200,
+      "lf2": -160,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  }
+ }
+}

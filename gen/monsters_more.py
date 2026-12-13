@@ -1,0 +1,148 @@
+"""More non-character entities (batch 10 onward). Imported at the bottom of monsters.py."""
+from monsters import Ent, SKILLS, OUT, WHITE, fx, star  # noqa: F401
+
+MAKERS = []
+
+
+def maker(f):
+    MAKERS.append(f)
+    return f
+
+
+# ================================================================== ghost
+@maker
+def ghost():
+    e = Ent("ghost", "幽靈", "幽靈", "monster", "飄在半空的白色小幽靈，會哀嚎嚇人、召喚暗影觸手和穿牆突襲。", 70, [16, 0], [
+        ("root", None, 0, 0, 0, 0),
+        ("pelvis", "root", 0, -40, -90, 20),
+        ("head", "pelvis", 0, -60, -90, 24),
+        ("arm_b", "pelvis", -8, -66, 150, 16),
+        ("arm_f", "pelvis", 10, -66, 30, 16),
+        ("sword", "head", 16, -70, 0, 6),
+    ], {"main": ("身體", "#eef0ff"), "shade": ("陰影", "#b9bde8"), "eye": ("眼睛", "#2a1d4a"),
+        "mouth": ("嘴巴", "#4a2f7a")}, k=1.2)
+    e.part("pelvis", "poly", "shade", 1, pts=[(-20, -66), (-22, -40), (-26, -22), (-16, -28), (-10, -18),
+                                             (-2, -26), (6, -16), (12, -28), (20, -22), (20, -50)])
+    e.part("head", "poly", "main", 2, pts=[(-19, -64), (-18, -84), (-8, -94), (6, -95), (17, -86), (21, -70),
+                                           (21, -46), (14, -34), (8, -42), (2, -30), (-4, -40), (-12, -30),
+                                           (-17, -42)])
+    e.part("arm_b", "capsule", "shade", 0.5, a=(-8, -66), b=(-21, -58), r=4)
+    e.part("arm_f", "capsule", "main", 3, a=(10, -66), b=(23, -58), r=4)
+    e.part("head", "ellipse", "eye", 4, outline=0, at=(5, -74), rx=3, ry=5)
+    e.part("head", "ellipse", "eye", 4, outline=0, at=(15, -74), rx=2.6, ry=4.6)
+    e.part("head", "circle", WHITE, 5, outline=0, at=(6, -76), r=1.2)
+    e.part("head", "circle", WHITE, 5, outline=0, at=(16, -76), r=1.0)
+    e.part("sword", "ellipse", "mouth", 5, outline=0, at=(11, -63), rx=2.6, ry=3.4)
+    e.part("head", "ellipse", "#ffc4dc", 5, outline=0, at=(-1, -66), rx=2.6, ry=1.4)
+    e.anim("idle", "飄浮", 32, 24, [e.key(0), e.key(0.25, (0, -4), pelvis=-84, arm_b=140, arm_f=40),
+                                  e.key(0.5, (0, -7)), e.key(0.75, (0, -4), pelvis=-96, arm_b=160, arm_f=20),
+                                  e.key(1)], loop=True)
+    e.anim("wail", "哀嚎", 36, 30, [e.key(0), e.key(0.3, (-4, 2), head=-100, arm_b=110, arm_f=70),
+                                   e.key(0.45, (4, -8), "out", head=-80, arm_b=190, arm_f=-10),
+                                   e.key(0.85, (4, -8), "linear", head=-82, arm_b=186, arm_f=-6), e.key(1)])
+    e.anim("cast", "召喚", 34, 30, [e.key(0), e.key(0.35, (0, -10), arm_b=200, arm_f=-20, head=-96),
+                                   e.key(0.5, (2, 4), "out", arm_b=120, arm_f=60, head=-84),
+                                   e.key(0.85, (2, 4), "linear", arm_b=122, arm_f=58, head=-84), e.key(1)])
+    e.anim("rush", "穿牆突襲", 30, 30, [e.key(0), e.key(0.25, (-12, -4), pelvis=-100, head=-100),
+                                     e.key(0.5, (150, 0), "out", pelvis=-60, head=-70, arm_b=170, arm_f=10),
+                                     e.key(0.7, (150, 0), "linear", pelvis=-66), e.key(1)])
+    SKILLS["ghost"] = [
+        dict(id="wail", name="恐懼哀嚎", anim="wail",
+             fx=[fx("ghost_wail", 14, at="tip", dx=30, scale=0.9)],
+             screen=[{"screen": "shake", "frame": 16, "power": 2, "dur": 0.6}]),
+        dict(id="tendrils", name="暗影觸手", anim="cast",
+             fx=[fx("shadow_tendrils", 16, at="target_ground", dy=6, scale=0.9)]),
+        dict(id="rush", name="穿牆突襲", anim="rush", afterimages=4,
+             fx=[fx("shadow_claw", 15, scale=0.6), fx("spirit_wisps", 2, at="self", scale=0.5)]),
+        dict(id="vanish", name="消失", anim="wail", fx=[fx("soul_rise", 10, at="self_ground", scale=0.6)]),
+    ]
+    return e
+
+
+# ================================================================== mushroom
+@maker
+def mushroom():
+    e = Ent("mushroom", "蘑菇怪", "蘑菇怪", "monster", "紅帽白點的蘑菇怪，會噴孢子雲、冒毒泡泡和用頭撞人。", 30, [0, -6], [
+        ("root", None, 0, 0, 0, 0),
+        ("pelvis", "root", 0, -2, -90, 26),
+        ("head", "pelvis", 0, -28, -90, 24),
+        ("leg_b", "pelvis", -6, -4, 100, 6),
+        ("leg_f", "pelvis", 7, -4, 80, 6),
+        ("sword", "head", 0, -52, -90, 6),
+    ], {"main": ("菇帽", "#e2483e"), "dot": ("白點", "#fff4e0"), "stem": ("菇柄", "#f3dfbf"),
+        "under": ("菌褶", "#c9a882")}, k=1.25)
+    e.part("leg_b", "ellipse", "under", 0.5, at=(-7, -2), rx=6, ry=3.5)
+    e.part("pelvis", "poly", "stem", 1, pts=[(-13, -2), (-15, -14), (-12, -28), (12, -28), (15, -14), (13, -2)])
+    e.part("leg_f", "ellipse", "stem", 1.5, at=(8, -2), rx=6, ry=3.5)
+    e.part("pelvis", "ellipse", OUT, 2, outline=0, at=(1, -17), rx=1.8, ry=3)
+    e.part("pelvis", "ellipse", OUT, 2, outline=0, at=(9, -17), rx=1.6, ry=2.8)
+    e.part("pelvis", "ellipse", "#ff9aa8", 2, outline=0, at=(13, -12), rx=2.4, ry=1.3)
+    e.part("head", "poly", "under", 3, pts=[(-26, -30), (26, -30), (20, -27), (-20, -27)])
+    e.part("head", "poly", "main", 4, pts=[(-28, -30), (-26, -40), (-18, -50), (-6, -56), (6, -56), (18, -50),
+                                           (26, -40), (28, -30)])
+    for x, y, r in ((-14, -42, 4.5), (2, -49, 3.5), (15, -40, 5), (-3, -36, 2.4), (22, -33, 2.2)):
+        e.part("head", "circle", "dot", 5, outline=0, at=(x, y), r=r)
+    e.anim("idle", "搖晃", 30, 24, [e.key(0), e.key(0.25, (0, 0), head=-84), e.key(0.5, (0, 1), pelvis=-92),
+                                  e.key(0.75, (0, 0), head=-96), e.key(1)], loop=True)
+    e.anim("puff", "噴孢子", 34, 30, [e.key(0), e.key(0.3, (0, 3), pelvis=-94, head=-100),
+                                    e.key(0.45, (0, -6), "out", pelvis=-86, head=-80),
+                                    e.key(0.6, (0, 0), "in", pelvis=-90, head=-90),
+                                    e.key(0.85, (0, 0), "linear"), e.key(1)])
+    e.anim("headbutt", "頭槌", 28, 30, [e.key(0), e.key(0.3, (-6, 0), pelvis=-104, head=-110),
+                                     e.key(0.5, (60, -8), "out", pelvis=-60, head=-50),
+                                     e.key(0.7, (60, 0), "linear", pelvis=-70, head=-64), e.key(1)])
+    SKILLS["mushroom"] = [
+        dict(id="spores", name="催眠孢子", anim="puff",
+             fx=[fx("spore_cloud", 14, at="self", dy=-30, scale=0.75),
+                 fx("spore_cloud", 18, scale=0.7, look={"hue": 300, "sat": 1.0, "light": 1.0})]),
+        dict(id="poison", name="毒泡泡", anim="puff", fx=[fx("poison_bubbles", 16, at="target_ground", dy=4, scale=0.7,
+                                                              dur=2.4)]),
+        dict(id="headbutt", name="頭槌", anim="headbutt", fx=[fx("hit_spark", 14, scale=0.5),
+                                                              fx("stun_stars", 16, dy=-40, scale=0.5, dur=1.4)]),
+    ]
+    return e
+
+
+# ================================================================== spider
+@maker
+def spider():
+    e = Ent("spider", "毒蜘蛛", "蜘蛛", "monster", "八隻腳的紫色毒蜘蛛，會吐蛛網定身、毒咬和噴毒液。", 22, [12, 0], [
+        ("root", None, 0, 0, 0, 0),
+        ("pelvis", "root", -6, -20, 180, 18),
+        ("head", "pelvis", 8, -20, 0, 12),
+        ("lb1", "pelvis", -10, -20, 200, 20), ("lb2", "pelvis", -4, -20, 160, 20),
+        ("lf1", "pelvis", 4, -20, -20, 20), ("lf2", "pelvis", 10, -20, 20, 20),
+        ("sword", "head", 20, -18, 0, 6),
+    ], {"main": ("身體", "#6a3fa0"), "dark": ("腳", "#3d2360"), "mark": ("花紋", "#ff5aa8"),
+        "eye": ("眼睛", "#ffdf5a")}, k=1.3)
+    legs = {"lb1": [(-10, -20), (-24, -30), (-30, 0)], "lb2": [(-4, -20), (-14, -32), (-16, 0)],
+            "lf1": [(4, -20), (12, -32), (14, 0)], "lf2": [(10, -20), (24, -30), (30, 0)]}
+    for i, (b, p) in enumerate(legs.items()):
+        e.part(b, "capsule", "dark", 0.5 + i * 0.1, a=p[0], b=p[1], r=2)
+        e.part(b, "capsule", "dark", 0.55 + i * 0.1, a=p[1], b=p[2], r=1.8)
+    e.part("pelvis", "ellipse", "main", 2, at=(-14, -24), rx=15, ry=12)
+    e.part("pelvis", "poly", "mark", 2.5, outline=0, pts=[(-16, -32), (-12, -26), (-16, -20), (-20, -26)])
+    e.part("head", "circle", "main", 3, at=(10, -20), r=9)
+    for x, y, r in ((13, -24, 2.2), (18, -22, 1.8), (11, -19, 1.4), (16, -18, 1.3)):
+        e.part("head", "circle", "eye", 4, outline=0, at=(x, y), r=r)
+    e.part("sword", "capsule", OUT, 4, a=(17, -14), b=(21, -10), r=1.2)
+    e.anim("idle", "爬動", 24, 24, [e.key(0), e.key(0.25, (0, -1), lb1=210, lf2=10), e.key(0.5),
+                                  e.key(0.75, (0, -1), lb2=150, lf1=-10), e.key(1)], loop=True)
+    e.anim("spit", "吐絲", 30, 30, [e.key(0), e.key(0.3, (-4, 2), head=12, pelvis=186, lf1=-40, lf2=0),
+                                   e.key(0.45, (6, -6), "out", head=-18, pelvis=172),
+                                   e.key(0.8, (6, -6), "linear", head=-16, pelvis=174), e.key(1)])
+    e.anim("bite", "毒咬", 26, 30, [e.key(0), e.key(0.3, (-6, 0), head=16, lf1=-60, lf2=-30),
+                                   e.key(0.5, (50, -6), "out", head=-10, lf1=10, lf2=40),
+                                   e.key(0.7, (50, 0), "linear"), e.key(1)])
+    SKILLS["spider"] = [
+        dict(id="web", name="蛛網束縛", anim="spit",
+             fx=[fx("acid_spit", 13, at="tip", scale=0.35, look={"hue": 0, "sat": 0.0, "light": 1.3},
+                    travel={"to": "target", "speed": 640}, hit=fx("web_shot", 0, scale=0.8))]),
+        dict(id="bite", name="毒牙", anim="bite",
+             fx=[fx("monster_bite", 12, scale=0.5), fx("poison_bubbles", 14, at="target_ground", dy=4, scale=0.55,
+                                                       dur=1.6)]),
+        dict(id="acid", name="噴毒液", anim="spit",
+             fx=[fx("acid_spit", 13, at="tip", scale=0.45, travel={"to": "target", "speed": 560},
+                    hit=fx("slime_splat", 0, scale=0.6, look={"hue": 150, "sat": 1.0, "light": 1.0}))]),
+    ]
+    return e

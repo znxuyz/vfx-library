@@ -1,0 +1,30 @@
+{
+ "id": "poison_bubbles",
+ "name": "毒泡泡",
+ "category": "status",
+ "tags": [
+  "毒",
+  "泡泡",
+  "狀態",
+  "持續",
+  "沼澤"
+ ],
+ "description": "紫綠色的毒泡泡從下面冒出來慢慢往上飄，到頂端啪一聲破掉，可循環，適合中毒狀態、毒沼澤或毒系怪物。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 40,
+ "cols": 10,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.75
+ ],
+ "blend": "normal",
+ "image": "sheets/poison_bubbles.webp",
+ "imagePng": "sheets/poison_bubbles.png",
+ "imageHalf": "sheets/half/poison_bubbles.webp",
+ "seed": 1203,
+ "bytes": 199232
+}

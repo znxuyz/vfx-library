@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.9.0",
- "count": 95,
+ "version": "0.10.0",
+ "count": 103,
  "categories": {
   "fire": [
    "fire_burst",
@@ -15,7 +15,8 @@
   "ice": [
    "ice_shatter",
    "frost_nova",
-   "ice_wall"
+   "ice_wall",
+   "frost_breath"
   ],
   "lightning": [
    "lightning_strike",
@@ -31,7 +32,9 @@
    "void_vortex",
    "dark_burst",
    "soul_rise",
-   "shadow_claw"
+   "shadow_claw",
+   "ghost_wail",
+   "shadow_tendrils"
   ],
   "wind": [
    "wind_slash",
@@ -46,7 +49,8 @@
   "water": [
    "water_splash",
    "water_ripple",
-   "water_geyser"
+   "water_geyser",
+   "slime_splat"
   ],
   "impact": [
    "hit_spark",
@@ -59,7 +63,8 @@
   "smoke": [
    "smoke_puff",
    "dust_ring",
-   "defeat_poof"
+   "defeat_poof",
+   "spore_cloud"
   ],
   "explosion": [
    "explosion_big",
@@ -87,7 +92,9 @@
    "power_up",
    "heal_bloom",
    "shield_break",
-   "enrage_aura"
+   "enrage_aura",
+   "web_shot",
+   "poison_bubbles"
   ],
   "reward": [
    "level_up",
@@ -111,7 +118,8 @@
    "comet_fire",
    "frost_arrow",
    "laser_beam",
-   "acid_spit"
+   "acid_spit",
+   "bat_swarm"
   ],
   "ui": [
    "coin_pop",
@@ -932,6 +940,114 @@
     },
     "cast": {
      "frames": 90,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "ghost",
+   "name": "幽靈",
+   "file": "rigs/ghost.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 32,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "wail": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast": {
+     "frames": 34,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "rush": {
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "mushroom",
+   "name": "蘑菇怪",
+   "file": "rigs/mushroom.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 30,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "puff": {
+     "frames": 34,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "headbutt": {
+     "frames": 28,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "spider",
+   "name": "毒蜘蛛",
+   "file": "rigs/spider.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 24,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "spit": {
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "bite": {
+     "frames": 26,
      "fps": 30,
      "loop": false,
      "events": []
@@ -3707,6 +3823,242 @@
    "imageHalf": "sheets/half/enrage_aura.webp",
    "seed": 1112,
    "bytes": 1183666
+  },
+  {
+   "id": "ghost_wail",
+   "name": "幽魂哀嚎",
+   "category": "dark",
+   "tags": [
+    "幽靈",
+    "暗影",
+    "恐懼",
+    "範圍"
+   ],
+   "description": "淡紫色的音波圈一圈圈擴散，幾隻小幽靈一邊打轉一邊往外飄走，適合幽靈、亡靈系怪物的恐懼技能。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 36,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/ghost_wail.webp",
+   "imagePng": "sheets/ghost_wail.png",
+   "imageHalf": "sheets/half/ghost_wail.webp",
+   "seed": 1201,
+   "bytes": 621536
+  },
+  {
+   "id": "web_shot",
+   "name": "蛛網束縛",
+   "category": "status",
+   "tags": [
+    "蜘蛛",
+    "束縛",
+    "定身",
+    "狀態"
+   ],
+   "description": "白色蛛絲從中心射出八條，再一圈圈繞成蜘蛛網，最後淡掉，適合蜘蛛怪的定身技或陷阱。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 36,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/web_shot.webp",
+   "imagePng": "sheets/web_shot.png",
+   "imageHalf": "sheets/half/web_shot.webp",
+   "seed": 1202,
+   "bytes": 348682
+  },
+  {
+   "id": "poison_bubbles",
+   "name": "毒泡泡",
+   "category": "status",
+   "tags": [
+    "毒",
+    "泡泡",
+    "狀態",
+    "持續",
+    "沼澤"
+   ],
+   "description": "紫綠色的毒泡泡從下面冒出來慢慢往上飄，到頂端啪一聲破掉，可循環，適合中毒狀態、毒沼澤或毒系怪物。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.75
+   ],
+   "blend": "normal",
+   "image": "sheets/poison_bubbles.webp",
+   "imagePng": "sheets/poison_bubbles.png",
+   "imageHalf": "sheets/half/poison_bubbles.webp",
+   "seed": 1203,
+   "bytes": 199232
+  },
+  {
+   "id": "spore_cloud",
+   "name": "孢子雲",
+   "category": "smoke",
+   "tags": [
+    "蘑菇",
+    "孢子",
+    "毒",
+    "睡眠",
+    "範圍"
+   ],
+   "description": "一團黃褐色的孢子煙噴開，煙裡和四周飄著發亮的小孢子點，慢慢散掉，適合蘑菇怪、植物系怪物的催眠或中毒技。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 36,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/spore_cloud.webp",
+   "imagePng": "sheets/spore_cloud.png",
+   "imageHalf": "sheets/half/spore_cloud.webp",
+   "seed": 1204,
+   "bytes": 222776
+  },
+  {
+   "id": "slime_splat",
+   "name": "黏液四濺",
+   "category": "water",
+   "tags": [
+    "史萊姆",
+    "黏液",
+    "命中",
+    "減速"
+   ],
+   "description": "綠色黏液啪地一聲在中心炸開，濺出一圈水滴和地上的一灘黏液，慢慢縮回去，適合史萊姆命中或減速陷阱。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 26,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.62
+   ],
+   "blend": "normal",
+   "image": "sheets/slime_splat.webp",
+   "imagePng": "sheets/slime_splat.png",
+   "imageHalf": "sheets/half/slime_splat.webp",
+   "seed": 1205,
+   "bytes": 107960
+  },
+  {
+   "id": "shadow_tendrils",
+   "name": "暗影觸手",
+   "category": "dark",
+   "tags": [
+    "暗影",
+    "觸手",
+    "束縛",
+    "地面",
+    "首領"
+   ],
+   "description": "地上裂開一圈紫黑色的影子，五條暗影觸手扭動著竄出來甩一下，再縮回地裡，適合暗黑系首領或召喚束縛。",
+   "frameWidth": 320,
+   "frameHeight": 288,
+   "frames": 36,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "blend": "normal",
+   "image": "sheets/shadow_tendrils.webp",
+   "imagePng": "sheets/shadow_tendrils.png",
+   "imageHalf": "sheets/half/shadow_tendrils.webp",
+   "seed": 1206,
+   "bytes": 428524
+  },
+  {
+   "id": "bat_swarm",
+   "name": "蝙蝠群",
+   "category": "projectile",
+   "tags": [
+    "蝙蝠",
+    "暗影",
+    "召喚",
+    "飛行"
+   ],
+   "description": "一群紫黑色的小蝙蝠從左邊拍著翅膀成群飛向右邊，邊飛邊上下亂竄，適合吸血鬼、蝙蝠王召喚或暗影衝鋒。",
+   "frameWidth": 512,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 5,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.12,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/bat_swarm.webp",
+   "imagePng": "sheets/bat_swarm.png",
+   "imageHalf": "sheets/half/bat_swarm.webp",
+   "seed": 1207,
+   "bytes": 205624
+  },
+  {
+   "id": "frost_breath",
+   "name": "冰霜吐息",
+   "category": "ice",
+   "tags": [
+    "冰",
+    "吐息",
+    "龍",
+    "首領",
+    "範圍"
+   ],
+   "description": "從左邊往右噴出的冰藍色寒氣，越往外越寬，裡面夾著旋轉的冰晶和雪花，適合冰龍、雪怪或冰系首領，左邊對準嘴巴。",
+   "frameWidth": 512,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 5,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.06,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/frost_breath.webp",
+   "imagePng": "sheets/frost_breath.png",
+   "imageHalf": "sheets/half/frost_breath.webp",
+   "seed": 1208,
+   "bytes": 630466
   }
  ]
 }

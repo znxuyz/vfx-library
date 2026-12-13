@@ -1,0 +1,30 @@
+{
+ "id": "frost_breath",
+ "name": "冰霜吐息",
+ "category": "ice",
+ "tags": [
+  "冰",
+  "吐息",
+  "龍",
+  "首領",
+  "範圍"
+ ],
+ "description": "從左邊往右噴出的冰藍色寒氣，越往外越寬，裡面夾著旋轉的冰晶和雪花，適合冰龍、雪怪或冰系首領，左邊對準嘴巴。",
+ "frameWidth": 512,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 5,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.06,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/frost_breath.webp",
+ "imagePng": "sheets/frost_breath.png",
+ "imageHalf": "sheets/half/frost_breath.webp",
+ "seed": 1208,
+ "bytes": 630466
+}

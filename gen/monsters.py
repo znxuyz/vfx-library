@@ -154,7 +154,7 @@ def slime():
              fx=[fx("acid_spit", 15, at="tip", scale=0.5, travel={"to": "target", "speed": 520},
                     hit=fx("poison_cloud", 0, scale=0.6, dur=1.6))]),
         dict(id="bite", name="黏液咬擊", anim="bite",
-             fx=[fx("monster_bite", 11, scale=0.6), fx("hit_spark", 13, scale=0.45)]),
+             fx=[fx("monster_bite", 11, scale=0.6), fx("slime_splat", 13, scale=0.55)]),
         dict(id="jump", name="彈跳壓擊", anim="jump",
              fx=[fx("dust_ring", 26, at="self_ground", dy=-18, scale=0.7),
                  fx("hit_shock", 26, at="self_ground", dy=-14, scale=0.6, scaleY=0.55)]),
@@ -209,6 +209,7 @@ def bat():
         dict(id="drain", name="吸血咬", anim="dive",
              fx=[fx("monster_bite", 15, scale=0.55), fx("heart_pop", 24, at="self", scale=0.55)]),
         dict(id="claw", name="暗影俯衝", anim="dive", fx=[fx("shadow_claw", 15, scale=0.7)]),
+        dict(id="swarm", name="蝙蝠群襲", anim="screech", fx=[fx("bat_swarm", 8, at="tip", dx=10, scale=0.8)]),
     ]
     return e
 
@@ -370,6 +371,8 @@ def dragon():
     SKILLS["dragon"] = [
         dict(id="breath", name="烈焰龍息", anim="breath", fx=[fx("dragon_breath", 17, at="tip", scale=0.9)],
              screen=[{"screen": "shake", "frame": 18, "power": 3, "dur": 0.9}]),
+        dict(id="frost", name="冰霜吐息", anim="breath", fx=[fx("frost_breath", 17, at="tip", scale=0.9)],
+             screen=[{"screen": "flash", "frame": 18, "color": "#bfe8ff", "alpha": 0.25, "dur": 0.3}]),
         dict(id="fireballs", name="火球三連發", anim="breath",
              fx=[fx("fireball", f, at="tip", scale=0.45, travel={"to": "target", "speed": 600, "dy": d},
                     hit=fx("fire_burst", 0, scale=0.55)) for f, d in ((16, -20), (21, 0), (26, 16))]),
@@ -739,7 +742,9 @@ def scene():
     return e
 
 
-for _mk in (slime, bat, golem, dragon, fairy, fox, turret, totem, chest, crystal, scene):
+from monsters_more import MAKERS as _MORE  # noqa: E402
+
+for _mk in (slime, bat, golem, dragon, fairy, fox, turret, totem, chest, crystal, scene, *_MORE):
     ENTS.append(_mk())
 
 RIGS = {e.id: Rig(e.doc()) for e in ENTS}

@@ -1,0 +1,29 @@
+{
+ "id": "bat_swarm",
+ "name": "蝙蝠群",
+ "category": "projectile",
+ "tags": [
+  "蝙蝠",
+  "暗影",
+  "召喚",
+  "飛行"
+ ],
+ "description": "一群紫黑色的小蝙蝠從左邊拍著翅膀成群飛向右邊，邊飛邊上下亂竄，適合吸血鬼、蝙蝠王召喚或暗影衝鋒。",
+ "frameWidth": 512,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 5,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.12,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/bat_swarm.webp",
+ "imagePng": "sheets/bat_swarm.png",
+ "imageHalf": "sheets/half/bat_swarm.webp",
+ "seed": 1207,
+ "bytes": 205624
+}

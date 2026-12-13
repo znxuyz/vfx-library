@@ -1,0 +1,30 @@
+{
+ "id": "spore_cloud",
+ "name": "孢子雲",
+ "category": "smoke",
+ "tags": [
+  "蘑菇",
+  "孢子",
+  "毒",
+  "睡眠",
+  "範圍"
+ ],
+ "description": "一團黃褐色的孢子煙噴開，煙裡和四周飄著發亮的小孢子點，慢慢散掉，適合蘑菇怪、植物系怪物的催眠或中毒技。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/spore_cloud.webp",
+ "imagePng": "sheets/spore_cloud.png",
+ "imageHalf": "sheets/half/spore_cloud.webp",
+ "seed": 1204,
+ "bytes": 222776
+}

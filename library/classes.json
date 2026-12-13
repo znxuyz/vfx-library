@@ -909,12 +909,12 @@
        "scale": 0.6
       },
       {
-       "fx": "hit_spark",
+       "fx": "slime_splat",
        "frame": 13,
        "at": "target",
        "dx": 0,
        "dy": 0,
-       "scale": 0.45
+       "scale": 0.55
       }
      ]
     },
@@ -1045,6 +1045,21 @@
        "dx": 0,
        "dy": 0,
        "scale": 0.7
+      }
+     ]
+    },
+    {
+     "id": "swarm",
+     "name": "蝙蝠群襲",
+     "anim": "screech",
+     "fx": [
+      {
+       "fx": "bat_swarm",
+       "frame": 8,
+       "at": "tip",
+       "dx": 10,
+       "dy": 0,
+       "scale": 0.8
       }
      ]
     }
@@ -1255,6 +1270,30 @@
        "frame": 18,
        "power": 3,
        "dur": 0.9
+      }
+     ]
+    },
+    {
+     "id": "frost",
+     "name": "冰霜吐息",
+     "anim": "breath",
+     "fx": [
+      {
+       "fx": "frost_breath",
+       "frame": 17,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "flash",
+       "frame": 18,
+       "color": "#bfe8ff",
+       "alpha": 0.25,
+       "dur": 0.3
       }
      ]
     },
@@ -2591,6 +2630,275 @@
        "frame": 4,
        "factor": 0.4,
        "dur": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ghost",
+   "name": "幽靈",
+   "group": "monster",
+   "rig": "rigs/ghost.json",
+   "tip": [
+    19.2,
+    0.0
+   ],
+   "skills": [
+    {
+     "id": "wail",
+     "name": "恐懼哀嚎",
+     "anim": "wail",
+     "fx": [
+      {
+       "fx": "ghost_wail",
+       "frame": 14,
+       "at": "tip",
+       "dx": 30,
+       "dy": 0,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 16,
+       "power": 2,
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "id": "tendrils",
+     "name": "暗影觸手",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "shadow_tendrils",
+       "frame": 16,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 6,
+       "scale": 0.9
+      }
+     ]
+    },
+    {
+     "id": "rush",
+     "name": "穿牆突襲",
+     "anim": "rush",
+     "afterimages": 4,
+     "fx": [
+      {
+       "fx": "shadow_claw",
+       "frame": 15,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6
+      },
+      {
+       "fx": "spirit_wisps",
+       "frame": 2,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.5
+      }
+     ]
+    },
+    {
+     "id": "vanish",
+     "name": "消失",
+     "anim": "wail",
+     "fx": [
+      {
+       "fx": "soul_rise",
+       "frame": 10,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mushroom",
+   "name": "蘑菇怪",
+   "group": "monster",
+   "rig": "rigs/mushroom.json",
+   "tip": [
+    0.0,
+    -7.5
+   ],
+   "skills": [
+    {
+     "id": "spores",
+     "name": "催眠孢子",
+     "anim": "puff",
+     "fx": [
+      {
+       "fx": "spore_cloud",
+       "frame": 14,
+       "at": "self",
+       "dx": 0,
+       "dy": -30,
+       "scale": 0.75
+      },
+      {
+       "fx": "spore_cloud",
+       "frame": 18,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7,
+       "look": {
+        "hue": 300,
+        "sat": 1.0,
+        "light": 1.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "poison",
+     "name": "毒泡泡",
+     "anim": "puff",
+     "fx": [
+      {
+       "fx": "poison_bubbles",
+       "frame": 16,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.7,
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "headbutt",
+     "name": "頭槌",
+     "anim": "headbutt",
+     "fx": [
+      {
+       "fx": "hit_spark",
+       "frame": 14,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.5
+      },
+      {
+       "fx": "stun_stars",
+       "frame": 16,
+       "at": "target",
+       "dx": 0,
+       "dy": -40,
+       "scale": 0.5,
+       "dur": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spider",
+   "name": "蜘蛛",
+   "group": "monster",
+   "rig": "rigs/spider.json",
+   "tip": [
+    15.6,
+    0.0
+   ],
+   "skills": [
+    {
+     "id": "web",
+     "name": "蛛網束縛",
+     "anim": "spit",
+     "fx": [
+      {
+       "fx": "acid_spit",
+       "frame": 13,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.35,
+       "look": {
+        "hue": 0,
+        "sat": 0.0,
+        "light": 1.3
+       },
+       "travel": {
+        "to": "target",
+        "speed": 640
+       },
+       "hit": {
+        "fx": "web_shot",
+        "frame": 0,
+        "at": "target",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.8
+       }
+      }
+     ]
+    },
+    {
+     "id": "bite",
+     "name": "毒牙",
+     "anim": "bite",
+     "fx": [
+      {
+       "fx": "monster_bite",
+       "frame": 12,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.5
+      },
+      {
+       "fx": "poison_bubbles",
+       "frame": 14,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.55,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "id": "acid",
+     "name": "噴毒液",
+     "anim": "spit",
+     "fx": [
+      {
+       "fx": "acid_spit",
+       "frame": 13,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.45,
+       "travel": {
+        "to": "target",
+        "speed": 560
+       },
+       "hit": {
+        "fx": "slime_splat",
+        "frame": 0,
+        "at": "target",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.6,
+        "look": {
+         "hue": 150,
+         "sat": 1.0,
+         "light": 1.0
+        }
+       }
       }
      ]
     }

@@ -1,0 +1,29 @@
+{
+ "id": "ghost_wail",
+ "name": "幽魂哀嚎",
+ "category": "dark",
+ "tags": [
+  "幽靈",
+  "暗影",
+  "恐懼",
+  "範圍"
+ ],
+ "description": "淡紫色的音波圈一圈圈擴散，幾隻小幽靈一邊打轉一邊往外飄走，適合幽靈、亡靈系怪物的恐懼技能。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/ghost_wail.webp",
+ "imagePng": "sheets/ghost_wail.png",
+ "imageHalf": "sheets/half/ghost_wail.webp",
+ "seed": 1201,
+ "bytes": 621536
+}

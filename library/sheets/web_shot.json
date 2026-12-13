@@ -1,0 +1,29 @@
+{
+ "id": "web_shot",
+ "name": "蛛網束縛",
+ "category": "status",
+ "tags": [
+  "蜘蛛",
+  "束縛",
+  "定身",
+  "狀態"
+ ],
+ "description": "白色蛛絲從中心射出八條，再一圈圈繞成蜘蛛網，最後淡掉，適合蜘蛛怪的定身技或陷阱。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/web_shot.webp",
+ "imagePng": "sheets/web_shot.png",
+ "imageHalf": "sheets/half/web_shot.webp",
+ "seed": 1202,
+ "bytes": 348682
+}

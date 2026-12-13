@@ -1,0 +1,30 @@
+{
+ "id": "shadow_tendrils",
+ "name": "暗影觸手",
+ "category": "dark",
+ "tags": [
+  "暗影",
+  "觸手",
+  "束縛",
+  "地面",
+  "首領"
+ ],
+ "description": "地上裂開一圈紫黑色的影子，五條暗影觸手扭動著竄出來甩一下，再縮回地裡，適合暗黑系首領或召喚束縛。",
+ "frameWidth": 320,
+ "frameHeight": 288,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.82
+ ],
+ "blend": "normal",
+ "image": "sheets/shadow_tendrils.webp",
+ "imagePng": "sheets/shadow_tendrils.png",
+ "imageHalf": "sheets/half/shadow_tendrils.webp",
+ "seed": 1206,
+ "bytes": 428524
+}

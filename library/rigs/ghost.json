@@ -1,0 +1,657 @@
+{
+ "format": "vfx-rig/1",
+ "id": "ghost",
+ "name": "幽靈",
+ "description": "飄在半空的白色小幽靈，會哀嚎嚇人、召喚暗影觸手和穿牆突襲。",
+ "group": "monster",
+ "center": 84.0,
+ "units": "px, y down, degrees clockwise",
+ "frame": {
+  "width": 320,
+  "height": 256,
+  "anchor": [
+   0.4,
+   0.92
+  ]
+ },
+ "outline": 2.5,
+ "outlineColor": "#1b1730",
+ "palette": {
+  "main": {
+   "label": "身體",
+   "color": "#eef0ff"
+  },
+  "shade": {
+   "label": "陰影",
+   "color": "#b9bde8"
+  },
+  "eye": {
+   "label": "眼睛",
+   "color": "#2a1d4a"
+  },
+  "mouth": {
+   "label": "嘴巴",
+   "color": "#4a2f7a"
+  }
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 0,
+   "length": 0.0
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "x": 0.0,
+   "y": -48.0,
+   "angle": -90,
+   "length": 24.0
+  },
+  {
+   "name": "head",
+   "parent": "pelvis",
+   "x": 24.0,
+   "y": -0.0,
+   "angle": 0,
+   "length": 28.8
+  },
+  {
+   "name": "arm_b",
+   "parent": "pelvis",
+   "x": 31.2,
+   "y": -9.6,
+   "angle": 240,
+   "length": 19.2
+  },
+  {
+   "name": "arm_f",
+   "parent": "pelvis",
+   "x": 31.2,
+   "y": 12.0,
+   "angle": 120,
+   "length": 19.2
+  },
+  {
+   "name": "sword",
+   "parent": "head",
+   "x": 12.0,
+   "y": 19.2,
+   "angle": 90,
+   "length": 7.2
+  }
+ ],
+ "parts": [
+  {
+   "bone": "arm_b",
+   "shape": "capsule",
+   "fill": "#b9bde8",
+   "z": 0.5,
+   "a": [
+    0.0,
+    -0.0
+   ],
+   "b": [
+    18.31,
+    -0.51
+   ],
+   "r": 4.8
+  },
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "fill": "#b9bde8",
+   "z": 1,
+   "pts": [
+    [
+     31.2,
+     -24.0
+    ],
+    [
+     -0.0,
+     -26.4
+    ],
+    [
+     -21.6,
+     -31.2
+    ],
+    [
+     -14.4,
+     -19.2
+    ],
+    [
+     -26.4,
+     -12.0
+    ],
+    [
+     -16.8,
+     -2.4
+    ],
+    [
+     -28.8,
+     7.2
+    ],
+    [
+     -14.4,
+     14.4
+    ],
+    [
+     -21.6,
+     24.0
+    ],
+    [
+     12.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "bone": "head",
+   "shape": "poly",
+   "fill": "#eef0ff",
+   "z": 2,
+   "pts": [
+    [
+     4.8,
+     -22.8
+    ],
+    [
+     28.8,
+     -21.6
+    ],
+    [
+     40.8,
+     -9.6
+    ],
+    [
+     42.0,
+     7.2
+    ],
+    [
+     31.2,
+     20.4
+    ],
+    [
+     12.0,
+     25.2
+    ],
+    [
+     -16.8,
+     25.2
+    ],
+    [
+     -31.2,
+     16.8
+    ],
+    [
+     -21.6,
+     9.6
+    ],
+    [
+     -36.0,
+     2.4
+    ],
+    [
+     -24.0,
+     -4.8
+    ],
+    [
+     -36.0,
+     -14.4
+    ],
+    [
+     -21.6,
+     -20.4
+    ]
+   ]
+  },
+  {
+   "bone": "arm_f",
+   "shape": "capsule",
+   "fill": "#eef0ff",
+   "z": 3,
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    18.31,
+    0.51
+   ],
+   "r": 4.8
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#2a1d4a",
+   "z": 4,
+   "at": [
+    16.8,
+    6.0
+   ],
+   "outline": 0,
+   "rx": 3.6,
+   "ry": 6.0
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#2a1d4a",
+   "z": 4,
+   "at": [
+    16.8,
+    18.0
+   ],
+   "outline": 0,
+   "rx": 3.12,
+   "ry": 5.52
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffffff",
+   "z": 5,
+   "at": [
+    19.2,
+    7.2
+   ],
+   "outline": 0,
+   "r": 1.44
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffffff",
+   "z": 5,
+   "at": [
+    19.2,
+    19.2
+   ],
+   "outline": 0,
+   "r": 1.2
+  },
+  {
+   "bone": "sword",
+   "shape": "ellipse",
+   "fill": "#4a2f7a",
+   "z": 5,
+   "at": [
+    -6.0,
+    8.4
+   ],
+   "outline": 0,
+   "rx": 3.12,
+   "ry": 4.08
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#ffc4dc",
+   "z": 5,
+   "at": [
+    7.2,
+    -1.2
+   ],
+   "outline": 0,
+   "rx": 3.12,
+   "ry": 1.68
+  }
+ ],
+ "anims": {
+  "idle": {
+   "name": "飄浮",
+   "frames": 32,
+   "fps": 24,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 240,
+      "arm_f": 120,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -84,
+      "head": -6,
+      "arm_b": 224,
+      "arm_f": 124,
+      "sword": 90
+     },
+     "root": [
+      0,
+      -4
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 240,
+      "arm_f": 120,
+      "sword": 90
+     },
+     "root": [
+      0,
+      -7
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -96,
+      "head": 6,
+      "arm_b": 256,
+      "arm_f": 116,
+      "sword": 90
+     },
+     "root": [
+      0,
+      -4
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 240,
+      "arm_f": 120,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "wail": {
+   "name": "哀嚎",
+   "frames": 36,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 240,
+      "arm_f": 120,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": -10,
+      "arm_b": 200,
+      "arm_f": 160,
+      "sword": 100
+     },
+     "root": [
+      -4,
+      2
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 10,
+      "arm_b": 280,
+      "arm_f": 80,
+      "sword": 80
+     },
+     "root": [
+      4,
+      -8
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 8,
+      "arm_b": 276,
+      "arm_f": 84,
+      "sword": 82
+     },
+     "root": [
+      4,
+      -8
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 240,
+      "arm_f": 120,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "cast": {
+   "name": "召喚",
+   "frames": 34,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 240,
+      "arm_f": 120,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.35,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": -6,
+      "arm_b": 290,
+      "arm_f": 70,
+      "sword": 96
+     },
+     "root": [
+      0,
+      -10
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 6,
+      "arm_b": 210,
+      "arm_f": 150,
+      "sword": 84
+     },
+     "root": [
+      2,
+      4
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 6,
+      "arm_b": 212,
+      "arm_f": 148,
+      "sword": 84
+     },
+     "root": [
+      2,
+      4
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 240,
+      "arm_f": 120,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "rush": {
+   "name": "穿牆突襲",
+   "frames": 30,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 240,
+      "arm_f": 120,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -100,
+      "head": 0,
+      "arm_b": 250,
+      "arm_f": 130,
+      "sword": 100
+     },
+     "root": [
+      -12,
+      -4
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -60,
+      "head": -10,
+      "arm_b": 230,
+      "arm_f": 70,
+      "sword": 70
+     },
+     "root": [
+      150,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -66,
+      "head": -24,
+      "arm_b": 216,
+      "arm_f": 96,
+      "sword": 90
+     },
+     "root": [
+      150,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 240,
+      "arm_f": 120,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  }
+ }
+}
