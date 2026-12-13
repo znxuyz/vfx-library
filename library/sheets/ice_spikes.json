@@ -1,0 +1,29 @@
+{
+ "id": "ice_spikes",
+ "name": "冰刺突襲",
+ "category": "ice",
+ "tags": [
+  "冰",
+  "地面",
+  "突刺",
+  "直線"
+ ],
+ "description": "一排冰刺從左到右依序從地面刺出來，越後面越高，停一下後裂開碎掉，適合冰系地面直線攻擊。",
+ "frameWidth": 448,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 5,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.1,
+  0.86
+ ],
+ "blend": "normal",
+ "image": "sheets/ice_spikes.webp",
+ "imagePng": "sheets/ice_spikes.png",
+ "imageHalf": "sheets/half/ice_spikes.webp",
+ "seed": 1302,
+ "bytes": 303388
+}

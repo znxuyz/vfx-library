@@ -1,0 +1,30 @@
+{
+ "id": "magma_eruption",
+ "name": "岩漿噴發",
+ "category": "fire",
+ "tags": [
+  "火",
+  "土",
+  "岩漿",
+  "地面",
+  "範圍"
+ ],
+ "description": "地面先裂開冒出紅光，接著岩漿柱往上噴發，岩漿塊拋出去落下，最後留下一灘慢慢冷卻變暗的岩漿。",
+ "frameWidth": 320,
+ "frameHeight": 352,
+ "frames": 40,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.88
+ ],
+ "blend": "normal",
+ "image": "sheets/magma_eruption.webp",
+ "imagePng": "sheets/magma_eruption.png",
+ "imageHalf": "sheets/half/magma_eruption.webp",
+ "seed": 1304,
+ "bytes": 426928
+}

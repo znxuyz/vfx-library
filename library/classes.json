@@ -343,6 +343,91 @@
        "dur": 2.2
       }
      ]
+    },
+    {
+     "id": "fire_tornado",
+     "name": "火焰龍捲",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "fire_tornado",
+       "frame": 17,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.85
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 23,
+       "power": 2,
+       "dur": 0.8
+      }
+     ]
+    },
+    {
+     "id": "chain",
+     "name": "連鎖閃電",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "chain_lightning",
+       "frame": 15,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.85
+      }
+     ],
+     "screen": [
+      {
+       "screen": "flash",
+       "frame": 16,
+       "color": "#cfeaff",
+       "alpha": 0.3,
+       "dur": 0.15
+      }
+     ]
+    },
+    {
+     "id": "magma",
+     "name": "岩漿噴發",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "magma_eruption",
+       "frame": 16,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 6,
+       "scale": 0.85
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 24,
+       "power": 5,
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "id": "ice_spikes",
+     "name": "冰刺突襲",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "ice_spikes",
+       "frame": 16,
+       "at": "tip_ground",
+       "dx": 10,
+       "dy": 6,
+       "scale": 0.85
+      }
+     ]
     }
    ]
   },
@@ -731,6 +816,38 @@
        "dur": 2.2
       }
      ]
+    },
+    {
+     "id": "vine",
+     "name": "荊棘藤鞭",
+     "anim": "slash",
+     "fx": [
+      {
+       "fx": "vine_whip",
+       "frame": 6,
+       "at": "self",
+       "dx": 6,
+       "dy": 0,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "sandstorm",
+     "name": "沙塵暴",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "sandstorm",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.9,
+       "dur": 2.4,
+       "alphaTo": 0
+      }
+     ]
     }
    ]
   },
@@ -852,6 +969,48 @@
        "dy": -10,
        "scale": 0.8,
        "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "thunder_orb",
+     "name": "掌心雷",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "thunder_orb",
+       "frame": 15,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.35,
+       "travel": {
+        "to": "target",
+        "speed": 560
+       },
+       "hit": {
+        "fx": "lightning_burst",
+        "frame": 0,
+        "at": "target",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "id": "tidal",
+     "name": "翻江倒海",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "tidal_wave",
+       "frame": 15,
+       "at": "tip_ground",
+       "dx": 10,
+       "dy": 6,
+       "scale": 0.85
       }
      ]
     }

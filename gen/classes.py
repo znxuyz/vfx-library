@@ -373,6 +373,11 @@ SKILLS = {
     ],
 }
 
+from skills_more import EXTRA as _EXTRA  # noqa: E402
+
+for _cid, _sk in _EXTRA.items():
+    SKILLS[_cid].extend(_sk)
+
 CLASS_LIST = [("hero", "劍士", "rigs/hero.json")] + [(c[0], {"mage": "法師", "priest": "牧師", "rogue": "刺客",
                                                              "archer": "弓手", "taoist": "道士"}[c[0]],
                                                      f"rigs/{c[0]}.json") for c in CLASS_DEFS]

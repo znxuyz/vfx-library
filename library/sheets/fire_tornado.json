@@ -1,0 +1,29 @@
+{
+ "id": "fire_tornado",
+ "name": "火焰龍捲",
+ "category": "fire",
+ "tags": [
+  "火",
+  "龍捲風",
+  "範圍",
+  "持續"
+ ],
+ "description": "地上捲起一道橘紅色的火焰龍捲風，越往上越寬，裡面火舌一圈圈旋轉，火星往外甩，最後縮小散掉。",
+ "frameWidth": 320,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.92
+ ],
+ "blend": "normal",
+ "image": "sheets/fire_tornado.webp",
+ "imagePng": "sheets/fire_tornado.png",
+ "imageHalf": "sheets/half/fire_tornado.webp",
+ "seed": 1301,
+ "bytes": 515628
+}

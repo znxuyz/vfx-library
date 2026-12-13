@@ -1,0 +1,30 @@
+{
+ "id": "thunder_orb",
+ "name": "雷電球",
+ "category": "projectile",
+ "tags": [
+  "雷",
+  "飛行道具",
+  "球",
+  "持續",
+  "循環"
+ ],
+ "description": "一顆藍白色的電光球，表面有細電弧不停竄動，周圍繞著兩圈小電環，原地循環，位置由程式移動，適合當雷系飛行道具。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/thunder_orb.webp",
+ "imagePng": "sheets/thunder_orb.png",
+ "imageHalf": "sheets/half/thunder_orb.webp",
+ "seed": 1308,
+ "bytes": 191458
+}

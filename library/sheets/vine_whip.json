@@ -1,0 +1,29 @@
+{
+ "id": "vine_whip",
+ "name": "藤蔓鞭擊",
+ "category": "nature",
+ "tags": [
+  "草",
+  "植物",
+  "鞭擊",
+  "近戰"
+ ],
+ "description": "一條帶刺的綠色藤蔓從左邊長出來，往右甩一鞭，末端打出一圈葉片和衝擊，然後縮回去，左邊對準手或地面。",
+ "frameWidth": 448,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 5,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.08,
+  0.6
+ ],
+ "blend": "normal",
+ "image": "sheets/vine_whip.webp",
+ "imagePng": "sheets/vine_whip.png",
+ "imageHalf": "sheets/half/vine_whip.webp",
+ "seed": 1307,
+ "bytes": 126148
+}

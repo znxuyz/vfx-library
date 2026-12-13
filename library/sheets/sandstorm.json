@@ -1,0 +1,31 @@
+{
+ "id": "sandstorm",
+ "name": "沙塵暴",
+ "category": "wind",
+ "tags": [
+  "風",
+  "沙",
+  "土",
+  "持續",
+  "循環",
+  "場景"
+ ],
+ "description": "黃褐色的沙塵一層層從左往右刮過去，夾著小石子和捲起的沙渦，可循環，適合沙漠場景或沙系範圍技。",
+ "frameWidth": 384,
+ "frameHeight": 256,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sandstorm.webp",
+ "imagePng": "sheets/sandstorm.png",
+ "imageHalf": "sheets/half/sandstorm.webp",
+ "seed": 1306,
+ "bytes": 2030578
+}

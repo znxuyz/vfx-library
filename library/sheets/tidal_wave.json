@@ -1,0 +1,30 @@
+{
+ "id": "tidal_wave",
+ "name": "巨浪衝擊",
+ "category": "water",
+ "tags": [
+  "水",
+  "波浪",
+  "直線",
+  "範圍",
+  "衝撞"
+ ],
+ "description": "一道捲著白色浪花的大浪從左邊往右推過去，浪頭有水花和泡沫，衝到最右邊時碎成一片水花。",
+ "frameWidth": 512,
+ "frameHeight": 256,
+ "frames": 36,
+ "cols": 5,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.1,
+  0.86
+ ],
+ "blend": "normal",
+ "image": "sheets/tidal_wave.webp",
+ "imagePng": "sheets/tidal_wave.png",
+ "imageHalf": "sheets/half/tidal_wave.webp",
+ "seed": 1305,
+ "bytes": 318296
+}

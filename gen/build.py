@@ -29,6 +29,7 @@ import effects_six  # noqa: F401,E402
 import effects_rig  # noqa: F401,E402
 import effects_nine  # noqa: F401,E402
 import effects_ten  # noqa: F401,E402
+import effects_eleven  # noqa: F401,E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")

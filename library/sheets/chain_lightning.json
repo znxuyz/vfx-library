@@ -1,0 +1,29 @@
+{
+ "id": "chain_lightning",
+ "name": "連鎖閃電",
+ "category": "lightning",
+ "tags": [
+  "雷",
+  "連鎖",
+  "多目標",
+  "跳躍"
+ ],
+ "description": "從左邊放出的閃電依序跳到三個目標上，每跳一下目標就亮一個電光球，最後全部一起閃爍後消失，左邊對準手或法杖。",
+ "frameWidth": 512,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 5,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.06,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/chain_lightning.webp",
+ "imagePng": "sheets/chain_lightning.png",
+ "imageHalf": "sheets/half/chain_lightning.webp",
+ "seed": 1303,
+ "bytes": 469854
+}
