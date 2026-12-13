@@ -11,6 +11,13 @@
  * {fx, t} spawn a sheet from the library at the character's position: the
  * rig's slash sheets share its frame and anchor, so they line up with the
  * sword when spawned at the same x, y and scale.
+ * Skills (classes.json) add cues: { fx, frame, at, dx, dy, scale, ... } and
+ * optional screen cues { screen: "shake" | "flash" | "slow", frame, dur, ... }.
+ * Cue extras: count + every (repeat every N frames), jitter (px) + jscale
+ * (random spread), alpha, blend, grow, alphaTo, spin, rot, off (muted), and
+ * travel.arc (height of a curved flight). The page calls player.update(dt),
+ * feeds lib.update() the time it returns, and may use player.shake() and
+ * player.drawScreen() for camera shake and flashes.
  * No dependencies; works in browsers and in Node (for tests).
  */
 (function (root) {
@@ -152,7 +159,30 @@
     this.target = o.target || { dx: 230, height: 60 };
     this.tip = o.tip || [60, 0];
     this.tracked = [];
+    this.screens = [];
+    this.sk = null;
     this.play(o.anim || Object.keys(rig.anims)[0]);
+  }
+
+  // repeatable pseudo-random numbers, so a skill looks the same every time it plays
+  function rnd(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+  /** cues with count/every expanded into single cues; muted (off) cues dropped */
+  function expand(cues) {
+    var out = [];
+    for (var i = 0; i < cues.length; i++) {
+      var c = cues[i];
+      if (!c || c.off) continue;
+      var n = Math.max(1, Math.min(50, c.count | 0));
+      for (var k = 0; k < n; k++) {
+        var q = {};
+        for (var key in c) q[key] = c[key];
+        q.frame = (c.frame || 0) + k * (c.every == null ? 4 : c.every);
+        q._r = [rnd(i * 31 + k * 7 + 1), rnd(i * 31 + k * 7 + 2), rnd(i * 31 + k * 7 + 3)];
+        out.push(q);
+      }
+    }
+    return out;
   }
 
   Player.prototype.play = function (anim, o) {
@@ -164,27 +194,78 @@
     this.onEnd = o.onEnd || null;
     this.onEvent = o.onEvent || null;
     this.trail = o.afterimages || 0; // number of ghost copies, e.g. 3 for a dash
-    this.cues = o.cues || [];
-    this.cueFired = {};
     this.done = false;
+    if (o.cues) this._skill(o.cues, o.screen);
     return this;
   };
 
-  /** Play a skill from classes.json: its animation plus its effects. */
+  // a skill's cues run on their own clock, so they keep firing after the animation returns to idle
+  Player.prototype._skill = function (cues, screen) {
+    var sc = [];
+    for (var i = 0; screen && i < screen.length; i++) if (screen[i] && !screen[i].off) sc.push(screen[i]);
+    this.sk = { cues: expand(cues || []), screen: sc, fired: {}, sfired: {}, clock: 0, fps: this.a.fps || 30 };
+    this.screens = [];
+  };
+
+  /** Play a skill from classes.json: its animation plus its effects and screen cues. */
   Player.prototype.cast = function (skill, o) {
     o = o || {};
-    return this.play(skill.anim, { onEnd: o.onEnd, onEvent: o.onEvent, afterimages: skill.afterimages || 0,
-      cues: skill.fx || [] });
+    this.play(skill.anim, { onEnd: o.onEnd, onEvent: o.onEvent, afterimages: skill.afterimages || 0 });
+    this._skill(skill.fx || [], skill.screen || []);
+    return this;
+  };
+
+  /** Seconds since the last cast (0 when no skill is running). */
+  Player.prototype.skillTime = function () { return this.sk ? this.sk.clock : 0; };
+
+  /** Current time factor from "slow" screen cues (1 = normal). */
+  Player.prototype.timeScale = function () {
+    var k = 1;
+    for (var i = 0; i < this.screens.length; i++) {
+      var s = this.screens[i];
+      if (s.screen !== "slow") continue;
+      var u = s.age / Math.max(0.01, s.dur || 0.3), f = s.factor == null ? 0.3 : s.factor;
+      k *= f + (1 - f) * Math.max(0, (u - 0.7) / 0.3);
+    }
+    return Math.max(0.05, k);
+  };
+
+  /** Camera offset in screen px from "shake" screen cues. */
+  Player.prototype.shake = function () {
+    var x = 0, y = 0;
+    for (var i = 0; i < this.screens.length; i++) {
+      var s = this.screens[i];
+      if (s.screen !== "shake") continue;
+      var p = (s.power == null ? 6 : s.power) * this.scale * (1 - s.age / Math.max(0.01, s.dur || 0.4));
+      x += p * Math.sin(s.age * 93 + i * 1.7);
+      y += p * 0.7 * Math.cos(s.age * 71 + i * 2.3);
+    }
+    return [x, y];
+  };
+
+  /** Draw "flash" screen cues over a w x h canvas. */
+  Player.prototype.drawScreen = function (ctx, w, h) {
+    for (var i = 0; i < this.screens.length; i++) {
+      var s = this.screens[i];
+      if (s.screen !== "flash") continue;
+      var a = (s.alpha == null ? 0.5 : s.alpha) * (1 - s.age / Math.max(0.01, s.dur || 0.2));
+      if (a <= 0) continue;
+      ctx.save();
+      ctx.globalAlpha *= a;
+      ctx.fillStyle = s.color || "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
   };
 
   /** A named point in rig px relative to the feet, +x = facing direction. */
   Player.prototype.point = function (name, w) {
     w = w || this.pose();
-    var tg = this.target, px = w.pelvis[0];
+    var tg = this.target, px = (w.pelvis || w.root)[0];
     switch (name) {
       case "tip": return point(w, "sword", this.tip[0], this.tip[1]);
       case "tip_ground": return [point(w, "sword", this.tip[0], this.tip[1])[0], 0];
-      case "self": return [px, -62];
+      case "self": return [px, -(this.rig.data.center || 62)];
       case "self_ground": return [px, 0];
       case "target_ground": return [tg.dx, 0];
       default: return [tg.dx, -tg.height];
@@ -195,25 +276,46 @@
     return [this.x + p[0] * this.scale * (this.flipX ? -1 : 1), this.y + p[1] * this.scale];
   };
 
+  // effect angle for a direction on screen, matching how a flipped sheet is mirrored
+  Player.prototype._dirRot = function (dx, dy) {
+    return this.flipX ? -Math.atan2(dy, -dx) : Math.atan2(dy, dx);
+  };
+
+  // spawn options shared by cues and hits; at = screen position
+  Player.prototype._opts = function (c, at, r) {
+    r = r || [0.5, 0.5, 0.5];
+    var f = this.flipX ? -1 : 1;
+    var sc = (c.scale == null ? 1 : c.scale) * this.scale * (1 + (r[2] * 2 - 1) * (c.jscale || 0));
+    return { x: at[0], y: at[1], scale: sc, scaleY: c.scaleY, flipX: this.flipX, alpha: c.alpha, blend: c.blend,
+      speed: (c.speed || 1) * this.speed, look: c.look, grow: c.grow, alphaTo: c.alphaTo,
+      spin: c.spin ? c.spin * f : 0, rot: c.rot ? c.rot * f : 0, life: c.dur || undefined,
+      loop: c.dur ? true : undefined };
+  };
+
+  Player.prototype._start = function (id, o, tr) {
+    var e = this.fx.spawnSync ? this.fx.spawnSync(id, o) : null;
+    if (e) { tr.e = e; return; }
+    this.fx.spawn(id, o).then(function (e) { tr.e = e; if (tr.dead) e.stop(); }, function () { tr.dead = true; });
+  };
+
   Player.prototype._spawnCue = function (c, w, from) {
     if (!this.fx) return;
+    var r = c._r || [0.5, 0.5, 0.5], j = c.jitter || 0;
     var p = from || this.point(c.at || "target", w);
-    var at = this.toScreen([p[0] + (c.dx || 0), p[1] + (c.dy || 0)]);
-    var sc = (c.scale == null ? 1 : c.scale) * this.scale;
-    var o = { x: at[0], y: at[1], scale: sc, scaleY: c.scaleY, flipX: this.flipX, alpha: c.alpha, blend: c.blend,
-      speed: (c.speed || 1) * this.speed, look: c.look, loop: c.travel || c.dur ? true : undefined };
-    if (c.dur || c.travel) o.loop = true;
+    var at = this.toScreen([p[0] + (c.dx || 0) + (r[0] * 2 - 1) * j, p[1] + (c.dy || 0) + (r[1] * 2 - 1) * j]);
+    var o = this._opts(c, at, r);
     var tr = { cue: c, age: 0 };
     if (c.travel) {
       var tp = this.point(c.travel.to || "target", w);
       var to = this.toScreen([tp[0] + (c.travel.dx || 0), tp[1] + (c.travel.dy || 0)]);
       var dist = Math.hypot(to[0] - at[0], to[1] - at[1]);
       tr.from = at; tr.to = to; tr.time = Math.max(0.08, dist / ((c.travel.speed || 600) * this.scale));
-      if (!this.flipX) o.rotation = Math.atan2(to[1] - at[1], to[0] - at[0]);
-      else o.rotation = Math.atan2(to[1] - at[1], at[0] - to[0]) * -1;
+      tr.arc = (c.travel.arc || 0) * this.scale;
+      o.loop = true; o.life = tr.time;
+      o.rotation = this._dirRot(to[0] - at[0], to[1] - at[1] - tr.arc * 4);
     }
     this.tracked.push(tr);
-    this.fx.spawn(c.fx, o).then(function (e) { tr.e = e; if (tr.dead) e.stop(); });
+    this._start(c.fx, o, tr);
   };
 
   Player.prototype._updateTracked = function (dt) {
@@ -223,10 +325,14 @@
       tr.age += dt;
       if (tr.from) {
         var u = Math.min(1, tr.age / tr.time);
-        if (tr.e) { tr.e.x = tr.from[0] + (tr.to[0] - tr.from[0]) * u; tr.e.y = tr.from[1] + (tr.to[1] - tr.from[1]) * u; }
+        if (tr.e) {
+          tr.e.x = tr.from[0] + (tr.to[0] - tr.from[0]) * u;
+          tr.e.y = tr.from[1] + (tr.to[1] - tr.from[1]) * u - tr.arc * 4 * u * (1 - u);
+          if (tr.arc) tr.e.opts.rotation = this._dirRot(tr.to[0] - tr.from[0], tr.to[1] - tr.from[1] - tr.arc * 4 * (1 - 2 * u));
+        }
         if (u >= 1) {
           if (tr.e) tr.e.stop(); else tr.dead = true;
-          if (c.hit) {
+          if (c.hit && !c.hit.off) {
             var h = c.hit, pos = h.at && h.at !== "target" ? null : [tr.to[0], tr.to[1]];
             if (pos) this._spawnScreen(h, pos); else this._spawnCue(h, this.pose());
           }
@@ -244,54 +350,75 @@
   };
 
   Player.prototype._spawnScreen = function (c, pos) {
-    var sc = (c.scale == null ? 1 : c.scale) * this.scale, dir = this.flipX ? -1 : 1;
-    var o = { x: pos[0] + (c.dx || 0) * this.scale * dir, y: pos[1] + (c.dy || 0) * this.scale, scale: sc,
-      scaleY: c.scaleY, flipX: this.flipX, speed: (c.speed || 1) * this.speed, look: c.look };
+    if (!this.fx) return;
+    var dir = this.flipX ? -1 : 1;
+    var o = this._opts(c, [pos[0] + (c.dx || 0) * this.scale * dir, pos[1] + (c.dy || 0) * this.scale]);
     var tr = { cue: { dur: c.dur, alpha: c.alpha }, age: 0 };
-    if (c.dur) { o.loop = true; this.tracked.push(tr); }
-    this.fx.spawn(c.fx, o).then(function (e) { tr.e = e; if (tr.dead) e.stop(); });
+    if (c.dur) this.tracked.push(tr);
+    this._start(c.fx, o, tr);
   };
 
   /** Stop every effect this character started. */
   Player.prototype.clearFx = function () {
     for (var i = 0; i < this.tracked.length; i++) { var tr = this.tracked[i]; if (tr.e) tr.e.stop(); else tr.dead = true; }
     this.tracked = [];
+    this.screens = [];
+    this.sk = null;
   };
 
   Player.prototype.progress = function () {
     return Math.min(1, this.t * this.a.fps / Math.max(1, this.a.loop ? this.a.frames : this.a.frames - 1));
   };
 
+  /** Advance by dt seconds. Returns the time the effects library should advance by. */
   Player.prototype.update = function (dt) {
-    this._updateTracked(dt * this.speed);
-    if (this.done) return;
-    this.t += dt * this.speed;
+    var live = [];
+    for (var q = 0; q < this.screens.length; q++) {
+      var sc = this.screens[q];
+      sc.age += dt;
+      if (sc.age < (sc.dur || 0.3)) live.push(sc);
+    }
+    this.screens = live;
+    var e = dt * this.speed * this.timeScale();
+    this._updateTracked(e);
+    if (this.sk) {
+      var sk = this.sk, fr = (sk.clock += e) * sk.fps, w = null;
+      for (var j = 0; j < sk.cues.length; j++) {
+        if (!sk.fired[j] && fr >= (sk.cues[j].frame || 0)) {
+          sk.fired[j] = true;
+          w = w || this.pose();
+          this._spawnCue(sk.cues[j], w);
+        }
+      }
+      for (var m = 0; m < sk.screen.length; m++) {
+        var s = sk.screen[m];
+        if (!sk.sfired[m] && fr >= (s.frame || 0)) {
+          sk.sfired[m] = true;
+          var c = { age: 0 };
+          for (var k in s) c[k] = s[k];
+          this.screens.push(c);
+        }
+      }
+    }
+    if (this.done) return e;
+    this.t += e;
     var a = this.a, u = this.t * a.fps / (a.loop ? a.frames : Math.max(1, a.frames - 1));
     var evs = a.events || [];
     for (var i = 0; i < evs.length; i++) {
-      var e = evs[i], key = (a.loop ? Math.floor(u) : 0) + ":" + i;
-      var when = e.frame != null ? e.frame / (a.loop ? a.frames : Math.max(1, a.frames - 1)) : e.t;
+      var ev = evs[i], key = (a.loop ? Math.floor(u) : 0) + ":" + i;
+      var when = ev.frame != null ? ev.frame / (a.loop ? a.frames : Math.max(1, a.frames - 1)) : ev.t;
       if (a.loop) when += Math.floor(u);
       if (u >= when && !this.fired[key]) {
         this.fired[key] = true;
-        if (this.fx) this.fx.spawn(e.fx, { x: this.x, y: this.y, scale: this.scale, flipX: this.flipX, speed: this.speed });
-        if (this.onEvent) this.onEvent(e);
-      }
-    }
-    if (this.cues.length) {
-      var fr = this.t * a.fps, w = null;
-      for (var j = 0; j < this.cues.length; j++) {
-        if (!this.cueFired[j] && fr >= (this.cues[j].frame || 0)) {
-          this.cueFired[j] = true;
-          w = w || this.pose();
-          this._spawnCue(this.cues[j], w);
-        }
+        if (this.fx) this.fx.spawn(ev.fx, { x: this.x, y: this.y, scale: this.scale, flipX: this.flipX, speed: this.speed });
+        if (this.onEvent) this.onEvent(ev);
       }
     }
     if (!a.loop && u >= 1) {
       this.done = true;
       if (this.onEnd) { var f = this.onEnd; this.onEnd = null; f(this); }
     }
+    return e;
   };
 
   Player.prototype.pose = function (t) {
@@ -300,6 +427,15 @@
     if (this.a.loop && t == null) u = this.t * this.a.fps / this.a.frames;
     var s = this.rig.sample(this.anim, u);
     return this.rig.world(s, [0, 0]);
+  };
+
+  /** Draw the current animation at progress u (0..1), e.g. for onion skins. */
+  Player.prototype.drawAt = function (ctx, u, o) {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.scale(this.scale * (this.flipX ? -1 : 1), this.scale);
+    this.rig.drawPose(ctx, this.pose(u), o);
+    ctx.restore();
   };
 
   Player.prototype.draw = function (ctx) {

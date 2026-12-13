@@ -1,0 +1,390 @@
+{
+ "format": "vfx-rig/1",
+ "id": "crystal",
+ "name": "魔法水晶",
+ "description": "飄在空中的魔法水晶，兩旁有碎片上下浮動，會爆發、結界和開傳送門。",
+ "group": "item",
+ "center": 70.0,
+ "units": "px, y down, degrees clockwise",
+ "frame": {
+  "width": 320,
+  "height": 256,
+  "anchor": [
+   0.4,
+   0.92
+  ]
+ },
+ "outline": 2.5,
+ "outlineColor": "#1b1730",
+ "palette": {
+  "main": {
+   "label": "水晶",
+   "color": "#7fb8ff"
+  },
+  "light": {
+   "label": "亮面",
+   "color": "#dff2ff"
+  },
+  "dark": {
+   "label": "暗面",
+   "color": "#4a7ad6"
+  }
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 0,
+   "length": 0.0
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "x": 0.0,
+   "y": -70.0,
+   "angle": -90,
+   "length": 30.0
+  },
+  {
+   "name": "wing_b",
+   "parent": "pelvis",
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 90,
+   "length": 30.0
+  },
+  {
+   "name": "wing_f",
+   "parent": "pelvis",
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 270,
+   "length": 26.0
+  },
+  {
+   "name": "sword",
+   "parent": "pelvis",
+   "x": 34.0,
+   "y": -0.0,
+   "angle": 0,
+   "length": 4.0
+  }
+ ],
+ "parts": [
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "fill": "#7fb8ff",
+   "z": 4,
+   "pts": [
+    [
+     32.0,
+     -0.0
+    ],
+    [
+     8.0,
+     14.0
+    ],
+    [
+     -18.0,
+     10.0
+    ],
+    [
+     -28.0,
+     0.0
+    ],
+    [
+     -18.0,
+     -10.0
+    ],
+    [
+     8.0,
+     -14.0
+    ]
+   ]
+  },
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "fill": "#dff2ff",
+   "z": 5,
+   "pts": [
+    [
+     30.0,
+     -0.0
+    ],
+    [
+     8.0,
+     -12.0
+    ],
+    [
+     4.0,
+     -4.0
+    ],
+    [
+     25.0,
+     -0.0
+    ]
+   ],
+   "outline": 0
+  },
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "fill": "#4a7ad6",
+   "z": 5,
+   "pts": [
+    [
+     -25.0,
+     0.0
+    ],
+    [
+     -17.0,
+     8.0
+    ],
+    [
+     7.0,
+     12.0
+    ],
+    [
+     2.0,
+     4.0
+    ]
+   ],
+   "outline": 0
+  },
+  {
+   "bone": "wing_b",
+   "shape": "poly",
+   "fill": "#dff2ff",
+   "z": 6,
+   "pts": [
+    [
+     25.0,
+     0.0
+    ],
+    [
+     30.0,
+     -9.0
+    ],
+    [
+     35.0,
+     0.0
+    ],
+    [
+     30.0,
+     9.0
+    ]
+   ]
+  },
+  {
+   "bone": "wing_f",
+   "shape": "poly",
+   "fill": "#7fb8ff",
+   "z": 6,
+   "pts": [
+    [
+     22.0,
+     0.0
+    ],
+    [
+     26.0,
+     7.0
+    ],
+    [
+     30.0,
+     0.0
+    ],
+    [
+     26.0,
+     -7.0
+    ]
+   ]
+  }
+ ],
+ "anims": {
+  "idle": {
+   "name": "飄浮",
+   "frames": 48,
+   "fps": 24,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 90,
+      "wing_f": 270,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 78,
+      "wing_f": 258,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -3
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 90,
+      "wing_f": 270,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -5
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 102,
+      "wing_f": 282,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -3
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 90,
+      "wing_f": 270,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "pulse": {
+   "name": "共鳴發光",
+   "frames": 36,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 90,
+      "wing_f": 270,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 66,
+      "wing_f": 294,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -10
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 100,
+      "wing_f": 260,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -4
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.65,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 80,
+      "wing_f": 280,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -6
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 96,
+      "wing_f": 264,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -4
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "wing_b": 90,
+      "wing_f": 270,
+      "sword": 0
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  }
+ }
+}

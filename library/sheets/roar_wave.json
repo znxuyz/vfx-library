@@ -1,0 +1,29 @@
+{
+ "id": "roar_wave",
+ "name": "怒吼震波",
+ "category": "impact",
+ "tags": [
+  "首領",
+  "怒吼",
+  "震波",
+  "範圍"
+ ],
+ "description": "從中心一圈圈往外推的半透明震波，帶著扭曲的波紋線和一點塵土，適合怪物怒吼、首領登場或範圍擊退。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 28,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/roar_wave.webp",
+ "imagePng": "sheets/roar_wave.png",
+ "imageHalf": "sheets/half/roar_wave.webp",
+ "seed": 1104,
+ "bytes": 703110
+}

@@ -1,0 +1,30 @@
+{
+ "id": "energy_charge",
+ "name": "蓄力集氣",
+ "category": "arcane",
+ "tags": [
+  "蓄力",
+  "集氣",
+  "大招前",
+  "首領",
+  "持續"
+ ],
+ "description": "光點和細光線從四周往中心吸進來，中間的光球慢慢鼓起、脈動，可循環，放在大招出手前或首領準備攻擊時。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/energy_charge.webp",
+ "imagePng": "sheets/energy_charge.png",
+ "imageHalf": "sheets/half/energy_charge.webp",
+ "seed": 1103,
+ "bytes": 498008
+}

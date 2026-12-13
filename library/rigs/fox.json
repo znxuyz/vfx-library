@@ -1,0 +1,812 @@
+{
+ "format": "vfx-rig/1",
+ "id": "fox",
+ "name": "靈狐",
+ "description": "尾巴帶藍色狐火的白色靈狐寵物，會飛撲、放狐火和月下長嚎。",
+ "group": "pet",
+ "center": 40.0,
+ "units": "px, y down, degrees clockwise",
+ "frame": {
+  "width": 320,
+  "height": 256,
+  "anchor": [
+   0.4,
+   0.92
+  ]
+ },
+ "outline": 2.5,
+ "outlineColor": "#1b1730",
+ "palette": {
+  "main": {
+   "label": "毛色",
+   "color": "#f6f2ff"
+  },
+  "dark": {
+   "label": "暗毛",
+   "color": "#c9c2e6"
+  },
+  "flame": {
+   "label": "狐火",
+   "color": "#7fd0ff"
+  },
+  "ear": {
+   "label": "耳朵內",
+   "color": "#ff9ab0"
+  }
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 0,
+   "length": 0.0
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "x": 0.0,
+   "y": -37.5,
+   "angle": 0,
+   "length": 32.5
+  },
+  {
+   "name": "head",
+   "parent": "pelvis",
+   "x": 27.5,
+   "y": -12.5,
+   "angle": -10,
+   "length": 22.5
+  },
+  {
+   "name": "sword",
+   "parent": "head",
+   "x": 23.97,
+   "y": 8.03,
+   "angle": 10,
+   "length": 5.0
+  },
+  {
+   "name": "tail",
+   "parent": "pelvis",
+   "x": -25.0,
+   "y": -5.0,
+   "angle": -150,
+   "length": 37.5
+  },
+  {
+   "name": "tail2",
+   "parent": "tail",
+   "x": 37.52,
+   "y": -0.01,
+   "angle": 40,
+   "length": 25.0
+  },
+  {
+   "name": "leg_bb",
+   "parent": "pelvis",
+   "x": -17.5,
+   "y": 7.5,
+   "angle": 90,
+   "length": 25.0
+  },
+  {
+   "name": "leg_bf",
+   "parent": "pelvis",
+   "x": -10.0,
+   "y": 7.5,
+   "angle": 90,
+   "length": 25.0
+  },
+  {
+   "name": "leg_fb",
+   "parent": "pelvis",
+   "x": 17.5,
+   "y": 7.5,
+   "angle": 90,
+   "length": 25.0
+  },
+  {
+   "name": "leg_ff",
+   "parent": "pelvis",
+   "x": 25.0,
+   "y": 7.5,
+   "angle": 90,
+   "length": 25.0
+  }
+ ],
+ "parts": [
+  {
+   "bone": "leg_bb",
+   "shape": "capsule",
+   "fill": "#c9c2e6",
+   "z": 1,
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    25.0,
+    1.25
+   ],
+   "r": 4.38
+  },
+  {
+   "bone": "leg_fb",
+   "shape": "capsule",
+   "fill": "#c9c2e6",
+   "z": 1,
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    25.0,
+    1.25
+   ],
+   "r": 4.38
+  },
+  {
+   "bone": "tail",
+   "shape": "poly",
+   "fill": "#f6f2ff",
+   "z": 2,
+   "pts": [
+    [
+     -3.42,
+     -0.92
+    ],
+    [
+     19.58,
+     8.91
+    ],
+    [
+     38.48,
+     6.65
+    ],
+    [
+     42.14,
+     -7.01
+    ],
+    [
+     26.32,
+     -9.42
+    ],
+    [
+     7.08,
+     -12.75
+    ]
+   ]
+  },
+  {
+   "bone": "tail2",
+   "shape": "poly",
+   "fill": "#7fd0ff",
+   "z": 2.5,
+   "pts": [
+    [
+     5.02,
+     4.49
+    ],
+    [
+     23.39,
+     -2.13
+    ],
+    [
+     38.12,
+     8.55
+    ],
+    [
+     22.96,
+     13.68
+    ],
+    [
+     11.85,
+     14.95
+    ],
+    [
+     -1.39,
+     7.48
+    ],
+    [
+     -1.81,
+     -5.98
+    ]
+   ]
+  },
+  {
+   "bone": "pelvis",
+   "shape": "ellipse",
+   "fill": "#f6f2ff",
+   "z": 3,
+   "at": [
+    2.5,
+    0.0
+   ],
+   "rx": 27.5,
+   "ry": 15.0
+  },
+  {
+   "bone": "leg_bf",
+   "shape": "capsule",
+   "fill": "#f6f2ff",
+   "z": 4,
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    25.0,
+    0.0
+   ],
+   "r": 4.75
+  },
+  {
+   "bone": "leg_ff",
+   "shape": "capsule",
+   "fill": "#f6f2ff",
+   "z": 4,
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    25.0,
+    -1.25
+   ],
+   "r": 4.75
+  },
+  {
+   "bone": "head",
+   "shape": "poly",
+   "fill": "#f6f2ff",
+   "z": 4.5,
+   "pts": [
+    [
+     -1.96,
+     -10.5
+    ],
+    [
+     -0.95,
+     -30.63
+    ],
+    [
+     8.76,
+     -13.69
+    ]
+   ]
+  },
+  {
+   "bone": "head",
+   "shape": "poly",
+   "fill": "#f6f2ff",
+   "z": 4.6,
+   "pts": [
+    [
+     7.31,
+     -12.67
+    ],
+    [
+     16.51,
+     -28.82
+    ],
+    [
+     18.17,
+     -9.49
+    ]
+   ]
+  },
+  {
+   "bone": "head",
+   "shape": "poly",
+   "fill": "#f6f2ff",
+   "z": 5,
+   "pts": [
+    [
+     -9.63,
+     -2.97
+    ],
+    [
+     0.14,
+     -15.21
+    ],
+    [
+     14.7,
+     -11.37
+    ],
+    [
+     28.31,
+     4.99
+    ],
+    [
+     24.55,
+     11.94
+    ],
+    [
+     5.22,
+     13.61
+    ],
+    [
+     -9.12,
+     8.55
+    ]
+   ]
+  },
+  {
+   "bone": "head",
+   "shape": "poly",
+   "fill": "#ff9ab0",
+   "z": 5.5,
+   "pts": [
+    [
+     -0.07,
+     -13.98
+    ],
+    [
+     0.43,
+     -24.04
+    ],
+    [
+     5.07,
+     -14.34
+    ]
+   ],
+   "outline": 0
+  },
+  {
+   "bone": "head",
+   "shape": "capsule",
+   "fill": "#1b1730",
+   "z": 6,
+   "a": [
+    11.95,
+    -2.97
+   ],
+   "b": [
+    17.09,
+    -3.33
+   ],
+   "outline": 0,
+   "r": 1.5
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#1b1730",
+   "z": 6,
+   "at": [
+    27.99,
+    6.84
+   ],
+   "outline": 0,
+   "r": 2.12
+  },
+  {
+   "bone": "head",
+   "shape": "capsule",
+   "fill": "#7fd0ff",
+   "z": 6,
+   "a": [
+    4.2,
+    -9.41
+   ],
+   "b": [
+    8.69,
+    -6.08
+   ],
+   "outline": 0,
+   "r": 1.38
+  },
+  {
+   "bone": "pelvis",
+   "shape": "capsule",
+   "fill": "#7fd0ff",
+   "z": 6,
+   "a": [
+    -12.5,
+    -7.5
+   ],
+   "b": [
+    -5.0,
+    -10.0
+   ],
+   "outline": 0,
+   "r": 1.38
+  }
+ ],
+ "anims": {
+  "idle": {
+   "name": "待機搖尾",
+   "frames": 32,
+   "fps": 24,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": -10,
+      "sword": 10,
+      "tail": -150,
+      "tail2": 40,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": -6,
+      "sword": 6,
+      "tail": -160,
+      "tail2": 68,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      0,
+      -1
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": -10,
+      "sword": 10,
+      "tail": -150,
+      "tail2": 40,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "pounce": {
+   "name": "飛撲",
+   "frames": 30,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": -10,
+      "sword": 10,
+      "tail": -150,
+      "tail2": 40,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 8,
+      "head": -6,
+      "sword": -2,
+      "tail": -158,
+      "tail2": 40,
+      "leg_bb": 52,
+      "leg_bf": 52,
+      "leg_fb": 102,
+      "leg_ff": 102
+     },
+     "root": [
+      -6,
+      4
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.55,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -15,
+      "head": 0,
+      "sword": 15,
+      "tail": -160,
+      "tail2": 25,
+      "leg_bb": 165,
+      "leg_bf": 165,
+      "leg_fb": 45,
+      "leg_ff": 45
+     },
+     "root": [
+      110,
+      -30
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 4,
+      "head": -4,
+      "sword": 0,
+      "tail": -154,
+      "tail2": 40,
+      "leg_bb": 86,
+      "leg_bf": 86,
+      "leg_fb": 86,
+      "leg_ff": 86
+     },
+     "root": [
+      150,
+      0
+     ],
+     "ease": "in"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": -10,
+      "sword": 10,
+      "tail": -150,
+      "tail2": 40,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      150,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "howl": {
+   "name": "仰天長嚎",
+   "frames": 36,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": -10,
+      "sword": 10,
+      "tail": -150,
+      "tail2": 40,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -18,
+      "head": -42,
+      "sword": 60,
+      "tail": -152,
+      "tail2": 60,
+      "leg_bb": 118,
+      "leg_bf": 118,
+      "leg_fb": 108,
+      "leg_ff": 108
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -22,
+      "head": -50,
+      "sword": 72,
+      "tail": -153,
+      "tail2": 35,
+      "leg_bb": 127,
+      "leg_bf": 127,
+      "leg_fb": 112,
+      "leg_ff": 112
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -22,
+      "head": -48,
+      "sword": 70,
+      "tail": -150,
+      "tail2": 37,
+      "leg_bb": 127,
+      "leg_bf": 127,
+      "leg_fb": 112,
+      "leg_ff": 112
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": -10,
+      "sword": 10,
+      "tail": -150,
+      "tail2": 40,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "cast_forward": {
+   "name": "甩尾施法",
+   "frames": 30,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": -10,
+      "sword": 10,
+      "tail": -150,
+      "tail2": 40,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.35,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -5,
+      "head": -17,
+      "sword": 22,
+      "tail": -95,
+      "tail2": 40,
+      "leg_bb": 95,
+      "leg_bf": 95,
+      "leg_fb": 95,
+      "leg_ff": 95
+     },
+     "root": [
+      -4,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": 2,
+      "sword": -2,
+      "tail": -130,
+      "tail2": -20,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      6,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": 0,
+      "sword": 0,
+      "tail": -135,
+      "tail2": -5,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      6,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": 0,
+      "head": -10,
+      "sword": 10,
+      "tail": -150,
+      "tail2": 40,
+      "leg_bb": 90,
+      "leg_bf": 90,
+      "leg_fb": 90,
+      "leg_ff": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  }
+ }
+}

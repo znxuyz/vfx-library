@@ -1,0 +1,618 @@
+{
+ "format": "vfx-rig/1",
+ "id": "slime",
+ "name": "史萊姆",
+ "description": "軟綿綿的綠色史萊姆，會彈跳、咬人和噴酸液。",
+ "group": "monster",
+ "center": 29.7,
+ "units": "px, y down, degrees clockwise",
+ "frame": {
+  "width": 320,
+  "height": 256,
+  "anchor": [
+   0.4,
+   0.92
+  ]
+ },
+ "outline": 2.5,
+ "outlineColor": "#1b1730",
+ "palette": {
+  "main": {
+   "label": "身體",
+   "color": "#5fd07a"
+  },
+  "dark": {
+   "label": "暗面",
+   "color": "#3fa85c"
+  },
+  "light": {
+   "label": "亮面",
+   "color": "#c4f7cf"
+  },
+  "mouth": {
+   "label": "嘴巴",
+   "color": "#7a2a3a"
+  }
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 0,
+   "length": 0.0
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "x": 0.0,
+   "y": -5.4,
+   "angle": -90,
+   "length": 54.0
+  },
+  {
+   "name": "head",
+   "parent": "pelvis",
+   "x": 35.1,
+   "y": -0.0,
+   "angle": 0,
+   "length": 13.5
+  },
+  {
+   "name": "sword",
+   "parent": "pelvis",
+   "x": 16.2,
+   "y": 24.3,
+   "angle": 90,
+   "length": 10.8
+  }
+ ],
+ "parts": [
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "fill": "#5fd07a",
+   "z": 1,
+   "pts": [
+    [
+     -5.4,
+     -40.5
+    ],
+    [
+     8.1,
+     -43.2
+    ],
+    [
+     29.7,
+     -37.8
+    ],
+    [
+     48.6,
+     -24.3
+    ],
+    [
+     58.05,
+     -5.4
+    ],
+    [
+     56.7,
+     10.8
+    ],
+    [
+     45.9,
+     27.0
+    ],
+    [
+     27.0,
+     39.15
+    ],
+    [
+     8.1,
+     43.2
+    ],
+    [
+     -5.4,
+     40.5
+    ]
+   ]
+  },
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "fill": "#3fa85c",
+   "z": 2,
+   "pts": [
+    [
+     -4.05,
+     -39.15
+    ],
+    [
+     5.4,
+     -41.85
+    ],
+    [
+     1.35,
+     -16.2
+    ],
+    [
+     1.35,
+     16.2
+    ],
+    [
+     5.4,
+     41.85
+    ],
+    [
+     -4.05,
+     39.15
+    ]
+   ],
+   "outline": 0
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#c4f7cf",
+   "z": 3,
+   "at": [
+    2.7,
+    -20.25
+   ],
+   "outline": 0,
+   "rx": 6.08,
+   "ry": 9.45
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#c4f7cf",
+   "z": 3,
+   "at": [
+    16.2,
+    -13.5
+   ],
+   "outline": 0,
+   "r": 2.97
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#1b1730",
+   "z": 4,
+   "at": [
+    -4.05,
+    9.45
+   ],
+   "outline": 0,
+   "rx": 4.59,
+   "ry": 7.56
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#1b1730",
+   "z": 4,
+   "at": [
+    -5.4,
+    25.65
+   ],
+   "outline": 0,
+   "rx": 4.05,
+   "ry": 7.02
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffffff",
+   "z": 5,
+   "at": [
+    -0.67,
+    10.8
+   ],
+   "outline": 0,
+   "r": 1.89
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffffff",
+   "z": 5,
+   "at": [
+    -2.02,
+    27.0
+   ],
+   "outline": 0,
+   "r": 1.62
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#ff9aa8",
+   "z": 5,
+   "at": [
+    -14.85,
+    35.1
+   ],
+   "outline": 0,
+   "rx": 4.59,
+   "ry": 2.56
+  },
+  {
+   "bone": "sword",
+   "shape": "ellipse",
+   "fill": "#7a2a3a",
+   "z": 6,
+   "at": [
+    -5.4,
+    0.0
+   ],
+   "rx": 4.05,
+   "ry": 3.24
+  }
+ ],
+ "anims": {
+  "idle": {
+   "name": "待機",
+   "frames": 30,
+   "fps": 24,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -86,
+      "head": -1,
+      "sword": 86
+     },
+     "root": [
+      0,
+      -2
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "bite": {
+   "name": "撲咬",
+   "frames": 24,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -104,
+      "head": 2,
+      "sword": 104
+     },
+     "root": [
+      -4,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -68,
+      "head": -4,
+      "sword": 68
+     },
+     "root": [
+      40,
+      -6
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -74,
+      "head": -2,
+      "sword": 74
+     },
+     "root": [
+      40,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "spit": {
+   "name": "噴吐",
+   "frames": 30,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.35,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -102,
+      "head": -2,
+      "sword": 102
+     },
+     "root": [
+      -4,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -78,
+      "head": -2,
+      "sword": 78
+     },
+     "root": [
+      6,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -80,
+      "head": -2,
+      "sword": 80
+     },
+     "root": [
+      6,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "jump": {
+   "name": "彈跳",
+   "frames": 36,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.18,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -96,
+      "head": 6,
+      "sword": 96
+     },
+     "root": [
+      0,
+      2
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -74,
+      "head": 0,
+      "sword": 74
+     },
+     "root": [
+      60,
+      -80
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.72,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "sword": 90
+     },
+     "root": [
+      120,
+      0
+     ],
+     "ease": "in"
+    },
+    {
+     "t": 0.82,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -96,
+      "head": 6,
+      "sword": 96
+     },
+     "root": [
+      120,
+      2
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "sword": 90
+     },
+     "root": [
+      120,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "hurt": {
+   "name": "受傷倒下",
+   "frames": 30,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.15,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -112,
+      "head": -2,
+      "sword": 112
+     },
+     "root": [
+      -10,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -100,
+      "head": 0,
+      "sword": 100
+     },
+     "root": [
+      -8,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -96,
+      "head": 6,
+      "sword": 96
+     },
+     "root": [
+      -8,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  }
+ }
+}

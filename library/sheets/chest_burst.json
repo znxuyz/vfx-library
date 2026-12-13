@@ -1,0 +1,29 @@
+{
+ "id": "chest_burst",
+ "name": "寶箱開啟",
+ "category": "reward",
+ "tags": [
+  "寶箱",
+  "獎勵",
+  "開箱",
+  "光芒"
+ ],
+ "description": "從一個點往上噴出扇形金光，夾著金幣、寶石和星星往上跳再落下，放在寶箱打開或抽獎開出好東西的瞬間。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.72
+ ],
+ "blend": "normal",
+ "image": "sheets/chest_burst.webp",
+ "imagePng": "sheets/chest_burst.png",
+ "imageHalf": "sheets/half/chest_burst.webp",
+ "seed": 1110,
+ "bytes": 374720
+}

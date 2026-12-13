@@ -1,0 +1,117 @@
+{
+ "format": "vfx-rig/1",
+ "id": "scene",
+ "name": "場景環境",
+ "description": "看不見的場景控制器，用來播放天氣和地形特效。",
+ "group": "scene",
+ "center": 60.0,
+ "units": "px, y down, degrees clockwise",
+ "frame": {
+  "width": 320,
+  "height": 256,
+  "anchor": [
+   0.4,
+   0.92
+  ]
+ },
+ "outline": 2.5,
+ "outlineColor": "#1b1730",
+ "palette": {},
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 0,
+   "length": 0.0
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "x": 0.0,
+   "y": -60.0,
+   "angle": -90,
+   "length": 10.0
+  },
+  {
+   "name": "sword",
+   "parent": "pelvis",
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 90,
+   "length": 1.0
+  }
+ ],
+ "parts": [],
+ "anims": {
+  "idle": {
+   "name": "待機",
+   "frames": 30,
+   "fps": 24,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "cast": {
+   "name": "播放",
+   "frames": 90,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  }
+ }
+}

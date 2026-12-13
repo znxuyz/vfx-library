@@ -1,0 +1,29 @@
+{
+ "id": "shield_break",
+ "name": "護盾破碎",
+ "category": "status",
+ "tags": [
+  "護盾",
+  "破碎",
+  "防禦",
+  "命中"
+ ],
+ "description": "藍色護盾先一閃，裂成一片片六角形碎片往外飛散後消失，適合護盾被打破或首領破防。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 28,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/shield_break.webp",
+ "imagePng": "sheets/shield_break.png",
+ "imageHalf": "sheets/half/shield_break.webp",
+ "seed": 1107,
+ "bytes": 353514
+}

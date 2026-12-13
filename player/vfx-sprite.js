@@ -12,6 +12,9 @@
  * spawn options: x, y, scale, scaleY, flipX, rotation, alpha, blend, speed,
  * loop, onEnd, and look: { hue (degrees), sat (1 = as is), light (1 = as is) }
  * to recolour an effect, e.g. a blue fire with { hue: 180 }.
+ * Over the effect's life (one play, or `life` seconds for loops):
+ * grow (scale at the end, 1 = same), alphaTo (alpha at the end), spin
+ * (degrees per second) and rot (a fixed turn in degrees).
  */
 (function (root) {
   "use strict";
@@ -78,8 +81,24 @@
     }
   };
 
+  /** 0..1 through the effect's life: one play, or opts.life seconds (0 if a loop has no life). */
+  Effect.prototype.life = function () {
+    var m = this.sheet.meta, L = this.opts.life || (this.loop ? 0 : m.frames / m.fps);
+    return L ? Math.min(1, this.t / L) : 0;
+  };
+
   Effect.prototype.draw = function (ctx) {
-    if (!this.done) this.sheet.drawFrame(ctx, this.frame(), this.x, this.y, this.opts);
+    if (this.done) return;
+    var o = this.opts;
+    if (o.grow != null || o.alphaTo != null || o.spin || o.rot) {
+      var u = this.life(), q = {};
+      for (var k in o) q[k] = o[k];
+      if (o.grow != null) q.scale = (o.scale == null ? 1 : o.scale) * (1 + (o.grow - 1) * u);
+      if (o.alphaTo != null) q.alpha = (o.alpha == null ? 1 : o.alpha) * (1 + (o.alphaTo - 1) * u);
+      q.rotation = (o.rotation || 0) + ((o.rot || 0) + (o.spin || 0) * this.t) * Math.PI / 180;
+      o = q;
+    }
+    this.sheet.drawFrame(ctx, this.frame(), this.x, this.y, o);
   };
 
   Effect.prototype.stop = function () { this.done = true; };
@@ -126,6 +145,7 @@
     this.byId = {};
     for (var i = 0; i < manifest.effects.length; i++) this.byId[manifest.effects[i].id] = manifest.effects[i];
     this.sheets = {};
+    this.ready = {}; // sheets already decoded, by id or id@look: lets spawnSync start an effect this frame
     this.live = [];
   }
 
@@ -141,7 +161,7 @@
     if (!m) return Promise.reject(new Error("vfx: unknown effect " + id));
     var half = this.quality === "half";
     var file = half ? m.imageHalf : this.quality === "png" ? m.imagePng : m.image;
-    this.sheets[id] = loadImage(this.base + file).then(function (img) { return new Sheet(m, img, half); });
+    this.sheets[id] = loadImage(this.base + file).then(function (img) { return (self.ready[id] = new Sheet(m, img, half)); });
     return this.sheets[id];
   };
 
@@ -151,8 +171,27 @@
     if (!k) return this.sheet(id);
     var key = id + "@" + k;
     if (this.sheets[key]) return this.sheets[key];
-    this.sheets[key] = this.sheet(id).then(function (sh) { return new Sheet(sh.meta, recolor(sh.img, look), sh.k !== 1); });
+    var self = this;
+    this.sheets[key] = this.sheet(id).then(function (sh) {
+      return (self.ready[key] = new Sheet(sh.meta, recolor(sh.img, look), sh.k !== 1));
+    });
     return this.sheets[key];
+  };
+
+  /** Start an effect now if its sheet (and look) is already loaded; null otherwise. */
+  Library.prototype.spawnSync = function (id, o) {
+    o = o || {};
+    var k = lookKey(o.look), sh = this.ready[k ? id + "@" + k : id];
+    if (!sh) return null;
+    var e = new Effect(sh, o);
+    this.live.push(e);
+    return e;
+  };
+
+  /** Preload [[id, look], ...] so spawnSync works for every one of them. */
+  Library.prototype.preloadLooks = function (pairs) {
+    var self = this;
+    return Promise.all(pairs.map(function (p) { return self.sheetLook(p[0], p[1]).catch(function () {}); }));
   };
 
   /** Start an effect. Returns a promise of the Effect (already in the play list). */

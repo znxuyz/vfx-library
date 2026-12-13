@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.8.0",
- "count": 83,
+ "version": "0.9.0",
+ "count": 95,
  "categories": {
   "fire": [
    "fire_burst",
@@ -40,7 +40,8 @@
   ],
   "earth": [
    "rock_burst",
-   "ground_crack"
+   "ground_crack",
+   "spike_trap"
   ],
   "water": [
    "water_splash",
@@ -50,11 +51,15 @@
   "impact": [
    "hit_spark",
    "hit_slash_x",
-   "hit_shock"
+   "hit_shock",
+   "muzzle_flash",
+   "roar_wave",
+   "monster_bite"
   ],
   "smoke": [
    "smoke_puff",
-   "dust_ring"
+   "dust_ring",
+   "defeat_poof"
   ],
   "explosion": [
    "explosion_big",
@@ -80,14 +85,18 @@
    "poison_cloud",
    "stun_stars",
    "power_up",
-   "heal_bloom"
+   "heal_bloom",
+   "shield_break",
+   "enrage_aura"
   ],
   "reward": [
    "level_up",
    "reward_star",
    "confetti_burst",
    "sparkle_twinkle",
-   "coin_rain"
+   "coin_rain",
+   "loot_beam",
+   "chest_burst"
   ],
   "oriental": [
    "ink_slash",
@@ -100,7 +109,9 @@
   "projectile": [
    "magic_missile",
    "comet_fire",
-   "frost_arrow"
+   "frost_arrow",
+   "laser_beam",
+   "acid_spit"
   ],
   "ui": [
    "coin_pop",
@@ -116,7 +127,8 @@
    "portal_loop",
    "teleport_beam",
    "summon_flash",
-   "time_stop"
+   "time_stop",
+   "energy_charge"
   ],
   "character": [
    "hero_idle",
@@ -498,6 +510,428 @@
     },
     "dash": {
      "frames": 28,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "slime",
+   "name": "史萊姆",
+   "file": "rigs/slime.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 30,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "bite": {
+     "frames": 24,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "spit": {
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "jump": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "hurt": {
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "bat",
+   "name": "蝙蝠",
+   "file": "rigs/bat.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 16,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "dive": {
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "screech": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "golem",
+   "name": "石巨人",
+   "file": "rigs/golem.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 40,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "smash": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "roar": {
+     "frames": 44,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "throw": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "charge": {
+     "frames": 48,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "dragon",
+   "name": "小火龍",
+   "file": "rigs/dragon.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 40,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "breath": {
+     "frames": 44,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "bite": {
+     "frames": 26,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "roar": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "fly": {
+     "frames": 44,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "fairy",
+   "name": "小精靈",
+   "file": "rigs/fairy.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 24,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "cast_forward": {
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_up": {
+     "frames": 34,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "buff": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "fox",
+   "name": "靈狐",
+   "file": "rigs/fox.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 32,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "pounce": {
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "howl": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_forward": {
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "turret",
+   "name": "砲台",
+   "file": "rigs/turret.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 48,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "fire": {
+     "frames": 20,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "charge": {
+     "frames": 48,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "barrage": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "totem",
+   "name": "圖騰柱",
+   "file": "rigs/totem.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 48,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "pulse": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "slam": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "chest",
+   "name": "寶箱",
+   "file": "rigs/chest.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 48,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "open": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "shake": {
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "bite": {
+     "frames": 30,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "crystal",
+   "name": "魔法水晶",
+   "file": "rigs/crystal.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 48,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "pulse": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "scene",
+   "name": "場景環境",
+   "file": "rigs/scene.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 30,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "cast": {
+     "frames": 90,
      "fps": 30,
      "loop": false,
      "events": []
@@ -2773,7 +3207,7 @@
    "imagePng": "sheets/hero_idle.png",
    "imageHalf": "sheets/half/hero_idle.webp",
    "seed": 1101,
-   "bytes": 119626
+   "bytes": 121504
   },
   {
    "id": "sword_combo_3hit",
@@ -2803,7 +3237,7 @@
    "imagePng": "sheets/sword_combo_3hit.png",
    "imageHalf": "sheets/half/sword_combo_3hit.webp",
    "seed": 1102,
-   "bytes": 380274
+   "bytes": 383004
   },
   {
    "id": "sword_slash_a",
@@ -2919,7 +3353,360 @@
    "imagePng": "sheets/hero_dash.png",
    "imageHalf": "sheets/half/hero_dash.webp",
    "seed": 1103,
-   "bytes": 181700
+   "bytes": 183878
+  },
+  {
+   "id": "laser_beam",
+   "name": "雷射光束",
+   "category": "projectile",
+   "tags": [
+    "光束",
+    "雷射",
+    "砲台",
+    "首領",
+    "持續"
+   ],
+   "description": "往右射出的粗光束，白色核心外包青藍光，光束上有流動的波紋和小火花，可循環，左邊對準發射口。",
+   "frameWidth": 512,
+   "frameHeight": 128,
+   "frames": 24,
+   "cols": 5,
+   "rows": 5,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.06,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/laser_beam.webp",
+   "imagePng": "sheets/laser_beam.png",
+   "imageHalf": "sheets/half/laser_beam.webp",
+   "seed": 1101,
+   "bytes": 315232
+  },
+  {
+   "id": "muzzle_flash",
+   "name": "砲口火光",
+   "category": "impact",
+   "tags": [
+    "砲台",
+    "射擊",
+    "火光",
+    "命中"
+   ],
+   "description": "砲口一瞬間噴出的星形火光和一小團煙，往右開，左邊對準砲口，適合砲台、槍械或大砲。",
+   "frameWidth": 256,
+   "frameHeight": 192,
+   "frames": 12,
+   "cols": 10,
+   "rows": 2,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.12,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/muzzle_flash.webp",
+   "imagePng": "sheets/muzzle_flash.png",
+   "imageHalf": "sheets/half/muzzle_flash.webp",
+   "seed": 1102,
+   "bytes": 44974
+  },
+  {
+   "id": "energy_charge",
+   "name": "蓄力集氣",
+   "category": "arcane",
+   "tags": [
+    "蓄力",
+    "集氣",
+    "大招前",
+    "首領",
+    "持續"
+   ],
+   "description": "光點和細光線從四周往中心吸進來，中間的光球慢慢鼓起、脈動，可循環，放在大招出手前或首領準備攻擊時。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/energy_charge.webp",
+   "imagePng": "sheets/energy_charge.png",
+   "imageHalf": "sheets/half/energy_charge.webp",
+   "seed": 1103,
+   "bytes": 498008
+  },
+  {
+   "id": "roar_wave",
+   "name": "怒吼震波",
+   "category": "impact",
+   "tags": [
+    "首領",
+    "怒吼",
+    "震波",
+    "範圍"
+   ],
+   "description": "從中心一圈圈往外推的半透明震波，帶著扭曲的波紋線和一點塵土，適合怪物怒吼、首領登場或範圍擊退。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 28,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/roar_wave.webp",
+   "imagePng": "sheets/roar_wave.png",
+   "imageHalf": "sheets/half/roar_wave.webp",
+   "seed": 1104,
+   "bytes": 703110
+  },
+  {
+   "id": "defeat_poof",
+   "name": "擊倒消散",
+   "category": "smoke",
+   "tags": [
+    "擊敗",
+    "怪物",
+    "消失",
+    "煙"
+   ],
+   "description": "怪物被打倒時噴出一團白煙，夾著小星星和閃光往上散掉，卡通遊戲最常見的敵人消失效果。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 30,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/defeat_poof.webp",
+   "imagePng": "sheets/defeat_poof.png",
+   "imageHalf": "sheets/half/defeat_poof.webp",
+   "seed": 1105,
+   "bytes": 127052
+  },
+  {
+   "id": "loot_beam",
+   "name": "寶物光柱",
+   "category": "reward",
+   "tags": [
+    "寶物",
+    "掉落",
+    "稀有",
+    "光柱",
+    "持續"
+   ],
+   "description": "掉寶時從地面往上的細長光柱，地上一圈光暈，光點沿著光柱往上飄，可循環。金色是傳說級，換色就能做紫色史詩、藍色稀有。",
+   "frameWidth": 192,
+   "frameHeight": 512,
+   "frames": 40,
+   "cols": 13,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.92
+   ],
+   "blend": "normal",
+   "image": "sheets/loot_beam.webp",
+   "imagePng": "sheets/loot_beam.png",
+   "imageHalf": "sheets/half/loot_beam.webp",
+   "seed": 1106,
+   "bytes": 478906
+  },
+  {
+   "id": "shield_break",
+   "name": "護盾破碎",
+   "category": "status",
+   "tags": [
+    "護盾",
+    "破碎",
+    "防禦",
+    "命中"
+   ],
+   "description": "藍色護盾先一閃，裂成一片片六角形碎片往外飛散後消失，適合護盾被打破或首領破防。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 28,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/shield_break.webp",
+   "imagePng": "sheets/shield_break.png",
+   "imageHalf": "sheets/half/shield_break.webp",
+   "seed": 1107,
+   "bytes": 353514
+  },
+  {
+   "id": "acid_spit",
+   "name": "酸液彈",
+   "category": "projectile",
+   "tags": [
+    "飛行道具",
+    "毒",
+    "酸液",
+    "怪物",
+    "持續"
+   ],
+   "description": "往右飛的黃綠色酸液團，後面拖著滴落的黏液和小泡泡，原地循環，適合史萊姆、蜘蛛或植物怪吐酸。",
+   "frameWidth": 320,
+   "frameHeight": 160,
+   "frames": 24,
+   "cols": 8,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.75,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/acid_spit.webp",
+   "imagePng": "sheets/acid_spit.png",
+   "imageHalf": "sheets/half/acid_spit.webp",
+   "seed": 1108,
+   "bytes": 188960
+  },
+  {
+   "id": "spike_trap",
+   "name": "地刺陷阱",
+   "category": "earth",
+   "tags": [
+    "陷阱",
+    "地刺",
+    "大地",
+    "地面"
+   ],
+   "description": "地面先出現裂縫和塵土，一排尖石刺猛地從地裡竄出，停一下再縮回去，適合陷阱機關或土系怪物的範圍攻擊。",
+   "frameWidth": 320,
+   "frameHeight": 256,
+   "frames": 30,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "blend": "normal",
+   "image": "sheets/spike_trap.webp",
+   "imagePng": "sheets/spike_trap.png",
+   "imageHalf": "sheets/half/spike_trap.webp",
+   "seed": 1109,
+   "bytes": 157218
+  },
+  {
+   "id": "chest_burst",
+   "name": "寶箱開啟",
+   "category": "reward",
+   "tags": [
+    "寶箱",
+    "獎勵",
+    "開箱",
+    "光芒"
+   ],
+   "description": "從一個點往上噴出扇形金光，夾著金幣、寶石和星星往上跳再落下，放在寶箱打開或抽獎開出好東西的瞬間。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 36,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.72
+   ],
+   "blend": "normal",
+   "image": "sheets/chest_burst.webp",
+   "imagePng": "sheets/chest_burst.png",
+   "imageHalf": "sheets/half/chest_burst.webp",
+   "seed": 1110,
+   "bytes": 374720
+  },
+  {
+   "id": "monster_bite",
+   "name": "怪物咬擊",
+   "category": "impact",
+   "tags": [
+    "咬",
+    "怪物",
+    "命中",
+    "野獸"
+   ],
+   "description": "上下兩排白色尖牙的殘影猛地咬合，咬合瞬間噴出紅色衝擊光和碎星，適合野獸、龍或怪物的近戰攻擊。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 18,
+   "cols": 10,
+   "rows": 2,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/monster_bite.webp",
+   "imagePng": "sheets/monster_bite.png",
+   "imageHalf": "sheets/half/monster_bite.webp",
+   "seed": 1111,
+   "bytes": 130074
+  },
+  {
+   "id": "enrage_aura",
+   "name": "狂暴紅氣",
+   "category": "status",
+   "tags": [
+    "首領",
+    "狂暴",
+    "憤怒",
+    "增益",
+    "持續"
+   ],
+   "description": "角色身邊竄起紅黑色的火焰狀氣，帶怒氣符號似的火花往上冒，可循環，適合首領血量變低進入狂暴。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/enrage_aura.webp",
+   "imagePng": "sheets/enrage_aura.png",
+   "imageHalf": "sheets/half/enrage_aura.webp",
+   "seed": 1112,
+   "bytes": 1183666
   }
  ]
 }

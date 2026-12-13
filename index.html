@@ -97,6 +97,23 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
 .ednote{font-size:14px;color:light-dark(#8a5a00,#ffd27a)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.stage[data-bg=grass]{background:linear-gradient(#bfe6ff 0 62%,#8fcf6a 62% 100%)}
+.gtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.gtabs button{border:0;background:transparent;border-bottom:3px solid transparent;padding:0 8px;min-height:40px;cursor:pointer;color:var(--mute);font-weight:600}
+.gtabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.tl{display:flex;align-items:center;gap:6px;margin:8px 0 0}
+.tl .btn.ic{min-width:44px;padding:0;background:var(--bg);color:var(--ink);border-color:var(--line);font-size:18px}
+.tlbar{position:relative;flex:1}
+.tlbar input{width:100%;margin:0}
+.tlmarks{position:absolute;left:8px;right:8px;top:-6px;height:6px;pointer-events:none}
+.tlmarks i{position:absolute;top:0;width:3px;height:8px;border-radius:2px;background:var(--acc);transform:translateX(-1px)}
+.tlmarks i.s{background:light-dark(#b3261e,#ff8a80)}
+.tl output{min-width:5.5em;text-align:right;font-variant-numeric:tabular-nums;font-size:13.5px;color:var(--mute)}
+.vset{margin:0 0 6px}
+#expout img{max-width:100%;border-radius:10px;border:1px solid var(--line);background:repeating-conic-gradient(#9a96a8 0 25%,#d8d5e0 0 50%) 0 0/16px 16px}
+.cue>summary .tag{margin-left:auto;font-size:12px;color:var(--mute);font-weight:400}
+.cue.off>summary{opacity:.55;text-decoration:line-through}
+.btn:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -131,13 +148,21 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
 <main>
   <section class="skbox" id="skills" aria-labelledby="skh">
     <div class="skstage">
-      <div class="stage" data-bg="lav"><canvas id="skcv" width="960" height="540" aria-label="職業角色施放招式"></canvas></div>
+      <div class="stage" id="skst" data-bg="lav"><canvas id="skcv" width="960" height="540" aria-label="角色施放技能"></canvas></div>
+      <div class="tl">
+        <button class="btn ic" id="tlplay" aria-label="暫停" title="暫停／播放">❚❚</button>
+        <button class="btn ic" id="tlprev" aria-label="上一格" title="上一格">‹</button>
+        <div class="tlbar"><input type="range" id="tlpos" min="0" max="60" step="1" value="0" aria-label="時間軸，第幾格"><div class="tlmarks" id="tlmarks" aria-hidden="true"></div></div>
+        <button class="btn ic" id="tlnext" aria-label="下一格" title="下一格">›</button>
+        <output id="tlout">0</output>
+      </div>
       <p class="sknow" id="sknow" role="status">載入中…</p>
     </div>
     <div class="skside">
-      <h2 id="skh">職業招式</h2>
-      <p>每個職業都有自己的施法動作。點一招，角色會做動作，特效在對的那一格從武器、腳下或目標身上冒出來。按「編輯這招」就能自己改。</p>
-      <div class="ctabs" id="ctabs" role="group" aria-label="職業"></div>
+      <h2 id="skh">角色和技能</h2>
+      <p>先選種類，再選角色和招式。角色會做動作，特效在對的那一格從武器、身上或目標冒出來。按暫停可以拖時間軸一格一格看。</p>
+      <div class="gtabs" id="gtabs" role="group" aria-label="種類"></div>
+      <div class="ctabs" id="ctabs" role="group" aria-label="角色"></div>
       <p class="ctip" id="ctip"></p>
       <div class="sbtns" id="sbtns" role="group" aria-label="招式"></div>
       <div class="row">
@@ -145,13 +170,28 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
         <button class="btn" id="skauto" aria-pressed="true">自動重播</button>
         <button class="btn" id="skflip" aria-pressed="false">面向左邊</button>
         <button class="btn" id="skslow" aria-pressed="false">慢動作</button>
+        <button class="btn" id="skonion" aria-pressed="false">洋蔥皮</button>
       </div>
-      <div class="row"><button class="btn edit" id="skedit" aria-expanded="false" aria-controls="ed">編輯這招</button></div>
+      <div class="vset">
+        <label class="f"><span>鏡頭遠近</span><input type="range" id="vzoom" min="0.8" max="2.2" step="0.1" value="1.6"><output id="vzoomv">1.6×</output></label>
+        <label class="f"><span>目標距離</span><input type="range" id="vdist" min="120" max="340" step="10" value="230"><output id="vdistv">230</output></label>
+        <label class="f wide"><span>背景</span><select id="vbg"><option value="lav">地板紫</option><option value="dark">深色</option><option value="grass">草地</option><option value="white">白</option><option value="check">格紋（看透明）</option></select></label>
+      </div>
+      <div class="row"><button class="btn edit" id="skedit" aria-expanded="false" aria-controls="ed">編輯這招</button><button class="btn" id="skexp">做成序列圖</button></div>
+      <div id="expout" hidden>
+        <label class="chk"><input type="checkbox" id="expchar" checked> 連角色一起畫</label>
+        <p class="edtip" id="expnote"></p>
+        <img id="expimg" alt="這招的序列圖">
+      </div>
     </div>
   </section>
   <section class="ed" id="ed" hidden aria-labelledby="edh">
     <h2 id="edh">編輯招式</h2>
-    <p class="edtip">改了會馬上存在這台裝置的瀏覽器裡，下次打開還在。可以改特效種類、出現的時間點、位置、大小、顏色和飛行方式，也能幫角色換衣服顏色。特效本身的形狀要我重新畫，這裡改不了。</p>
+    <p class="edtip">改了會馬上存在這台裝置的瀏覽器裡，下次打開還在。可以改特效種類、時間點、位置、大小、顏色、連發、散開、旋轉、飛行弧線，也能加畫面震動、閃光和慢動作，還能幫角色換顏色。特效本身的形狀要我重新畫，這裡改不了。</p>
+    <div class="row">
+      <button class="btn" id="edundo" disabled>↶ 上一步</button>
+      <button class="btn" id="edredo" disabled>↷ 下一步</button>
+    </div>
     <div class="edgrid">
       <div class="edcol" id="edskill"></div>
       <div class="edcol" id="edcolors"></div>
@@ -350,20 +390,23 @@ VFX.load("library/manifest.json", { quality: "full" }).then(l => {
 <script>
 {
 const $ = s => document.querySelector(s);
-const cv = $("#skcv"), ctx = cv.getContext("2d");
-const S = 1.6, HOME = 300, FLOOR = 470;
+const cv = $("#skcv"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+const HOME = 300, FLOOR = 470, FPS = 30;
 const KEY = "vfx-class-edits-v1";
-const AT = [["tip", "武器尖端"], ["tip_ground", "武器下方地面"], ["self", "自己身上"], ["self_ground", "自己腳下"],
+const AT = [["tip", "武器／嘴巴／砲口"], ["tip_ground", "上面那點的正下方地面"], ["self", "自己身上"], ["self_ground", "自己腳下"],
   ["target", "目標"], ["target_ground", "目標腳下"]];
 const ANIM = { idle: "待機", cast_forward: "向前施法", cast_up: "舉杖向天", cast_ground: "敲地", buff: "強化自己",
   slash: "揮砍", shoot: "拉弓射箭", dash: "衝刺", combo3: "三連擊" };
+const SCREEN = [["shake", "畫面震動"], ["flash", "閃光"], ["slow", "慢動作"]];
 const CATN = {fire:"火焰",ice:"冰霜",lightning:"雷電",holy:"聖光",dark:"暗影",wind:"風",earth:"大地",water:"水",
   impact:"打擊",smoke:"煙塵",explosion:"爆炸",circle:"法陣",status:"狀態",reward:"獎勵慶祝",oriental:"東方",
   projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送",character:"角色動作"};
 const clone = o => JSON.parse(JSON.stringify(o));
 const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 
-let doc, rigs, lib, defs = {}, work = {}, curC = null, curS = null, player = null, auto = true, slow = false, wait = 0, last = 0;
+let doc, rigs, lib, defs = {}, work = {}, curG = "class", curC = null, curS = null, player = null;
+let auto = true, slow = false, onion = false, playing = true, wait = 0, last = 0, tot = 60, ended = false, S = 1.6, dist = 230;
+let hist = [], fut = [], snap = "";
 
 function load() {
   let saved = {};
@@ -371,8 +414,10 @@ function load() {
   for (const c of doc.classes) {
     defs[c.id] = clone(c.skills);
     const s = saved[c.id] || {};
-    work[c.id] = { skills: Array.isArray(s.skills) ? s.skills : clone(c.skills), colors: s.colors || {} };
+    const ok = Array.isArray(s.skills) && s.skills.every(k => k && rigs[c.id].anims[k.anim] && Array.isArray(k.fx));
+    work[c.id] = { skills: ok ? s.skills : clone(c.skills), colors: s.colors || {} };
   }
+  snap = JSON.stringify(work);
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(work)); } catch (e) {}
@@ -381,66 +426,170 @@ const cls = () => doc.classes.find(c => c.id === curC);
 const skill = () => work[curC].skills.find(s => s.id === curS) || work[curC].skills[0];
 const isDefault = s => { const d = defs[curC].find(x => x.id === s.id); return d && JSON.stringify(d) === JSON.stringify(s); };
 const fxName = id => (lib.byId[id] ? lib.byId[id].name : id);
+const animName = k => { const a = rigs[curC].anims[k]; return (a && a.name) || ANIM[k] || k; };
+const isScene = () => cls().group === "scene";
+// keep the caster and the target both on screen at any zoom and distance
+const homeX = () => Math.max(90, Math.min(HOME, (W - dist * S) / 2));
+const placeX = () => (player.flipX ? W - homeX() : homeX());
+const groupOf = c => c.group || "class";
 
 function makePlayer() {
   const c = cls(), rig = rigs[curC];
   const flip = player ? player.flipX : false;
-  player = rig.player({ x: flip ? cv.width - HOME : HOME, y: FLOOR, scale: S, fx: lib, flipX: flip, tip: c.tip, target: clone(doc.target),
-    colors: rig.recolorMap(work[curC].colors), anim: "idle" });
+  player = rig.player({ x: flip ? W - homeX() : homeX(), y: FLOOR, scale: S, fx: lib, flipX: flip, tip: c.tip,
+    target: Object.assign(clone(doc.target), { dx: dist }), colors: rig.recolorMap(work[curC].colors), anim: "idle" });
   player.speed = slow ? 0.3 : 1;
+}
+
+// every sheet (and recoloured look) the skill needs, so effects can start on the exact frame
+function needs(s) {
+  const out = [];
+  const add = c => { if (c && lib.byId[c.fx]) out.push([c.fx, c.look]); };
+  for (const c of s.fx) { add(c); add(c.hit); }
+  for (const e of (rigs[curC].anims[s.anim].events || [])) out.push([e.fx]);
+  return out;
+}
+
+function totalFrames(s) {
+  let n = rigs[curC].anims[s.anim].frames;
+  for (const c of s.fx) {
+    if (c.off) continue;
+    const m = lib.byId[c.fx];
+    let len = m ? m.frames / (c.speed || 1) : 20;
+    if (c.dur) len = c.dur * FPS;
+    if (c.travel) {
+      const h = c.hit && lib.byId[c.hit.fx];
+      len = Math.ceil(dist * 1.1 / (c.travel.speed || 600) * FPS) + (h ? (c.hit.dur ? c.hit.dur * FPS : h.frames / (c.hit.speed || 1)) : 0);
+    }
+    n = Math.max(n, (c.frame || 0) + ((c.count || 1) - 1) * (c.every == null ? 4 : c.every) + len);
+  }
+  for (const x of s.screen || []) if (!x.off) n = Math.max(n, (x.frame || 0) + (x.dur || 0.3) * FPS);
+  return Math.min(360, Math.ceil(n) + 4);
+}
+
+function start(s) {
+  player.clearFx(); lib.live = [];
+  player.x = placeX();
+  player.cast(s, { onEnd: () => player.play("idle") });
+  ended = false; wait = -1;
 }
 
 function cast() {
   if (!player) return;
   const s = skill();
   if (!s) return;
-  player.clearFx();
-  player.x = player.flipX ? cv.width - HOME : HOME;
-  const ids = [];
-  for (const c of s.fx) { ids.push(c.fx); if (c.hit) ids.push(c.hit.fx); }
-  for (const e of (rigs[curC].anims[s.anim].events || [])) ids.push(e.fx);
   $("#sknow").textContent = cls().name + "・" + s.name;
-  lib.preload(ids.filter(id => lib.byId[id])).catch(() => {}).then(() => {
+  tot = totalFrames(s); renderMarks();
+  const keep = playing ? 0 : frameNow();
+  lib.preloadLooks(needs(s)).then(() => {
     if (skill() !== s) return;
-    player.cast(s, { onEnd: () => { player.play("idle"); wait = auto ? 1.1 : -1; } });
-    wait = -1;
+    if (playing) start(s); else seek(keep);
   });
 }
 
-function drawDummy() {
+const frameNow = () => Math.round(player.skillTime() * FPS);
+function seek(f) {
+  const s = skill();
+  f = Math.max(0, Math.min(tot, f | 0));
+  start(s);
+  const sp = player.speed; player.speed = 1;
+  for (let n = 0; player.skillTime() * FPS < f - 1e-6 && n < 3000; n++) lib.update(player.update(1 / FPS));
+  player.speed = sp;
+  ended = f >= tot;
+  syncTL();
+}
+
+function syncTL() {
+  const f = Math.min(tot, frameNow());
+  const r = $("#tlpos"); r.max = tot; r.value = f;
+  $("#tlout").textContent = f + " / " + tot + " 格";
+}
+function renderMarks() {
+  const box = $("#tlmarks"); box.textContent = "";
+  const s = skill(); if (!s) return;
+  const mark = (f, c) => { if (f > tot) return; const i = el("i", c); i.style.left = (f / tot * 100) + "%"; box.append(i); };
+  for (const c of s.fx) if (!c.off) for (let k = 0; k < (c.count || 1); k++) mark((c.frame || 0) + k * (c.every == null ? 4 : c.every));
+  for (const x of s.screen || []) if (!x.off) mark(x.frame || 0, "s");
+}
+function setPlaying(v) {
+  playing = v;
+  const b = $("#tlplay"); b.textContent = v ? "❚❚" : "▶"; b.setAttribute("aria-label", v ? "暫停" : "播放");
+  if (v && (ended || !player.sk)) cast();
+}
+
+function drawDummy(c) {
   const k = player.flipX ? -1 : 1;
-  const x = player.x + player.target.dx * S * k, y = FLOOR;
-  ctx.save();
-  ctx.fillStyle = "rgba(27,23,48,.18)";
-  ctx.beginPath(); ctx.ellipse(x, y + 4, 46, 10, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.lineWidth = 4; ctx.strokeStyle = "#1b1730"; ctx.lineJoin = "round";
-  ctx.fillStyle = "#8a5a32"; ctx.beginPath(); ctx.rect(x - 7, y - 150, 14, 150); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.rect(x - 52, y - 118, 104, 14); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#e8c47a"; ctx.beginPath(); ctx.ellipse(x, y - 98, 34, 44, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.arc(x, y - 165, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#c8463c"; ctx.beginPath(); ctx.arc(x, y - 98, 14, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#e8c47a"; ctx.beginPath(); ctx.arc(x, y - 98, 7, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
+  const x = player.x + player.target.dx * S * k, y = FLOOR, z = S / 1.6;
+  c.save();
+  c.translate(x, y); c.scale(z, z);
+  c.fillStyle = "rgba(27,23,48,.18)";
+  c.beginPath(); c.ellipse(0, 4, 46, 10, 0, 0, Math.PI * 2); c.fill();
+  c.lineWidth = 4; c.strokeStyle = "#1b1730"; c.lineJoin = "round";
+  c.fillStyle = "#8a5a32"; c.beginPath(); c.rect(-7, -150, 14, 150); c.fill(); c.stroke();
+  c.beginPath(); c.rect(-52, -118, 104, 14); c.fill(); c.stroke();
+  c.fillStyle = "#e8c47a"; c.beginPath(); c.ellipse(0, -98, 34, 44, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+  c.beginPath(); c.arc(0, -165, 24, 0, Math.PI * 2); c.fill(); c.stroke();
+  c.fillStyle = "#c8463c"; c.beginPath(); c.arc(0, -98, 14, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#e8c47a"; c.beginPath(); c.arc(0, -98, 7, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+
+function render(c, o) {
+  o = o || {};
+  c.clearRect(0, 0, W, H);
+  c.save();
+  const sh = o.clean ? [0, 0] : player.shake(); c.translate(sh[0], sh[1]);
+  if (!isScene()) {
+    if (o.dummy !== false) drawDummy(c);
+    if (o.char !== false) {
+      c.fillStyle = "rgba(27,23,48,.18)";
+      c.beginPath(); c.ellipse(player.x, FLOOR + 4, 60 * S / 1.6, 12, 0, 0, Math.PI * 2); c.fill();
+    }
+  }
+  if (o.char !== false) {
+    if (onion && !o.clean && player.anim !== "idle" && !player.done) {
+      const a = player.a, p = player.progress();
+      for (let k = 3; k >= 1; k--) {
+        const u = p - k * 2 / Math.max(1, a.frames - 1);
+        if (u > 0) player.drawAt(c, u, { alpha: 0.18 + 0.06 * (3 - k), tint: ["#7fd0ff", 0.55], colors: player.colors });
+      }
+    }
+    player.draw(c);
+  }
+  lib.draw(c);
+  c.restore();
+  if (!o.clean) player.drawScreen(c, W, H);
 }
 
 function loop(ts) {
   const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0); last = ts;
   if (player) {
-    player.speed = slow ? 0.3 : 1;
-    if (wait > 0) { wait -= dt; if (wait <= 0) cast(); }
-    player.update(dt); lib.update(dt * player.speed);
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = "rgba(27,23,48,.18)";
-    ctx.beginPath(); ctx.ellipse(player.x, FLOOR + 4, 60, 12, 0, 0, Math.PI * 2); ctx.fill();
-    drawDummy();
-    player.draw(ctx); lib.draw(ctx);
+    if (playing) {
+      if (wait > 0) { wait -= dt; if (wait <= 0) cast(); }
+      player.speed = slow ? 0.3 : 1;
+      lib.update(player.update(dt));
+      if (!ended && player.sk && player.skillTime() * FPS >= tot) { ended = true; if (auto) wait = 1.0; }
+      syncTL();
+    }
+    render(ctx);
   }
   requestAnimationFrame(loop);
 }
 
+function renderGroups() {
+  const box = $("#gtabs"); box.textContent = "";
+  for (const g of doc.groups || [{ id: "class", name: "職業" }]) {
+    const list = doc.classes.filter(c => groupOf(c) === g.id);
+    if (!list.length) continue;
+    const b = el("button", null, g.name);
+    b.setAttribute("aria-pressed", String(g.id === curG));
+    b.onclick = () => { if (curG !== g.id) pickClass(list[0].id); };
+    box.append(b);
+  }
+}
 function renderTabs() {
   const box = $("#ctabs"); box.textContent = "";
-  for (const c of doc.classes) {
+  for (const c of doc.classes.filter(c => groupOf(c) === curG)) {
     const b = el("button", null, c.name);
     b.setAttribute("aria-pressed", String(c.id === curC));
     b.onclick = () => pickClass(c.id);
@@ -457,9 +606,10 @@ function renderSkills() {
   }
 }
 function pickClass(id) {
-  curC = id; curS = work[id].skills[0] && work[id].skills[0].id;
-  $("#ctip").textContent = cls().tip || "";
-  makePlayer(); renderTabs(); renderSkills(); renderEditor(); renderColors(); cast();
+  curC = id; curG = groupOf(cls());
+  if (!work[id].skills.some(s => s.id === curS)) curS = work[id].skills[0] && work[id].skills[0].id;
+  $("#ctip").textContent = rigs[id].data.description || "";
+  makePlayer(); renderGroups(); renderTabs(); renderSkills(); renderEditor(); renderColors(); cast();
 }
 
 // ---------- editor
@@ -490,7 +640,7 @@ function field(label, input, out) {
   if (out) f.append(out);
   return f;
 }
-// a slider bound to obj[key]; fmt shows the value; blank = value that means "leave out"
+// a slider bound to obj[key]; fmt shows the value
 function slider(label, obj, key, min, max, step, dflt, fmt, onSet) {
   const r = el("input"); r.type = "range"; r.min = min; r.max = max; r.step = step;
   const v0 = obj[key] == null ? dflt : obj[key];
@@ -504,25 +654,53 @@ function slider(label, obj, key, min, max, step, dflt, fmt, onSet) {
   r.onchange = () => changed(true);
   return field(label, r, out);
 }
+// same, but the default value removes the key so saved skills stay short
+const opt = (label, obj, key, min, max, step, dflt, fmt) =>
+  slider(label, obj, key, min, max, step, dflt, fmt, v => { if (v === dflt) delete obj[key]; else obj[key] = v; });
+function check(label, on, set) {
+  const w = el("label", "chk"); const c = el("input"); c.type = "checkbox"; c.checked = !!on;
+  c.onchange = () => { set(c.checked); changed(true); };
+  w.append(c, document.createTextNode(label));
+  return w;
+}
 const px = v => (v > 0 ? "+" : "") + v;
 const x2 = v => v.toFixed(2) + "×";
+const deg = v => v + "°";
 
 function changed(replay) {
   save(); renderSkills();
-  if (replay) cast();
+  if (replay) {
+    const now = JSON.stringify(work);
+    if (now !== snap) { hist.push(snap); if (hist.length > 80) hist.shift(); fut = []; snap = now; }
+    undoState(); cast();
+  }
+}
+function undoState() { $("#edundo").disabled = !hist.length; $("#edredo").disabled = !fut.length; }
+function restore(text) {
+  work = JSON.parse(text); snap = text; save();
+  if (!work[curC].skills.some(s => s.id === curS)) curS = work[curC].skills[0] && work[curC].skills[0].id;
+  player.colors = rigs[curC].recolorMap(work[curC].colors);
+  renderSkills(); renderEditor(); renderColors(); undoState(); cast();
 }
 
 function cueBox(s, c, i) {
-  const d = el("details", "cue");
+  const d = el("details", "cue" + (c.off ? " off" : ""));
   const sum = el("summary");
-  const title = () => { sum.textContent = "特效 " + (i + 1) + "：" + fxName(c.fx) + " "; sum.append(el("small", null, "第 " + c.frame + " 格" + (c.travel ? "・會飛" : ""))); };
+  const title = () => {
+    sum.textContent = "特效 " + (i + 1) + "：" + fxName(c.fx) + " ";
+    const bits = ["第 " + c.frame + " 格"];
+    if (c.count > 1) bits.push("連發 " + c.count);
+    if (c.travel) bits.push("會飛");
+    if (c.off) bits.push("隱藏中");
+    sum.append(el("small", null, bits.join("・")));
+  };
   title(); d.append(sum);
   const box = el("div", "in");
   const frames = rigs[curC].anims[s.anim].frames;
   const fsel = fxSelect(c.fx);
   fsel.onchange = () => { c.fx = fsel.value; title(); changed(true); };
   box.append(field("特效", fsel));
-  box.append(slider("出現在第幾格", c, "frame", 0, frames - 1, 1, 0, v => String(v), v => { c.frame = v; title(); }));
+  box.append(slider("出現在第幾格", c, "frame", 0, frames + 60, 1, 0, v => String(v), v => { c.frame = v; title(); }));
   const at = selectOf(AT, c.at || "target");
   at.onchange = () => { c.at = at.value; changed(true); };
   box.append(field("出現位置", at));
@@ -530,18 +708,31 @@ function cueBox(s, c, i) {
   box.append(slider("往上下移", c, "dy", -250, 150, 5, 0, px));
   box.append(slider("大小", c, "scale", 0.1, 2.5, 0.05, 1, x2));
   box.append(slider("壓扁拉高", c, "scaleY", 0, 2.5, 0.05, 0, v => (v ? x2(v) : "不變"), v => { if (v) c.scaleY = v; else delete c.scaleY; }));
-  box.append(slider("播放速度", c, "speed", 0.25, 2, 0.05, 1, x2, v => { if (v === 1) delete c.speed; else c.speed = v; }));
+  box.append(opt("播放速度", c, "speed", 0.25, 2, 0.05, 1, x2));
+  box.append(opt("透明度", c, "alpha", 0.1, 1, 0.05, 1, v => Math.round(v * 100) + "%"));
+  box.append(check("發光疊加（深色背景更亮）", c.blend === "lighter", v => { if (v) c.blend = "lighter"; else delete c.blend; }));
+
   box.append(el("h4", null, "顏色"));
   const look = () => c.look || (c.look = {});
   const tidyLook = () => { if (c.look && !c.look.hue && (c.look.sat == null || c.look.sat === 1) && (c.look.light == null || c.look.light === 1)) delete c.look; };
-  box.append(slider("換色", c.look || {}, "hue", -180, 180, 5, 0, v => v + "°", v => { look().hue = v; tidyLook(); }));
+  box.append(slider("換色", c.look || {}, "hue", -180, 180, 5, 0, deg, v => { look().hue = v; tidyLook(); }));
   box.append(slider("鮮豔度", c.look || {}, "sat", 0, 2, 0.05, 1, x2, v => { look().sat = v; tidyLook(); }));
   box.append(slider("亮度", c.look || {}, "light", 0.3, 1.6, 0.05, 1, x2, v => { look().light = v; tidyLook(); }));
+
+  box.append(el("h4", null, "連發和散開"));
+  box.append(opt("連發幾次", c, "count", 1, 12, 1, 1, v => (v > 1 ? v + " 次" : "一次")));
+  box.append(opt("每隔幾格", c, "every", 1, 30, 1, 4, v => v + " 格"));
+  box.append(opt("位置亂數", c, "jitter", 0, 150, 5, 0, v => (v ? "±" + v : "不散")));
+  box.append(opt("大小亂數", c, "jscale", 0, 0.8, 0.05, 0, v => (v ? "±" + Math.round(v * 100) + "%" : "不變")));
+
+  box.append(el("h4", null, "隨時間變化"));
+  box.append(opt("最後變成", c, "grow", 0.2, 3, 0.05, 1, v => (v === 1 ? "不變" : x2(v))));
+  box.append(opt("最後透明度", c, "alphaTo", 0, 1, 0.05, 1, v => (v === 1 ? "不變" : Math.round(v * 100) + "%")));
+  box.append(opt("旋轉角度", c, "rot", -180, 180, 5, 0, deg));
+  box.append(opt("一直轉", c, "spin", -720, 720, 15, 0, v => (v ? v + "°/秒" : "不轉")));
+
   box.append(el("h4", null, "持續和飛行"));
   box.append(slider("持續幾秒", c, "dur", 0, 6, 0.5, 0, v => (v ? v + " 秒" : "播一次"), v => { if (v) c.dur = v; else delete c.dur; }));
-  const tw = el("label", "chk"); const tc = el("input"); tc.type = "checkbox"; tc.checked = !!c.travel;
-  tw.append(tc, document.createTextNode("從出現位置飛向目標"));
-  box.append(tw);
   const tbox = el("div");
   const fill = () => {
     tbox.textContent = "";
@@ -550,6 +741,8 @@ function cueBox(s, c, i) {
     to.onchange = () => { c.travel.to = to.value; changed(true); };
     tbox.append(field("飛到", to));
     tbox.append(slider("飛行速度", c.travel, "speed", 100, 1400, 20, 500, v => String(v)));
+    tbox.append(opt("飛行弧線", c.travel, "arc", -150, 200, 5, 0, v => (v ? (v > 0 ? "往上拱 " : "往下彎 ") + Math.abs(v) : "直線")));
+    tbox.append(opt("終點上下", c.travel, "dy", -120, 120, 5, 0, px));
     const hs = fxSelect(c.hit && c.hit.fx, true);
     hs.onchange = () => {
       if (!hs.value) delete c.hit;
@@ -557,17 +750,66 @@ function cueBox(s, c, i) {
       fill(); changed(true);
     };
     tbox.append(field("打中時", hs));
-    if (c.hit) tbox.append(slider("打中特效大小", c.hit, "scale", 0.1, 2.5, 0.05, 0.8, x2));
+    if (c.hit) {
+      tbox.append(slider("打中特效大小", c.hit, "scale", 0.1, 2.5, 0.05, 0.8, x2));
+      tbox.append(slider("打中後持續", c.hit, "dur", 0, 5, 0.5, 0, v => (v ? v + " 秒" : "播一次"), v => { if (v) c.hit.dur = v; else delete c.hit.dur; }));
+    }
   };
-  tc.onchange = () => {
-    if (tc.checked) c.travel = { to: "target", speed: 500 }; else { delete c.travel; delete c.hit; }
-    fill(); title(); changed(true);
-  };
+  box.append(check("從出現位置飛向目標", c.travel, v => {
+    if (v) c.travel = { to: "target", speed: 500 }; else { delete c.travel; delete c.hit; }
+    fill(); title();
+  }));
   fill(); box.append(tbox);
+
+  const row = el("div", "row");
+  const hide = el("button", "btn", c.off ? "顯示這個特效" : "暫時隱藏");
+  hide.onclick = () => { if (c.off) delete c.off; else c.off = true; renderEditor(true); changed(true); };
+  const dup = el("button", "btn", "複製一份");
+  dup.onclick = () => { s.fx.splice(i + 1, 0, clone(c)); renderEditor(true); changed(true); };
   const rm = el("button", "btn danger", "刪掉這個特效");
   rm.onclick = () => { s.fx.splice(i, 1); renderEditor(true); changed(true); };
-  box.append(el("div", "row")).append(rm);
+  row.append(hide, dup, rm);
+  box.append(row);
   d.append(box);
+  return d;
+}
+
+function screenBox(s, x, i) {
+  const d = el("details", "cue" + (x.off ? " off" : ""));
+  const sum = el("summary");
+  const title = () => {
+    sum.textContent = "畫面 " + (i + 1) + "：" + (SCREEN.find(p => p[0] === x.screen) || ["", x.screen])[1] + " ";
+    sum.append(el("small", null, "第 " + (x.frame || 0) + " 格" + (x.off ? "・隱藏中" : "")));
+  };
+  title(); d.append(sum);
+  const box = el("div", "in");
+  const frames = rigs[curC].anims[s.anim].frames;
+  const fill = () => {
+    box.textContent = "";
+    const ty = selectOf(SCREEN, x.screen);
+    ty.onchange = () => {
+      x.screen = ty.value; delete x.power; delete x.color; delete x.alpha; delete x.factor;
+      fill(); title(); changed(true);
+    };
+    box.append(field("種類", ty));
+    box.append(slider("在第幾格", x, "frame", 0, frames + 60, 1, 0, v => String(v), v => { x.frame = v; title(); }));
+    box.append(slider("持續幾秒", x, "dur", 0.05, 2, 0.05, 0.3, v => v.toFixed(2) + " 秒"));
+    if (x.screen === "shake") box.append(slider("震動強度", x, "power", 1, 30, 1, 6, v => String(v)));
+    if (x.screen === "flash") {
+      const cin = el("input"); cin.type = "color"; cin.value = x.color || "#ffffff";
+      cin.oninput = () => { x.color = cin.value; changed(false); }; cin.onchange = () => changed(true);
+      const row = el("label", "col"); row.append(el("span", null, "閃光顏色"), cin); box.append(row);
+      box.append(slider("閃光強度", x, "alpha", 0.05, 1, 0.05, 0.5, v => Math.round(v * 100) + "%"));
+    }
+    if (x.screen === "slow") box.append(slider("放慢到", x, "factor", 0.1, 0.9, 0.05, 0.3, v => Math.round(v * 100) + "%"));
+    const row = el("div", "row");
+    const hide = el("button", "btn", x.off ? "顯示" : "暫時隱藏");
+    hide.onclick = () => { if (x.off) delete x.off; else x.off = true; renderEditor(true); changed(true); };
+    const rm = el("button", "btn danger", "刪掉");
+    rm.onclick = () => { s.screen.splice(i, 1); if (!s.screen.length) delete s.screen; renderEditor(true); changed(true); };
+    row.append(hide, rm); box.append(row);
+  };
+  fill(); d.append(box);
   return d;
 }
 
@@ -580,38 +822,43 @@ function renderEditor(keepOpen) {
   box.append(el("h3", null, cls().name + "：" + s.name));
   const nm = el("input"); nm.type = "text"; nm.value = s.name; nm.maxLength = 12;
   nm.oninput = () => { s.name = nm.value.trim() || s.name; $("#sknow").textContent = cls().name + "・" + s.name; changed(false); };
+  nm.onchange = () => changed(true);
   box.append(field("招式名稱", nm));
   const anims = Object.keys(rigs[curC].anims).filter(a => a !== "idle");
-  const an = selectOf(anims.map(a => [a, ANIM[a] || a]), s.anim);
-  an.onchange = () => {
-    s.anim = an.value;
-    const n = rigs[curC].anims[s.anim].frames;
-    for (const c of s.fx) c.frame = Math.min(c.frame, n - 1);
-    renderEditor(true); changed(true);
-  };
+  const an = selectOf(anims.map(a => [a, animName(a)]), s.anim);
+  an.onchange = () => { s.anim = an.value; renderEditor(true); changed(true); };
   box.append(field("角色動作", an));
-  box.append(slider("殘影", s, "afterimages", 0, 5, 1, 0, v => (v ? v + " 個" : "沒有"), v => { if (v) s.afterimages = v; else delete s.afterimages; }));
-  s.fx.forEach((c, i) => {
-    const d = cueBox(s, c, i);
-    if (open[i]) d.open = true;
-    box.append(d);
-  });
+  if (!isScene()) box.append(slider("殘影", s, "afterimages", 0, 5, 1, 0, v => (v ? v + " 個" : "沒有"), v => { if (v) s.afterimages = v; else delete s.afterimages; }));
+  let n = 0;
+  s.fx.forEach((c, i) => { const d = cueBox(s, c, i); if (open[n++]) d.open = true; box.append(d); });
+  (s.screen || []).forEach((x, i) => { const d = screenBox(s, x, i); if (open[n++]) d.open = true; box.append(d); });
   if (!s.fx.length) box.append(el("p", "edtip", s.anim === "combo3" ? "三連擊的劍光已經綁在動作裡，也可以再加特效。" : "這招還沒有特效，按下面加一個。"));
   const row = el("div", "row");
-  const add = el("button", "btn", "＋ 加一個特效");
+  const add = el("button", "btn", "＋ 加特效");
   add.onclick = () => {
-    const n = rigs[curC].anims[s.anim].frames;
-    s.fx.push({ fx: "hit_spark", frame: Math.min(15, n - 1), at: "target", dx: 0, dy: 0, scale: 0.8 });
+    const f = Math.min(15, rigs[curC].anims[s.anim].frames - 1);
+    s.fx.push({ fx: "hit_spark", frame: f, at: "target", dx: 0, dy: 0, scale: 0.8 });
     renderEditor(true); box.querySelectorAll("details")[s.fx.length - 1].open = true; changed(true);
+  };
+  const addS = el("button", "btn", "＋ 加畫面效果");
+  addS.onclick = () => {
+    (s.screen = s.screen || []).push({ screen: "shake", frame: Math.min(15, rigs[curC].anims[s.anim].frames - 1), power: 6, dur: 0.4 });
+    renderEditor(true); box.querySelectorAll("details")[s.fx.length + s.screen.length - 1].open = true; changed(true);
   };
   const nw = el("button", "btn", "＋ 新招式");
   nw.onclick = () => {
     const id = "my_" + Date.now().toString(36);
-    work[curC].skills.push({ id, name: "我的招式", anim: anims.includes("cast_forward") ? "cast_forward" : anims[0],
-      fx: [{ fx: "hit_spark", frame: 12, at: "target", dx: 0, dy: 0, scale: 0.8 }] });
+    const prefer = ["cast_forward", "cast", "pulse", "bite"].find(a => anims.includes(a)) || anims[0];
+    work[curC].skills.push({ id, name: "我的招式", anim: prefer, fx: [{ fx: "hit_spark", frame: 12, at: "target", dx: 0, dy: 0, scale: 0.8 }] });
     curS = id; renderSkills(); renderEditor(); box.querySelector("details").open = true; changed(true);
   };
-  row.append(add, nw);
+  const cp = el("button", "btn", "複製這招");
+  cp.onclick = () => {
+    const c = clone(s); c.id = "my_" + Date.now().toString(36); c.name = (s.name + "2").slice(0, 12);
+    const L = work[curC].skills; L.splice(L.indexOf(s) + 1, 0, c);
+    curS = c.id; renderSkills(); renderEditor(); changed(true);
+  };
+  row.append(add, addS, nw, cp);
   const d = defs[curC].find(x => x.id === s.id);
   if (d) {
     const rs = el("button", "btn", "這招還原");
@@ -630,8 +877,9 @@ function renderEditor(keepOpen) {
 
 function renderColors() {
   const box = $("#edcolors"); box.textContent = "";
-  box.append(el("h3", null, cls().name + "的衣服顏色"));
   const pal = rigs[curC].data.palette || {}, seen = {};
+  if (!Object.keys(pal).length) return;
+  box.append(el("h3", null, cls().name + "的顏色"));
   const cols = work[curC].colors;
   for (const k in pal) {
     const base = pal[k].color.toLowerCase();
@@ -642,17 +890,18 @@ function renderColors() {
       if (inp.value.toLowerCase() === base) delete cols[k]; else cols[k] = inp.value;
       player.colors = rigs[curC].recolorMap(cols); save();
     };
+    inp.onchange = () => changed(false);
     row.append(el("span", null, pal[k].label), inp);
     box.append(row);
   }
-  const rs = el("button", "btn", "衣服顏色還原");
+  const rs = el("button", "btn", "顏色還原");
   rs.onclick = () => { work[curC].colors = {}; player.colors = null; renderColors(); save(); };
   box.append(el("div", "row")).append(rs);
 }
 
 // what differs from the defaults, as a classes doc the library can take
 function exportDoc(onlyChanged) {
-  const out = { format: doc.format, units: doc.units, target: doc.target, points: doc.points, classes: [] };
+  const out = { format: doc.format, units: doc.units, target: doc.target, points: doc.points, groups: doc.groups, classes: [] };
   for (const c of doc.classes) {
     const w = work[c.id];
     const same = JSON.stringify(w.skills) === JSON.stringify(defs[c.id]) && !Object.keys(w.colors).length;
@@ -668,16 +917,59 @@ function summary(d) {
   return "我改過的招式：" + d.classes.map(c => {
     const ch = c.skills.filter(s => { const o = defs[c.id].find(x => x.id === s.id); return !o || JSON.stringify(o) !== JSON.stringify(s); }).map(s => s.name);
     const gone = defs[c.id].filter(o => !c.skills.some(s => s.id === o.id)).map(o => "刪了" + o.name);
-    const parts = ch.concat(gone); if (c.colors) parts.push("換了衣服顏色");
+    const parts = ch.concat(gone); if (c.colors) parts.push("換了顏色");
     return c.name + "（" + parts.join("、") + "）";
   }).join("；");
 }
 
+// render the skill frame by frame into one PNG sprite sheet
+async function exportSheet() {
+  const s = skill(); if (!s) return;
+  const note = $("#expnote"); $("#expout").hidden = false; note.textContent = "畫圖中…";
+  await lib.preloadLooks(needs(s));
+  const was = playing; playing = false;
+  const step = Math.max(1, Math.ceil(tot / 24)), n = Math.floor(tot / step) + 1;
+  const k = player.flipX ? -1 : 1, tx = player.x + player.target.dx * S * k;
+  const x0 = Math.max(0, Math.min(player.x, tx) - 190), x1 = Math.min(W, Math.max(player.x, tx) + 190);
+  const y0 = Math.max(0, FLOOR - 430), y1 = Math.min(H, FLOOR + 50);
+  const cw = 240, ch = Math.round((y1 - y0) * cw / (x1 - x0)), cols = 6, rows = Math.ceil(n / cols);
+  const off = document.createElement("canvas"); off.width = W; off.height = H;
+  const oc = off.getContext("2d");
+  const sh = document.createElement("canvas"); sh.width = cw * cols; sh.height = ch * rows;
+  const sc = sh.getContext("2d");
+  start(s);
+  const sp = player.speed; player.speed = 1;
+  const withChar = $("#expchar").checked;
+  for (let i = 0; i < n; i++) {
+    for (let g = 0; player.skillTime() * FPS < i * step - 1e-6 && g < 400; g++) lib.update(player.update(1 / FPS));
+    render(oc, { dummy: false, char: withChar, clean: true });
+    sc.drawImage(off, x0, y0, x1 - x0, y1 - y0, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch);
+  }
+  player.speed = sp;
+  try {
+    $("#expimg").src = sh.toDataURL("image/png");
+    note.textContent = n + " 張，每張 " + cw + "×" + ch + "，每 " + step + " 格取一張（30 格是 1 秒），背景透明。手機長按圖片可以存起來。";
+  } catch (e) { note.textContent = "這個瀏覽器不讓我把畫面存成圖片。"; }
+  playing = was; cast();
+}
+
 function wire() {
-  $("#skrep").onclick = () => cast();
-  $("#skauto").onclick = e => { auto = !auto; e.currentTarget.setAttribute("aria-pressed", String(auto)); if (auto && wait < 0 && player.anim === "idle") cast(); };
+  $("#skrep").onclick = () => { setPlaying(true); cast(); };
+  $("#skauto").onclick = e => { auto = !auto; e.currentTarget.setAttribute("aria-pressed", String(auto)); if (auto && ended) wait = 0.3; };
   $("#skflip").onclick = e => { player.flipX = !player.flipX; e.currentTarget.setAttribute("aria-pressed", String(player.flipX)); cast(); };
   $("#skslow").onclick = e => { slow = !slow; e.currentTarget.setAttribute("aria-pressed", String(slow)); };
+  $("#skonion").onclick = e => { onion = !onion; e.currentTarget.setAttribute("aria-pressed", String(onion)); };
+  $("#tlplay").onclick = () => { if (playing && ended) cast(); else setPlaying(!playing); };
+  $("#tlpos").oninput = e => { setPlaying(false); seek(+e.target.value); };
+  $("#tlprev").onclick = () => { setPlaying(false); seek(frameNow() - 1); };
+  $("#tlnext").onclick = () => { setPlaying(false); seek(frameNow() + 1); };
+  $("#vzoom").oninput = e => { S = +e.target.value; $("#vzoomv").textContent = S.toFixed(1) + "×"; player.scale = S; cast(); };
+  $("#vdist").oninput = e => { dist = +e.target.value; $("#vdistv").textContent = dist; player.target.dx = dist; cast(); };
+  $("#vbg").onchange = e => { $("#skst").dataset.bg = e.target.value; };
+  $("#skexp").onclick = () => exportSheet();
+  $("#expchar").onchange = () => exportSheet();
+  $("#edundo").onclick = () => { if (!hist.length) return; fut.push(JSON.stringify(work)); restore(hist.pop()); };
+  $("#edredo").onclick = () => { if (!fut.length) return; hist.push(JSON.stringify(work)); restore(fut.pop()); };
   $("#skedit").onclick = e => {
     const show = $("#ed").hidden;
     $("#ed").hidden = !show; e.currentTarget.setAttribute("aria-expanded", String(show));
@@ -697,20 +989,23 @@ function wire() {
     const t = $("#edtext").value, i = t.indexOf("{");
     try {
       const d = JSON.parse(t.slice(i));
+      const before = JSON.stringify(work);
       let n = 0;
       for (const c of d.classes || []) {
         if (!work[c.id] || !Array.isArray(c.skills)) continue;
         work[c.id].skills = c.skills.filter(s => s && s.id && s.anim && rigs[c.id].anims[s.anim] && Array.isArray(s.fx));
         work[c.id].colors = c.colors || {}; n++;
       }
-      save(); pickClass(curC);
-      $("#ednote").textContent = n ? "已套用 " + n + " 個職業的設定" : "裡面沒有可以用的設定";
+      if (n) { hist.push(before); fut = []; }
+      restore(JSON.stringify(work));
+      $("#ednote").textContent = n ? "已套用 " + n + " 個角色的設定" : "裡面沒有可以用的設定";
     } catch (e) { $("#ednote").textContent = "看不懂這段設定，確認有整段複製"; }
   };
   $("#edresetall").onclick = () => {
-    if (!confirm("所有職業的招式和衣服顏色都回到預設，確定嗎？")) return;
+    if (!confirm("所有角色的招式和顏色都回到預設，確定嗎？")) return;
+    hist.push(JSON.stringify(work)); fut = [];
     for (const c of doc.classes) work[c.id] = { skills: clone(defs[c.id]), colors: {} };
-    save(); pickClass(curC); $("#ednote").textContent = "已全部還原";
+    restore(JSON.stringify(work)); $("#ednote").textContent = "已全部還原，按「上一步」可以救回來";
   };
   if (typeof claude !== "undefined" && claude.use) {
     claude.use("room").then(async room => {
@@ -731,10 +1026,10 @@ function wire() {
 
 Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manifest.json", { quality: "full" })]).then(([c, l]) => {
   doc = c.doc; rigs = c.rigs; lib = l;
-  load(); wire();
+  load(); wire(); undoState();
   pickClass(doc.classes[1] ? doc.classes[1].id : doc.classes[0].id);
   requestAnimationFrame(loop);
-}).catch(() => { $("#sknow").textContent = "職業招式載入失敗"; });
+}).catch(() => { $("#sknow").textContent = "角色技能載入失敗"; });
 }
 </script>
 </body>

@@ -1,0 +1,29 @@
+{
+ "id": "defeat_poof",
+ "name": "擊倒消散",
+ "category": "smoke",
+ "tags": [
+  "擊敗",
+  "怪物",
+  "消失",
+  "煙"
+ ],
+ "description": "怪物被打倒時噴出一團白煙，夾著小星星和閃光往上散掉，卡通遊戲最常見的敵人消失效果。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/defeat_poof.webp",
+ "imagePng": "sheets/defeat_poof.png",
+ "imageHalf": "sheets/half/defeat_poof.webp",
+ "seed": 1105,
+ "bytes": 127052
+}

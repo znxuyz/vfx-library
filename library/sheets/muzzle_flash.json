@@ -1,0 +1,29 @@
+{
+ "id": "muzzle_flash",
+ "name": "砲口火光",
+ "category": "impact",
+ "tags": [
+  "砲台",
+  "射擊",
+  "火光",
+  "命中"
+ ],
+ "description": "砲口一瞬間噴出的星形火光和一小團煙，往右開，左邊對準砲口，適合砲台、槍械或大砲。",
+ "frameWidth": 256,
+ "frameHeight": 192,
+ "frames": 12,
+ "cols": 10,
+ "rows": 2,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.12,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/muzzle_flash.webp",
+ "imagePng": "sheets/muzzle_flash.png",
+ "imageHalf": "sheets/half/muzzle_flash.webp",
+ "seed": 1102,
+ "bytes": 44974
+}

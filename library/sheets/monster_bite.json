@@ -1,0 +1,29 @@
+{
+ "id": "monster_bite",
+ "name": "怪物咬擊",
+ "category": "impact",
+ "tags": [
+  "咬",
+  "怪物",
+  "命中",
+  "野獸"
+ ],
+ "description": "上下兩排白色尖牙的殘影猛地咬合，咬合瞬間噴出紅色衝擊光和碎星，適合野獸、龍或怪物的近戰攻擊。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 18,
+ "cols": 10,
+ "rows": 2,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/monster_bite.webp",
+ "imagePng": "sheets/monster_bite.png",
+ "imageHalf": "sheets/half/monster_bite.webp",
+ "seed": 1111,
+ "bytes": 130074
+}

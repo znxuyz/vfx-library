@@ -1,0 +1,30 @@
+{
+ "id": "laser_beam",
+ "name": "雷射光束",
+ "category": "projectile",
+ "tags": [
+  "光束",
+  "雷射",
+  "砲台",
+  "首領",
+  "持續"
+ ],
+ "description": "往右射出的粗光束，白色核心外包青藍光，光束上有流動的波紋和小火花，可循環，左邊對準發射口。",
+ "frameWidth": 512,
+ "frameHeight": 128,
+ "frames": 24,
+ "cols": 5,
+ "rows": 5,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.06,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/laser_beam.webp",
+ "imagePng": "sheets/laser_beam.png",
+ "imageHalf": "sheets/half/laser_beam.webp",
+ "seed": 1101,
+ "bytes": 315232
+}

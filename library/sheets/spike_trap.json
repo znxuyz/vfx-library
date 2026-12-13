@@ -1,0 +1,29 @@
+{
+ "id": "spike_trap",
+ "name": "地刺陷阱",
+ "category": "earth",
+ "tags": [
+  "陷阱",
+  "地刺",
+  "大地",
+  "地面"
+ ],
+ "description": "地面先出現裂縫和塵土，一排尖石刺猛地從地裡竄出，停一下再縮回去，適合陷阱機關或土系怪物的範圍攻擊。",
+ "frameWidth": 320,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.8
+ ],
+ "blend": "normal",
+ "image": "sheets/spike_trap.webp",
+ "imagePng": "sheets/spike_trap.png",
+ "imageHalf": "sheets/half/spike_trap.webp",
+ "seed": 1109,
+ "bytes": 157218
+}

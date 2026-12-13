@@ -112,9 +112,7 @@ class Rig:
                 q = P(self.point(w, b, *part["at"]))
                 rx = part.get("rx", part.get("r"))
                 ry = part.get("ry", part.get("r"))
-                for k, cc in ((o, line), (0, fill)):
-                    if k == o and o <= 0:
-                        continue
+                for k, cc in (((o, line), (0, fill)) if o > 0 else ((0, fill),)):
                     ex, ey = (rx + k) * ss, (ry + k) * ss
                     d.ellipse([q[0] - ex, q[1] - ey, q[0] + ex, q[1] + ey], fill=cc)
             elif s == "poly":

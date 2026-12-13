@@ -27,10 +27,11 @@ import effects_more  # noqa: F401,E402
 import effects_five  # noqa: F401,E402
 import effects_six  # noqa: F401,E402
 import effects_rig  # noqa: F401,E402
+import effects_nine  # noqa: F401,E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")
-LIB_VERSION = "0.8.0"
+LIB_VERSION = "0.9.0"
 
 
 def grid(n, fw, fh):
@@ -126,7 +127,8 @@ def manifest():
     hero.export(os.path.join(OUT, "rigs", "hero.json"))
     classes.export(OUT)
     rigs = []
-    for r in [hero] + list(classes.RIGS.values()):
+    import monsters
+    for r in [hero] + list(classes.RIGS.values()) + list(monsters.RIGS.values()):
         rigs.append({"id": r.d["id"], "name": r.d["name"], "file": f"rigs/{r.d['id']}.json", "format": r.d["format"],
                      "frame": r.d["frame"],
                      "anims": {k: {"frames": a["frames"], "fps": a["fps"], "loop": a.get("loop", False),

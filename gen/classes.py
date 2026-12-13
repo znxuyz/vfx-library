@@ -388,18 +388,21 @@ POINTS_DOC = {
 
 
 def classes_doc():
+    import monsters
     return {
         "format": "vfx-classes/1",
         "units": "rig px at scale 1; +x is the way the character faces",
         "target": {"dx": 230, "height": 60},
         "points": POINTS_DOC,
-        "classes": [{"id": cid, "name": nm, "rig": f, "tip": TIPS[cid], "skills": SKILLS[cid]}
-                    for cid, nm, f in CLASS_LIST],
+        "groups": monsters.GROUPS,
+        "classes": [{"id": cid, "name": nm, "group": "class", "rig": f, "tip": TIPS[cid], "skills": SKILLS[cid]}
+                    for cid, nm, f in CLASS_LIST] + monsters.entries(),
     }
 
 
 def export(lib_dir):
-    for cid, r in RIGS.items():
+    import monsters
+    for cid, r in list(RIGS.items()) + list(monsters.RIGS.items()):
         r.export(os.path.join(lib_dir, "rigs", f"{cid}.json"))
     with open(os.path.join(lib_dir, "classes.json"), "w", encoding="utf8") as f:
         json.dump(classes_doc(), f, ensure_ascii=False, indent=1)

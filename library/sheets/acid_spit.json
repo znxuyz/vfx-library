@@ -1,0 +1,30 @@
+{
+ "id": "acid_spit",
+ "name": "酸液彈",
+ "category": "projectile",
+ "tags": [
+  "飛行道具",
+  "毒",
+  "酸液",
+  "怪物",
+  "持續"
+ ],
+ "description": "往右飛的黃綠色酸液團，後面拖著滴落的黏液和小泡泡，原地循環，適合史萊姆、蜘蛛或植物怪吐酸。",
+ "frameWidth": 320,
+ "frameHeight": 160,
+ "frames": 24,
+ "cols": 8,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.75,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/acid_spit.webp",
+ "imagePng": "sheets/acid_spit.png",
+ "imageHalf": "sheets/half/acid_spit.webp",
+ "seed": 1108,
+ "bytes": 188960
+}
