@@ -160,6 +160,59 @@
        "scale": 0.6
       }
      ]
+    },
+    {
+     "id": "sword_qi",
+     "name": "劍氣斬",
+     "anim": "slash",
+     "fx": [
+      {
+       "fx": "sword_qi",
+       "frame": 10,
+       "at": "tip",
+       "dx": -10,
+       "dy": 0,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "ten_k_swords",
+     "name": "萬劍歸宗",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "flying_swords",
+       "frame": 11,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 6,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 29,
+       "power": 4,
+       "dur": 0.7
+      }
+     ]
+    },
+    {
+     "id": "golden_bell",
+     "name": "金鐘罩",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "golden_bell",
+       "frame": 13,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 6,
+       "scale": 0.8
+      }
+     ]
     }
    ]
   },
@@ -548,6 +601,21 @@
        "scale": 0.7
       }
      ]
+    },
+    {
+     "id": "lotus",
+     "name": "蓮華淨化",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "lotus_bloom",
+       "frame": 14,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.8
+      }
+     ]
     }
    ]
   },
@@ -667,6 +735,29 @@
        "dx": 0,
        "dy": 0,
        "scale": 0.5
+      }
+     ]
+    },
+    {
+     "id": "palm",
+     "name": "降龍掌",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "palm_wave",
+       "frame": 13,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.8
+      }
+     ],
+     "screen": [
+      {
+       "screen": "slow",
+       "frame": 25,
+       "factor": 0.35,
+       "dur": 0.15
       }
      ]
     }
@@ -1011,6 +1102,61 @@
        "dx": 10,
        "dy": 6,
        "scale": 0.85
+      }
+     ]
+    },
+    {
+     "id": "seal",
+     "name": "封印符",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "seal_stamp",
+       "frame": 15,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7
+      }
+     ]
+    },
+    {
+     "id": "qi",
+     "name": "運功調息",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "qi_aura",
+       "frame": 11,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.8,
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "dragon",
+     "name": "神龍現身",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "dragon_spirit",
+       "frame": 13,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 6,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "flash",
+       "frame": 39,
+       "color": "#fff2b0",
+       "alpha": 0.3,
+       "dur": 0.3
       }
      ]
     }

@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.11.0",
- "count": 111,
+ "version": "0.12.0",
+ "count": 119,
  "categories": {
   "fire": [
    "fire_burst",
@@ -117,7 +117,15 @@
    "spirit_wisps",
    "sakura_storm",
    "auspicious_clouds",
-   "bamboo_slash"
+   "bamboo_slash",
+   "sword_qi",
+   "palm_wave",
+   "golden_bell",
+   "flying_swords",
+   "lotus_bloom",
+   "seal_stamp",
+   "qi_aura",
+   "dragon_spirit"
   ],
   "projectile": [
    "magic_missile",
@@ -4306,6 +4314,246 @@
    "imageHalf": "sheets/half/thunder_orb.webp",
    "seed": 1308,
    "bytes": 191458
+  },
+  {
+   "id": "sword_qi",
+   "name": "劍氣",
+   "category": "oriental",
+   "tags": [
+    "武俠",
+    "劍",
+    "飛行",
+    "斬擊",
+    "直線"
+   ],
+   "description": "一道藍白色的月牙形劍氣從左邊揮出往右飛，後面拖著殘影和細碎光點，飛到右邊散成光絲，左邊對準劍。",
+   "frameWidth": 512,
+   "frameHeight": 256,
+   "frames": 28,
+   "cols": 5,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.1,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sword_qi.webp",
+   "imagePng": "sheets/sword_qi.png",
+   "imageHalf": "sheets/half/sword_qi.webp",
+   "seed": 1401,
+   "bytes": 322272
+  },
+  {
+   "id": "palm_wave",
+   "name": "降龍掌風",
+   "category": "oriental",
+   "tags": [
+    "武俠",
+    "掌",
+    "衝擊",
+    "近戰"
+   ],
+   "description": "一個金色的大手掌印往前推出，四周一圈圈氣浪擴散，掌印後面帶著龍形的氣流，打到底時炸開金光。",
+   "frameWidth": 384,
+   "frameHeight": 256,
+   "frames": 30,
+   "cols": 6,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.15,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/palm_wave.webp",
+   "imagePng": "sheets/palm_wave.png",
+   "imageHalf": "sheets/half/palm_wave.webp",
+   "seed": 1402,
+   "bytes": 253806
+  },
+  {
+   "id": "golden_bell",
+   "name": "金鐘罩",
+   "category": "oriental",
+   "tags": [
+    "武俠",
+    "防禦",
+    "護盾",
+    "金",
+    "自身"
+   ],
+   "description": "一口半透明的金色大鐘從上方罩下來把角色蓋住，落地時噹一聲震出波紋，鐘面有一圈圈花紋，最後慢慢淡掉。",
+   "frameWidth": 320,
+   "frameHeight": 352,
+   "frames": 40,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/golden_bell.webp",
+   "imagePng": "sheets/golden_bell.png",
+   "imageHalf": "sheets/half/golden_bell.webp",
+   "seed": 1403,
+   "bytes": 382618
+  },
+  {
+   "id": "flying_swords",
+   "name": "萬劍歸宗",
+   "category": "oriental",
+   "tags": [
+    "武俠",
+    "劍",
+    "範圍",
+    "從天而降",
+    "大招"
+   ],
+   "description": "空中先浮現一圈發光的飛劍，劍尖朝下停一下，再一把接一把插向地面中心，每插一把冒出一點光，最後一起碎成光點。",
+   "frameWidth": 320,
+   "frameHeight": 384,
+   "frames": 40,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/flying_swords.webp",
+   "imagePng": "sheets/flying_swords.png",
+   "imageHalf": "sheets/half/flying_swords.webp",
+   "seed": 1404,
+   "bytes": 571256
+  },
+  {
+   "id": "lotus_bloom",
+   "name": "蓮花綻放",
+   "category": "oriental",
+   "tags": [
+    "佛",
+    "蓮花",
+    "治療",
+    "淨化",
+    "地面"
+   ],
+   "description": "地上一朵粉白色的蓮花從花苞一層層打開，中間升起柔和的金光和光點，最後花瓣慢慢合起淡掉，適合治療或淨化。",
+   "frameWidth": 320,
+   "frameHeight": 288,
+   "frames": 40,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.78
+   ],
+   "blend": "normal",
+   "image": "sheets/lotus_bloom.webp",
+   "imagePng": "sheets/lotus_bloom.png",
+   "imageHalf": "sheets/half/lotus_bloom.webp",
+   "seed": 1405,
+   "bytes": 256258
+  },
+  {
+   "id": "seal_stamp",
+   "name": "封印印記",
+   "category": "oriental",
+   "tags": [
+    "封印",
+    "印章",
+    "定身",
+    "道術",
+    "狀態"
+   ],
+   "description": "一個朱紅色的方形大印章從上面蓋下來，啪地印出一個紅色的方框花紋，四周濺出墨點，花紋發光後淡掉，適合封印或定身。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/seal_stamp.webp",
+   "imagePng": "sheets/seal_stamp.png",
+   "imageHalf": "sheets/half/seal_stamp.webp",
+   "seed": 1406,
+   "bytes": 322416
+  },
+  {
+   "id": "qi_aura",
+   "name": "真氣護體",
+   "category": "oriental",
+   "tags": [
+    "武俠",
+    "氣",
+    "增益",
+    "持續",
+    "循環",
+    "自身"
+   ],
+   "description": "角色身上冒出白藍色的真氣，像火焰一樣往上竄，周圍有氣流繞圈和往上飄的光點，可循環，適合運功或開大前的蓄氣。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/qi_aura.webp",
+   "imagePng": "sheets/qi_aura.png",
+   "imageHalf": "sheets/half/qi_aura.webp",
+   "seed": 1407,
+   "bytes": 598252
+  },
+  {
+   "id": "dragon_spirit",
+   "name": "龍魂現身",
+   "category": "oriental",
+   "tags": [
+    "武俠",
+    "龍",
+    "召喚",
+    "大招",
+    "金"
+   ],
+   "description": "一條金色的東方神龍從地上盤旋往上竄，身體一節節帶著鱗光，龍頭在頂端張口，四周飄著祥雲光點，最後化成金光散去。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 44,
+   "cols": 6,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.88
+   ],
+   "blend": "normal",
+   "image": "sheets/dragon_spirit.webp",
+   "imagePng": "sheets/dragon_spirit.png",
+   "imageHalf": "sheets/half/dragon_spirit.webp",
+   "seed": 1408,
+   "bytes": 603166
   }
  ]
 }

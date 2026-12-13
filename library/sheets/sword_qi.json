@@ -1,0 +1,30 @@
+{
+ "id": "sword_qi",
+ "name": "劍氣",
+ "category": "oriental",
+ "tags": [
+  "武俠",
+  "劍",
+  "飛行",
+  "斬擊",
+  "直線"
+ ],
+ "description": "一道藍白色的月牙形劍氣從左邊揮出往右飛，後面拖著殘影和細碎光點，飛到右邊散成光絲，左邊對準劍。",
+ "frameWidth": 512,
+ "frameHeight": 256,
+ "frames": 28,
+ "cols": 5,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.1,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sword_qi.webp",
+ "imagePng": "sheets/sword_qi.png",
+ "imageHalf": "sheets/half/sword_qi.webp",
+ "seed": 1401,
+ "bytes": 322272
+}

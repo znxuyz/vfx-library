@@ -1,0 +1,30 @@
+{
+ "id": "seal_stamp",
+ "name": "封印印記",
+ "category": "oriental",
+ "tags": [
+  "封印",
+  "印章",
+  "定身",
+  "道術",
+  "狀態"
+ ],
+ "description": "一個朱紅色的方形大印章從上面蓋下來，啪地印出一個紅色的方框花紋，四周濺出墨點，花紋發光後淡掉，適合封印或定身。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 32,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/seal_stamp.webp",
+ "imagePng": "sheets/seal_stamp.png",
+ "imageHalf": "sheets/half/seal_stamp.webp",
+ "seed": 1406,
+ "bytes": 322416
+}

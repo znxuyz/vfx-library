@@ -1,0 +1,30 @@
+{
+ "id": "golden_bell",
+ "name": "金鐘罩",
+ "category": "oriental",
+ "tags": [
+  "武俠",
+  "防禦",
+  "護盾",
+  "金",
+  "自身"
+ ],
+ "description": "一口半透明的金色大鐘從上方罩下來把角色蓋住，落地時噹一聲震出波紋，鐘面有一圈圈花紋，最後慢慢淡掉。",
+ "frameWidth": 320,
+ "frameHeight": 352,
+ "frames": 40,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/golden_bell.webp",
+ "imagePng": "sheets/golden_bell.png",
+ "imageHalf": "sheets/half/golden_bell.webp",
+ "seed": 1403,
+ "bytes": 382618
+}

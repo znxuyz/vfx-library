@@ -1,0 +1,30 @@
+{
+ "id": "dragon_spirit",
+ "name": "龍魂現身",
+ "category": "oriental",
+ "tags": [
+  "武俠",
+  "龍",
+  "召喚",
+  "大招",
+  "金"
+ ],
+ "description": "一條金色的東方神龍從地上盤旋往上竄，身體一節節帶著鱗光，龍頭在頂端張口，四周飄著祥雲光點，最後化成金光散去。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 44,
+ "cols": 6,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.88
+ ],
+ "blend": "normal",
+ "image": "sheets/dragon_spirit.webp",
+ "imagePng": "sheets/dragon_spirit.png",
+ "imageHalf": "sheets/half/dragon_spirit.webp",
+ "seed": 1408,
+ "bytes": 603166
+}

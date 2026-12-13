@@ -1,0 +1,30 @@
+{
+ "id": "flying_swords",
+ "name": "萬劍歸宗",
+ "category": "oriental",
+ "tags": [
+  "武俠",
+  "劍",
+  "範圍",
+  "從天而降",
+  "大招"
+ ],
+ "description": "空中先浮現一圈發光的飛劍，劍尖朝下停一下，再一把接一把插向地面中心，每插一把冒出一點光，最後一起碎成光點。",
+ "frameWidth": 320,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/flying_swords.webp",
+ "imagePng": "sheets/flying_swords.png",
+ "imageHalf": "sheets/half/flying_swords.webp",
+ "seed": 1404,
+ "bytes": 571256
+}

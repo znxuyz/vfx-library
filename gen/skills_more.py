@@ -40,3 +40,26 @@ EXTRA["archer"] += [
     dict(id="sandstorm", name="沙塵暴", anim="buff",
          fx=[fx("sandstorm", F_BUFF, at="target", scale=0.9, dur=2.4, alphaTo=0)]),
 ]
+
+# ---- batch 12: Eastern wuxia
+EXTRA["hero"] += [
+    dict(id="sword_qi", name="劍氣斬", anim="slash", fx=[fx("sword_qi", F_SLASH, at="tip", dx=-10, scale=0.8)]),
+    dict(id="ten_k_swords", name="萬劍歸宗", anim="cast_up",
+         fx=[fx("flying_swords", F_UP - 8, at="target_ground", dy=6, scale=0.9)],
+         screen=[{"screen": "shake", "frame": F_UP + 10, "power": 4, "dur": 0.7}]),
+    dict(id="golden_bell", name="金鐘罩", anim="buff", fx=[fx("golden_bell", F_BUFF - 4, at="self_ground", dy=6, scale=0.8)]),
+]
+EXTRA["rogue"] += [
+    dict(id="palm", name="降龍掌", anim="cast_forward", fx=[fx("palm_wave", F_FWD - 2, at="tip", scale=0.8)],
+         screen=[{"screen": "slow", "frame": F_FWD + 10, "factor": 0.35, "dur": 0.15}]),
+]
+EXTRA["priest"] += [
+    dict(id="lotus", name="蓮華淨化", anim="cast_ground", fx=[fx("lotus_bloom", F_GND - 2, at="self_ground", dy=4, scale=0.8)]),
+]
+EXTRA["taoist"] += [
+    dict(id="seal", name="封印符", anim="cast_forward", fx=[fx("seal_stamp", F_FWD, at="target", scale=0.7)]),
+    dict(id="qi", name="運功調息", anim="buff", fx=[fx("qi_aura", F_BUFF - 6, at="self_ground", dy=4, scale=0.8, dur=2.4)]),
+    dict(id="dragon", name="神龍現身", anim="cast_up",
+         fx=[fx("dragon_spirit", F_UP - 6, at="target_ground", dy=6, scale=0.9)],
+         screen=[{"screen": "flash", "frame": F_UP + 20, "color": "#fff2b0", "alpha": 0.3, "dur": 0.3}]),
+]

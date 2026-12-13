@@ -1,0 +1,29 @@
+{
+ "id": "palm_wave",
+ "name": "降龍掌風",
+ "category": "oriental",
+ "tags": [
+  "武俠",
+  "掌",
+  "衝擊",
+  "近戰"
+ ],
+ "description": "一個金色的大手掌印往前推出，四周一圈圈氣浪擴散，掌印後面帶著龍形的氣流，打到底時炸開金光。",
+ "frameWidth": 384,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.15,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/palm_wave.webp",
+ "imagePng": "sheets/palm_wave.png",
+ "imageHalf": "sheets/half/palm_wave.webp",
+ "seed": 1402,
+ "bytes": 253806
+}
