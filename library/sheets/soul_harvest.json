@@ -1,0 +1,30 @@
+{
+ "id": "soul_harvest",
+ "name": "靈魂收割",
+ "category": "boss",
+ "tags": [
+  "首領",
+  "暗",
+  "靈魂",
+  "吸取",
+  "回復"
+ ],
+ "description": "地上浮起一團團淡青色的小靈魂，拖著尾巴繞著螺旋被吸到中間一顆暗紫色的能量球裡，能量球越吸越大、越來越亮，最後一縮並噴出紫色光環。",
+ "frameWidth": 448,
+ "frameHeight": 384,
+ "frames": 48,
+ "cols": 5,
+ "rows": 10,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.7
+ ],
+ "blend": "normal",
+ "image": "sheets/soul_harvest.webp",
+ "imagePng": "sheets/soul_harvest.png",
+ "imageHalf": "sheets/half/soul_harvest.webp",
+ "seed": 2206,
+ "bytes": 432738
+}

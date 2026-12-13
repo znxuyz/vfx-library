@@ -317,3 +317,99 @@ def _support():
         dict(id="revive", name="妖精之羽", anim=SKILLS["fairy"][0]["anim"],
              fx=[fx("revive_feathers", 10, at="target_ground", scale=0.7)]),
     ]
+
+
+# ================================================================== batch 20: demon lord boss
+@maker
+def demon_lord():
+    e = Ent("demon_lord", "深淵魔王", "魔王", "boss",
+            "披著紅色披風、頭上長角、拿著紅寶珠法杖的深淵魔王，是最終首領，會開傳送門、放毀滅光束、下火雨和收割靈魂。",
+            70, [0, -4], [
+                ("root", None, 0, 0, 0, 0),
+                ("pelvis", "root", 0, -50, -90, 20),
+                ("chest", "pelvis", 0, -66, -90, 40),
+                ("head", "chest", 2, -108, -90, 24),
+                ("arm_b", "chest", -22, -102, 110, 26),
+                ("arm_b_lo", "arm_b", -31, -78, 95, 24),
+                ("arm_f", "chest", 24, -102, 70, 26),
+                ("arm_f_lo", "arm_f", 33, -78, 85, 24),
+                ("sword", "arm_f_lo", 35, -54, -90, 84),
+                ("leg_b", "pelvis", -10, -46, 95, 44),
+                ("leg_f", "pelvis", 10, -46, 85, 44),
+            ], {"robe": ("長袍", "#3a1a52"), "robe_hi": ("長袍亮面", "#5a2a78"), "cape": ("披風", "#9a1a2e"),
+                "cape_in": ("披風內裏", "#4a0a1a"), "skin": ("皮膚", "#9a9ab8"), "horn": ("角", "#efe6cf"),
+                "eye": ("眼睛", "#ff3a3a"), "gold": ("金飾", "#e0b04a"), "orb": ("寶珠", "#ff3a6a"),
+                "staff": ("法杖", "#3a2a2a")}, k=1.25)
+    e.part("chest", "poly", "cape_in", 0, pts=[(-24, -108), (24, -108), (40, -2), (-44, -2)])
+    e.part("chest", "poly", "cape", 0.5, pts=[(-26, -110), (-6, -108), (-30, -2), (-48, -4)])
+    e.part("arm_b", "capsule", "robe", 1, a=(-22, -102), b=(-30, -80), r=7)
+    e.part("arm_b_lo", "capsule", "robe", 2, a=(-31, -78), b=(-33, -58), r=6)
+    e.part("arm_b_lo", "circle", "skin", 2.5, at=(-33, -53), r=5)
+    e.part("leg_b", "poly", "staff", 3, pts=[(-20, -8), (-20, 0), (-2, 0), (-4, -8)])
+    e.part("leg_f", "poly", "staff", 3.2, pts=[(2, -8), (2, 0), (22, 0), (20, -8)])
+    e.part("pelvis", "poly", "robe", 4, pts=[(-20, -64), (20, -64), (30, -6), (-30, -6)])
+    e.part("pelvis", "poly", "robe_hi", 4.2, outline=0, pts=[(-4, -62), (6, -62), (10, -8), (-6, -8)])
+    e.part("chest", "poly", "robe_hi", 5, pts=[(-22, -110), (22, -110), (20, -64), (-20, -64)])
+    e.part("chest", "capsule", "gold", 5.5, a=(-20, -66), b=(20, -66), r=3)
+    e.part("chest", "circle", "orb", 5.6, at=(0, -88), r=4)
+    e.part("chest", "poly", "gold", 6, pts=[(-30, -116), (-14, -112), (-16, -100), (-34, -102)])
+    e.part("chest", "poly", "gold", 6, pts=[(30, -116), (14, -112), (16, -100), (34, -102)])
+    e.part("head", "poly", "horn", 7, pts=[(-6, -124), (-24, -150), (-12, -120)])
+    e.part("head", "poly", "horn", 7, pts=[(10, -124), (30, -150), (16, -120)])
+    e.part("head", "circle", "skin", 8, at=(2, -120), r=12)
+    e.part("head", "poly", "cape_in", 8.5, outline=0, pts=[(-10, -128), (14, -128), (12, -133), (-8, -133)])
+    e.part("head", "ellipse", "eye", 9, outline=0, at=(-2, -121), rx=3, ry=2)
+    e.part("head", "ellipse", "eye", 9, outline=0, at=(9, -121), rx=3, ry=2)
+    e.part("head", "capsule", OUT, 9, outline=0, a=(-1, -113), b=(7, -113), r=0.9)
+    e.part("sword", "capsule", "staff", 10, a=(35, -40), b=(35, -134), r=2.6)
+    e.part("sword", "poly", "gold", 10.5, pts=[(27, -132), (35, -150), (43, -132), (35, -140)])
+    e.part("sword", "circle", "orb", 11, at=(35, -136), r=7)
+    e.part("sword", "circle", "#ffd0dc", 11.5, outline=0, at=(33, -138), r=2.4)
+    e.part("arm_f", "capsule", "robe", 12, a=(24, -102), b=(32, -80), r=7)
+    e.part("arm_f_lo", "capsule", "robe", 13, a=(33, -78), b=(35, -58), r=6)
+    e.part("arm_f_lo", "circle", "skin", 14, at=(35, -53), r=5)
+    e.anim("idle", "威壓待機", 40, 24, [e.key(0), e.key(0.5, (0, 2), chest=-92, head=-88, arm_f=74, arm_b=106, sword=-92),
+                                     e.key(1)], loop=True)
+    up = dict(chest=-96, head=-100, arm_f=-50, arm_f_lo=-80, sword=-90, arm_b=150, arm_b_lo=165)
+    e.anim("cast", "高舉法杖", 40, 30, [e.key(0), e.key(0.35, (-4, 0), **up),
+                                     e.key(0.5, (2, -2), "out", chest=-86, head=-86, arm_f=-40, arm_f_lo=-70, sword=-85,
+                                           arm_b=170, arm_b_lo=190),
+                                     e.key(0.85, (2, -2), "linear", chest=-86, head=-86, arm_f=-40, arm_f_lo=-70,
+                                           sword=-85, arm_b=170, arm_b_lo=190), e.key(1)])
+    e.anim("point", "法杖指向", 36, 30, [e.key(0), e.key(0.35, (-6, 0), chest=-98, arm_f=-30, arm_f_lo=-40, sword=-60),
+                                      e.key(0.5, (6, 0), "out", chest=-84, head=-84, arm_f=10, arm_f_lo=0, sword=-10),
+                                      e.key(0.85, (6, 0), "linear", chest=-84, head=-84, arm_f=10, arm_f_lo=0, sword=-10),
+                                      e.key(1)])
+    e.anim("roar", "怒吼", 36, 30, [e.key(0), e.key(0.3, (-4, 2), chest=-100, head=-110, arm_b=200, arm_f=-20,
+                                                         arm_f_lo=-40, sword=-80),
+                                   e.key(0.45, (2, -4), "out", chest=-84, head=-70, arm_b=190, arm_b_lo=200, arm_f=-10,
+                                         arm_f_lo=-30, sword=-70),
+                                   e.key(0.85, (2, -4), "linear", chest=-84, head=-72, arm_b=190, arm_b_lo=200,
+                                         arm_f=-10, arm_f_lo=-30, sword=-70), e.key(1)])
+    e.anim("fall", "倒下", 44, 30, [e.key(0), e.key(0.3, (0, 4), chest=-80, head=-70, arm_f=90, arm_b=100),
+                                   e.key(0.7, (0, 14), "in", chest=-60, head=-50, arm_f=120, arm_b=80, sword=-40),
+                                   e.key(1, (0, 14), "linear", chest=-60, head=-50, arm_f=120, arm_b=80, sword=-40)])
+    SKILLS["demon_lord"] = [
+        dict(id="portal", name="召喚魔物", anim="cast", fx=[fx("boss_portal", 14, at="target_ground", dy=4, scale=0.7)]),
+        dict(id="doom", name="末日之環", anim="roar",
+             fx=[fx("danger_marker", 0, at="self_ground", dy=4, scale=0.9), fx("doom_ring", 16, at="self_ground", scale=1.0)],
+             screen=[{"screen": "shake", "frame": 17, "power": 6, "dur": 0.8}]),
+        dict(id="laser", name="毀滅光束", anim="point", fx=[fx("laser_sweep", 14, at="tip", dy=-10, scale=1.0)],
+             screen=[{"screen": "shake", "frame": 26, "power": 3, "dur": 1.0}]),
+        dict(id="fire_rain", name="天火雨", anim="cast", fx=[fx("fire_rain", 14, at="target_ground", scale=0.9)]),
+        dict(id="harvest", name="靈魂收割", anim="cast", fx=[fx("soul_harvest", 12, at="tip", dy=40, scale=0.8)]),
+        dict(id="shield", name="魔王護盾", anim="roar", fx=[fx("dark_shield", 14, at="self", scale=0.8, dur=2.4)]),
+        dict(id="death", name="魔王倒下", anim="fall", fx=[fx("final_explosion", 6, at="self", scale=1.0)],
+             screen=[{"screen": "flash", "frame": 32, "color": "#fffbe8", "alpha": 0.6, "dur": 0.3},
+                     {"screen": "shake", "frame": 32, "power": 8, "dur": 1.0}]),
+    ]
+    return e
+
+
+@hook
+def _boss_more():
+    SKILLS["dragon"] += [dict(id="fire_rain", name="天火雨", anim=SKILLS["dragon"][0]["anim"],
+                              fx=[fx("fire_rain", 14, at="target_ground", scale=0.9)])]
+    SKILLS["golem"] += [dict(id="doom", name="震地警告", anim=SKILLS["golem"][0]["anim"],
+                             fx=[fx("danger_marker", 0, at="target_ground", dy=4, scale=0.8),
+                                 fx("doom_ring", 20, at="target_ground", scale=0.9)])]

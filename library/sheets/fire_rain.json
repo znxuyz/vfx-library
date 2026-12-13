@@ -1,0 +1,29 @@
+{
+ "id": "fire_rain",
+ "name": "天火雨",
+ "category": "boss",
+ "tags": [
+  "首領",
+  "火",
+  "火雨",
+  "範圍"
+ ],
+ "description": "天上一顆接一顆的火球斜斜落下砸滿整片範圍，每顆落地都炸出一小團卡通火花和焦黑痕跡，越下越密，最後剩下零星火星。",
+ "frameWidth": 480,
+ "frameHeight": 416,
+ "frames": 48,
+ "cols": 6,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.88
+ ],
+ "blend": "normal",
+ "image": "sheets/fire_rain.webp",
+ "imagePng": "sheets/fire_rain.png",
+ "imageHalf": "sheets/half/fire_rain.webp",
+ "seed": 2205,
+ "bytes": 503428
+}

@@ -1,0 +1,29 @@
+{
+ "id": "dark_shield",
+ "name": "魔王護盾",
+ "category": "boss",
+ "tags": [
+  "首領",
+  "護盾",
+  "無敵",
+  "暗"
+ ],
+ "description": "首領被一顆黑紫色的半透明球體罩住，表面流動著暗紫色紋路，外面一圈尖刺符文慢慢轉，球面偶爾閃過紅色電光，一直循環表示首領暫時無敵。",
+ "frameWidth": 320,
+ "frameHeight": 352,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.8
+ ],
+ "blend": "normal",
+ "image": "sheets/dark_shield.webp",
+ "imagePng": "sheets/dark_shield.png",
+ "imageHalf": "sheets/half/dark_shield.webp",
+ "seed": 2208,
+ "bytes": 1015588
+}

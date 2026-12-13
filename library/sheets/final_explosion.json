@@ -1,0 +1,29 @@
+{
+ "id": "final_explosion",
+ "name": "首領倒下大爆炸",
+ "category": "boss",
+ "tags": [
+  "首領",
+  "爆炸",
+  "擊敗",
+  "結尾"
+ ],
+ "description": "首領身上先東一下西一下炸出好幾團小爆炸，閃光越來越頻繁，接著中間一道白光爆開吞掉全畫面，炸出一大團火球和放射光線，最後剩下飄散的煙和火星。",
+ "frameWidth": 480,
+ "frameHeight": 448,
+ "frames": 56,
+ "cols": 7,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.8
+ ],
+ "blend": "normal",
+ "image": "sheets/final_explosion.webp",
+ "imagePng": "sheets/final_explosion.png",
+ "imageHalf": "sheets/half/final_explosion.webp",
+ "seed": 2207,
+ "bytes": 1448310
+}

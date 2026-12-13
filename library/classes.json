@@ -2388,6 +2388,29 @@
        "dur": 0.5
       }
      ]
+    },
+    {
+     "id": "doom",
+     "name": "震地警告",
+     "anim": "smash",
+     "fx": [
+      {
+       "fx": "danger_marker",
+       "frame": 0,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.8
+      },
+      {
+       "fx": "doom_ring",
+       "frame": 20,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.9
+      }
+     ]
     }
    ]
   },
@@ -2593,6 +2616,21 @@
        "dy": 4,
        "scale": 0.9,
        "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "fire_rain",
+     "name": "天火雨",
+     "anim": "breath",
+     "fx": [
+      {
+       "fx": "fire_rain",
+       "frame": 14,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.9
       }
      ]
     }
@@ -4687,6 +4725,163 @@
        "dy": 0,
        "scale": 0.5,
        "dur": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demon_lord",
+   "name": "魔王",
+   "group": "boss",
+   "rig": "rigs/demon_lord.json",
+   "tip": [
+    0.0,
+    -5.0
+   ],
+   "skills": [
+    {
+     "id": "portal",
+     "name": "召喚魔物",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "boss_portal",
+       "frame": 14,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.7
+      }
+     ]
+    },
+    {
+     "id": "doom",
+     "name": "末日之環",
+     "anim": "roar",
+     "fx": [
+      {
+       "fx": "danger_marker",
+       "frame": 0,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.9
+      },
+      {
+       "fx": "doom_ring",
+       "frame": 16,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 1.0
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 17,
+       "power": 6,
+       "dur": 0.8
+      }
+     ]
+    },
+    {
+     "id": "laser",
+     "name": "毀滅光束",
+     "anim": "point",
+     "fx": [
+      {
+       "fx": "laser_sweep",
+       "frame": 14,
+       "at": "tip",
+       "dx": 0,
+       "dy": -10,
+       "scale": 1.0
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 26,
+       "power": 3,
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "id": "fire_rain",
+     "name": "天火雨",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "fire_rain",
+       "frame": 14,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.9
+      }
+     ]
+    },
+    {
+     "id": "harvest",
+     "name": "靈魂收割",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "soul_harvest",
+       "frame": 12,
+       "at": "tip",
+       "dx": 0,
+       "dy": 40,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "shield",
+     "name": "魔王護盾",
+     "anim": "roar",
+     "fx": [
+      {
+       "fx": "dark_shield",
+       "frame": 14,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.8,
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "death",
+     "name": "魔王倒下",
+     "anim": "fall",
+     "fx": [
+      {
+       "fx": "final_explosion",
+       "frame": 6,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 1.0
+      }
+     ],
+     "screen": [
+      {
+       "screen": "flash",
+       "frame": 32,
+       "color": "#fffbe8",
+       "alpha": 0.6,
+       "dur": 0.3
+      },
+      {
+       "screen": "shake",
+       "frame": 32,
+       "power": 8,
+       "dur": 1.0
       }
      ]
     }

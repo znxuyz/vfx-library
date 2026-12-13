@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.19.0",
- "count": 175,
+ "version": "0.20.0",
+ "count": 183,
  "categories": {
   "fire": [
    "fire_burst",
@@ -227,6 +227,16 @@
    "barrier_dome",
    "buff_arrows",
    "debuff_arrows"
+  ],
+  "boss": [
+   "boss_portal",
+   "danger_marker",
+   "doom_ring",
+   "laser_sweep",
+   "fire_rain",
+   "soul_harvest",
+   "final_explosion",
+   "dark_shield"
   ]
  },
  "rigs": [
@@ -1198,6 +1208,52 @@
     },
     "happy": {
      "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "demon_lord",
+   "name": "深淵魔王",
+   "file": "rigs/demon_lord.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 40,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "cast": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "point": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "roar": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "fall": {
+     "frames": 44,
      "fps": 30,
      "loop": false,
      "events": []
@@ -6340,6 +6396,241 @@
    "imageHalf": "sheets/half/debuff_arrows.webp",
    "seed": 2108,
    "bytes": 59366
+  },
+  {
+   "id": "boss_portal",
+   "name": "魔物傳送門",
+   "category": "boss",
+   "tags": [
+    "首領",
+    "傳送門",
+    "召喚",
+    "暗"
+   ],
+   "description": "地上裂開一道紅光，接著往上撕開一個直立的橢圓傳送門，裡面是翻滾的紅黑漩渦，門框劈哩啪啦冒紅色電弧，最後從門裡噴出一陣火花再慢慢關上。",
+   "frameWidth": 320,
+   "frameHeight": 416,
+   "frames": 44,
+   "cols": 8,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/boss_portal.webp",
+   "imagePng": "sheets/boss_portal.png",
+   "imageHalf": "sheets/half/boss_portal.webp",
+   "seed": 2201,
+   "bytes": 523820
+  },
+  {
+   "id": "danger_marker",
+   "name": "危險預警圈",
+   "category": "boss",
+   "tags": [
+    "首領",
+    "預警",
+    "範圍",
+    "警告",
+    "介面"
+   ],
+   "description": "地上浮出一個紅色警告圓圈，外框一閃一閃，中間的紅色由外往內慢慢填滿，上方跳出三角形驚嘆號，填滿的瞬間整圈亮白一下，提示玩家快閃開。",
+   "frameWidth": 384,
+   "frameHeight": 224,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.6
+   ],
+   "blend": "normal",
+   "image": "sheets/danger_marker.webp",
+   "imagePng": "sheets/danger_marker.png",
+   "imageHalf": "sheets/half/danger_marker.webp",
+   "seed": 2202,
+   "bytes": 319396
+  },
+  {
+   "id": "doom_ring",
+   "name": "末日之環",
+   "category": "boss",
+   "tags": [
+    "首領",
+    "衝擊波",
+    "暗",
+    "火",
+    "範圍"
+   ],
+   "description": "首領腳下炸開一道暗紅色的衝擊環，沿著地面往外擴散到整個畫面，環的邊緣一路燒起黑紅色火焰，地上留下一圈焦痕慢慢淡掉。",
+   "frameWidth": 480,
+   "frameHeight": 288,
+   "frames": 40,
+   "cols": 5,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.72
+   ],
+   "blend": "normal",
+   "image": "sheets/doom_ring.webp",
+   "imagePng": "sheets/doom_ring.png",
+   "imageHalf": "sheets/half/doom_ring.webp",
+   "seed": 2203,
+   "bytes": 432414
+  },
+  {
+   "id": "laser_sweep",
+   "name": "毀滅光束",
+   "category": "boss",
+   "tags": [
+    "首領",
+    "雷射",
+    "光束",
+    "掃射"
+   ],
+   "description": "左邊先聚出一顆紅色能量球，接著射出一道又粗又亮的紅白光束，從上往下斜斜掃過整片地面，光束掃過的地方炸起一排火花，最後光束變細消失。",
+   "frameWidth": 544,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 4,
+   "rows": 12,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.06,
+    0.4
+   ],
+   "blend": "normal",
+   "image": "sheets/laser_sweep.webp",
+   "imagePng": "sheets/laser_sweep.png",
+   "imageHalf": "sheets/half/laser_sweep.webp",
+   "seed": 2204,
+   "bytes": 490704
+  },
+  {
+   "id": "fire_rain",
+   "name": "天火雨",
+   "category": "boss",
+   "tags": [
+    "首領",
+    "火",
+    "火雨",
+    "範圍"
+   ],
+   "description": "天上一顆接一顆的火球斜斜落下砸滿整片範圍，每顆落地都炸出一小團卡通火花和焦黑痕跡，越下越密，最後剩下零星火星。",
+   "frameWidth": 480,
+   "frameHeight": 416,
+   "frames": 48,
+   "cols": 6,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.88
+   ],
+   "blend": "normal",
+   "image": "sheets/fire_rain.webp",
+   "imagePng": "sheets/fire_rain.png",
+   "imageHalf": "sheets/half/fire_rain.webp",
+   "seed": 2205,
+   "bytes": 503428
+  },
+  {
+   "id": "soul_harvest",
+   "name": "靈魂收割",
+   "category": "boss",
+   "tags": [
+    "首領",
+    "暗",
+    "靈魂",
+    "吸取",
+    "回復"
+   ],
+   "description": "地上浮起一團團淡青色的小靈魂，拖著尾巴繞著螺旋被吸到中間一顆暗紫色的能量球裡，能量球越吸越大、越來越亮，最後一縮並噴出紫色光環。",
+   "frameWidth": 448,
+   "frameHeight": 384,
+   "frames": 48,
+   "cols": 5,
+   "rows": 10,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7
+   ],
+   "blend": "normal",
+   "image": "sheets/soul_harvest.webp",
+   "imagePng": "sheets/soul_harvest.png",
+   "imageHalf": "sheets/half/soul_harvest.webp",
+   "seed": 2206,
+   "bytes": 432738
+  },
+  {
+   "id": "final_explosion",
+   "name": "首領倒下大爆炸",
+   "category": "boss",
+   "tags": [
+    "首領",
+    "爆炸",
+    "擊敗",
+    "結尾"
+   ],
+   "description": "首領身上先東一下西一下炸出好幾團小爆炸，閃光越來越頻繁，接著中間一道白光爆開吞掉全畫面，炸出一大團火球和放射光線，最後剩下飄散的煙和火星。",
+   "frameWidth": 480,
+   "frameHeight": 448,
+   "frames": 56,
+   "cols": 7,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "blend": "normal",
+   "image": "sheets/final_explosion.webp",
+   "imagePng": "sheets/final_explosion.png",
+   "imageHalf": "sheets/half/final_explosion.webp",
+   "seed": 2207,
+   "bytes": 1448310
+  },
+  {
+   "id": "dark_shield",
+   "name": "魔王護盾",
+   "category": "boss",
+   "tags": [
+    "首領",
+    "護盾",
+    "無敵",
+    "暗"
+   ],
+   "description": "首領被一顆黑紫色的半透明球體罩住，表面流動著暗紫色紋路，外面一圈尖刺符文慢慢轉，球面偶爾閃過紅色電光，一直循環表示首領暫時無敵。",
+   "frameWidth": 320,
+   "frameHeight": 352,
+   "frames": 36,
+   "cols": 8,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "blend": "normal",
+   "image": "sheets/dark_shield.webp",
+   "imagePng": "sheets/dark_shield.png",
+   "imageHalf": "sheets/half/dark_shield.webp",
+   "seed": 2208,
+   "bytes": 1015588
   }
  ]
 }

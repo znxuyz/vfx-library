@@ -1,0 +1,30 @@
+{
+ "id": "danger_marker",
+ "name": "危險預警圈",
+ "category": "boss",
+ "tags": [
+  "首領",
+  "預警",
+  "範圍",
+  "警告",
+  "介面"
+ ],
+ "description": "地上浮出一個紅色警告圓圈，外框一閃一閃，中間的紅色由外往內慢慢填滿，上方跳出三角形驚嘆號，填滿的瞬間整圈亮白一下，提示玩家快閃開。",
+ "frameWidth": 384,
+ "frameHeight": 224,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.6
+ ],
+ "blend": "normal",
+ "image": "sheets/danger_marker.webp",
+ "imagePng": "sheets/danger_marker.png",
+ "imageHalf": "sheets/half/danger_marker.webp",
+ "seed": 2202,
+ "bytes": 319396
+}

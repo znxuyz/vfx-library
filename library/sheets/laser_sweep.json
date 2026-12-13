@@ -1,0 +1,29 @@
+{
+ "id": "laser_sweep",
+ "name": "毀滅光束",
+ "category": "boss",
+ "tags": [
+  "首領",
+  "雷射",
+  "光束",
+  "掃射"
+ ],
+ "description": "左邊先聚出一顆紅色能量球，接著射出一道又粗又亮的紅白光束，從上往下斜斜掃過整片地面，光束掃過的地方炸起一排火花，最後光束變細消失。",
+ "frameWidth": 544,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 4,
+ "rows": 12,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.06,
+  0.4
+ ],
+ "blend": "normal",
+ "image": "sheets/laser_sweep.webp",
+ "imagePng": "sheets/laser_sweep.png",
+ "imageHalf": "sheets/half/laser_sweep.webp",
+ "seed": 2204,
+ "bytes": 490704
+}

@@ -1,0 +1,1162 @@
+{
+ "format": "vfx-rig/1",
+ "id": "demon_lord",
+ "name": "深淵魔王",
+ "description": "披著紅色披風、頭上長角、拿著紅寶珠法杖的深淵魔王，是最終首領，會開傳送門、放毀滅光束、下火雨和收割靈魂。",
+ "group": "boss",
+ "center": 87.5,
+ "units": "px, y down, degrees clockwise",
+ "frame": {
+  "width": 320,
+  "height": 256,
+  "anchor": [
+   0.4,
+   0.92
+  ]
+ },
+ "outline": 2.5,
+ "outlineColor": "#1b1730",
+ "palette": {
+  "robe": {
+   "label": "長袍",
+   "color": "#3a1a52"
+  },
+  "robe_hi": {
+   "label": "長袍亮面",
+   "color": "#5a2a78"
+  },
+  "cape": {
+   "label": "披風",
+   "color": "#9a1a2e"
+  },
+  "cape_in": {
+   "label": "披風內裏",
+   "color": "#4a0a1a"
+  },
+  "skin": {
+   "label": "皮膚",
+   "color": "#9a9ab8"
+  },
+  "horn": {
+   "label": "角",
+   "color": "#efe6cf"
+  },
+  "eye": {
+   "label": "眼睛",
+   "color": "#ff3a3a"
+  },
+  "gold": {
+   "label": "金飾",
+   "color": "#e0b04a"
+  },
+  "orb": {
+   "label": "寶珠",
+   "color": "#ff3a6a"
+  },
+  "staff": {
+   "label": "法杖",
+   "color": "#3a2a2a"
+  }
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 0,
+   "length": 0.0
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "x": 0.0,
+   "y": -62.5,
+   "angle": -90,
+   "length": 25.0
+  },
+  {
+   "name": "chest",
+   "parent": "pelvis",
+   "x": 20.0,
+   "y": -0.0,
+   "angle": 0,
+   "length": 50.0
+  },
+  {
+   "name": "head",
+   "parent": "chest",
+   "x": 52.5,
+   "y": 2.5,
+   "angle": 0,
+   "length": 30.0
+  },
+  {
+   "name": "arm_b",
+   "parent": "chest",
+   "x": 45.0,
+   "y": -27.5,
+   "angle": 200,
+   "length": 32.5
+  },
+  {
+   "name": "arm_b_lo",
+   "parent": "arm_b",
+   "x": 32.04,
+   "y": 0.31,
+   "angle": -15,
+   "length": 30.0
+  },
+  {
+   "name": "arm_f",
+   "parent": "chest",
+   "x": 45.0,
+   "y": 30.0,
+   "angle": 160,
+   "length": 32.5
+  },
+  {
+   "name": "arm_f_lo",
+   "parent": "arm_f",
+   "x": 32.04,
+   "y": -0.31,
+   "angle": 15,
+   "length": 30.0
+  },
+  {
+   "name": "sword",
+   "parent": "arm_f_lo",
+   "x": 30.1,
+   "y": 0.12,
+   "angle": -175,
+   "length": 105.0
+  },
+  {
+   "name": "leg_b",
+   "parent": "pelvis",
+   "x": -5.0,
+   "y": -12.5,
+   "angle": 185,
+   "length": 55.0
+  },
+  {
+   "name": "leg_f",
+   "parent": "pelvis",
+   "x": -5.0,
+   "y": 12.5,
+   "angle": 175,
+   "length": 55.0
+  }
+ ],
+ "parts": [
+  {
+   "bone": "chest",
+   "shape": "poly",
+   "fill": "#4a0a1a",
+   "z": 0,
+   "pts": [
+    [
+     52.5,
+     -30.0
+    ],
+    [
+     52.5,
+     30.0
+    ],
+    [
+     -80.0,
+     50.0
+    ],
+    [
+     -80.0,
+     -55.0
+    ]
+   ]
+  },
+  {
+   "bone": "chest",
+   "shape": "poly",
+   "fill": "#9a1a2e",
+   "z": 0.5,
+   "pts": [
+    [
+     55.0,
+     -32.5
+    ],
+    [
+     52.5,
+     -7.5
+    ],
+    [
+     -80.0,
+     -37.5
+    ],
+    [
+     -77.5,
+     -60.0
+    ]
+   ]
+  },
+  {
+   "bone": "arm_b",
+   "shape": "capsule",
+   "fill": "#3a1a52",
+   "z": 1,
+   "a": [
+    0.0,
+    -0.0
+   ],
+   "b": [
+    29.26,
+    -0.01
+   ],
+   "r": 8.75
+  },
+  {
+   "bone": "arm_b_lo",
+   "shape": "capsule",
+   "fill": "#3a1a52",
+   "z": 2,
+   "a": [
+    0.0,
+    -0.0
+   ],
+   "b": [
+    25.12,
+    0.31
+   ],
+   "r": 7.5
+  },
+  {
+   "bone": "arm_b_lo",
+   "shape": "circle",
+   "fill": "#9a9ab8",
+   "z": 2.5,
+   "at": [
+    31.35,
+    -0.23
+   ],
+   "r": 6.25
+  },
+  {
+   "bone": "leg_b",
+   "shape": "poly",
+   "fill": "#3a2a2a",
+   "z": 3,
+   "pts": [
+    [
+     48.41,
+     8.31
+    ],
+    [
+     58.37,
+     7.44
+    ],
+    [
+     56.41,
+     -14.97
+    ],
+    [
+     46.67,
+     -11.61
+    ]
+   ]
+  },
+  {
+   "bone": "leg_f",
+   "shape": "poly",
+   "fill": "#3a2a2a",
+   "z": 3.2,
+   "pts": [
+    [
+     46.45,
+     14.1
+    ],
+    [
+     56.41,
+     14.97
+    ],
+    [
+     58.59,
+     -9.93
+    ],
+    [
+     48.41,
+     -8.31
+    ]
+   ]
+  },
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "fill": "#3a1a52",
+   "z": 4,
+   "pts": [
+    [
+     17.5,
+     -25.0
+    ],
+    [
+     17.5,
+     25.0
+    ],
+    [
+     -55.0,
+     37.5
+    ],
+    [
+     -55.0,
+     -37.5
+    ]
+   ]
+  },
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "fill": "#5a2a78",
+   "z": 4.2,
+   "pts": [
+    [
+     15.0,
+     -5.0
+    ],
+    [
+     15.0,
+     7.5
+    ],
+    [
+     -52.5,
+     12.5
+    ],
+    [
+     -52.5,
+     -7.5
+    ]
+   ],
+   "outline": 0
+  },
+  {
+   "bone": "chest",
+   "shape": "poly",
+   "fill": "#5a2a78",
+   "z": 5,
+   "pts": [
+    [
+     55.0,
+     -27.5
+    ],
+    [
+     55.0,
+     27.5
+    ],
+    [
+     -2.5,
+     25.0
+    ],
+    [
+     -2.5,
+     -25.0
+    ]
+   ]
+  },
+  {
+   "bone": "chest",
+   "shape": "capsule",
+   "fill": "#e0b04a",
+   "z": 5.5,
+   "a": [
+    -0.0,
+    -25.0
+   ],
+   "b": [
+    0.0,
+    25.0
+   ],
+   "r": 3.75
+  },
+  {
+   "bone": "chest",
+   "shape": "circle",
+   "fill": "#ff3a6a",
+   "z": 5.6,
+   "at": [
+    27.5,
+    -0.0
+   ],
+   "r": 5.0
+  },
+  {
+   "bone": "chest",
+   "shape": "poly",
+   "fill": "#e0b04a",
+   "z": 6,
+   "pts": [
+    [
+     62.5,
+     -37.5
+    ],
+    [
+     57.5,
+     -17.5
+    ],
+    [
+     42.5,
+     -20.0
+    ],
+    [
+     45.0,
+     -42.5
+    ]
+   ]
+  },
+  {
+   "bone": "chest",
+   "shape": "poly",
+   "fill": "#e0b04a",
+   "z": 6,
+   "pts": [
+    [
+     62.5,
+     37.5
+    ],
+    [
+     57.5,
+     17.5
+    ],
+    [
+     42.5,
+     20.0
+    ],
+    [
+     45.0,
+     42.5
+    ]
+   ]
+  },
+  {
+   "bone": "head",
+   "shape": "poly",
+   "fill": "#efe6cf",
+   "z": 7,
+   "pts": [
+    [
+     20.0,
+     -10.0
+    ],
+    [
+     52.5,
+     -32.5
+    ],
+    [
+     15.0,
+     -17.5
+    ]
+   ]
+  },
+  {
+   "bone": "head",
+   "shape": "poly",
+   "fill": "#efe6cf",
+   "z": 7,
+   "pts": [
+    [
+     20.0,
+     10.0
+    ],
+    [
+     52.5,
+     35.0
+    ],
+    [
+     15.0,
+     17.5
+    ]
+   ]
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#9a9ab8",
+   "z": 8,
+   "at": [
+    15.0,
+    -0.0
+   ],
+   "r": 15.0
+  },
+  {
+   "bone": "head",
+   "shape": "poly",
+   "fill": "#4a0a1a",
+   "z": 8.5,
+   "pts": [
+    [
+     25.0,
+     -15.0
+    ],
+    [
+     25.0,
+     15.0
+    ],
+    [
+     31.25,
+     12.5
+    ],
+    [
+     31.25,
+     -12.5
+    ]
+   ],
+   "outline": 0
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#ff3a3a",
+   "z": 9,
+   "at": [
+    16.25,
+    -5.0
+   ],
+   "outline": 0,
+   "rx": 3.75,
+   "ry": 2.5
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#ff3a3a",
+   "z": 9,
+   "at": [
+    16.25,
+    8.75
+   ],
+   "outline": 0,
+   "rx": 3.75,
+   "ry": 2.5
+  },
+  {
+   "bone": "head",
+   "shape": "capsule",
+   "fill": "#1b1730",
+   "z": 9,
+   "a": [
+    6.25,
+    -3.75
+   ],
+   "b": [
+    6.25,
+    6.25
+   ],
+   "outline": 0,
+   "r": 1.12
+  },
+  {
+   "bone": "sword",
+   "shape": "capsule",
+   "fill": "#3a2a2a",
+   "z": 10,
+   "a": [
+    -17.5,
+    0.0
+   ],
+   "b": [
+    100.0,
+    -0.0
+   ],
+   "r": 3.25
+  },
+  {
+   "bone": "sword",
+   "shape": "poly",
+   "fill": "#e0b04a",
+   "z": 10.5,
+   "pts": [
+    [
+     97.5,
+     -10.0
+    ],
+    [
+     120.0,
+     -0.0
+    ],
+    [
+     97.5,
+     10.0
+    ],
+    [
+     107.5,
+     -0.0
+    ]
+   ]
+  },
+  {
+   "bone": "sword",
+   "shape": "circle",
+   "fill": "#ff3a6a",
+   "z": 11,
+   "at": [
+    102.5,
+    -0.0
+   ],
+   "r": 8.75
+  },
+  {
+   "bone": "sword",
+   "shape": "circle",
+   "fill": "#ffd0dc",
+   "z": 11.5,
+   "at": [
+    105.0,
+    -2.5
+   ],
+   "outline": 0,
+   "r": 3.0
+  },
+  {
+   "bone": "arm_f",
+   "shape": "capsule",
+   "fill": "#3a1a52",
+   "z": 12,
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    29.26,
+    0.01
+   ],
+   "r": 8.75
+  },
+  {
+   "bone": "arm_f_lo",
+   "shape": "capsule",
+   "fill": "#3a1a52",
+   "z": 13,
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    25.12,
+    -0.31
+   ],
+   "r": 7.5
+  },
+  {
+   "bone": "arm_f_lo",
+   "shape": "circle",
+   "fill": "#9a9ab8",
+   "z": 14,
+   "at": [
+    31.35,
+    0.23
+   ],
+   "r": 6.25
+  }
+ ],
+ "anims": {
+  "idle": {
+   "name": "威壓待機",
+   "frames": 40,
+   "fps": 24,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 0,
+      "head": 0,
+      "arm_b": 200,
+      "arm_b_lo": -15,
+      "arm_f": 160,
+      "arm_f_lo": 15,
+      "sword": -175,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -2,
+      "head": 4,
+      "arm_b": 198,
+      "arm_b_lo": -11,
+      "arm_f": 166,
+      "arm_f_lo": 11,
+      "sword": -177,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      2
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 0,
+      "head": 0,
+      "arm_b": 200,
+      "arm_b_lo": -15,
+      "arm_f": 160,
+      "arm_f_lo": 15,
+      "sword": -175,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "cast": {
+   "name": "高舉法杖",
+   "frames": 40,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 0,
+      "head": 0,
+      "arm_b": 200,
+      "arm_b_lo": -15,
+      "arm_f": 160,
+      "arm_f_lo": 15,
+      "sword": -175,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.35,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -6,
+      "head": -4,
+      "arm_b": 246,
+      "arm_b_lo": 15,
+      "arm_f": 46,
+      "arm_f_lo": -30,
+      "sword": -10,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      -4,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 4,
+      "head": 0,
+      "arm_b": 256,
+      "arm_b_lo": 20,
+      "arm_f": 46,
+      "arm_f_lo": -30,
+      "sword": -15,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      2,
+      -2
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 4,
+      "head": 0,
+      "arm_b": 256,
+      "arm_b_lo": 20,
+      "arm_f": 46,
+      "arm_f_lo": -30,
+      "sword": -15,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      2,
+      -2
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 0,
+      "head": 0,
+      "arm_b": 200,
+      "arm_b_lo": -15,
+      "arm_f": 160,
+      "arm_f_lo": 15,
+      "sword": -175,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "point": {
+   "name": "法杖指向",
+   "frames": 36,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 0,
+      "head": 0,
+      "arm_b": 200,
+      "arm_b_lo": -15,
+      "arm_f": 160,
+      "arm_f_lo": 15,
+      "sword": -175,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.35,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -8,
+      "head": 8,
+      "arm_b": 208,
+      "arm_b_lo": -15,
+      "arm_f": 68,
+      "arm_f_lo": -10,
+      "sword": -20,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      -6,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 6,
+      "head": 0,
+      "arm_b": 194,
+      "arm_b_lo": -15,
+      "arm_f": 94,
+      "arm_f_lo": -10,
+      "sword": -10,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      6,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 6,
+      "head": 0,
+      "arm_b": 194,
+      "arm_b_lo": -15,
+      "arm_f": 94,
+      "arm_f_lo": -10,
+      "sword": -10,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      6,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 0,
+      "head": 0,
+      "arm_b": 200,
+      "arm_b_lo": -15,
+      "arm_f": 160,
+      "arm_f_lo": 15,
+      "sword": -175,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "roar": {
+   "name": "怒吼",
+   "frames": 36,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 0,
+      "head": 0,
+      "arm_b": 200,
+      "arm_b_lo": -15,
+      "arm_f": 160,
+      "arm_f_lo": 15,
+      "sword": -175,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -10,
+      "head": -10,
+      "arm_b": 300,
+      "arm_b_lo": -105,
+      "arm_f": 80,
+      "arm_f_lo": -20,
+      "sword": -40,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      -4,
+      2
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 6,
+      "head": 14,
+      "arm_b": 274,
+      "arm_b_lo": 10,
+      "arm_f": 74,
+      "arm_f_lo": -20,
+      "sword": -40,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      2,
+      -4
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 6,
+      "head": 12,
+      "arm_b": 274,
+      "arm_b_lo": 10,
+      "arm_f": 74,
+      "arm_f_lo": -20,
+      "sword": -40,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      2,
+      -4
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 0,
+      "head": 0,
+      "arm_b": 200,
+      "arm_b_lo": -15,
+      "arm_f": 160,
+      "arm_f_lo": 15,
+      "sword": -175,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "fall": {
+   "name": "倒下",
+   "frames": 44,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 0,
+      "head": 0,
+      "arm_b": 200,
+      "arm_b_lo": -15,
+      "arm_f": 160,
+      "arm_f_lo": 15,
+      "sword": -175,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 10,
+      "head": 10,
+      "arm_b": 180,
+      "arm_b_lo": -5,
+      "arm_f": 170,
+      "arm_f_lo": -5,
+      "sword": -175,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      4
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 30,
+      "head": 10,
+      "arm_b": 140,
+      "arm_b_lo": 15,
+      "arm_f": 180,
+      "arm_f_lo": -35,
+      "sword": -125,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      14
+     ],
+     "ease": "in"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 30,
+      "head": 10,
+      "arm_b": 140,
+      "arm_b_lo": 15,
+      "arm_f": 180,
+      "arm_f_lo": -35,
+      "sword": -125,
+      "leg_b": 185,
+      "leg_f": 175
+     },
+     "root": [
+      0,
+      14
+     ],
+     "ease": "linear"
+    }
+   ]
+  }
+ }
+}

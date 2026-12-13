@@ -1,0 +1,29 @@
+{
+ "id": "boss_portal",
+ "name": "魔物傳送門",
+ "category": "boss",
+ "tags": [
+  "首領",
+  "傳送門",
+  "召喚",
+  "暗"
+ ],
+ "description": "地上裂開一道紅光，接著往上撕開一個直立的橢圓傳送門，裡面是翻滾的紅黑漩渦，門框劈哩啪啦冒紅色電弧，最後從門裡噴出一陣火花再慢慢關上。",
+ "frameWidth": 320,
+ "frameHeight": 416,
+ "frames": 44,
+ "cols": 8,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/boss_portal.webp",
+ "imagePng": "sheets/boss_portal.png",
+ "imageHalf": "sheets/half/boss_portal.webp",
+ "seed": 2201,
+ "bytes": 523820
+}

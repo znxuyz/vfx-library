@@ -1,0 +1,30 @@
+{
+ "id": "doom_ring",
+ "name": "末日之環",
+ "category": "boss",
+ "tags": [
+  "首領",
+  "衝擊波",
+  "暗",
+  "火",
+  "範圍"
+ ],
+ "description": "首領腳下炸開一道暗紅色的衝擊環，沿著地面往外擴散到整個畫面，環的邊緣一路燒起黑紅色火焰，地上留下一圈焦痕慢慢淡掉。",
+ "frameWidth": 480,
+ "frameHeight": 288,
+ "frames": 40,
+ "cols": 5,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.72
+ ],
+ "blend": "normal",
+ "image": "sheets/doom_ring.webp",
+ "imagePng": "sheets/doom_ring.png",
+ "imageHalf": "sheets/half/doom_ring.webp",
+ "seed": 2203,
+ "bytes": 432414
+}
