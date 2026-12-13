@@ -1,0 +1,30 @@
+{
+ "id": "aurora",
+ "name": "極光",
+ "category": "ambient",
+ "tags": [
+  "場景",
+  "極光",
+  "夜空",
+  "氛圍",
+  "循環"
+ ],
+ "description": "夜空中一道綠紫色的極光簾幕緩緩波動，光簾底部亮、往上漸淡，有細細的直條紋理，原地循環，適合雪地或夜晚的天空。",
+ "frameWidth": 480,
+ "frameHeight": 288,
+ "frames": 48,
+ "cols": 5,
+ "rows": 10,
+ "fps": 20,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/aurora.webp",
+ "imagePng": "sheets/aurora.png",
+ "imageHalf": "sheets/half/aurora.webp",
+ "seed": 1804,
+ "bytes": 1103814
+}

@@ -785,6 +785,22 @@
        "scale": 0.8
       }
      ]
+    },
+    {
+     "id": "sunbeam",
+     "name": "林間聖光",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "god_rays",
+       "frame": 13,
+       "at": "self",
+       "dx": 0,
+       "dy": -40,
+       "scale": 0.9,
+       "dur": 2.2
+      }
+     ]
     }
    ]
   },
@@ -1273,6 +1289,21 @@
        }
       }
      ]
+    },
+    {
+     "id": "gust",
+     "name": "疾風",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "wind_gust",
+       "frame": 13,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.8
+      }
+     ]
     }
    ]
   },
@@ -1507,6 +1538,22 @@
        "dy": 0,
        "scale": 0.55,
        "dur": 1.8
+      }
+     ]
+    },
+    {
+     "id": "fog",
+     "name": "迷霧陣",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "fog_drift",
+       "frame": 12,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": -10,
+       "scale": 0.9,
+       "dur": 2.4
       }
      ]
     }
@@ -3477,6 +3524,122 @@
        "dx": 0,
        "dy": -30,
        "scale": 0.9
+      }
+     ]
+    },
+    {
+     "id": "camp",
+     "name": "營地夜晚",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "campfire",
+       "frame": 0,
+       "at": "target_ground",
+       "dx": -50,
+       "dy": 0,
+       "scale": 0.6,
+       "dur": 3.0
+      },
+      {
+       "fx": "fireflies",
+       "frame": 0,
+       "at": "target",
+       "dx": -40,
+       "dy": -90,
+       "scale": 1.0,
+       "dur": 3.0
+      }
+     ]
+    },
+    {
+     "id": "dungeon",
+     "name": "地下城走廊",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "wall_torch",
+       "frame": 0,
+       "at": "target_ground",
+       "dx": -140,
+       "dy": -30,
+       "scale": 0.5,
+       "dur": 3.0
+      },
+      {
+       "fx": "wall_torch",
+       "frame": 0,
+       "at": "target_ground",
+       "dx": 40,
+       "dy": -30,
+       "scale": 0.5,
+       "dur": 3.0
+      },
+      {
+       "fx": "dust_motes",
+       "frame": 0,
+       "at": "target",
+       "dx": -40,
+       "dy": -60,
+       "scale": 0.9,
+       "dur": 3.0
+      }
+     ]
+    },
+    {
+     "id": "aurora",
+     "name": "極光夜空",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "aurora",
+       "frame": 0,
+       "at": "target",
+       "dx": -40,
+       "dy": -170,
+       "scale": 1.1,
+       "dur": 3.0
+      }
+     ]
+    },
+    {
+     "id": "autumn",
+     "name": "秋天落葉",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "falling_leaves",
+       "frame": 0,
+       "at": "target",
+       "dx": -40,
+       "dy": -90,
+       "scale": 1.0,
+       "dur": 3.0
+      }
+     ]
+    },
+    {
+     "id": "forest",
+     "name": "晨光森林",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "god_rays",
+       "frame": 0,
+       "at": "target",
+       "dx": -40,
+       "dy": -100,
+       "scale": 1.0,
+       "dur": 3.0
+      },
+      {
+       "fx": "fog_drift",
+       "frame": 0,
+       "at": "target_ground",
+       "dx": -40,
+       "dy": -20,
+       "scale": 1.0,
+       "dur": 3.0
       }
      ]
     }

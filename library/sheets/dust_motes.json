@@ -1,0 +1,30 @@
+{
+ "id": "dust_motes",
+ "name": "光塵",
+ "category": "ambient",
+ "tags": [
+  "場景",
+  "灰塵",
+  "光點",
+  "室內",
+  "循環"
+ ],
+ "description": "空氣中漂浮著一顆顆暖白色的小光塵，慢慢地繞圈漂動、忽明忽暗，原地循環，適合老房子、圖書館或陽光照進來的室內。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 60,
+ "cols": 8,
+ "rows": 8,
+ "fps": 20,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/dust_motes.webp",
+ "imagePng": "sheets/dust_motes.png",
+ "imageHalf": "sheets/half/dust_motes.webp",
+ "seed": 1805,
+ "bytes": 221514
+}

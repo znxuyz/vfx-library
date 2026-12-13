@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.15.0",
- "count": 143,
+ "version": "0.16.0",
+ "count": 151,
  "categories": {
   "fire": [
    "fire_burst",
@@ -12,7 +12,9 @@
    "lava_pool",
    "meteor_shower",
    "fire_tornado",
-   "magma_eruption"
+   "magma_eruption",
+   "campfire",
+   "wall_torch"
   ],
   "ice": [
    "ice_shatter",
@@ -44,7 +46,8 @@
    "wind_slash",
    "tornado",
    "leaf_whirl",
-   "sandstorm"
+   "sandstorm",
+   "wind_gust"
   ],
   "earth": [
    "rock_burst",
@@ -152,7 +155,11 @@
   "ambient": [
    "rain_splash",
    "snowfall",
-   "fireflies"
+   "fireflies",
+   "fog_drift",
+   "aurora",
+   "dust_motes",
+   "god_rays"
   ],
   "arcane": [
    "portal_loop",
@@ -170,7 +177,8 @@
    "hero_dash"
   ],
   "nature": [
-   "vine_whip"
+   "vine_whip",
+   "falling_leaves"
   ],
   "scifi": [
    "plasma_bolt",
@@ -5360,6 +5368,245 @@
    "imageHalf": "sheets/half/star_rating.webp",
    "seed": 1708,
    "bytes": 378824
+  },
+  {
+   "id": "campfire",
+   "name": "營火",
+   "category": "fire",
+   "tags": [
+    "火",
+    "場景",
+    "營火",
+    "溫暖",
+    "循環"
+   ],
+   "description": "交叉堆疊的木柴上燒著一團營火，火舌忽高忽低，火星往上飄，地上有一圈暖光，原地循環，適合營地或休息點。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 20,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.88
+   ],
+   "blend": "normal",
+   "image": "sheets/campfire.webp",
+   "imagePng": "sheets/campfire.png",
+   "imageHalf": "sheets/half/campfire.webp",
+   "seed": 1801,
+   "bytes": 238240
+  },
+  {
+   "id": "wall_torch",
+   "name": "牆上火把",
+   "category": "fire",
+   "tags": [
+    "火",
+    "場景",
+    "火把",
+    "地下城",
+    "循環"
+   ],
+   "description": "一支木柄火把上面頂著細長的火焰，火焰搖曳時周圍的光暈跟著忽明忽暗，原地循環，適合地下城牆面或走廊照明。",
+   "frameWidth": 160,
+   "frameHeight": 288,
+   "frames": 24,
+   "cols": 16,
+   "rows": 2,
+   "fps": 20,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/wall_torch.webp",
+   "imagePng": "sheets/wall_torch.png",
+   "imageHalf": "sheets/half/wall_torch.webp",
+   "seed": 1802,
+   "bytes": 119004
+  },
+  {
+   "id": "fog_drift",
+   "name": "飄霧",
+   "category": "ambient",
+   "tags": [
+    "場景",
+    "霧",
+    "氛圍",
+    "神祕",
+    "循環"
+   ],
+   "description": "一層低低的白霧由左往右慢慢飄過，霧團有濃有淡，上下邊緣柔柔地淡出，可以首尾相接重複播放，適合森林、墓地或沼澤。",
+   "frameWidth": 480,
+   "frameHeight": 224,
+   "frames": 48,
+   "cols": 5,
+   "rows": 10,
+   "fps": 20,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.7
+   ],
+   "blend": "normal",
+   "image": "sheets/fog_drift.webp",
+   "imagePng": "sheets/fog_drift.png",
+   "imageHalf": "sheets/half/fog_drift.webp",
+   "seed": 1803,
+   "bytes": 688082
+  },
+  {
+   "id": "aurora",
+   "name": "極光",
+   "category": "ambient",
+   "tags": [
+    "場景",
+    "極光",
+    "夜空",
+    "氛圍",
+    "循環"
+   ],
+   "description": "夜空中一道綠紫色的極光簾幕緩緩波動，光簾底部亮、往上漸淡，有細細的直條紋理，原地循環，適合雪地或夜晚的天空。",
+   "frameWidth": 480,
+   "frameHeight": 288,
+   "frames": 48,
+   "cols": 5,
+   "rows": 10,
+   "fps": 20,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/aurora.webp",
+   "imagePng": "sheets/aurora.png",
+   "imageHalf": "sheets/half/aurora.webp",
+   "seed": 1804,
+   "bytes": 1103814
+  },
+  {
+   "id": "dust_motes",
+   "name": "光塵",
+   "category": "ambient",
+   "tags": [
+    "場景",
+    "灰塵",
+    "光點",
+    "室內",
+    "循環"
+   ],
+   "description": "空氣中漂浮著一顆顆暖白色的小光塵，慢慢地繞圈漂動、忽明忽暗，原地循環，適合老房子、圖書館或陽光照進來的室內。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 60,
+   "cols": 8,
+   "rows": 8,
+   "fps": 20,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/dust_motes.webp",
+   "imagePng": "sheets/dust_motes.png",
+   "imageHalf": "sheets/half/dust_motes.webp",
+   "seed": 1805,
+   "bytes": 221514
+  },
+  {
+   "id": "falling_leaves",
+   "name": "落葉",
+   "category": "nature",
+   "tags": [
+    "自然",
+    "落葉",
+    "秋天",
+    "場景",
+    "循環"
+   ],
+   "description": "橘黃紅色的楓葉從上方左右擺盪著飄落，邊落邊翻轉，數量不多很悠閒，原地循環可鋪滿畫面，適合秋天或森林場景。",
+   "frameWidth": 320,
+   "frameHeight": 384,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 20,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/falling_leaves.webp",
+   "imagePng": "sheets/falling_leaves.png",
+   "imageHalf": "sheets/half/falling_leaves.webp",
+   "seed": 1806,
+   "bytes": 127036
+  },
+  {
+   "id": "wind_gust",
+   "name": "一陣風",
+   "category": "wind",
+   "tags": [
+    "風",
+    "場景",
+    "吹動",
+    "線條"
+   ],
+   "description": "幾條白色的風線從左邊颳過來，有的會捲成一個小圈再往前，夾著兩三片小葉子一起飛，最後從右邊散掉。",
+   "frameWidth": 448,
+   "frameHeight": 224,
+   "frames": 32,
+   "cols": 5,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.05,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/wind_gust.webp",
+   "imagePng": "sheets/wind_gust.png",
+   "imageHalf": "sheets/half/wind_gust.webp",
+   "seed": 1807,
+   "bytes": 35308
+  },
+  {
+   "id": "god_rays",
+   "name": "林間光束",
+   "category": "ambient",
+   "tags": [
+    "場景",
+    "光",
+    "森林",
+    "神聖",
+    "循環"
+   ],
+   "description": "從左上方斜斜照下來的幾道柔和光束，光束慢慢變寬變窄、亮度輕輕起伏，裡面有小光點飄浮，原地循環，適合森林或教堂。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 48,
+   "cols": 6,
+   "rows": 8,
+   "fps": 20,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/god_rays.webp",
+   "imagePng": "sheets/god_rays.png",
+   "imageHalf": "sheets/half/god_rays.webp",
+   "seed": 1808,
+   "bytes": 672178
   }
  ]
 }

@@ -1,0 +1,30 @@
+{
+ "id": "fog_drift",
+ "name": "飄霧",
+ "category": "ambient",
+ "tags": [
+  "場景",
+  "霧",
+  "氛圍",
+  "神祕",
+  "循環"
+ ],
+ "description": "一層低低的白霧由左往右慢慢飄過，霧團有濃有淡，上下邊緣柔柔地淡出，可以首尾相接重複播放，適合森林、墓地或沼澤。",
+ "frameWidth": 480,
+ "frameHeight": 224,
+ "frames": 48,
+ "cols": 5,
+ "rows": 10,
+ "fps": 20,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.7
+ ],
+ "blend": "normal",
+ "image": "sheets/fog_drift.webp",
+ "imagePng": "sheets/fog_drift.png",
+ "imageHalf": "sheets/half/fog_drift.webp",
+ "seed": 1803,
+ "bytes": 688082
+}

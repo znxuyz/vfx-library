@@ -129,3 +129,14 @@ EXTRA["archer"] += [
          fx=[fx("frost_arrow", F_SHOOT, at="tip", scale=0.4, look={"hue": 40}, travel={"to": "target", "speed": 900},
                 hit=fx("crit_flash", 0, scale=0.55))]),
 ]
+
+# ---- batch 16: nature and ambience
+EXTRA["archer"] += [
+    dict(id="gust", name="疾風", anim="cast_forward", fx=[fx("wind_gust", F_FWD - 2, at="tip", scale=0.8)]),
+]
+EXTRA["priest"] += [
+    dict(id="sunbeam", name="林間聖光", anim="cast_up", fx=[fx("god_rays", F_UP - 6, at="self", dy=-40, scale=0.9, dur=2.2)]),
+]
+EXTRA["taoist"] += [
+    dict(id="fog", name="迷霧陣", anim="cast_ground", fx=[fx("fog_drift", F_GND - 4, at="target_ground", dy=-10, scale=0.9, dur=2.4)]),
+]

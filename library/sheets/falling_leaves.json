@@ -1,0 +1,30 @@
+{
+ "id": "falling_leaves",
+ "name": "落葉",
+ "category": "nature",
+ "tags": [
+  "自然",
+  "落葉",
+  "秋天",
+  "場景",
+  "循環"
+ ],
+ "description": "橘黃紅色的楓葉從上方左右擺盪著飄落，邊落邊翻轉，數量不多很悠閒，原地循環可鋪滿畫面，適合秋天或森林場景。",
+ "frameWidth": 320,
+ "frameHeight": 384,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 20,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/falling_leaves.webp",
+ "imagePng": "sheets/falling_leaves.png",
+ "imageHalf": "sheets/half/falling_leaves.webp",
+ "seed": 1806,
+ "bytes": 127036
+}

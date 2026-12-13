@@ -1,0 +1,29 @@
+{
+ "id": "wind_gust",
+ "name": "一陣風",
+ "category": "wind",
+ "tags": [
+  "風",
+  "場景",
+  "吹動",
+  "線條"
+ ],
+ "description": "幾條白色的風線從左邊颳過來，有的會捲成一個小圈再往前，夾著兩三片小葉子一起飛，最後從右邊散掉。",
+ "frameWidth": 448,
+ "frameHeight": 224,
+ "frames": 32,
+ "cols": 5,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.05,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/wind_gust.webp",
+ "imagePng": "sheets/wind_gust.png",
+ "imageHalf": "sheets/half/wind_gust.webp",
+ "seed": 1807,
+ "bytes": 35308
+}

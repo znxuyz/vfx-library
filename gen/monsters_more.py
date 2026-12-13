@@ -269,3 +269,23 @@ def _rewards():
         dict(id="medal", name="獲得獎牌", anim="cast", fx=[fx("medal_drop", 4, at="target", dy=-40, scale=0.8)]),
         dict(id="xp", name="吸收經驗值", anim="cast", fx=[fx("xp_orbs", 4, at="target", dy=-30, scale=0.9)]),
     ]
+
+
+# ================================================================== batch 16: ambience on the scene entity
+@hook
+def _ambience():
+    mid = {"at": "target", "dx": -40}
+    SKILLS["scene"] += [
+        dict(id="camp", name="營地夜晚", anim="cast",
+             fx=[fx("campfire", 0, at="target_ground", dx=-50, scale=0.6, dur=3.0),
+                 fx("fireflies", 0, dy=-90, scale=1.0, dur=3.0, **mid)]),
+        dict(id="dungeon", name="地下城走廊", anim="cast",
+             fx=[fx("wall_torch", 0, at="target_ground", dx=-140, dy=-30, scale=0.5, dur=3.0),
+                 fx("wall_torch", 0, at="target_ground", dx=40, dy=-30, scale=0.5, dur=3.0),
+                 fx("dust_motes", 0, dy=-60, scale=0.9, dur=3.0, **mid)]),
+        dict(id="aurora", name="極光夜空", anim="cast", fx=[fx("aurora", 0, dy=-170, scale=1.1, dur=3.0, **mid)]),
+        dict(id="autumn", name="秋天落葉", anim="cast", fx=[fx("falling_leaves", 0, dy=-90, scale=1.0, dur=3.0, **mid)]),
+        dict(id="forest", name="晨光森林", anim="cast",
+             fx=[fx("god_rays", 0, dy=-100, scale=1.0, dur=3.0, **mid),
+                 fx("fog_drift", 0, at="target_ground", dx=-40, dy=-20, scale=1.0, dur=3.0)]),
+    ]

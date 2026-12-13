@@ -1,0 +1,30 @@
+{
+ "id": "god_rays",
+ "name": "林間光束",
+ "category": "ambient",
+ "tags": [
+  "場景",
+  "光",
+  "森林",
+  "神聖",
+  "循環"
+ ],
+ "description": "從左上方斜斜照下來的幾道柔和光束，光束慢慢變寬變窄、亮度輕輕起伏，裡面有小光點飄浮，原地循環，適合森林或教堂。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 48,
+ "cols": 6,
+ "rows": 8,
+ "fps": 20,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/god_rays.webp",
+ "imagePng": "sheets/god_rays.png",
+ "imageHalf": "sheets/half/god_rays.webp",
+ "seed": 1808,
+ "bytes": 672178
+}

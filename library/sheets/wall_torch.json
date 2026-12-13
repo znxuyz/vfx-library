@@ -1,0 +1,30 @@
+{
+ "id": "wall_torch",
+ "name": "牆上火把",
+ "category": "fire",
+ "tags": [
+  "火",
+  "場景",
+  "火把",
+  "地下城",
+  "循環"
+ ],
+ "description": "一支木柄火把上面頂著細長的火焰，火焰搖曳時周圍的光暈跟著忽明忽暗，原地循環，適合地下城牆面或走廊照明。",
+ "frameWidth": 160,
+ "frameHeight": 288,
+ "frames": 24,
+ "cols": 16,
+ "rows": 2,
+ "fps": 20,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/wall_torch.webp",
+ "imagePng": "sheets/wall_torch.png",
+ "imageHalf": "sheets/half/wall_torch.webp",
+ "seed": 1802,
+ "bytes": 119004
+}
