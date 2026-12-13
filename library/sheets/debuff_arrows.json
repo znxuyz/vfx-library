@@ -1,0 +1,29 @@
+{
+ "id": "debuff_arrows",
+ "name": "能力下降",
+ "category": "support",
+ "tags": [
+  "輔助",
+  "減益",
+  "防禦下降",
+  "箭頭"
+ ],
+ "description": "頭頂冒出五個藍紫色的粗箭頭一個接一個往下沉進角色身體，腳下一圈暗藍色光暈，表示防禦或能力值被削弱。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 30,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/debuff_arrows.webp",
+ "imagePng": "sheets/debuff_arrows.png",
+ "imageHalf": "sheets/half/debuff_arrows.webp",
+ "seed": 2108,
+ "bytes": 59366
+}

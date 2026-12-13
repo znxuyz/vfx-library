@@ -305,3 +305,15 @@ def _status():
         dict(id="charm", name="妖精魅惑", anim=SKILLS["fairy"][0]["anim"],
              fx=[fx("charm_hearts", 14, at="target", dy=-60, scale=0.55, dur=2.2)]),
     ]
+
+
+# ================================================================== batch 19: support on the pets
+@hook
+def _support():
+    SKILLS["bunny"] += [
+        dict(id="regen", name="小兔治癒", anim="happy", fx=[fx("regen_leaves", 8, at="self_ground", scale=0.5, dur=2.0)]),
+    ]
+    SKILLS["fairy"] += [
+        dict(id="revive", name="妖精之羽", anim=SKILLS["fairy"][0]["anim"],
+             fx=[fx("revive_feathers", 10, at="target_ground", scale=0.7)]),
+    ]

@@ -1,0 +1,30 @@
+{
+ "id": "barrier_dome",
+ "name": "守護結界",
+ "category": "support",
+ "tags": [
+  "輔助",
+  "結界",
+  "防禦",
+  "護盾",
+  "範圍"
+ ],
+ "description": "地上先畫出一圈六角形光紋，接著一個淡金色的半球結界從地面往上長出來罩住隊伍，表面的六角格一格一格亮過，最後穩定成半透明的罩子。",
+ "frameWidth": 416,
+ "frameHeight": 320,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.88
+ ],
+ "blend": "normal",
+ "image": "sheets/barrier_dome.webp",
+ "imagePng": "sheets/barrier_dome.png",
+ "imageHalf": "sheets/half/barrier_dome.webp",
+ "seed": 2106,
+ "bytes": 388778
+}

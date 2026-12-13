@@ -1,0 +1,29 @@
+{
+ "id": "mana_restore",
+ "name": "魔力回復",
+ "category": "support",
+ "tags": [
+  "輔助",
+  "魔力",
+  "MP",
+  "回復"
+ ],
+ "description": "一圈藍色光點從四周繞著螺旋往角色身上吸進去，身體亮起一層藍光往上掃，最後頭頂冒出一顆藍色水滴閃一下，表示魔力補滿。",
+ "frameWidth": 256,
+ "frameHeight": 352,
+ "frames": 36,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/mana_restore.webp",
+ "imagePng": "sheets/mana_restore.png",
+ "imageHalf": "sheets/half/mana_restore.webp",
+ "seed": 2103,
+ "bytes": 112688
+}

@@ -1,0 +1,29 @@
+{
+ "id": "buff_arrows",
+ "name": "能力提升",
+ "category": "support",
+ "tags": [
+  "輔助",
+  "增益",
+  "攻擊提升",
+  "箭頭"
+ ],
+ "description": "腳下亮起紅橘光圈，五個紅橘色的粗箭頭一個接一個從地上往上衝，越衝越淡，表示攻擊力或能力值提升。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 30,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/buff_arrows.webp",
+ "imagePng": "sheets/buff_arrows.png",
+ "imageHalf": "sheets/half/buff_arrows.webp",
+ "seed": 2107,
+ "bytes": 81738
+}

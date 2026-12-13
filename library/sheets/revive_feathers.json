@@ -1,0 +1,29 @@
+{
+ "id": "revive_feathers",
+ "name": "復活之羽",
+ "category": "support",
+ "tags": [
+  "輔助",
+  "復活",
+  "神聖",
+  "羽毛"
+ ],
+ "description": "天上灑下一道溫暖的金光，白色羽毛一片片旋轉飄落，地上展開一個光圈，接著一股光往上捲起，角色被白光包住後閃一下站起來。",
+ "frameWidth": 288,
+ "frameHeight": 416,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.88
+ ],
+ "blend": "normal",
+ "image": "sheets/revive_feathers.webp",
+ "imagePng": "sheets/revive_feathers.png",
+ "imageHalf": "sheets/half/revive_feathers.webp",
+ "seed": 2101,
+ "bytes": 427574
+}

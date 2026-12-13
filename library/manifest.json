@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.18.0",
- "count": 167,
+ "version": "0.19.0",
+ "count": 175,
  "categories": {
   "fire": [
    "fire_burst",
@@ -217,6 +217,16 @@
    "earthquake_rift",
    "thunder_god",
    "phoenix_rise"
+  ],
+  "support": [
+   "revive_feathers",
+   "regen_leaves",
+   "mana_restore",
+   "cleanse_wave",
+   "haste_wind",
+   "barrier_dome",
+   "buff_arrows",
+   "debuff_arrows"
   ]
  },
  "rigs": [
@@ -6097,6 +6107,239 @@
    "imageHalf": "sheets/half/phoenix_rise.webp",
    "seed": 2008,
    "bytes": 1005574
+  },
+  {
+   "id": "revive_feathers",
+   "name": "復活之羽",
+   "category": "support",
+   "tags": [
+    "輔助",
+    "復活",
+    "神聖",
+    "羽毛"
+   ],
+   "description": "天上灑下一道溫暖的金光，白色羽毛一片片旋轉飄落，地上展開一個光圈，接著一股光往上捲起，角色被白光包住後閃一下站起來。",
+   "frameWidth": 288,
+   "frameHeight": 416,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.88
+   ],
+   "blend": "normal",
+   "image": "sheets/revive_feathers.webp",
+   "imagePng": "sheets/revive_feathers.png",
+   "imageHalf": "sheets/half/revive_feathers.webp",
+   "seed": 2101,
+   "bytes": 427574
+  },
+  {
+   "id": "regen_leaves",
+   "name": "持續回復",
+   "category": "support",
+   "tags": [
+    "輔助",
+    "回復",
+    "自然",
+    "持續"
+   ],
+   "description": "角色腳下一圈淡綠色光暈慢慢呼吸，小綠葉和綠色十字光點一顆顆從地上冒出來往上飄，可以一直循環當作持續回血的狀態。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 36,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/regen_leaves.webp",
+   "imagePng": "sheets/regen_leaves.png",
+   "imageHalf": "sheets/half/regen_leaves.webp",
+   "seed": 2102,
+   "bytes": 236490
+  },
+  {
+   "id": "mana_restore",
+   "name": "魔力回復",
+   "category": "support",
+   "tags": [
+    "輔助",
+    "魔力",
+    "MP",
+    "回復"
+   ],
+   "description": "一圈藍色光點從四周繞著螺旋往角色身上吸進去，身體亮起一層藍光往上掃，最後頭頂冒出一顆藍色水滴閃一下，表示魔力補滿。",
+   "frameWidth": 256,
+   "frameHeight": 352,
+   "frames": 36,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/mana_restore.webp",
+   "imagePng": "sheets/mana_restore.png",
+   "imageHalf": "sheets/half/mana_restore.webp",
+   "seed": 2103,
+   "bytes": 112688
+  },
+  {
+   "id": "cleanse_wave",
+   "name": "淨化",
+   "category": "support",
+   "tags": [
+    "輔助",
+    "淨化",
+    "解除狀態",
+    "水"
+   ],
+   "description": "角色身上黏著的紫黑色污漬被一道由下往上的清澈水光沖走，污漬碎成小點散掉，最後一圈水藍色光環往外擴散、閃出小亮星。",
+   "frameWidth": 320,
+   "frameHeight": 352,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/cleanse_wave.webp",
+   "imagePng": "sheets/cleanse_wave.png",
+   "imageHalf": "sheets/half/cleanse_wave.webp",
+   "seed": 2104,
+   "bytes": 148708
+  },
+  {
+   "id": "haste_wind",
+   "name": "加速",
+   "category": "support",
+   "tags": [
+    "輔助",
+    "加速",
+    "風",
+    "速度"
+   ],
+   "description": "角色身邊一條條青綠色的速度線一直往後掠過，腳邊捲起小小的風圈，背後拖出淡淡的殘影帶，一直循環表示移動速度提升。",
+   "frameWidth": 320,
+   "frameHeight": 288,
+   "frames": 24,
+   "cols": 8,
+   "rows": 3,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/haste_wind.webp",
+   "imagePng": "sheets/haste_wind.png",
+   "imageHalf": "sheets/half/haste_wind.webp",
+   "seed": 2105,
+   "bytes": 117444
+  },
+  {
+   "id": "barrier_dome",
+   "name": "守護結界",
+   "category": "support",
+   "tags": [
+    "輔助",
+    "結界",
+    "防禦",
+    "護盾",
+    "範圍"
+   ],
+   "description": "地上先畫出一圈六角形光紋，接著一個淡金色的半球結界從地面往上長出來罩住隊伍，表面的六角格一格一格亮過，最後穩定成半透明的罩子。",
+   "frameWidth": 416,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.88
+   ],
+   "blend": "normal",
+   "image": "sheets/barrier_dome.webp",
+   "imagePng": "sheets/barrier_dome.png",
+   "imageHalf": "sheets/half/barrier_dome.webp",
+   "seed": 2106,
+   "bytes": 388778
+  },
+  {
+   "id": "buff_arrows",
+   "name": "能力提升",
+   "category": "support",
+   "tags": [
+    "輔助",
+    "增益",
+    "攻擊提升",
+    "箭頭"
+   ],
+   "description": "腳下亮起紅橘光圈，五個紅橘色的粗箭頭一個接一個從地上往上衝，越衝越淡，表示攻擊力或能力值提升。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 30,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/buff_arrows.webp",
+   "imagePng": "sheets/buff_arrows.png",
+   "imageHalf": "sheets/half/buff_arrows.webp",
+   "seed": 2107,
+   "bytes": 81738
+  },
+  {
+   "id": "debuff_arrows",
+   "name": "能力下降",
+   "category": "support",
+   "tags": [
+    "輔助",
+    "減益",
+    "防禦下降",
+    "箭頭"
+   ],
+   "description": "頭頂冒出五個藍紫色的粗箭頭一個接一個往下沉進角色身體，腳下一圈暗藍色光暈，表示防禦或能力值被削弱。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 30,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/debuff_arrows.webp",
+   "imagePng": "sheets/debuff_arrows.png",
+   "imageHalf": "sheets/half/debuff_arrows.webp",
+   "seed": 2108,
+   "bytes": 59366
   }
  ]
 }

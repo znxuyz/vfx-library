@@ -181,3 +181,26 @@ EXTRA["taoist"] += [
     dict(id="thunder_god", name="五雷轟頂", anim="cast_up", fx=[fx("thunder_god", F_UP, at="target_ground", dy=10, scale=0.9)],
          screen=[{"screen": "shake", "frame": F_UP + 30, "power": 6, "dur": 0.6}]),
 ]
+
+# ---- batch 19: healing and support
+EXTRA["priest"] += [
+    dict(id="revive", name="復活術", anim="cast_up", fx=[fx("revive_feathers", F_UP - 4, at="target_ground", scale=0.75)]),
+    dict(id="regen", name="再生祝福", anim="buff", fx=[fx("regen_leaves", F_BUFF, at="self_ground", scale=0.7, dur=2.4)]),
+    dict(id="cleanse", name="淨化術", anim="cast_forward", fx=[fx("cleanse_wave", F_FWD, at="target_ground", scale=0.7)]),
+    dict(id="sanctuary", name="守護結界", anim="cast_ground", fx=[fx("barrier_dome", F_GND - 4, at="self_ground", dx=40, scale=0.9)]),
+]
+EXTRA["mage"] += [
+    dict(id="meditate", name="冥想回魔", anim="buff", fx=[fx("mana_restore", F_BUFF - 4, at="self_ground", scale=0.7)]),
+    dict(id="weaken", name="弱化術", anim="cast_forward", fx=[fx("debuff_arrows", F_FWD, at="target_ground", scale=0.6)]),
+]
+EXTRA["archer"] += [
+    dict(id="swift", name="疾行", anim="buff", fx=[fx("haste_wind", F_BUFF, at="self_ground", scale=0.7, dur=2.0)]),
+]
+EXTRA["hero"] += [
+    dict(id="war_cry", name="戰吼", anim="buff", fx=[fx("buff_arrows", F_BUFF - 2, at="self_ground", scale=0.65)],
+         screen=[{"screen": "shake", "frame": F_BUFF, "power": 2, "dur": 0.3}]),
+]
+EXTRA["taoist"] += [
+    dict(id="blessing", name="神行符", anim="buff", fx=[fx("haste_wind", F_BUFF, at="self_ground", scale=0.7, dur=2.0),
+                                                     fx("buff_arrows", F_BUFF, at="self_ground", scale=0.6)]),
+]

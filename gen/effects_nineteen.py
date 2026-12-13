@@ -1,0 +1,237 @@
+"""Nineteenth batch: healing and support.
+
+revive, regen, mana restore, cleanse, haste, barrier dome, stat up, stat down.
+"""
+import math
+import numpy as np
+from core import TAU, hexc, smooth, layer, over, bloom, ease_out, ease_in, splat, blur
+from fxkit import flash, ring, radial_rays
+from registry import fx
+from sprites import Canvas
+from effects_sixteen import _loop_noise
+
+
+def _cyc(i, n, t, speed=1.0):
+    return (t * speed + i / n) % 1.0
+
+
+ARROW = [(0, 1.0), (0.6, 0.35), (0.25, 0.35), (0.25, -0.8), (-0.25, -0.8), (-0.25, 0.35), (-0.6, 0.35)]
+
+
+# ================================================================ revive
+@fx("revive_feathers", "復活之羽", "support", frames=48, fps=30, w=288, h=416, seed=2101,
+    tags=("輔助", "復活", "神聖", "羽毛"), anchor=(0.5, 0.88),
+    desc="天上灑下一道溫暖的金光，白色羽毛一片片旋轉飄落，地上展開一個光圈，接著一股光往上捲起，角色被白光包住後閃一下站起來。")
+def revive_feathers(c, t, st):
+    img = c.blank()
+    gy = -c.ar * 0.8
+    beam = smooth(0.0, 0.2, t) * (1 - smooth(0.75, 1.0, t))
+    img = over(img, layer(hexc("#fff0b8"), smooth(0.42, 0.1, np.abs(c.X)) * beam * 0.45))
+    Rr = np.hypot(c.X, (c.Y - gy) / 0.22)
+    cf = smooth(0.1, 0.3, t) * (1 - smooth(0.8, 1.0, t))
+    img = over(img, layer(hexc("#ffe08a"), (smooth(0.03, 0.0, np.abs(Rr - 0.55)) + smooth(0.02, 0.0, np.abs(Rr - 0.45))) * cf))
+    up = smooth(0.45, 0.7, t) * (1 - smooth(0.8, 1.0, t))
+    sw = 0.5 + 0.5 * np.sin(c.Y * 10 - c.X * 6 - t * 30)
+    img = over(img, layer(hexc("#ffffff"), smooth(0.35, 0.1, np.abs(c.X)) * (c.Y > gy) * smooth(gy + 1.8 * up + 0.1, gy + 1.8 * up - 0.4, c.Y) * up * (0.4 + 0.4 * sw)))
+    img = over(img, flash(c, 1.0 * smooth(0.62, 0.7, t) * (1 - smooth(0.7, 0.85, t)) + 0.01, "#fffbe8", 0.9, 0, gy + 0.6))
+    cv = Canvas(c)
+    rng = np.random.default_rng(c.seed)
+    for i in range(10):
+        d0 = rng.uniform(0, 0.5)
+        q = (t - d0 * 0.5) / 0.6
+        if 0 < q < 1:
+            x = rng.uniform(-0.5, 0.5) + 0.12 * math.sin(q * TAU * 1.5 + i)
+            y = c.ar * 0.95 - q * (c.ar * 0.95 - gy - 0.1)
+            cv.sprite("leaf", x, y, 0.13, 0.6 * math.sin(q * TAU * 2 + i), fill="#ffffff", line="#c8b07a", hi="#fff6e0",
+                      lw=0.1, alpha=smooth(0, 0.1, q) * (1 - smooth(0.85, 1.0, q)), sx=0.6)
+    img = over(img, cv.layer())
+    return bloom(img, (2, 6, 16), 0.35, 0.82)
+
+
+# ================================================================ regen
+@fx("regen_leaves", "持續回復", "support", frames=36, fps=24, loop=True, w=256, h=320, seed=2102,
+    tags=("輔助", "回復", "自然", "持續"), anchor=(0.5, 0.85),
+    desc="角色腳下一圈淡綠色光暈慢慢呼吸，小綠葉和綠色十字光點一顆顆從地上冒出來往上飄，可以一直循環當作持續回血的狀態。")
+def regen_leaves(c, t, st):
+    img = c.blank()
+    gy = -c.ar * 0.72
+    br = 0.5 + 0.5 * math.sin(t * TAU)
+    Rr = np.hypot(c.X, (c.Y - gy) / 0.22)
+    img = over(img, layer(hexc("#7aef8a"), smooth(0.62, 0.2, Rr) * (0.25 + 0.15 * br)))
+    img = over(img, layer(hexc("#c8ffd0"), smooth(0.025, 0.0, np.abs(Rr - 0.55 - 0.03 * br)) * 0.7))
+    cv = Canvas(c)
+    rng = np.random.default_rng(c.seed)
+    for i in range(12):
+        p = _cyc(i, 12, t)
+        x = rng.uniform(-0.45, 0.45) + 0.06 * math.sin(p * TAU + i)
+        y = gy + p * 1.3
+        a = smooth(0, 0.15, p) * (1 - smooth(0.7, 1.0, p))
+        if i % 3 == 0:
+            cv.sprite("plus", x, y, 0.07, 0, fill="#c8ffd0", line="#2a9a4a", lw=0.18, alpha=a)
+        else:
+            cv.sprite("leaf", x, y, 0.06, p * 5 + i, fill="#7ae07a", line="#2a7a3a", hi="#c8ffb0", lw=0.12, alpha=a)
+    img = over(img, cv.layer())
+    return bloom(img, (2, 6), 0.25, 0.85)
+
+
+# ================================================================ mana restore
+@fx("mana_restore", "魔力回復", "support", frames=36, fps=30, w=256, h=352, seed=2103,
+    tags=("輔助", "魔力", "MP", "回復"), anchor=(0.5, 0.85),
+    desc="一圈藍色光點從四周繞著螺旋往角色身上吸進去，身體亮起一層藍光往上掃，最後頭頂冒出一顆藍色水滴閃一下，表示魔力補滿。")
+def mana_restore(c, t, st):
+    img = c.blank()
+    gy = -c.ar * 0.75
+    rng = np.random.default_rng(c.seed)
+    for i in range(30):
+        a0, r0 = rng.uniform(0, TAU), rng.uniform(0.55, 0.9)
+        d0 = rng.uniform(0, 0.25)
+        q = (t - d0) / 0.45
+        if 0 < q < 1:
+            rr = r0 * (1 - ease_in(q, 2))
+            aa = a0 + q * 4
+            cy = gy + 0.5 + 0.3 * q
+            x, y = rr * math.cos(aa), cy + rr * math.sin(aa) * 0.6
+            splat(img, c, x, y, 0.026, hexc("#6ac8ff"), smooth(0, 0.15, q), core=hexc("#e0f6ff"))
+    sw = smooth(0.4, 0.75, t)
+    band = smooth(0.12, 0.0, np.abs(c.Y - (gy + sw * 1.2))) * smooth(0.35, 0.2, np.abs(c.X))
+    img = over(img, layer(hexc("#8ad8ff"), band * (sw > 0) * (1 - smooth(0.7, 0.8, t))))
+    q = smooth(0.65, 0.8, t) * (1 - smooth(0.88, 1.0, t))
+    if q > 0.01:
+        cv = Canvas(c)
+        drop = [(0, 1)] + [(0.6 * math.cos(a), -0.1 + 0.6 * math.sin(a)) for a in np.linspace(0.3, math.pi - 0.3 - TAU, 18)]
+        s = 0.22 * (0.7 + 0.3 * ease_out(q, 3))
+        cv.sprite(drop, 0, gy + 1.35, s, 0, fill="#4aa8ff", line="#1a4a9a", hi="#d0f0ff", lw=0.12, alpha=q)
+        img = over(img, cv.layer())
+        img = over(img, flash(c, 0.25, "#bfe8ff", q * 0.5, 0, gy + 1.35))
+    return bloom(img, (2, 6, 14), 0.3, 0.85)
+
+
+# ================================================================ cleanse
+@fx("cleanse_wave", "淨化", "support", frames=32, fps=30, w=320, h=352, seed=2104,
+    tags=("輔助", "淨化", "解除狀態", "水"), anchor=(0.5, 0.85),
+    desc="角色身上黏著的紫黑色污漬被一道由下往上的清澈水光沖走，污漬碎成小點散掉，最後一圈水藍色光環往外擴散、閃出小亮星。")
+def cleanse_wave(c, t, st):
+    img = c.blank()
+    gy = -c.ar * 0.78
+    lvl = gy + 1.5 * ease_out(smooth(0.15, 0.6, t), 2)
+    rng0 = np.random.default_rng(c.seed + 9)
+    gone = 1 - smooth(0.6, 0.7, t)
+    for i in range(14):
+        x, y = rng0.uniform(-0.3, 0.3), gy + rng0.uniform(0.25, 1.1)
+        if y > lvl:
+            splat(img, c, x, y, rng0.uniform(0.05, 0.09), hexc("#4a1a6a"), 0.75 * gone, soft=0.3)
+    wave = smooth(0.1, 0.0, np.abs(c.Y - lvl)) * smooth(0.5, 0.3, np.abs(c.X)) * (0.15 < t < 0.65)
+    img = over(img, layer(hexc("#8ae8ff"), wave))
+    img = over(img, layer(hexc("#ffffff"), smooth(0.03, 0.0, np.abs(c.Y - lvl)) * smooth(0.45, 0.3, np.abs(c.X)) * (0.15 < t < 0.65)))
+    rng = np.random.default_rng(c.seed)
+    for i in range(16):
+        x, y0 = rng.uniform(-0.35, 0.35), rng.uniform(gy + 0.2, gy + 1.4)
+        q = (lvl - y0) / 0.6
+        if 0 < q < 1:
+            splat(img, c, x + rng.uniform(-0.3, 0.3) * q, y0 + q * 0.3, 0.02 * (1 - q), hexc("#6a2a8a"), 1 - q)
+    if t > 0.6:
+        q = (t - 0.6) / 0.4
+        img = over(img, layer(hexc("#8ae8ff"), ring(c, 0.15 + 0.7 * ease_out(q, 2), 0.035, 0.7, 0, gy + 0.6) * (1 - q)))
+        cv = Canvas(c)
+        for i in range(6):
+            a = i / 6 * TAU + 0.3
+            d = 0.25 + 0.45 * ease_out(q, 2)
+            cv.sprite("star4", d * math.cos(a), gy + 0.6 + d * math.sin(a), 0.06 * (1 - q), q * 3, fill="#ffffff",
+                      line="#6ac8e8", lw=0.12)
+        img = over(img, cv.layer())
+    return bloom(img, (2, 6, 14), 0.3, 0.85)
+
+
+# ================================================================ haste
+@fx("haste_wind", "加速", "support", frames=24, fps=24, loop=True, w=320, h=288, seed=2105,
+    tags=("輔助", "加速", "風", "速度"), anchor=(0.5, 0.85),
+    desc="角色身邊一條條青綠色的速度線一直往後掠過，腳邊捲起小小的風圈，背後拖出淡淡的殘影帶，一直循環表示移動速度提升。")
+def haste_wind(c, t, st):
+    img = c.blank()
+    gy = -c.ar * 0.72
+    rng = np.random.default_rng(c.seed)
+    for i in range(14):
+        p = _cyc(i, 14, t, 2)
+        y = gy + 0.1 + rng.uniform(0, 1.1)
+        x = 0.8 - p * 1.9
+        L = rng.uniform(0.15, 0.35)
+        splat(img, c, x, y, 0.012, hexc("#9affd8"), smooth(0, 0.15, p) * (1 - smooth(0.7, 1.0, p)), tail=(x + L, y))
+    X, Y = c.X, (c.Y - gy - 0.04) / 0.2
+    A = np.arctan2(Y, X)
+    R = np.hypot(X, Y)
+    sw = 0.5 + 0.5 * np.sin(A * 2 - t * TAU * 2)
+    img = over(img, layer(hexc("#6affc0"), smooth(0.04, 0.0, np.abs(R - 0.45)) * smooth(0.5, 0.9, sw) * 0.85))
+    img = over(img, layer(hexc("#c8fff0"), smooth(0.03, 0.0, np.abs(R - 0.32)) * smooth(0.5, 0.9, 1 - sw) * 0.7))
+    trail = smooth(0.0, 0.6, c.X) * smooth(1.0, 0.6, c.X) * smooth(0.6, 0.2, np.abs(c.Y - gy - 0.55)) * 0.18
+    img = over(img, layer(hexc("#9affd8"), trail))
+    return bloom(img, (2, 6), 0.25, 0.85)
+
+
+# ================================================================ barrier dome
+@fx("barrier_dome", "守護結界", "support", frames=40, fps=30, w=416, h=320, seed=2106,
+    tags=("輔助", "結界", "防禦", "護盾", "範圍"), anchor=(0.5, 0.88),
+    desc="地上先畫出一圈六角形光紋，接著一個淡金色的半球結界從地面往上長出來罩住隊伍，表面的六角格一格一格亮過，最後穩定成半透明的罩子。")
+def barrier_dome(c, t, st):
+    img = c.blank()
+    gy = -c.ar * 0.78
+    R0 = 0.85
+    grow = ease_out(smooth(0.15, 0.55, t), 3)
+    X, Y = c.X, c.Y - gy
+    Rr = np.hypot(X, Y / 0.2)
+    base = smooth(0.0, 0.15, t)
+    img = over(img, layer(hexc("#ffd86a"), smooth(0.03, 0.0, np.abs(Rr - R0)) * base))
+    D = np.hypot(X, Y)
+    top = gy + R0 * grow
+    inside = (D < R0) & (Y > -0.02) & (c.Y < top)
+    u = X * 9
+    v = Y * 9 / 0.866
+    hexg = np.abs(np.sin(u * math.pi / 2)) + np.abs(np.sin((u * 0.5 + v * 0.866) * math.pi / 2)) + np.abs(np.sin((u * 0.5 - v * 0.866) * math.pi / 2))
+    grid = smooth(0.4, 0.15, np.abs(hexg - 1.5)) * 0
+    cell = np.sin(X * 11 + Y * 7) * np.sin(X * 7 - Y * 11)
+    edge = smooth(0.06, 0.0, np.abs(cell)) * 0.5
+    rim = smooth(0.05, 0.0, np.abs(D - R0))
+    shine = smooth(0.15, 0.0, np.abs(c.Y - (gy + (t * 2 % 1) * R0))) * (t > 0.55)
+    fill = inside * (0.18 + edge + shine * 0.3)
+    img = over(img, layer(hexc("#ffe8a0"), np.clip(fill, 0, 1)))
+    img = over(img, layer(hexc("#fff6d0"), rim * inside.astype(np.float32) + rim * (Y > 0) * (c.Y < top)))
+    img = over(img, flash(c, 0.6 * smooth(0.5, 0.55, t) * (1 - smooth(0.55, 0.7, t)) + 0.01, "#fff6d0", 0.5, 0, top))
+    del grid
+    return bloom(img, (2, 6, 14), 0.3, 0.85)
+
+
+# ================================================================ stat up / down
+def _stat_arrows(c, t, up, fill, line, glow):
+    img = c.blank()
+    gy = -c.ar * 0.72
+    Rr = np.hypot(c.X, (c.Y - gy) / 0.22)
+    pulse = smooth(0.0, 0.15, t) * (1 - smooth(0.8, 1.0, t))
+    img = over(img, layer(hexc(glow), smooth(0.6, 0.3, Rr) * 0.3 * pulse))
+    cv = Canvas(c)
+    for k, (x, d) in enumerate([(-0.35, 0.0), (0.0, 0.12), (0.35, 0.24), (-0.18, 0.36), (0.2, 0.48)]):
+        q = (t - d) / 0.45
+        if not 0 < q < 1:
+            continue
+        a = smooth(0, 0.15, q) * (1 - smooth(0.7, 1.0, q))
+        if up:
+            y = gy + 0.2 + ease_out(q, 2) * 1.0
+            ang = 0
+        else:
+            y = gy + 1.2 - ease_in(q, 2) * 1.0
+            ang = math.pi
+        cv.sprite(ARROW, x, y, 0.22, ang, fill=fill, line=line, hi="#ffffff", lw=0.14, alpha=a)
+    img = over(img, cv.layer())
+    return bloom(img, (2, 6), 0.25, 0.85)
+
+
+@fx("buff_arrows", "能力提升", "support", frames=30, fps=30, w=256, h=320, seed=2107,
+    tags=("輔助", "增益", "攻擊提升", "箭頭"), anchor=(0.5, 0.85),
+    desc="腳下亮起紅橘光圈，五個紅橘色的粗箭頭一個接一個從地上往上衝，越衝越淡，表示攻擊力或能力值提升。")
+def buff_arrows(c, t, st):
+    return _stat_arrows(c, t, True, "#ff7a3a", "#8a2a0a", "#ffb07a")
+
+
+@fx("debuff_arrows", "能力下降", "support", frames=30, fps=30, w=256, h=320, seed=2108,
+    tags=("輔助", "減益", "防禦下降", "箭頭"), anchor=(0.5, 0.85),
+    desc="頭頂冒出五個藍紫色的粗箭頭一個接一個往下沉進角色身體，腳下一圈暗藍色光暈，表示防禦或能力值被削弱。")
+def debuff_arrows(c, t, st):
+    return _stat_arrows(c, t, False, "#6a7aff", "#1a1a6a", "#5a5ac8")

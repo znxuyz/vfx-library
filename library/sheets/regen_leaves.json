@@ -1,0 +1,29 @@
+{
+ "id": "regen_leaves",
+ "name": "持續回復",
+ "category": "support",
+ "tags": [
+  "輔助",
+  "回復",
+  "自然",
+  "持續"
+ ],
+ "description": "角色腳下一圈淡綠色光暈慢慢呼吸，小綠葉和綠色十字光點一顆顆從地上冒出來往上飄，可以一直循環當作持續回血的狀態。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 36,
+ "cols": 10,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/regen_leaves.webp",
+ "imagePng": "sheets/regen_leaves.png",
+ "imageHalf": "sheets/half/regen_leaves.webp",
+ "seed": 2102,
+ "bytes": 236490
+}

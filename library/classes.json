@@ -350,6 +350,29 @@
        "dur": 1.2
       }
      ]
+    },
+    {
+     "id": "war_cry",
+     "name": "戰吼",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "buff_arrows",
+       "frame": 15,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.65
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 17,
+       "power": 2,
+       "dur": 0.3
+      }
+     ]
     }
    ]
   },
@@ -772,6 +795,36 @@
        "scale": 1.0
       }
      ]
+    },
+    {
+     "id": "meditate",
+     "name": "冥想回魔",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "mana_restore",
+       "frame": 13,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7
+      }
+     ]
+    },
+    {
+     "id": "weaken",
+     "name": "弱化術",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "debuff_arrows",
+       "frame": 15,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6
+      }
+     ]
     }
    ]
   },
@@ -1021,6 +1074,67 @@
        "frame": 19,
        "at": "self_ground",
        "dx": 0,
+       "dy": 0,
+       "scale": 0.9
+      }
+     ]
+    },
+    {
+     "id": "revive",
+     "name": "復活術",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "revive_feathers",
+       "frame": 15,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "regen",
+     "name": "再生祝福",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "regen_leaves",
+       "frame": 17,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7,
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "cleanse",
+     "name": "淨化術",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "cleanse_wave",
+       "frame": 15,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7
+      }
+     ]
+    },
+    {
+     "id": "sanctuary",
+     "name": "守護結界",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "barrier_dome",
+       "frame": 12,
+       "at": "self_ground",
+       "dx": 40,
        "dy": 0,
        "scale": 0.9
       }
@@ -1544,6 +1658,22 @@
        "scale": 0.8
       }
      ]
+    },
+    {
+     "id": "swift",
+     "name": "疾行",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "haste_wind",
+       "frame": 17,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7,
+       "dur": 2.0
+      }
+     ]
     }
    ]
   },
@@ -1849,6 +1979,30 @@
        "frame": 49,
        "power": 6,
        "dur": 0.6
+      }
+     ]
+    },
+    {
+     "id": "blessing",
+     "name": "神行符",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "haste_wind",
+       "frame": 17,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7,
+       "dur": 2.0
+      },
+      {
+       "fx": "buff_arrows",
+       "frame": 17,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6
       }
      ]
     }
@@ -2605,6 +2759,21 @@
        "dy": -60,
        "scale": 0.55,
        "dur": 2.2
+      }
+     ]
+    },
+    {
+     "id": "revive",
+     "name": "妖精之羽",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "revive_feathers",
+       "frame": 10,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7
       }
      ]
     }
@@ -4502,6 +4671,22 @@
        "color": "#ffffff",
        "alpha": 0.4,
        "dur": 0.2
+      }
+     ]
+    },
+    {
+     "id": "regen",
+     "name": "小兔治癒",
+     "anim": "happy",
+     "fx": [
+      {
+       "fx": "regen_leaves",
+       "frame": 8,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.5,
+       "dur": 2.0
       }
      ]
     }

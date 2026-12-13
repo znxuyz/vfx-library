@@ -1,0 +1,29 @@
+{
+ "id": "cleanse_wave",
+ "name": "淨化",
+ "category": "support",
+ "tags": [
+  "輔助",
+  "淨化",
+  "解除狀態",
+  "水"
+ ],
+ "description": "角色身上黏著的紫黑色污漬被一道由下往上的清澈水光沖走，污漬碎成小點散掉，最後一圈水藍色光環往外擴散、閃出小亮星。",
+ "frameWidth": 320,
+ "frameHeight": 352,
+ "frames": 32,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/cleanse_wave.webp",
+ "imagePng": "sheets/cleanse_wave.png",
+ "imageHalf": "sheets/half/cleanse_wave.webp",
+ "seed": 2104,
+ "bytes": 148708
+}
