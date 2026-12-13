@@ -1,0 +1,29 @@
+{
+ "id": "ink_slash",
+ "name": "水墨斬",
+ "category": "oriental",
+ "tags": [
+  "水墨",
+  "斬擊",
+  "東方",
+  "武俠"
+ ],
+ "description": "一筆黑色毛筆弧線劃過，邊緣有飛白和墨點，夾幾滴朱紅，最後像墨被吸乾一樣散掉。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 28,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/ink_slash.webp",
+ "imagePng": "sheets/ink_slash.png",
+ "imageHalf": "sheets/half/ink_slash.webp",
+ "seed": 501,
+ "bytes": 237476
+}

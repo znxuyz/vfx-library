@@ -1,0 +1,29 @@
+{
+ "id": "sakura_storm",
+ "name": "櫻花旋風",
+ "category": "oriental",
+ "tags": [
+  "櫻花",
+  "東方",
+  "風",
+  "持續"
+ ],
+ "description": "粉紅花瓣捲成斜斜的旋風，花瓣翻轉時看得到背面，可循環當場景或技能氣氛。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sakura_storm.webp",
+ "imagePng": "sheets/sakura_storm.png",
+ "imageHalf": "sheets/half/sakura_storm.webp",
+ "seed": 504,
+ "bytes": 767574
+}

@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.1.0",
- "count": 38,
+ "version": "0.2.0",
+ "count": 50,
  "categories": {
   "fire": [
    "fire_burst",
@@ -64,6 +64,24 @@
    "circle_ganzhi_loop",
    "circle_alchemy",
    "circle_alchemy_loop"
+  ],
+  "status": [
+   "heal_aura",
+   "shield_bubble",
+   "poison_cloud",
+   "stun_stars"
+  ],
+  "reward": [
+   "level_up",
+   "reward_star",
+   "confetti_burst",
+   "sparkle_twinkle"
+  ],
+  "oriental": [
+   "ink_slash",
+   "talisman_burn",
+   "spirit_wisps",
+   "sakura_storm"
   ]
  },
  "effects": [
@@ -1169,6 +1187,354 @@
    "imageHalf": "sheets/half/circle_alchemy_loop.webp",
    "seed": 200,
    "bytes": 2344852
+  },
+  {
+   "id": "heal_aura",
+   "name": "治癒光環",
+   "category": "status",
+   "tags": [
+    "治療",
+    "回復",
+    "增益",
+    "持續"
+   ],
+   "description": "腳下亮起綠色光環，十字光點和葉片慢慢往上飄，可循環當回血狀態。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/heal_aura.webp",
+   "imagePng": "sheets/heal_aura.png",
+   "imageHalf": "sheets/half/heal_aura.webp",
+   "seed": 301,
+   "bytes": 809822
+  },
+  {
+   "id": "shield_bubble",
+   "name": "護盾泡泡",
+   "category": "status",
+   "tags": [
+    "防禦",
+    "護盾",
+    "增益",
+    "持續"
+   ],
+   "description": "把角色包住的藍色能量護盾，表面有六角紋，光帶從上往下掃過。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/shield_bubble.webp",
+   "imagePng": "sheets/shield_bubble.png",
+   "imageHalf": "sheets/half/shield_bubble.webp",
+   "seed": 302,
+   "bytes": 972922
+  },
+  {
+   "id": "poison_cloud",
+   "name": "毒霧",
+   "category": "status",
+   "tags": [
+    "毒",
+    "減益",
+    "持續",
+    "範圍"
+   ],
+   "description": "貼地翻滾的紫綠色毒霧，冒出一顆顆泡泡再破掉，可循環當中毒或毒沼。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/poison_cloud.webp",
+   "imagePng": "sheets/poison_cloud.png",
+   "imageHalf": "sheets/half/poison_cloud.webp",
+   "seed": 303,
+   "bytes": 297640
+  },
+  {
+   "id": "stun_stars",
+   "name": "暈眩星星",
+   "category": "status",
+   "tags": [
+    "暈眩",
+    "控制",
+    "減益",
+    "持續"
+   ],
+   "description": "頭頂繞圈的五顆黃色星星，前大後小有景深，可循環當暈眩狀態。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/stun_stars.webp",
+   "imagePng": "sheets/stun_stars.png",
+   "imageHalf": "sheets/half/stun_stars.webp",
+   "seed": 304,
+   "bytes": 207292
+  },
+  {
+   "id": "level_up",
+   "name": "升級光柱",
+   "category": "reward",
+   "tags": [
+    "升級",
+    "獎勵",
+    "成就",
+    "光柱"
+   ],
+   "description": "腳下金色光圈一亮，光柱往上衝，箭頭一層層往上飛，最後炸出星星。",
+   "frameWidth": 256,
+   "frameHeight": 384,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/level_up.webp",
+   "imagePng": "sheets/level_up.png",
+   "imageHalf": "sheets/half/level_up.webp",
+   "seed": 401,
+   "bytes": 420546
+  },
+  {
+   "id": "reward_star",
+   "name": "獎勵星星",
+   "category": "reward",
+   "tags": [
+    "獎勵",
+    "得分",
+    "成就",
+    "UI"
+   ],
+   "description": "一顆金色大星星彈出來，光芒旋轉、亮面掃過，周圍跳出小星星後往上飄走。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 36,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/reward_star.webp",
+   "imagePng": "sheets/reward_star.png",
+   "imageHalf": "sheets/half/reward_star.webp",
+   "seed": 402,
+   "bytes": 594898
+  },
+  {
+   "id": "confetti_burst",
+   "name": "彩帶爆發",
+   "category": "reward",
+   "tags": [
+    "慶祝",
+    "獎勵",
+    "派對",
+    "勝利"
+   ],
+   "description": "一聲爆開噴出彩色紙片，紙片翻轉、飄落，適合過關或得獎。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/confetti_burst.webp",
+   "imagePng": "sheets/confetti_burst.png",
+   "imageHalf": "sheets/half/confetti_burst.webp",
+   "seed": 403,
+   "bytes": 372798
+  },
+  {
+   "id": "sparkle_twinkle",
+   "name": "閃閃發亮",
+   "category": "reward",
+   "tags": [
+    "閃亮",
+    "稀有",
+    "裝飾",
+    "持續"
+   ],
+   "description": "一群四角星光輪流閃爍，可疊在寶物、稀有道具或角色身上循環播放。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sparkle_twinkle.webp",
+   "imagePng": "sheets/sparkle_twinkle.png",
+   "imageHalf": "sheets/half/sparkle_twinkle.webp",
+   "seed": 404,
+   "bytes": 124096
+  },
+  {
+   "id": "ink_slash",
+   "name": "水墨斬",
+   "category": "oriental",
+   "tags": [
+    "水墨",
+    "斬擊",
+    "東方",
+    "武俠"
+   ],
+   "description": "一筆黑色毛筆弧線劃過，邊緣有飛白和墨點，夾幾滴朱紅，最後像墨被吸乾一樣散掉。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 28,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/ink_slash.webp",
+   "imagePng": "sheets/ink_slash.png",
+   "imageHalf": "sheets/half/ink_slash.webp",
+   "seed": 501,
+   "bytes": 237476
+  },
+  {
+   "id": "talisman_burn",
+   "name": "符咒燃燒",
+   "category": "oriental",
+   "tags": [
+    "符咒",
+    "東方",
+    "法術",
+    "燃燒"
+   ],
+   "description": "黃色符紙浮起，紅字發光，火從下往上把符燒掉，留下火星，最後化成一道藍光。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/talisman_burn.webp",
+   "imagePng": "sheets/talisman_burn.png",
+   "imageHalf": "sheets/half/talisman_burn.webp",
+   "seed": 502,
+   "bytes": 267948
+  },
+  {
+   "id": "spirit_wisps",
+   "name": "幽冥鬼火",
+   "category": "oriental",
+   "tags": [
+    "鬼火",
+    "靈魂",
+    "東方",
+    "持續"
+   ],
+   "description": "三團藍白色的鬼火繞圈飄，火尾往後拖，可循環當招魂或靈體狀態。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/spirit_wisps.webp",
+   "imagePng": "sheets/spirit_wisps.png",
+   "imageHalf": "sheets/half/spirit_wisps.webp",
+   "seed": 503,
+   "bytes": 352702
+  },
+  {
+   "id": "sakura_storm",
+   "name": "櫻花旋風",
+   "category": "oriental",
+   "tags": [
+    "櫻花",
+    "東方",
+    "風",
+    "持續"
+   ],
+   "description": "粉紅花瓣捲成斜斜的旋風，花瓣翻轉時看得到背面，可循環當場景或技能氣氛。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sakura_storm.webp",
+   "imagePng": "sheets/sakura_storm.png",
+   "imageHalf": "sheets/half/sakura_storm.webp",
+   "seed": 504,
+   "bytes": 767574
   }
  ]
 }

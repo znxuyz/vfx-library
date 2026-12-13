@@ -1,0 +1,29 @@
+{
+ "id": "stun_stars",
+ "name": "暈眩星星",
+ "category": "status",
+ "tags": [
+  "暈眩",
+  "控制",
+  "減益",
+  "持續"
+ ],
+ "description": "頭頂繞圈的五顆黃色星星，前大後小有景深，可循環當暈眩狀態。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/stun_stars.webp",
+ "imagePng": "sheets/stun_stars.png",
+ "imageHalf": "sheets/half/stun_stars.webp",
+ "seed": 304,
+ "bytes": 207292
+}

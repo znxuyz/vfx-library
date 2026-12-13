@@ -1,0 +1,29 @@
+{
+ "id": "level_up",
+ "name": "升級光柱",
+ "category": "reward",
+ "tags": [
+  "升級",
+  "獎勵",
+  "成就",
+  "光柱"
+ ],
+ "description": "腳下金色光圈一亮，光柱往上衝，箭頭一層層往上飛，最後炸出星星。",
+ "frameWidth": 256,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/level_up.webp",
+ "imagePng": "sheets/level_up.png",
+ "imageHalf": "sheets/half/level_up.webp",
+ "seed": 401,
+ "bytes": 420546
+}

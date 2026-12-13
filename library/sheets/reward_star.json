@@ -1,0 +1,29 @@
+{
+ "id": "reward_star",
+ "name": "獎勵星星",
+ "category": "reward",
+ "tags": [
+  "獎勵",
+  "得分",
+  "成就",
+  "UI"
+ ],
+ "description": "一顆金色大星星彈出來，光芒旋轉、亮面掃過，周圍跳出小星星後往上飄走。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 36,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/reward_star.webp",
+ "imagePng": "sheets/reward_star.png",
+ "imageHalf": "sheets/half/reward_star.webp",
+ "seed": 402,
+ "bytes": 594898
+}

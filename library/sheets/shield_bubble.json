@@ -1,0 +1,29 @@
+{
+ "id": "shield_bubble",
+ "name": "護盾泡泡",
+ "category": "status",
+ "tags": [
+  "防禦",
+  "護盾",
+  "增益",
+  "持續"
+ ],
+ "description": "把角色包住的藍色能量護盾，表面有六角紋，光帶從上往下掃過。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 40,
+ "cols": 10,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/shield_bubble.webp",
+ "imagePng": "sheets/shield_bubble.png",
+ "imageHalf": "sheets/half/shield_bubble.webp",
+ "seed": 302,
+ "bytes": 972922
+}

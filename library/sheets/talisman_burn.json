@@ -1,0 +1,29 @@
+{
+ "id": "talisman_burn",
+ "name": "符咒燃燒",
+ "category": "oriental",
+ "tags": [
+  "符咒",
+  "東方",
+  "法術",
+  "燃燒"
+ ],
+ "description": "黃色符紙浮起，紅字發光，火從下往上把符燒掉，留下火星，最後化成一道藍光。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 40,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/talisman_burn.webp",
+ "imagePng": "sheets/talisman_burn.png",
+ "imageHalf": "sheets/half/talisman_burn.webp",
+ "seed": 502,
+ "bytes": 267948
+}

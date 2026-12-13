@@ -18,10 +18,13 @@ from registry import REG  # noqa: E402
 import effects_elements  # noqa: F401,E402
 import effects_misc  # noqa: F401,E402
 import effects_circles  # noqa: F401,E402
+import effects_status  # noqa: F401,E402
+import effects_reward  # noqa: F401,E402
+import effects_oriental  # noqa: F401,E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")
-LIB_VERSION = "0.1.0"
+LIB_VERSION = "0.2.0"
 
 
 def grid(n, fw, fh):

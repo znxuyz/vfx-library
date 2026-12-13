@@ -1,0 +1,29 @@
+{
+ "id": "confetti_burst",
+ "name": "彩帶爆發",
+ "category": "reward",
+ "tags": [
+  "慶祝",
+  "獎勵",
+  "派對",
+  "勝利"
+ ],
+ "description": "一聲爆開噴出彩色紙片，紙片翻轉、飄落，適合過關或得獎。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/confetti_burst.webp",
+ "imagePng": "sheets/confetti_burst.png",
+ "imageHalf": "sheets/half/confetti_burst.webp",
+ "seed": 403,
+ "bytes": 372798
+}

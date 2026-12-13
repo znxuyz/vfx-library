@@ -1,0 +1,29 @@
+{
+ "id": "sparkle_twinkle",
+ "name": "閃閃發亮",
+ "category": "reward",
+ "tags": [
+  "閃亮",
+  "稀有",
+  "裝飾",
+  "持續"
+ ],
+ "description": "一群四角星光輪流閃爍，可疊在寶物、稀有道具或角色身上循環播放。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sparkle_twinkle.webp",
+ "imagePng": "sheets/sparkle_twinkle.png",
+ "imageHalf": "sheets/half/sparkle_twinkle.webp",
+ "seed": 404,
+ "bytes": 124096
+}
