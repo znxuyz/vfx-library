@@ -1,6 +1,6 @@
 {
  "name": "vfx-library",
- "version": "0.20.0",
+ "version": "0.21.0",
  "count": 183,
  "categories": {
   "fire": [
@@ -1290,7 +1290,7 @@
    "imagePng": "sheets/fire_burst.png",
    "imageHalf": "sheets/half/fire_burst.webp",
    "seed": 11,
-   "bytes": 497830
+   "bytes": 566666
   },
   {
    "id": "fire_loop",
@@ -1319,7 +1319,7 @@
    "imagePng": "sheets/fire_loop.png",
    "imageHalf": "sheets/half/fire_loop.webp",
    "seed": 12,
-   "bytes": 538198
+   "bytes": 554826
   },
   {
    "id": "fireball",
@@ -1347,7 +1347,7 @@
    "imagePng": "sheets/fireball.png",
    "imageHalf": "sheets/half/fireball.webp",
    "seed": 13,
-   "bytes": 189520
+   "bytes": 231122
   },
   {
    "id": "fire_pillar",
@@ -1376,7 +1376,7 @@
    "imagePng": "sheets/fire_pillar.png",
    "imageHalf": "sheets/half/fire_pillar.webp",
    "seed": 14,
-   "bytes": 741278
+   "bytes": 807594
   },
   {
    "id": "ice_shatter",
@@ -1463,7 +1463,7 @@
    "imagePng": "sheets/lightning_strike.png",
    "imageHalf": "sheets/half/lightning_strike.webp",
    "seed": 31,
-   "bytes": 593784
+   "bytes": 651922
   },
   {
    "id": "lightning_burst",
@@ -1492,7 +1492,7 @@
    "imagePng": "sheets/lightning_burst.png",
    "imageHalf": "sheets/half/lightning_burst.webp",
    "seed": 32,
-   "bytes": 418336
+   "bytes": 436738
   },
   {
    "id": "lightning_arc",
@@ -1521,7 +1521,7 @@
    "imagePng": "sheets/lightning_arc.png",
    "imageHalf": "sheets/half/lightning_arc.webp",
    "seed": 33,
-   "bytes": 159278
+   "bytes": 259082
   },
   {
    "id": "holy_pillar",
@@ -1551,7 +1551,7 @@
    "imagePng": "sheets/holy_pillar.png",
    "imageHalf": "sheets/half/holy_pillar.webp",
    "seed": 41,
-   "bytes": 656238
+   "bytes": 748462
   },
   {
    "id": "holy_burst",
@@ -1581,7 +1581,7 @@
    "imagePng": "sheets/holy_burst.png",
    "imageHalf": "sheets/half/holy_burst.webp",
    "seed": 42,
-   "bytes": 600894
+   "bytes": 648868
   },
   {
    "id": "void_vortex",
@@ -1842,7 +1842,7 @@
    "imagePng": "sheets/hit_spark.png",
    "imageHalf": "sheets/half/hit_spark.webp",
    "seed": 91,
-   "bytes": 138288
+   "bytes": 161800
   },
   {
    "id": "hit_slash_x",
@@ -1871,7 +1871,7 @@
    "imagePng": "sheets/hit_slash_x.png",
    "imageHalf": "sheets/half/hit_slash_x.webp",
    "seed": 92,
-   "bytes": 130534
+   "bytes": 176068
   },
   {
    "id": "hit_shock",
@@ -1900,7 +1900,7 @@
    "imagePng": "sheets/hit_shock.png",
    "imageHalf": "sheets/half/hit_shock.webp",
    "seed": 93,
-   "bytes": 146420
+   "bytes": 219670
   },
   {
    "id": "smoke_puff",
@@ -1987,7 +1987,7 @@
    "imagePng": "sheets/explosion_big.png",
    "imageHalf": "sheets/half/explosion_big.webp",
    "seed": 111,
-   "bytes": 568420
+   "bytes": 703378
   },
   {
    "id": "explosion_arcane",
@@ -2016,7 +2016,7 @@
    "imagePng": "sheets/explosion_arcane.png",
    "imageHalf": "sheets/half/explosion_arcane.webp",
    "seed": 112,
-   "bytes": 587472
+   "bytes": 621548
   },
   {
    "id": "circle_rune",
@@ -3031,7 +3031,7 @@
    "imagePng": "sheets/dragon_breath.png",
    "imageHalf": "sheets/half/dragon_breath.webp",
    "seed": 802,
-   "bytes": 816664
+   "bytes": 809910
   },
   {
    "id": "bamboo_slash",
@@ -3235,7 +3235,7 @@
    "imagePng": "sheets/lava_pool.png",
    "imageHalf": "sheets/half/lava_pool.webp",
    "seed": 903,
-   "bytes": 1400814
+   "bytes": 1458994
   },
   {
    "id": "thunder_cloud",
@@ -3265,7 +3265,7 @@
    "imagePng": "sheets/thunder_cloud.png",
    "imageHalf": "sheets/half/thunder_cloud.webp",
    "seed": 904,
-   "bytes": 707964
+   "bytes": 884264
   },
   {
    "id": "heal_bloom",
@@ -3441,7 +3441,7 @@
    "imagePng": "sheets/meteor_shower.png",
    "imageHalf": "sheets/half/meteor_shower.webp",
    "seed": 1004,
-   "bytes": 329968
+   "bytes": 408258
   },
   {
    "id": "time_stop",
@@ -3734,7 +3734,7 @@
    "imagePng": "sheets/muzzle_flash.png",
    "imageHalf": "sheets/half/muzzle_flash.webp",
    "seed": 1102,
-   "bytes": 44974
+   "bytes": 69742
   },
   {
    "id": "energy_charge",
@@ -3793,7 +3793,7 @@
    "imagePng": "sheets/roar_wave.png",
    "imageHalf": "sheets/half/roar_wave.webp",
    "seed": 1104,
-   "bytes": 703110
+   "bytes": 730384
   },
   {
    "id": "defeat_poof",
@@ -3998,7 +3998,7 @@
    "imagePng": "sheets/monster_bite.png",
    "imageHalf": "sheets/half/monster_bite.webp",
    "seed": 1111,
-   "bytes": 130074
+   "bytes": 168598
   },
   {
    "id": "enrage_aura",
@@ -4293,7 +4293,7 @@
    "imagePng": "sheets/fire_tornado.png",
    "imageHalf": "sheets/half/fire_tornado.webp",
    "seed": 1301,
-   "bytes": 515628
+   "bytes": 636906
   },
   {
    "id": "ice_spikes",
@@ -4351,7 +4351,7 @@
    "imagePng": "sheets/chain_lightning.png",
    "imageHalf": "sheets/half/chain_lightning.webp",
    "seed": 1303,
-   "bytes": 469854
+   "bytes": 584088
   },
   {
    "id": "magma_eruption",
@@ -4381,7 +4381,7 @@
    "imagePng": "sheets/magma_eruption.png",
    "imageHalf": "sheets/half/magma_eruption.webp",
    "seed": 1304,
-   "bytes": 426928
+   "bytes": 573352
   },
   {
    "id": "tidal_wave",
@@ -5481,7 +5481,7 @@
    "imagePng": "sheets/campfire.png",
    "imageHalf": "sheets/half/campfire.webp",
    "seed": 1801,
-   "bytes": 238240
+   "bytes": 317064
   },
   {
    "id": "wall_torch",
@@ -5511,7 +5511,7 @@
    "imagePng": "sheets/wall_torch.png",
    "imageHalf": "sheets/half/wall_torch.webp",
    "seed": 1802,
-   "bytes": 119004
+   "bytes": 148456
   },
   {
    "id": "fog_drift",
@@ -5952,7 +5952,7 @@
    "imagePng": "sheets/meteor_impact.png",
    "imageHalf": "sheets/half/meteor_impact.webp",
    "seed": 2001,
-   "bytes": 1101012
+   "bytes": 1800816
   },
   {
    "id": "judgment_sword",
@@ -5982,7 +5982,7 @@
    "imagePng": "sheets/judgment_sword.png",
    "imageHalf": "sheets/half/judgment_sword.webp",
    "seed": 2002,
-   "bytes": 438280
+   "bytes": 724504
   },
   {
    "id": "black_hole",
@@ -6012,7 +6012,7 @@
    "imagePng": "sheets/black_hole.png",
    "imageHalf": "sheets/half/black_hole.webp",
    "seed": 2003,
-   "bytes": 1273758
+   "bytes": 1604622
   },
   {
    "id": "supernova",
@@ -6042,7 +6042,7 @@
    "imagePng": "sheets/supernova.png",
    "imageHalf": "sheets/half/supernova.webp",
    "seed": 2004,
-   "bytes": 1657188
+   "bytes": 1818750
   },
   {
    "id": "blizzard_storm",
@@ -6072,7 +6072,7 @@
    "imagePng": "sheets/blizzard_storm.png",
    "imageHalf": "sheets/half/blizzard_storm.webp",
    "seed": 2005,
-   "bytes": 1813204
+   "bytes": 3281250
   },
   {
    "id": "earthquake_rift",
@@ -6102,7 +6102,7 @@
    "imagePng": "sheets/earthquake_rift.png",
    "imageHalf": "sheets/half/earthquake_rift.webp",
    "seed": 2006,
-   "bytes": 1074722
+   "bytes": 1504834
   },
   {
    "id": "thunder_god",
@@ -6132,7 +6132,7 @@
    "imagePng": "sheets/thunder_god.png",
    "imageHalf": "sheets/half/thunder_god.webp",
    "seed": 2007,
-   "bytes": 1632316
+   "bytes": 1928236
   },
   {
    "id": "phoenix_rise",
@@ -6162,7 +6162,7 @@
    "imagePng": "sheets/phoenix_rise.png",
    "imageHalf": "sheets/half/phoenix_rise.webp",
    "seed": 2008,
-   "bytes": 1005574
+   "bytes": 1318698
   },
   {
    "id": "revive_feathers",
@@ -6424,7 +6424,7 @@
    "imagePng": "sheets/boss_portal.png",
    "imageHalf": "sheets/half/boss_portal.webp",
    "seed": 2201,
-   "bytes": 523820
+   "bytes": 905622
   },
   {
    "id": "danger_marker",
@@ -6454,7 +6454,7 @@
    "imagePng": "sheets/danger_marker.png",
    "imageHalf": "sheets/half/danger_marker.webp",
    "seed": 2202,
-   "bytes": 319396
+   "bytes": 801100
   },
   {
    "id": "doom_ring",
@@ -6484,7 +6484,7 @@
    "imagePng": "sheets/doom_ring.png",
    "imageHalf": "sheets/half/doom_ring.webp",
    "seed": 2203,
-   "bytes": 432414
+   "bytes": 1216794
   },
   {
    "id": "laser_sweep",
@@ -6513,7 +6513,7 @@
    "imagePng": "sheets/laser_sweep.png",
    "imageHalf": "sheets/half/laser_sweep.webp",
    "seed": 2204,
-   "bytes": 490704
+   "bytes": 703412
   },
   {
    "id": "fire_rain",
@@ -6542,7 +6542,7 @@
    "imagePng": "sheets/fire_rain.png",
    "imageHalf": "sheets/half/fire_rain.webp",
    "seed": 2205,
-   "bytes": 503428
+   "bytes": 2108210
   },
   {
    "id": "soul_harvest",
@@ -6572,7 +6572,7 @@
    "imagePng": "sheets/soul_harvest.png",
    "imageHalf": "sheets/half/soul_harvest.webp",
    "seed": 2206,
-   "bytes": 432738
+   "bytes": 1689932
   },
   {
    "id": "final_explosion",
@@ -6601,7 +6601,7 @@
    "imagePng": "sheets/final_explosion.png",
    "imageHalf": "sheets/half/final_explosion.webp",
    "seed": 2207,
-   "bytes": 1448310
+   "bytes": 2468148
   },
   {
    "id": "dark_shield",
@@ -6630,7 +6630,7 @@
    "imagePng": "sheets/dark_shield.png",
    "imageHalf": "sheets/half/dark_shield.webp",
    "seed": 2208,
-   "bytes": 1015588
+   "bytes": 1547432
   }
  ]
 }

@@ -5,12 +5,13 @@ soul harvest, final explosion, dark shield.
 """
 import math
 import numpy as np
-from core import TAU, hexc, smooth, layer, over, toon, bloom, ease_out, ease_in, splat, blur, jagged_path
+from core import TAU, hexc, smooth, layer, over, add, toon, bloom, ease_out, ease_in, splat, blur, jagged_path
 from fxkit import flash, ring, radial_rays, star_burst, cel_volume, puff_field, stroke_mask, energy, Particles, draw_sparks
 from registry import fx
 from sprites import Canvas
 from effects_sixteen import _loop_noise
 from effects_eighteen import _blast
+from shine import hot, comet, shock, rays, glint, taper_mask, Sub
 
 
 # ================================================================ portal
@@ -89,25 +90,45 @@ def danger_marker(c, t, st):
 def doom_ring(c, t, st):
     img = c.blank()
     gy = -c.ar * 0.45
-    X, Y = c.X, (c.Y - gy) / 0.25
-    R = np.hypot(X, Y)
+    sy = 0.25
     q = ease_out(smooth(0.05, 0.75, t), 2)
     Rr = 0.08 + 0.85 * q
     fade = 1 - smooth(0.65, 1.0, t)
-    img = over(img, flash(c, 0.4 * (1 - smooth(0.0, 0.2, t)) + 0.01, "#ff6a4a", 0.9, 0, gy))
-    scorch = smooth(Rr, Rr - 0.1, R) * 0.35 * (1 - smooth(0.7, 1.0, t))
-    img = over(img, layer(hexc("#2a0a10"), scorch))
-    img = over(img, layer(hexc("#ff3a2a"), smooth(0.08, 0.0, np.abs(R - Rr)) * fade))
-    img = over(img, layer(hexc("#ffd0a0"), smooth(0.025, 0.0, np.abs(R - Rr)) * fade))
-    n = _loop_noise(c, 6, t, c.seed, speed=3)
-    h = (c.Y - gy) - (Y * 0)
-    fl = smooth(0.12, 0.0, np.abs(R - Rr)) * (c.Y > gy + Y * 0) * (n > 0.45)
-    flame_h = 0.35 * fade * (1 - q * 0.5)
-    lick = smooth(flame_h, 0.0, (c.Y - (gy + Y * 0.25)) * 1.0) * smooth(0.14, 0.0, np.abs(R - Rr))
-    v = np.where(lick > 0.02, lick * 1.5 + (n - 0.5) * 0.8 - 0.3, -1.0)
-    img = over(img, toon(v * fade, [(0.0, "#3a0a14"), (0.25, "#a81a1a"), (0.6, "#ff6a2a")]))
-    del h, fl
-    return bloom(img, (2, 6, 16), 0.35, 0.8)
+    D = np.hypot(c.X, (c.Y - gy) / sy)
+    img = add(img, flash(c, 0.5 * (1 - smooth(0.0, 0.2, t)) + 0.01, "#ff3a4a", 1.0, 0, gy), 0.8)
+    scorch = smooth(Rr, Rr - 0.12, D) * 0.45 * (1 - smooth(0.7, 1.0, t))
+    img = over(img, layer(hexc("#1a040c"), scorch))
+    # glowing cracks inside the scorched circle
+    cr = st.setdefault("cr", [jagged_path(np.random.default_rng(c.seed + k), (0, gy),
+                                          (math.cos(k * 0.9) * 0.95, gy + math.sin(k * 0.9) * 0.95 * sy), 5, 0.12)
+                              for k in range(7)])
+    mk = stroke_mask(c, [(p, 1.0) for p in cr], 0.008) * smooth(Rr, Rr - 0.15, D)
+    img = add(img, hot(c, mk, ("#ffd8b0", "#ff3a2a", "#8a0a2a"), sig=4, a=fade * 0.9), 0.6)
+    # the ring itself: dark-red energy with a hot edge
+    img = add(img, shock(c, 0, gy, Rr, 0.045, ("#ffb0a0", "#ff1a3a", "#a80a3a", "#3a0028"), sy=sy, a=fade, sig=8), 0.8)
+    # flame tongues standing up all along the ring
+    tongues = st.setdefault("tg", [(k / 40 * TAU + np.random.default_rng(k).uniform(-0.05, 0.05),
+                                    np.random.default_rng(k + 99).uniform(0.6, 1.2)) for k in range(40)])
+    m = np.zeros_like(c.X)
+    fh = 0.32 * fade * (1 - q * 0.45)
+    for k, (ang, hs) in enumerate(tongues):
+        bx, by = Rr * math.cos(ang), gy + Rr * math.sin(ang) * sy
+        h = fh * hs * (0.75 + 0.25 * math.sin(t * TAU * 5 + k * 1.7))
+        if h < 0.02:
+            continue
+        sway = 0.04 * math.sin(t * TAU * 3 + k)
+        m = np.maximum(m, taper_mask(c, bx, by + 0.03, bx + sway, by + h, 0.05 * (0.7 + 0.3 * hs), 1.5))
+    img = add(img, hot(c, m, ("#ffc09a", "#e8141e", "#8a0a2a", "#4a0020"), sig=6, a=fade, hdr=1.0,
+                       core_m=0.62), 0.9)
+    # embers lifting off the ring
+    rng = np.random.default_rng(c.seed)
+    for i in range(46):
+        ang = rng.uniform(0, TAU)
+        ph = (t * 1.6 + rng.random()) % 1
+        x = Rr * math.cos(ang) + 0.04 * math.sin(ph * 9 + i)
+        y = gy + Rr * math.sin(ang) * sy + ph * 0.5
+        splat(img, c, x, y, 0.009, hexc("#ff5a2a") * 1.4, fade * (1 - ph), core=hexc("#ffe0b0"))
+    return img
 
 
 # ================================================================ laser sweep
@@ -156,25 +177,54 @@ def fire_rain(c, t, st):
     img = c.blank()
     gy = -c.ar * 0.8
     rng = np.random.default_rng(c.seed)
-    drops = st.setdefault("d", [(rng.uniform(-0.8, 0.8), rng.uniform(0.0, 0.7)) for _ in range(16)])
-    tf = 0.18
-    for x, t0 in drops:
+    drops = st.setdefault("d", sorted([(rng.uniform(-0.82, 0.82), rng.uniform(0.0, 0.68), rng.uniform(0.85, 1.25))
+                                       for _ in range(22)], key=lambda d: d[1]))
+    env = smooth(0.0, 0.1, t) * (1 - smooth(0.85, 1.0, t))
+    # sky burns red from the top while the rain lasts
+    sky = smooth(-0.1, c.ar, c.Y) * (0.25 + 0.08 * math.sin(t * TAU * 5))
+    img = add(img, layer(hexc("#ff3a1a") * 0.6, sky * env), 0.5)
+    # ground heat glow builds as more fire lands
+    heat = sum(1 for _, t0, _ in drops if t > t0 + 0.18) / len(drops)
+    gnd = smooth(0.35, 0.0, np.abs(c.Y - gy)) * smooth(1.0, 0.5, np.abs(c.X))
+    img = add(img, layer(hexc("#ff5a1a") * 0.9, gnd * heat * 0.55 * (1 - smooth(0.8, 1.0, t))), 0.6)
+    tf = 0.17
+    for k, (x, t0, sz) in enumerate(drops):
         q = (t - t0) / tf
         if 0 <= q < 1:
-            u = ease_in(q, 2)
-            sx, sy = x + 0.45, c.ar
+            u = ease_in(q, 1.6)
+            sx, sy = x + 0.5, c.ar + 0.1
             px, py = sx + (x - sx) * u, sy + (gy - sy) * u
-            splat(img, c, px, py, 0.055, hexc("#ff4a1a"), 1.0, tail=(px + 0.1, py + 0.18), core=hexc("#ffc83a"))
+            L = 0.22 + 0.25 * u
+            tx, ty = px + 0.5 * L, py + (c.ar - gy) * L / 1.1
+            s = Sub(c, px - 0.2, py - 0.2, tx + 0.2, ty + 0.2)
+            o = add(comet(s, px, py, tx, ty, 0.05 * sz, ("#fffbe0", "#ffa02a", "#ff4a14", "#a8100a"), sig=5),
+                    glint(s, px, py, 0.12 * sz, "#fff0c0", 0.8, rot=0.4 + k), 0.6)
+            s.put(img, o, "add", 0.9)
         elif q >= 1:
-            b = (t - t0 - tf) / 0.22
+            b = (t - t0 - tf) / 0.26
+            s = Sub(c, x - 0.45, gy - 0.18, x + 0.45, gy + 0.5)
+            o = s.blank()
             if b < 1:
                 bb = ease_out(b, 3)
-                cxm = np.hypot(c.X - x, (c.Y - gy) * 1.5)
-                img = over(img, layer(hexc("#ff6a1a"), smooth(0.3 * bb + 0.03, 0.1 * bb, cxm) * (1 - b)))
-                img = over(img, layer(hexc("#ffd23a"), smooth(0.16 * bb + 0.02, 0.0, cxm) * (1 - b)))
-            scar = smooth(0.12, 0.04, np.hypot(c.X - x, (c.Y - gy) * 4)) * 0.35 * (1 - smooth(0.85, 1.0, t))
-            img = over(img, layer(hexc("#3a1a10"), scar))
-    return bloom(img, (2, 6, 16), 0.35, 0.8)
+                o = add(o, flash(s, 0.16 * sz * (1 - smooth(0.0, 0.35, b)) + 0.01, "#ffe0a0", 0.8, x, gy + 0.02), 1.0)
+                o = add(o, shock(s, x, gy, 0.05 + 0.3 * sz * bb, 0.018, ("#fff6d8", "#ffb03a", "#ff4a14"),
+                                 sy=0.3, a=1 - b, sig=4), 0.8)
+                d = 1 - np.hypot(s.X - x, (s.Y - gy - 0.09 * sz * bb) * 1.2) / (0.15 * sz * (0.4 + 0.6 * bb) + 0.01)
+                d = d + (s.noise(7, k * 0.37, -b * 0.8, c.seed + k) - 0.5) * 0.7 - smooth(0.4, 1.0, b) * 1.1
+                o = over(o, cel_volume(s, d, ("#a8180a", "#ff5a14", "#ffa82a", "#ffe08a"), depth=0.035,
+                                       alpha=1 - smooth(0.75, 1.0, b)))
+                o = add(o, rays(s, x, gy, 7, 0.03, 0.3 * sz, 10, c.seed + k, k, "#ffb85a", (1 - b) * 0.7), 0.5)
+                P = st.setdefault(("p", k), Particles(np.random.default_rng(c.seed + 50 + k), 10, origin=(x, gy + 0.02),
+                                                      speed=(0.6, 1.5), angle=(0.4, math.pi - 0.4), size=(0.006, 0.013),
+                                                      life=(0.5, 1.0), drag=2.5, grav=(0, -3.0)))
+                draw_sparks(o, s, P, b * 0.28, hexc("#ffb03a") * 1.3, core="#fff0b0", tail=0.04)
+            scar = smooth(0.13, 0.03, np.hypot(s.X - x, (s.Y - gy) * 4)) * 0.4 * (1 - smooth(0.85, 1.0, t))
+            o = over(layer(hexc("#2a0e08"), scar), o)
+            ember = smooth(0.05, 0.0, np.hypot(s.X - x, (s.Y - gy) * 3)) * (0.5 + 0.5 * math.sin(t * TAU * 6 + k)) * \
+                (1 - smooth(0.7, 1.0, t))
+            o = add(o, layer(hexc("#ff5a14"), ember * 0.7), 0.5)
+            s.put(img, o)
+    return img
 
 
 # ================================================================ soul harvest
@@ -185,32 +235,49 @@ def soul_harvest(c, t, st):
     img = c.blank()
     cy = 0.15
     grow = smooth(0.1, 0.8, t)
-    r = 0.06 + 0.12 * grow
+    r = 0.07 + 0.13 * grow
     burst = smooth(0.8, 0.85, t)
     r = r * (1 - burst * 0.8)
     rng = np.random.default_rng(c.seed)
-    souls = st.setdefault("s", [(rng.uniform(-0.85, 0.85), rng.uniform(0.0, 0.55), rng.uniform(-1, 1)) for _ in range(14)])
-    for x0, t0, sp in souls:
+    souls = st.setdefault("s", [(rng.uniform(-0.85, 0.85), rng.uniform(0.0, 0.55), rng.uniform(-1, 1)) for _ in range(18)])
+    R = np.hypot(c.X, c.Y - cy)
+    # dark aura and swirling arms pulling inwards
+    img = add(img, layer(hexc("#6a1aa8") * 0.8, smooth(r * 4, r, R) * 0.5 * (1 - smooth(0.85, 1.0, t))), 0.5)
+    arms = (0.5 + 0.5 * np.sin(np.arctan2(c.Y - cy, c.X) * 3 + np.log(R + 0.05) * 6 + t * 18)) ** 6
+    arms = arms * smooth(r * 4.5, r * 1.2, R) * smooth(r * 0.8, r * 1.3, R) * (1 - burst)
+    img = add(img, hot(c, arms, ("#f0d0ff", "#b04aff", "#5a0aa8"), sig=5, a=0.8 * grow), 0.6)
+    for k, (x0, t0, sp) in enumerate(souls):
         q = (t - t0) / 0.3
         if 0 < q < 1:
             u = ease_in(q, 2)
-            y0 = -c.ar * 0.75
-            ang = sp * 2.5 * u
-            dx, dy = x0 * (1 - u), (y0 - cy) * (1 - u)
-            x = dx * math.cos(ang) - dy * math.sin(ang)
-            y = cy + dx * math.sin(ang) + dy * math.cos(ang) + 0.15 * math.sin(q * math.pi)
+            pos = []
+            for uu in (u, max(0.0, u - 0.12)):
+                y0 = -c.ar * 0.75
+                ang = sp * 2.5 * uu
+                dx, dy = x0 * (1 - uu), (y0 - cy) * (1 - uu)
+                pos.append((dx * math.cos(ang) - dy * math.sin(ang),
+                            cy + dx * math.sin(ang) + dy * math.cos(ang) + 0.15 * math.sin(min(1, uu / 0.3) * math.pi * 0.5 + uu)))
+            (x, y), (tx, ty) = pos
             a = smooth(0, 0.15, q)
-            splat(img, c, x, y, 0.04 * (1 - u * 0.5), hexc("#8affe0"), a * 0.8, tail=(x * 1.08, y - 0.08), core=hexc("#e8fff8"))
-    R = np.hypot(c.X, c.Y - cy)
-    img = over(img, layer(hexc("#5a1a8a"), smooth(r * 3, r, R) * 0.4 * (1 - smooth(0.85, 1.0, t))))
-    img = over(img, layer(hexc("#2a0a3a"), smooth(r, r * 0.85, R) * (1 - burst)))
+            sb = Sub(c, min(x, tx) - 0.2, min(y, ty) - 0.2, max(x, tx) + 0.2, max(y, ty) + 0.2)
+            o = comet(sb, x, y, tx - (x - tx) * 0.3, ty - (y - ty) * 0.3 - 0.03, 0.04 * (1 - u * 0.4),
+                      ("#f0fffb", "#6affd8", "#1ab8c8", "#0a5a8a"), sig=4, a=a)
+            sb.put(img, o, "add", 0.9)
+            splat(img, c, x - 0.012, y + 0.008, 0.005, hexc("#0a3a4a"), a)
+            splat(img, c, x + 0.012, y + 0.008, 0.005, hexc("#0a3a4a"), a)
+    # the orb
+    img = over(img, layer(hexc("#1a0628"), smooth(r, r * 0.85, R) * (1 - burst)))
     sw = 0.5 + 0.5 * np.sin(np.arctan2(c.Y - cy, c.X) * 3 - R * 30 + t * 20)
-    img = over(img, layer(hexc("#c87aff"), smooth(r, r * 0.6, R) * sw * 0.7 * (1 - burst)))
+    img = add(img, hot(c, smooth(r, r * 0.6, R) * sw, ("#ffffff", "#d88aff", "#8a2ad8"), sig=4, a=0.9 * (1 - burst)), 0.6)
+    img = add(img, shock(c, 0, cy, r, 0.012, ("#ffffff", "#d88aff", "#7a1ac8"), a=1 - burst, sig=5), 0.7)
     if t > 0.8:
         q = (t - 0.8) / 0.2
-        img = over(img, flash(c, 0.3 * (1 - q) + 0.01, "#e0b0ff", 1 - q, 0, cy))
-        img = over(img, layer(hexc("#c87aff"), ring(c, 0.1 + 0.8 * ease_out(q, 2), 0.04, 0.7, 0, cy) * (1 - q)))
-    return bloom(img, (2, 6, 16), 0.35, 0.8)
+        img = add(img, flash(c, 0.4 * (1 - q) + 0.01, "#e8c0ff", 1 - q, 0, cy), 0.9)
+        for k in range(2):
+            img = add(img, shock(c, 0, cy, 0.1 + (0.85 - 0.25 * k) * ease_out(q, 2), 0.03,
+                                 ("#ffffff", "#c87aff", "#6a0ab8"), a=(1 - q) ** (1 + k), sig=6), 0.8)
+        img = add(img, rays(c, 0, cy, 10, 0.05, 1.0, 8, c.seed, q, "#e0a0ff", 1 - q), 0.5)
+    return img
 
 
 # ================================================================ final explosion
@@ -222,20 +289,38 @@ def final_explosion(c, t, st):
     cy = -0.05
     rng = np.random.default_rng(c.seed)
     pops = st.setdefault("p", [(rng.uniform(-0.35, 0.35), cy + rng.uniform(-0.3, 0.35), 0.04 + k * 0.045) for k in range(9)])
-    for x, y, t0 in pops:
+    # the core swells and crackles before it goes
+    pre = smooth(0.0, 0.45, t) * (1 - smooth(0.45, 0.5, t))
+    if pre > 0.01:
+        img = add(img, flash(c, 0.1 + 0.25 * pre, "#ff7a2a", 0.6 * pre, 0, cy), 0.5)
+        for k in range(5):
+            pts = jagged_path(np.random.default_rng(c.seed + k + int(t * 40) * 7), (0, cy),
+                              (0.5 * math.cos(k * 1.3 + t * 9), cy + 0.5 * math.sin(k * 1.3 + t * 9)), 4, 0.3)
+            m = stroke_mask(c, [(pts, 1.0)], 0.01)
+            img = add(img, hot(c, m, ("#ffffff", "#ffd25a", "#ff6a1a"), sig=4, a=pre * 0.9), 0.6)
+    for k, (x, y, t0) in enumerate(pops):
         q = (t - t0) / 0.16
         if 0 < q < 1:
-            img = over(img, flash(c, 0.3 * ease_out(q, 2) + 0.02, "#ffb05a", 1 - q, x, y))
-            img = over(img, layer(hexc("#ffffff"), smooth(0.14 * (1 - q) + 0.01, 0.0, np.hypot(c.X - x, c.Y - y)) * (1 - q)))
+            s = Sub(c, x - 0.45, y - 0.45, x + 0.45, y + 0.45)
+            o = add(flash(s, 0.3 * ease_out(q, 2) + 0.02, "#ff8a2a", (1 - q) * 0.9, x, y),
+                    flash(s, 0.13 * (1 - q) + 0.01, "#fff6d8", (1 - q) * 1.3, x, y, 0.5), 1.0)
+            o = add(o, shock(s, x, y, 0.05 + 0.3 * ease_out(q, 2), 0.015, ("#fff6d8", "#ffb03a", "#ff4a14"),
+                             a=1 - q, sig=4), 0.8)
+            o = add(o, glint(s, x, y, 0.4 * (1 - q * 0.5), "#fff0c0", 1 - q, rot=k * 0.7), 0.7)
+            s.put(img, o, "add", 0.9)
     tb = 0.45
     if t > tb:
         q = (t - tb) / (1 - tb)
         img = over(img, _blast(c, tb, t, 0, cy - 0.05, 0.7, c.seed))
-        rays = radial_rays(c, 12, 8, seed=c.seed, phase=q)
-        img = over(img, layer(hexc("#ffe8b0"), rays * smooth(1.2, 0.2, np.hypot(c.X, c.Y - cy)) * (1 - smooth(0.1, 0.5, q))))
-        img = over(img, flash(c, 2.2 * (1 - smooth(0.0, 0.25, q)) + 0.01, "#fffbe8", 1.0, 0, cy))
-        img = over(img, layer(hexc("#fff0c0"), ring(c, 0.1 + 0.9 * ease_out(q, 2), 0.04, 0.7, 0, cy) * (1 - q)))
-    return bloom(img, (3, 8, 20), 0.4, 0.8)
+        img = add(img, rays(c, 0, cy, 12, 0.1, 1.3, 8, c.seed, q, "#ffe0a0", 1 - smooth(0.1, 0.6, q)), 0.5)
+        img = add(img, flash(c, 2.2 * (1 - smooth(0.0, 0.25, q)) + 0.01, "#fff4d8", 1.0, 0, cy), 1.0)
+        for k in range(2):
+            img = add(img, shock(c, 0, cy, 0.1 + (0.95 - 0.25 * k) * ease_out(q, 2), 0.025,
+                                 ("#fff6d8", "#ffb03a", "#ff4a14"), a=(1 - q) ** (1 + k), sig=7), 0.8)
+        P = st.setdefault("sp", Particles(rng, 50, (0, cy), (1.0, 2.6), (0, TAU), (0.008, 0.02), (0.5, 1.0),
+                                          (0, 0.05), 2.2, (0, -1.5)))
+        draw_sparks(img, c, P, q, hexc("#ffa02a") * 1.3, "#fff2c0", 0.05)
+    return img
 
 
 # ================================================================ dark shield

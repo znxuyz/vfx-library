@@ -14,6 +14,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
 from core import Ctx, downsample, finish  # noqa: E402
+import glam  # noqa: E402
 from registry import REG  # noqa: E402
 import effects_elements  # noqa: F401,E402
 import effects_misc  # noqa: F401,E402
@@ -42,7 +43,7 @@ import effects_twenty  # noqa: F401,E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")
-LIB_VERSION = "0.20.0"
+LIB_VERSION = "0.21.0"
 
 
 def grid(n, fw, fh):
@@ -52,6 +53,14 @@ def grid(n, fw, fh):
         cols += 1
         rows = math.ceil(n / cols)
     return cols, rows
+
+
+GLAM_ON = os.environ.get("VFX_GLAM", "1") != "0"
+
+
+def glam_strength(e):
+    g = e.get("glam")
+    return glam.CAT_GLAM.get(e["cat"], 0.7) if g is None else g
 
 
 def render(eid):
@@ -64,6 +73,8 @@ def render(eid):
     for i in range(n):
         t = i / n if e["loop"] else i / max(1, n - 1)
         img = e["fn"](ctx, t, st)
+        if GLAM_ON:
+            img = glam.glam(img, ctx, i, glam_strength(e))
         img = img * ctx.edge_fade[..., None]
         frames.append(finish(downsample(img, ctx.ss)))
     fw, fh = e["w"], e["h"]

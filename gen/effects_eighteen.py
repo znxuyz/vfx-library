@@ -5,29 +5,38 @@ earthquake rift, thunder god, phoenix rise.
 """
 import math
 import numpy as np
-from core import TAU, hexc, smooth, layer, over, toon, bloom, ease_out, ease_in, splat, blur, jagged_path
+from core import TAU, hexc, smooth, layer, over, add, toon, bloom, ease_out, ease_in, splat, blur, jagged_path
 from fxkit import flash, ring, radial_rays, star_burst, cel_volume, puff_field, stroke_mask, energy, Particles, draw_sparks
 from registry import fx
 from sprites import Canvas
 from effects_sixteen import _loop_noise
+from shine import hot, comet, shock, rays, glint, Sub
 
 FIRE = ("#8a2a0a", "#ff6a1a", "#ffc83a", "#fff6d0")
 SMOKE = ("#3a3036", "#6a5a5a", "#9a8a84")
 
 
 def _blast(c, t0, t, cx, cy, r, seed, cols=FIRE, smoke=SMOKE):
-    """Cel-shaded fireball that swells then turns to smoke."""
+    """Cel-shaded fireball that swells, burns white-hot inside, then turns
+    to smoke."""
     q = (t - t0) / (1 - t0)
     if q <= 0:
         return c.blank()
-    g = ease_out(min(q / 0.35, 1), 3)
+    g = ease_out(min(q / 0.3, 1), 3)
     rr = r * (0.3 + 0.7 * g)
-    d = blur(puff_field(c, cx, cy + rr * 0.35 * q, rr, q * 1.5, seed, lumps=0.6, s=2.2), 2)
-    fade = smooth(0.35, 0.75, q)
+    s = Sub(c, cx - rr * 1.6, cy - rr * 1.6, cx + rr * 1.6, cy + rr * 2.0)
+    d = blur(puff_field(s, cx, cy + rr * 0.35 * q, rr, q * 1.5, seed, lumps=0.45, s=2.6), 3)
+    fade = smooth(0.3, 0.75, q)
     d = d - smooth(0.7, 1.0, q) * 1.2
-    img = cel_volume(c, d, smoke, depth=0.05, alpha=1 - smooth(0.85, 1.0, q))
-    fire = cel_volume(c, d - fade * 0.6, cols, depth=0.05)
-    return over(img, fire)
+    o = cel_volume(s, blur(d, 4), smoke, depth=0.05, alpha=(1 - smooth(0.55, 1.0, q)) * 0.9)
+    fire = cel_volume(s, d - fade * 0.6, cols, depth=0.05)
+    o = over(o, fire)
+    # white-hot heart glowing out through the fire
+    heat = smooth(0.15, 0.6, d - fade * 0.9) * (1 - smooth(0.4, 0.8, q))
+    o = add(o, hot(s, heat, ("#fffbe8", "#ffd25a", "#ff7a1a", "#c8300a"), sig=10, a=1.0), 0.8)
+    out = c.blank()
+    s.put(out, o)
+    return out
 
 
 # ================================================================ meteor
@@ -38,28 +47,49 @@ def meteor_impact(c, t, st):
     img = c.blank()
     gy = -c.ar * 0.72
     tf = 0.32
+    rng = np.random.default_rng(c.seed)
     if t < tf:
         u = ease_in(t / tf, 2)
         x, y = 0.7 - 0.7 * u, c.ar * 0.75 - (c.ar * 0.75 - gy - 0.12) * u
-        tx, ty = x + 0.4, y + 0.4
-        trail = stroke_mask(c, [([(tx, ty), (x, y)], 1.0)], 0.16)
-        img = over(img, energy(c, trail, "#fff6d0", "#ff8a2a", "#c8280e", 10, 1.0, 0.9))
-        d = 1 - np.hypot(c.X - x, c.Y - y) / 0.13 + (c.noise(9, 0, 0, c.seed) - 0.5) * 0.5
-        img = over(img, cel_volume(c, d, ("#3a2018", "#6a3a22", "#a8582a"), depth=0.03, rim="#1a0a04"))
-        img = over(img, flash(c, 0.22, "#ffb03a", 0.5, x, y))
+        sky = smooth(0.8, 0.0, np.hypot(c.X - x, c.Y - y)) * (0.15 + 0.35 * u)
+        img = add(img, layer(hexc("#ff4a14") * 0.7, sky), 0.4)
+        img = add(img, comet(c, x, y, x + 0.75, y + 0.75, 0.17, ("#fffbe0", "#ffb03a", "#ff4a14", "#8a1008"), sig=12), 0.9)
+        Pt = st.setdefault("pt", Particles(rng, 40, (0, 0), (0.2, 0.6), (0.4, 1.2), (0.006, 0.015), (0.08, 0.2),
+                                           (0, tf), 1.0, (0, 0)))
+        xs, ys, _, _, age, alive = Pt.at(t)
+        for i in np.nonzero(alive)[0]:
+            ox = 0.7 - 0.7 * ease_in(Pt.delay[i] / tf, 2)
+            oy = c.ar * 0.75 - (c.ar * 0.75 - gy - 0.12) * ease_in(Pt.delay[i] / tf, 2)
+            px, py = ox + xs[i], oy + ys[i]
+            splat(img, c, px, py, Pt.size[i], hexc("#ffb03a") * 1.3, 1 - age[i], tail=(px + 0.04, py + 0.04),
+                  core=hexc("#fff4c0"))
+        d = 1 - np.hypot(c.X - x, c.Y - y) / 0.12 + (c.noise(9, 0, 0, c.seed) - 0.5) * 0.45
+        img = over(img, cel_volume(c, d, ("#4a1a10", "#8a3a1a", "#ff8a2a", "#ffe08a"), depth=0.03, rim="#2a0a04"))
+        img = add(img, glint(c, x - 0.05, y - 0.05, 0.4, "#fff0c0", 0.9, rot=0.3), 0.6)
     else:
         q = (t - tf) / (1 - tf)
-        img = over(img, flash(c, 1.6 * (1 - smooth(0.0, 0.25, q)) + 0.01, "#fff4d8", 0.9, 0, gy))
+        img = add(img, flash(c, 1.8 * (1 - smooth(0.0, 0.25, q)) + 0.01, "#fff0c8", 1.0, 0, gy), 0.9)
+        # light pillar from the impact
+        pil = smooth(0.25 * (1 - q) + 0.01, 0.0, np.abs(c.X)) * smooth(gy - 0.05, gy + 0.02, c.Y)
+        img = add(img, hot(c, pil, ("#ffffff", "#ffe08a", "#ff8a2a"), sig=8, a=1 - smooth(0.0, 0.35, q)), 0.6)
         sw = ease_out(q, 2)
-        X, Y = c.X, (c.Y - gy) / 0.22
-        Rr = np.hypot(X, Y)
-        img = over(img, layer(hexc("#ffd8a0"), smooth(0.06, 0.0, np.abs(Rr - 0.2 - 0.8 * sw)) * (1 - q) * (c.Y > gy - 0.12)))
+        for k, (d0, sp) in enumerate(((0.15, 1.0), (0.05, 0.7))):
+            img = add(img, shock(c, 0, gy, d0 + 1.0 * sw * sp, 0.03, ("#fff6d8", "#ffb03a", "#ff4a14"), sy=0.22,
+                                 a=(1 - q) ** (1 + k), sig=6), 0.8)
+        img = add(img, rays(c, 0, gy + 0.2, 14, 0.1, 1.4, 9, c.seed, q * 0.5, "#ffd27a", 1 - smooth(0.0, 0.5, q)), 0.5)
         img = over(img, _blast(c, tf, t, 0, gy + 0.38, 0.75, c.seed))
-        rng = np.random.default_rng(c.seed)
-        P = st.setdefault("p", Particles(rng, 36, (0, gy + 0.05), (1.0, 2.4), (0.25, math.pi - 0.25), (0.012, 0.03),
+        P = st.setdefault("p", Particles(rng, 60, (0, gy + 0.05), (1.0, 2.6), (0.2, math.pi - 0.2), (0.008, 0.024),
                                         (0.5, 0.9), (0, 0.05), 2.0, (0, -2.2)))
-        draw_sparks(img, c, P, q, "#ffb03a", "#fff2c0", 0.04)
-    return bloom(img, (3, 8, 20), 0.4, 0.8)
+        draw_sparks(img, c, P, q, hexc("#ffa02a") * 1.3, "#fff2c0", 0.05)
+        R = st.setdefault("r", Particles(rng, 12, (0, gy + 0.1), (0.9, 1.8), (0.4, math.pi - 0.4), (0.03, 0.05),
+                                        (0.6, 1.0), (0, 0.03), 1.2, (0, -3.2)))
+        xs, ys, _, _, age, alive = R.at(q)
+        cv = Canvas(c)
+        for i in np.nonzero(alive)[0]:
+            cv.sprite("diamond", xs[i], ys[i], R.size[i], ang=q * 8 + i, sx=0.8, fill="#6a3a22", line="#2a0a04",
+                      hi="#ff8a2a", lw=0.1, alpha=1 - age[i] ** 3)
+        img = over(img, cv.layer())
+    return img
 
 
 # ================================================================ judgment sword
@@ -166,7 +196,7 @@ def supernova(c, t, st):
             splat(img, c, d * math.cos(a), d * math.sin(a), 0.012, hexc("#ffe8a0"), ph, tail=(d * 1.2 * math.cos(a), d * 1.2 * math.sin(a)))
     else:
         q = (t - tc) / (1 - tc)
-        img = over(img, flash(c, 2.0 * (1 - smooth(0.0, 0.35, q)) + 0.01, "#fffbe8", 1.0))
+        img = add(img, flash(c, 0.9 * (1 - smooth(0.0, 0.35, q)) + 0.01, "#fff4d0", 1.0, 0, 0, 0.95), 0.9)
         rays = radial_rays(c, 14, 10, seed=c.seed, phase=q)
         img = over(img, layer(hexc("#ffe08a"), rays * smooth(1.2, 0.1, c.R) * (1 - smooth(0.2, 0.7, q))))
         for k, colr in enumerate(("#ffffff", "#ffb84a", "#8ad8ff")):
@@ -194,30 +224,62 @@ def supernova(c, t, st):
 def blizzard_storm(c, t, st):
     img = c.blank()
     gy = -c.ar * 0.75
-    env = smooth(0.0, 0.15, t) * (1 - smooth(0.8, 1.0, t))
-    n = _loop_noise(c, 2.5, t, c.seed, X=c.X - c.Y * 0.6, Y=c.Y * 1.5, speed=4.0)
-    gust = smooth(0.45, 0.75, n) * smooth(gy - 0.05, gy + 0.2, c.Y) * smooth(c.ar * 0.95, c.ar * 0.5, c.Y)
-    img = over(img, layer(hexc("#dff0ff"), blur(gust, 6) * env * 0.35))
-    ice = smooth(0.0, 0.5, t) * (1 - smooth(0.85, 1.0, t))
-    floor = smooth(0.07, 0.0, np.abs(c.Y - gy)) * smooth(0.95, 0.6, np.abs(c.X))
-    img = over(img, layer(hexc("#a8dcff"), floor * ice))
+    env = smooth(0.0, 0.12, t) * (1 - smooth(0.8, 1.0, t))
     rng = np.random.default_rng(c.seed)
-    for i in range(70):
-        ph = (t * 2.2 + i / 70) % 1
-        x0, y0 = rng.uniform(-0.6, 1.4), rng.uniform(gy, c.ar * 0.9)
-        x = x0 - ph * 1.8
-        y = y0 - ph * 0.6
-        if -1 < x < 1 and y > gy:
-            big = i % 7 == 0
-            splat(img, c, x, y, 0.02 if big else 0.009, hexc("#ffffff"), env * 0.9, tail=(x + 0.08, y + 0.026))
+    # cold air: a deep blue haze low over the ground and a pale sky wash
+    haze = smooth(0.55, 0.0, c.Y - gy) * smooth(1.0, 0.6, np.abs(c.X))
+    img = add(img, layer(hexc("#2a7ad8") * 0.7, haze * env * 0.55), 0.6)
+    # wind ribbons sweeping right to left
+    rib = st.setdefault("rib", [(rng.uniform(gy + 0.12, c.ar * 0.7), rng.uniform(0, 1), rng.uniform(2.5, 4.5),
+                                 rng.uniform(0.03, 0.07)) for _ in range(7)])
+    xs = np.linspace(-1.15, 1.15, 40)
+    for k, (y0, ph, fq, amp) in enumerate(rib):
+        head = 1.4 - ((t * 1.6 + ph) % 1) * 3.0
+        pts = [(x, y0 + 0.18 * x + amp * math.sin(fq * x + k + t * TAU)) for x in xs]
+        m = stroke_mask(c, [(pts, 1.0)], 0.022)
+        win = smooth(head - 0.05, head + 0.1, c.X) * smooth(head + 1.1, head + 0.5, c.X)
+        img = add(img, hot(c, m * win, ("#ffffff", "#9ae4ff", "#3aa8ff", "#1a5ad8"), sig=6, a=env * 0.8), 0.6)
+    # ice spreads over the ground
+    ice = smooth(0.05, 0.5, t) * (1 - smooth(0.85, 1.0, t))
+    span = 0.2 + 0.8 * ease_out(smooth(0.05, 0.5, t), 2)
+    floor = smooth(0.035, 0.0, np.abs(c.Y - gy)) * smooth(span, span - 0.2, np.abs(c.X))
+    img = add(img, hot(c, floor, ("#eafaff", "#7ad4ff", "#2a8ae8"), sig=7, a=ice * 0.75, hdr=1.0), 0.6)
+    # crystal spikes burst up out of the ice
+    spikes = st.setdefault("sp", sorted([(rng.uniform(-0.85, 0.85), rng.uniform(0.1, 0.55), rng.uniform(0.12, 0.3),
+                                          rng.uniform(-0.35, 0.35)) for _ in range(11)], key=lambda p: -p[2]))
     cv = Canvas(c)
-    for i in range(8):
-        ph = (t * 1.5 + i / 8) % 1
-        x = 1.1 - ph * 2.2
-        y = gy + 0.15 + (i % 4) * 0.15
-        cv.sprite("flake", x, y, 0.05, ph * 8 + i, fill="#ffffff", line="#6aaee8", lw=0.1, alpha=env)
+    for x, t0, hgt, lean in spikes:
+        g = ease_out(smooth(t0, t0 + 0.08, t), 3) * (1 - smooth(0.82, 0.95, t))
+        if g > 0.01:
+            cv.sprite("diamond", x + lean * hgt * 0.5, gy + hgt * 0.5 * g, hgt * g, ang=-lean,
+                      sx=0.35, sy=1.0, fill="#bfeaff", line="#2a6ac8", hi="#ffffff", lw=0.06, shine=True)
     img = over(img, cv.layer())
-    return bloom(img, (2, 6, 14), 0.3, 0.85)
+    for k, (x, t0, hgt, lean) in enumerate(spikes):
+        g = smooth(t0 + 0.05, t0 + 0.12, t) * (1 - smooth(t0 + 0.15, t0 + 0.3, t))
+        if g > 0.01:
+            img = add(img, glint(c, x + lean * hgt, gy + hgt, 0.18, "#e8fbff", g, rot=k * 0.3), 0.7)
+    # snow: glowing streaks driven by the wind
+    for i in range(110):
+        ph = (t * 2.4 + i / 110) % 1
+        x0, y0 = rng.uniform(-0.4, 1.6), rng.uniform(gy, c.ar * 1.1)
+        x = x0 - ph * 2.0
+        y = y0 - ph * 0.55
+        if -1 < x < 1 and y > gy:
+            big = i % 6 == 0
+            r = 0.016 if big else 0.007
+            splat(img, c, x, y, r * 2.4, hexc("#6ac8ff") * 0.8, env * 0.35, soft=1.0, tail=(x + 0.1, y + 0.03))
+            splat(img, c, x, y, r, hexc("#ffffff") * 1.2, env, tail=(x + 0.07, y + 0.02))
+    # flying ice shards
+    cv = Canvas(c)
+    for i in range(10):
+        ph = (t * 1.3 + i / 10) % 1
+        x = 1.15 - ph * 2.3
+        y = gy + 0.18 + (i % 5) * 0.12 + 0.05 * math.sin(ph * 9 + i)
+        cv.sprite("flake" if i % 2 else "diamond", x, y, 0.06 + 0.02 * (i % 3), ph * 10 + i,
+                  fill="#eaf8ff", line="#3a8ae0", hi="#ffffff", lw=0.08, alpha=env, sx=1.0 if i % 2 else 0.45)
+    img = over(img, cv.layer())
+    img = add(img, flash(c, 1.2 * (1 - smooth(0.0, 0.12, t)) + 0.01, "#bfe8ff", 0.5, 0.6, c.ar * 0.5), 0.5)
+    return img
 
 
 # ================================================================ earthquake rift
