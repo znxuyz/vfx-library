@@ -60,6 +60,13 @@ main{max-width:1240px;margin:auto;padding:16px}
 .bar .send{background:var(--acc);color:var(--acc-ink);border:0;font-weight:700}
 .bar .note{font-size:14px;color:#ffd27a}
 .foot{color:var(--mute);font-size:13.5px;margin-top:24px;max-width:70ch}
+.rigbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 18px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:760px){.rigbox{grid-template-columns:minmax(0,1fr)}}
+.rigbox .stage{aspect-ratio:16/9}
+.rigbox h2{margin:0 0 6px;font-size:22px}
+.rigbox p{margin:0 0 10px;color:var(--mute);font-size:14.5px}
+.rigbox .btn{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.rigbox .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
@@ -94,6 +101,22 @@ main{max-width:1240px;margin:auto;padding:16px}
 </header>
 <nav class="cats" aria-label="分類"><div class="in" id="cats"></div></nav>
 <main>
+  <section class="rigbox" aria-labelledby="righ">
+    <div class="stage" data-bg="lav"><canvas id="rigcv" width="960" height="540" aria-label="骨架角色即時播放"></canvas></div>
+    <div>
+      <h2 id="righ">骨架角色：小劍士</h2>
+      <p>這一格不是預先烘好的圖，是用骨架檔 <code>library/rigs/hero.json</code> 和 <code>player/vfx-rig.js</code> 即時畫出來的。揮劍到固定那一格時，會自動叫出對應的劍光特效，剛好對準劍。</p>
+      <div class="row" role="group" aria-label="動作">
+        <button class="btn" data-anim="idle" aria-pressed="true">待機</button>
+        <button class="btn" data-anim="combo3" aria-pressed="false">劍技三連擊</button>
+        <button class="btn" data-anim="dash" aria-pressed="false">衝刺</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="rigflip" aria-pressed="false">面向左邊</button>
+        <button class="btn" id="rigslow" aria-pressed="false">慢動作</button>
+      </div>
+    </div>
+  </section>
   <div class="grid" id="grid"></div>
   <p class="foot">每款都有完整版、半解析度版（給比較慢的平板和 Chromebook）和無損 PNG。法陣有「召喚」和「常駐」兩版，常駐版可以無縫循環。小格子用半解析度播放，大舞台是完整版。</p>
 </main>
@@ -112,7 +135,7 @@ main{max-width:1240px;margin:auto;padding:16px}
 const CAT = {fire:"火焰",ice:"冰霜",lightning:"雷電",holy:"聖光",dark:"暗影",wind:"風",earth:"大地",water:"水",
   impact:"打擊",smoke:"煙塵",explosion:"爆炸",circle:"法陣",
   status:"狀態",reward:"獎勵慶祝",oriental:"東方",
-  projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送"};
+  projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送",character:"角色動作"};
 const $ = s => document.querySelector(s);
 const KEY = "vfx-picks-v1";
 let picks = [];
@@ -266,6 +289,47 @@ VFX.load("library/manifest.json", { quality: "full" }).then(l => {
   show(lib.byId[start] ? start : (lib.byId.circle_ganzhi ? "circle_ganzhi" : l.manifest.effects[0].id));
   requestAnimationFrame(frame);
 }).catch(() => { $("#nm").textContent = "素材清單載入失敗"; });
+}
+</script>
+<script src="player/vfx-rig.js"></script>
+<script>
+{
+const cv = document.getElementById("rigcv"), ctx = cv.getContext("2d");
+const btns = [...document.querySelectorAll(".rigbox [data-anim]")];
+let hero = null, fxl = null, last = 0, slow = false;
+const S = 1.9, BASE = { idle: 430, combo3: 380, dash: 480 };
+function choose(name) {
+  for (const b of btns) b.setAttribute("aria-pressed", String(b.dataset.anim === name));
+  hero.x = hero.flipX ? cv.width - BASE[name] : BASE[name];
+  hero.play(name, { afterimages: name === "dash" ? 3 : 0,
+    onEnd: () => setTimeout(() => { if (hero.anim === name) choose(name); }, 600) });
+}
+function loop(ts) {
+  const dt = Math.min(0.05, last ? (ts - last) / 1000 : 0); last = ts;
+  if (hero) {
+    const k = slow ? 0.3 : 1;
+    hero.speed = k;
+    hero.update(dt); fxl.update(dt * k);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = "rgba(27,23,48,.18)";
+    ctx.beginPath(); ctx.ellipse(cv.width / 2, hero.y + 4, cv.width * 0.42, 14, 0, 0, Math.PI * 2); ctx.fill();
+    hero.draw(ctx); fxl.draw(ctx);
+  }
+  requestAnimationFrame(loop);
+}
+Promise.all([VFXRig.load("library/rigs/hero.json"), VFX.load("library/manifest.json", { quality: "full" })]).then(([rig, l]) => {
+  fxl = l;
+  return l.preload(["sword_slash_a", "sword_slash_b", "sword_slash_c"]).then(() => {
+    hero = rig.player({ x: 430, y: 470, scale: S, fx: l });
+    for (const b of btns) b.onclick = () => choose(b.dataset.anim);
+    document.getElementById("rigflip").onclick = e => {
+      hero.flipX = !hero.flipX; e.currentTarget.setAttribute("aria-pressed", String(hero.flipX)); choose(hero.anim);
+    };
+    document.getElementById("rigslow").onclick = e => { slow = !slow; e.currentTarget.setAttribute("aria-pressed", String(slow)); };
+    choose("idle");
+    requestAnimationFrame(loop);
+  });
+}).catch(() => { document.getElementById("righ").textContent = "骨架角色載入失敗"; });
 }
 </script>
 </body>

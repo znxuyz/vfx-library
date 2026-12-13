@@ -18,6 +18,8 @@ library/
   sheets/half/<id>.webp    半解析度，給比較慢的平板和 Chromebook
   sheets/<id>.json         這一款的格子資料
 player/vfx-sprite.js       不靠任何套件的 Canvas 播放器
+library/rigs/<id>.json     骨架角色（格式 vfx-rig/1）
+player/vfx-rig.js          骨架角色播放器，會在動作事件那一格自動叫出特效
 gen/                       產生器（Python）
 index.html                 預覽頁
 ```
@@ -72,6 +74,34 @@ this.anims.create({ key: "fire_burst", frames: this.anims.generateFrameNumbers("
 this.add.sprite(x, y, "fire_burst").play("fire_burst");
 ```
 
+## 骨架角色（vfx-rig/1）
+
+除了一張張烘好的圖集，素材庫也收「骨架角色」：角色用十幾根骨頭和簡單形狀組成，動作是幾個關鍵姿勢，播放器在中間自動補動作。好處是同一套動作可以換衣服顏色、換角色，也能在遊戲裡即時播放，不用每個角色每個動作都烘一張大圖。
+
+`manifest.json` 的 `rigs` 列出所有角色、每段動作的格數、fps 和事件。示範角色是 `hero`（小劍士），有 `idle` 待機、`combo3` 劍技三連擊、`dash` 衝刺三段。
+
+```html
+<script src="player/vfx-sprite.js"></script>
+<script src="player/vfx-rig.js"></script>
+<script>
+Promise.all([VFXRig.load("library/rigs/hero.json"), VFX.load("library/manifest.json")]).then(([rig, lib]) => {
+  const hero = rig.player({ x: 300, y: 400, scale: 1.5, fx: lib });   // x, y 是腳底的位置
+  hero.play("combo3", { onEnd: () => hero.play("idle") });
+  // 每一格：hero.update(dt); lib.update(dt); hero.draw(ctx); lib.draw(ctx);
+});
+</script>
+```
+
+骨架檔的重點：
+
+- 座標是像素、y 往下，角度是順時針的度數。每根骨頭寫父骨頭、接在父骨頭上的位置和自己的長度。
+- `parts` 是要畫的形狀：膠囊（四肢）、圓、橢圓、多邊形，各自綁在一根骨頭上，用 `z` 決定前後。
+- `anims` 的每段動作是幾個關鍵姿勢 `{t, pose, root, ease}`，`pose` 只寫有變的骨頭（相對父骨頭的角度）。`ease` 可用 `inout`、`out`（出招用，起手快）、`in`、`linear`、`hold`。
+- `events` 寫在哪一格叫出哪個特效。劍光圖集 `sword_slash_a/b/c` 跟角色同一個畫框（320×256）和錨點，所以放在角色同一個位置、同樣大小就會對準劍。
+- 不想用即時骨架的話，`hero_idle`、`sword_combo_3hit`、`hero_dash` 也有烘好的圖集，角色和特效畫在同一張。
+
+要新增角色，照 `gen/hero.py` 寫一份骨頭、形狀和姿勢，再在 `gen/build.py` 匯出即可。
+
 ## 重新產生
 
 需要 Python 3、numpy、Pillow。
@@ -104,6 +134,7 @@ python3 gen/build.py fire_burst --review   # 另外輸出 _review/ 對照圖（�
 - 飛行道具（原地循環，往右飛，位置由程式移動）：魔法飛彈、火焰彗星、冰晶箭
 - 介面回饋：金幣彈出、愛心彈出、連擊爆框
 - 天氣氛圍（循環）：雨滴水花、飄雪、螢火蟲
+- 第七批（角色動作）：小劍士待機（循環）、劍技三連擊（含角色）、三段劍光（橫斬、上挑、重劈落地）、衝刺殘影
 - 第六批：暗影爪擊、金幣雨（循環）、落葉旋風（循環）、流星雨、時間暫停（循環）、水柱噴泉
 - 第五批：召喚閃光、攻擊提升（循環）、岩漿池（循環）、雷雲（循環，含落雷和雨）、治癒綻放、冰牆
 - 第四批：祥雲（循環）、竹葉斬、龍息火焰（往右噴，嘴巴對齊左邊錨點）、傳送門（循環）、傳送光柱、靈魂升天
@@ -115,5 +146,7 @@ python3 gen/build.py fire_burst --review   # 另外輸出 _review/ 對照圖（�
 飛行道具要往別的方向飛，用 `rotation` 轉圖就好；往左飛可以用 `flipX`。天氣氛圍一張只蓋 256×256，邊緣會淡出，要鋪滿畫面就多放幾張並錯開時間。
 
 水墨斬是黑色墨跡，放在很暗的背景上只看得到一圈淡淡的光暈和朱紅墨點，比較適合亮色場景。
+
+骨架角色是「紙偶」式的：四肢是一節節的形狀轉動，沒有衣服飄動或臉部表情變化，動作看起來比手繪動畫硬一點，適合 Q 版或小尺寸的角色。衝刺的殘影在即時播放時只有角色殘影，速度線和塵土只在烘好的圖集裡。
 
 法陣是正面朝向畫面的。如果遊戲是斜俯視，把 `scaleY` 設小一點就能讓它躺在地上。

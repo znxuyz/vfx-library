@@ -1,0 +1,29 @@
+{
+ "id": "hero_dash",
+ "name": "小劍士・衝刺殘影",
+ "category": "character",
+ "tags": [
+  "角色",
+  "衝刺",
+  "殘影",
+  "位移"
+ ],
+ "description": "小劍士壓低身子往前衝，身後拖著三個淡藍殘影和速度線，衝完收回站姿。角色位移已經畫在圖裡。",
+ "frameWidth": 384,
+ "frameHeight": 256,
+ "frames": 28,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.92
+ ],
+ "blend": "normal",
+ "image": "sheets/hero_dash.webp",
+ "imagePng": "sheets/hero_dash.png",
+ "imageHalf": "sheets/half/hero_dash.webp",
+ "seed": 1103,
+ "bytes": 181700
+}

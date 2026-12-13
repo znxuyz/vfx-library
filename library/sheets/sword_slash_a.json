@@ -1,0 +1,29 @@
+{
+ "id": "sword_slash_a",
+ "name": "劍光・橫斬",
+ "category": "character",
+ "tags": [
+  "劍",
+  "斬擊",
+  "骨架",
+  "刀光"
+ ],
+ "description": "劍技三連擊的第一刀：由後上方往前下方的藍白刀光，打中的位置爆出星芒。跟小劍士同框同錨點，在動作事件的那一格播放就會對準劍。",
+ "frameWidth": 320,
+ "frameHeight": 256,
+ "frames": 10,
+ "cols": 8,
+ "rows": 2,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.4,
+  0.92
+ ],
+ "blend": "normal",
+ "image": "sheets/sword_slash_a.webp",
+ "imagePng": "sheets/sword_slash_a.png",
+ "imageHalf": "sheets/half/sword_slash_a.webp",
+ "seed": 1110,
+ "bytes": 46156
+}

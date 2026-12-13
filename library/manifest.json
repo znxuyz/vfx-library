@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.6.0",
- "count": 77,
+ "version": "0.7.0",
+ "count": 83,
  "categories": {
   "fire": [
    "fire_burst",
@@ -117,8 +117,68 @@
    "teleport_beam",
    "summon_flash",
    "time_stop"
+  ],
+  "character": [
+   "hero_idle",
+   "sword_combo_3hit",
+   "sword_slash_a",
+   "sword_slash_b",
+   "sword_slash_c",
+   "hero_dash"
   ]
  },
+ "rigs": [
+  {
+   "id": "hero",
+   "name": "小劍士",
+   "file": "rigs/hero.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 32,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "combo3": {
+     "frames": 48,
+     "fps": 30,
+     "loop": false,
+     "events": [
+      {
+       "fx": "sword_slash_a",
+       "t": 0.1,
+       "frame": 5
+      },
+      {
+       "fx": "sword_slash_b",
+       "t": 0.28,
+       "frame": 13
+      },
+      {
+       "fx": "sword_slash_c",
+       "t": 0.56,
+       "frame": 26
+      }
+     ]
+    },
+    "dash": {
+     "frames": 28,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  }
+ ],
  "effects": [
   {
    "id": "fire_burst",
@@ -2358,6 +2418,181 @@
    "imageHalf": "sheets/half/water_geyser.webp",
    "seed": 1006,
    "bytes": 407182
+  },
+  {
+   "id": "hero_idle",
+   "name": "小劍士・待機",
+   "category": "character",
+   "tags": [
+    "角色",
+    "骨架",
+    "待機",
+    "劍士"
+   ],
+   "description": "骨架做的 Q 版小劍士，拿劍站著輕輕呼吸。骨架檔在 library/rigs/hero.json，可以自己換衣服顏色或加動作。",
+   "frameWidth": 320,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.4,
+    0.92
+   ],
+   "blend": "normal",
+   "image": "sheets/hero_idle.webp",
+   "imagePng": "sheets/hero_idle.png",
+   "imageHalf": "sheets/half/hero_idle.webp",
+   "seed": 1101,
+   "bytes": 119626
+  },
+  {
+   "id": "sword_combo_3hit",
+   "name": "劍技三連擊（含角色）",
+   "category": "character",
+   "tags": [
+    "角色",
+    "劍",
+    "三連擊",
+    "斬擊",
+    "大招"
+   ],
+   "description": "小劍士橫斬、上挑，再跳起來重劈落地，三道刀光跟著劍尖畫出來，最後一擊震出碎石和塵土。角色和特效烘在同一張。",
+   "frameWidth": 320,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.4,
+    0.92
+   ],
+   "blend": "normal",
+   "image": "sheets/sword_combo_3hit.webp",
+   "imagePng": "sheets/sword_combo_3hit.png",
+   "imageHalf": "sheets/half/sword_combo_3hit.webp",
+   "seed": 1102,
+   "bytes": 380274
+  },
+  {
+   "id": "sword_slash_a",
+   "name": "劍光・橫斬",
+   "category": "character",
+   "tags": [
+    "劍",
+    "斬擊",
+    "骨架",
+    "刀光"
+   ],
+   "description": "劍技三連擊的第一刀：由後上方往前下方的藍白刀光，打中的位置爆出星芒。跟小劍士同框同錨點，在動作事件的那一格播放就會對準劍。",
+   "frameWidth": 320,
+   "frameHeight": 256,
+   "frames": 10,
+   "cols": 8,
+   "rows": 2,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.4,
+    0.92
+   ],
+   "blend": "normal",
+   "image": "sheets/sword_slash_a.webp",
+   "imagePng": "sheets/sword_slash_a.png",
+   "imageHalf": "sheets/half/sword_slash_a.webp",
+   "seed": 1110,
+   "bytes": 46156
+  },
+  {
+   "id": "sword_slash_b",
+   "name": "劍光・上挑",
+   "category": "character",
+   "tags": [
+    "劍",
+    "斬擊",
+    "骨架",
+    "刀光"
+   ],
+   "description": "劍技三連擊的第二刀：由下往上挑起的藍白刀光，帶星芒。跟小劍士同框同錨點，在動作事件的那一格播放就會對準劍。",
+   "frameWidth": 320,
+   "frameHeight": 256,
+   "frames": 10,
+   "cols": 8,
+   "rows": 2,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.4,
+    0.92
+   ],
+   "blend": "normal",
+   "image": "sheets/sword_slash_b.webp",
+   "imagePng": "sheets/sword_slash_b.png",
+   "imageHalf": "sheets/half/sword_slash_b.webp",
+   "seed": 1110,
+   "bytes": 49222
+  },
+  {
+   "id": "sword_slash_c",
+   "name": "劍光・重劈落地",
+   "category": "character",
+   "tags": [
+    "劍",
+    "斬擊",
+    "骨架",
+    "刀光"
+   ],
+   "description": "劍技三連擊的最後一擊：金色的大刀光從頭頂劈到地上，震出光圈、碎石和塵土。跟小劍士同框同錨點，在動作事件的那一格播放就會對準劍。",
+   "frameWidth": 320,
+   "frameHeight": 256,
+   "frames": 19,
+   "cols": 8,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.4,
+    0.92
+   ],
+   "blend": "normal",
+   "image": "sheets/sword_slash_c.webp",
+   "imagePng": "sheets/sword_slash_c.png",
+   "imageHalf": "sheets/half/sword_slash_c.webp",
+   "seed": 1110,
+   "bytes": 127236
+  },
+  {
+   "id": "hero_dash",
+   "name": "小劍士・衝刺殘影",
+   "category": "character",
+   "tags": [
+    "角色",
+    "衝刺",
+    "殘影",
+    "位移"
+   ],
+   "description": "小劍士壓低身子往前衝，身後拖著三個淡藍殘影和速度線，衝完收回站姿。角色位移已經畫在圖裡。",
+   "frameWidth": 384,
+   "frameHeight": 256,
+   "frames": 28,
+   "cols": 6,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.92
+   ],
+   "blend": "normal",
+   "image": "sheets/hero_dash.webp",
+   "imagePng": "sheets/hero_dash.png",
+   "imageHalf": "sheets/half/hero_dash.webp",
+   "seed": 1103,
+   "bytes": 181700
   }
  ]
 }

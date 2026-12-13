@@ -1,0 +1,29 @@
+{
+ "id": "sword_slash_c",
+ "name": "劍光・重劈落地",
+ "category": "character",
+ "tags": [
+  "劍",
+  "斬擊",
+  "骨架",
+  "刀光"
+ ],
+ "description": "劍技三連擊的最後一擊：金色的大刀光從頭頂劈到地上，震出光圈、碎石和塵土。跟小劍士同框同錨點，在動作事件的那一格播放就會對準劍。",
+ "frameWidth": 320,
+ "frameHeight": 256,
+ "frames": 19,
+ "cols": 8,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.4,
+  0.92
+ ],
+ "blend": "normal",
+ "image": "sheets/sword_slash_c.webp",
+ "imagePng": "sheets/sword_slash_c.png",
+ "imageHalf": "sheets/half/sword_slash_c.webp",
+ "seed": 1110,
+ "bytes": 127236
+}

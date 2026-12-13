@@ -1,0 +1,30 @@
+{
+ "id": "sword_combo_3hit",
+ "name": "劍技三連擊（含角色）",
+ "category": "character",
+ "tags": [
+  "角色",
+  "劍",
+  "三連擊",
+  "斬擊",
+  "大招"
+ ],
+ "description": "小劍士橫斬、上挑，再跳起來重劈落地，三道刀光跟著劍尖畫出來，最後一擊震出碎石和塵土。角色和特效烘在同一張。",
+ "frameWidth": 320,
+ "frameHeight": 256,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.4,
+  0.92
+ ],
+ "blend": "normal",
+ "image": "sheets/sword_combo_3hit.webp",
+ "imagePng": "sheets/sword_combo_3hit.png",
+ "imageHalf": "sheets/half/sword_combo_3hit.webp",
+ "seed": 1102,
+ "bytes": 380274
+}

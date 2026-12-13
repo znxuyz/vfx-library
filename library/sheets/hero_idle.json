@@ -1,0 +1,29 @@
+{
+ "id": "hero_idle",
+ "name": "小劍士・待機",
+ "category": "character",
+ "tags": [
+  "角色",
+  "骨架",
+  "待機",
+  "劍士"
+ ],
+ "description": "骨架做的 Q 版小劍士，拿劍站著輕輕呼吸。骨架檔在 library/rigs/hero.json，可以自己換衣服顏色或加動作。",
+ "frameWidth": 320,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 8,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.4,
+  0.92
+ ],
+ "blend": "normal",
+ "image": "sheets/hero_idle.webp",
+ "imagePng": "sheets/hero_idle.png",
+ "imageHalf": "sheets/half/hero_idle.webp",
+ "seed": 1101,
+ "bytes": 119626
+}
