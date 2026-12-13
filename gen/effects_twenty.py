@@ -313,7 +313,7 @@ def final_explosion(c, t, st):
         q = (t - tb) / (1 - tb)
         img = over(img, _blast(c, tb, t, 0, cy - 0.05, 0.7, c.seed))
         img = add(img, rays(c, 0, cy, 12, 0.1, 1.3, 8, c.seed, q, "#ffe0a0", 1 - smooth(0.1, 0.6, q)), 0.5)
-        img = add(img, flash(c, 2.2 * (1 - smooth(0.0, 0.25, q)) + 0.01, "#fff4d8", 1.0, 0, cy), 1.0)
+        img = add(img, flash(c, 0.95 * (1 - smooth(0.0, 0.25, q)) + 0.01, "#fff4d8", 1.0, 0, cy, 0.95), 1.0)
         for k in range(2):
             img = add(img, shock(c, 0, cy, 0.1 + (0.95 - 0.25 * k) * ease_out(q, 2), 0.025,
                                  ("#fff6d8", "#ffb03a", "#ff4a14"), a=(1 - q) ** (1 + k), sig=7), 0.8)

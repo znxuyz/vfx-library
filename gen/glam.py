@@ -107,8 +107,9 @@ def _sparkles(img, ctx, n, rng, strength):
 
 def glam(img, ctx, frame, strength):
     if strength <= 0:
-        return img
+        return np.nan_to_num(img, nan=0.0, posinf=0.0, neginf=0.0)
     s = float(strength)
+    img = np.nan_to_num(img, nan=0.0, posinf=0.0, neginf=0.0)
     rng = np.random.default_rng(ctx.seed * 7919 + frame)
     out = img.copy()
     rgb = out[..., :3]

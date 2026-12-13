@@ -172,7 +172,7 @@ def teleport_beam(c, t, st):
     img = over(img, layer(hexc("#2fa8ff"), smooth(rr, rr * 0.3, gx) * 0.3 * ring_a))
     img = over(img, layer(hexc("#bff0ff"), smooth(0.025, 0.0, np.abs(gx - rr)) * ring_a))
     up = ease_out(smooth(0.1, 0.3, t), 2)
-    w = 0.24 * up * (1 - ease_in(smooth(0.55, 0.85, t), 2)) + 0.004 * (t < 0.9)
+    w = 0.24 * up * (1 - ease_in(smooth(0.55, 0.85, t), 2)) + 0.004 * (t < 0.9) + 1e-4
     top = gy + up * 1.75 * c.ar
     hf = np.clip((top - Y) / max(top - gy, 0.08), 0, 1) ** 0.5 * smooth(gy - 0.02, gy + 0.05, Y)
     core = smooth(w, w * 0.15, np.abs(X)) * hf * (1 - smooth(0.85, 0.95, t))
