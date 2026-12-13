@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.2.0",
- "count": 50,
+ "version": "0.3.0",
+ "count": 59,
  "categories": {
   "fire": [
    "fire_burst",
@@ -82,6 +82,21 @@
    "talisman_burn",
    "spirit_wisps",
    "sakura_storm"
+  ],
+  "projectile": [
+   "magic_missile",
+   "comet_fire",
+   "frost_arrow"
+  ],
+  "ui": [
+   "coin_pop",
+   "heart_pop",
+   "combo_burst"
+  ],
+  "ambient": [
+   "rain_splash",
+   "snowfall",
+   "fireflies"
   ]
  },
  "effects": [
@@ -1535,6 +1550,267 @@
    "imageHalf": "sheets/half/sakura_storm.webp",
    "seed": 504,
    "bytes": 767574
+  },
+  {
+   "id": "magic_missile",
+   "name": "魔法飛彈",
+   "category": "projectile",
+   "tags": [
+    "飛行道具",
+    "魔法",
+    "子彈",
+    "持續"
+   ],
+   "description": "往右飛的紫色魔力彈，後面拖著流動的尾巴和小星光，原地循環，位置由程式移動。",
+   "frameWidth": 320,
+   "frameHeight": 160,
+   "frames": 24,
+   "cols": 8,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.75,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/magic_missile.webp",
+   "imagePng": "sheets/magic_missile.png",
+   "imageHalf": "sheets/half/magic_missile.webp",
+   "seed": 601,
+   "bytes": 175326
+  },
+  {
+   "id": "comet_fire",
+   "name": "火焰彗星",
+   "category": "projectile",
+   "tags": [
+    "飛行道具",
+    "火",
+    "流星",
+    "持續"
+   ],
+   "description": "往右飛的火焰彗星，尾巴翻騰還會掉火星，原地循環，可當火球技能或流星。",
+   "frameWidth": 320,
+   "frameHeight": 160,
+   "frames": 24,
+   "cols": 8,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.75,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/comet_fire.webp",
+   "imagePng": "sheets/comet_fire.png",
+   "imageHalf": "sheets/half/comet_fire.webp",
+   "seed": 602,
+   "bytes": 200388
+  },
+  {
+   "id": "frost_arrow",
+   "name": "冰晶箭",
+   "category": "projectile",
+   "tags": [
+    "飛行道具",
+    "冰",
+    "箭",
+    "持續"
+   ],
+   "description": "往右飛的冰晶箭頭，後面拖著霜氣和小冰屑，原地循環。",
+   "frameWidth": 320,
+   "frameHeight": 160,
+   "frames": 24,
+   "cols": 8,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.75,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/frost_arrow.webp",
+   "imagePng": "sheets/frost_arrow.png",
+   "imageHalf": "sheets/half/frost_arrow.webp",
+   "seed": 603,
+   "bytes": 152970
+  },
+  {
+   "id": "coin_pop",
+   "name": "金幣彈出",
+   "category": "ui",
+   "tags": [
+    "金幣",
+    "獎勵",
+    "UI",
+    "得分"
+   ],
+   "description": "金幣從下面跳出來，邊轉邊發亮，冒出小閃光後往上淡出，適合撿到錢或得分。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/coin_pop.webp",
+   "imagePng": "sheets/coin_pop.png",
+   "imageHalf": "sheets/half/coin_pop.webp",
+   "seed": 611,
+   "bytes": 108332
+  },
+  {
+   "id": "heart_pop",
+   "name": "愛心彈出",
+   "category": "ui",
+   "tags": [
+    "愛心",
+    "回血",
+    "UI",
+    "好感"
+   ],
+   "description": "大愛心彈一下，旁邊飄出幾顆小愛心，最後縮小消失，適合回血、按讚或好感度上升。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/heart_pop.webp",
+   "imagePng": "sheets/heart_pop.png",
+   "imageHalf": "sheets/half/heart_pop.webp",
+   "seed": 612,
+   "bytes": 148240
+  },
+  {
+   "id": "combo_burst",
+   "name": "連擊爆框",
+   "category": "ui",
+   "tags": [
+    "連擊",
+    "打擊",
+    "漫畫",
+    "UI"
+   ],
+   "description": "漫畫風的鋸齒爆炸框一下彈開，加上放射速度線，可以在上面疊連擊數字或文字。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 24,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/combo_burst.webp",
+   "imagePng": "sheets/combo_burst.png",
+   "imageHalf": "sheets/half/combo_burst.webp",
+   "seed": 613,
+   "bytes": 142340
+  },
+  {
+   "id": "rain_splash",
+   "name": "雨滴水花",
+   "category": "ambient",
+   "tags": [
+    "天氣",
+    "雨",
+    "氛圍",
+    "持續"
+   ],
+   "description": "斜斜的雨絲落下，地上濺起一圈圈小水花，可循環鋪滿場景。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/rain_splash.webp",
+   "imagePng": "sheets/rain_splash.png",
+   "imageHalf": "sheets/half/rain_splash.webp",
+   "seed": 701,
+   "bytes": 143816
+  },
+  {
+   "id": "snowfall",
+   "name": "飄雪",
+   "category": "ambient",
+   "tags": [
+    "天氣",
+    "雪",
+    "冬天",
+    "持續"
+   ],
+   "description": "大小不一的雪花慢慢飄落、左右搖擺，近的大、遠的小，可循環鋪滿場景。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 10,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/snowfall.webp",
+   "imagePng": "sheets/snowfall.png",
+   "imageHalf": "sheets/half/snowfall.webp",
+   "seed": 702,
+   "bytes": 289940
+  },
+  {
+   "id": "fireflies",
+   "name": "螢火蟲",
+   "category": "ambient",
+   "tags": [
+    "氛圍",
+    "夜晚",
+    "森林",
+    "持續"
+   ],
+   "description": "一群黃綠色的螢火蟲慢慢飛、一明一滅，可循環當夜晚或森林場景的氣氛。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 10,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/fireflies.webp",
+   "imagePng": "sheets/fireflies.png",
+   "imageHalf": "sheets/half/fireflies.webp",
+   "seed": 703,
+   "bytes": 231404
   }
  ]
 }

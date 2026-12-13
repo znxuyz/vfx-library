@@ -1,0 +1,29 @@
+{
+ "id": "magic_missile",
+ "name": "魔法飛彈",
+ "category": "projectile",
+ "tags": [
+  "飛行道具",
+  "魔法",
+  "子彈",
+  "持續"
+ ],
+ "description": "往右飛的紫色魔力彈，後面拖著流動的尾巴和小星光，原地循環，位置由程式移動。",
+ "frameWidth": 320,
+ "frameHeight": 160,
+ "frames": 24,
+ "cols": 8,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.75,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/magic_missile.webp",
+ "imagePng": "sheets/magic_missile.png",
+ "imageHalf": "sheets/half/magic_missile.webp",
+ "seed": 601,
+ "bytes": 175326
+}

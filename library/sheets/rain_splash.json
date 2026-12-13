@@ -1,0 +1,29 @@
+{
+ "id": "rain_splash",
+ "name": "雨滴水花",
+ "category": "ambient",
+ "tags": [
+  "天氣",
+  "雨",
+  "氛圍",
+  "持續"
+ ],
+ "description": "斜斜的雨絲落下，地上濺起一圈圈小水花，可循環鋪滿場景。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/rain_splash.webp",
+ "imagePng": "sheets/rain_splash.png",
+ "imageHalf": "sheets/half/rain_splash.webp",
+ "seed": 701,
+ "bytes": 143816
+}

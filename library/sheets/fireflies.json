@@ -1,0 +1,29 @@
+{
+ "id": "fireflies",
+ "name": "螢火蟲",
+ "category": "ambient",
+ "tags": [
+  "氛圍",
+  "夜晚",
+  "森林",
+  "持續"
+ ],
+ "description": "一群黃綠色的螢火蟲慢慢飛、一明一滅，可循環當夜晚或森林場景的氣氛。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 48,
+ "cols": 10,
+ "rows": 5,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/fireflies.webp",
+ "imagePng": "sheets/fireflies.png",
+ "imageHalf": "sheets/half/fireflies.webp",
+ "seed": 703,
+ "bytes": 231404
+}

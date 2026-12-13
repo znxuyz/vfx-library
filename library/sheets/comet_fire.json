@@ -1,0 +1,29 @@
+{
+ "id": "comet_fire",
+ "name": "火焰彗星",
+ "category": "projectile",
+ "tags": [
+  "飛行道具",
+  "火",
+  "流星",
+  "持續"
+ ],
+ "description": "往右飛的火焰彗星，尾巴翻騰還會掉火星，原地循環，可當火球技能或流星。",
+ "frameWidth": 320,
+ "frameHeight": 160,
+ "frames": 24,
+ "cols": 8,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.75,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/comet_fire.webp",
+ "imagePng": "sheets/comet_fire.png",
+ "imageHalf": "sheets/half/comet_fire.webp",
+ "seed": 602,
+ "bytes": 200388
+}

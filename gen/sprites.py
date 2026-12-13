@@ -22,6 +22,16 @@ def _ring_shape(k=24):
     return [(math.cos(TAU * i / k), math.sin(TAU * i / k)) for i in range(k)]
 
 
+def _heart(k=40):
+    pts = []
+    for i in range(k):
+        a = TAU * i / k
+        x = 16 * math.sin(a) ** 3
+        y = 13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)
+        pts.append((x / 17, (y + 2.5) / 17))
+    return pts
+
+
 SHAPES = {
     "star5": _star(5, 0.48),
     "star4": _star(4, 0.22),
@@ -35,6 +45,9 @@ SHAPES = {
     "chevron": [(0, 1), (1, .05), (1, -.45), (0, .45), (-1, -.45), (-1, .05)],
     "disc": _ring_shape(),
     "diamond": [(0, 1), (.62, 0), (0, -1), (-.62, 0)],
+    "heart": _heart(),
+    "star6": _star(6, 0.4),
+    "flake": _star(6, 0.22),
 }
 
 
@@ -87,17 +100,24 @@ class Canvas:
         self._paste(im, ox, oy)
         del line_px
 
-    def ellipse(self, x, y, r, fill=None, line=None, width=0.0, alpha=1.0):
+    def ellipse(self, x, y, r, fill=None, line=None, width=0.0, alpha=1.0, sy=1.0):
         S = r * self.c.W / 2
-        N = int(S * 2 + 6)
+        N = int(S * 2 + 6 + width * self.c.W)
         im = Image.new("RGBA", (N, N), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
-        box = [N / 2 - S, N / 2 - S, N / 2 + S, N / 2 + S]
+        box = [N / 2 - S, N / 2 - S * sy, N / 2 + S, N / 2 + S * sy]
         d.ellipse(box, fill=_rgb(fill, alpha) if fill else None,
                   outline=_rgb(line, alpha) if line else None,
                   width=max(1, int(width * self.c.W / 2)) if line else 0)
         cx, cy = self.c.to_px(x, y)
         self._paste(im, int(round(cx - N / 2)), int(round(cy - N / 2)))
+
+    def line(self, x0, y0, x1, y1, width, col, alpha=1.0):
+        a = self.c.to_px(x0, y0)
+        b = self.c.to_px(x1, y1)
+        lay = Image.new("RGBA", self.im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(lay).line([a, b], fill=_rgb(col, alpha), width=max(1, int(width * self.c.W / 2)))
+        self.im.alpha_composite(lay)
 
     def _paste(self, im, ox, oy):
         W, H = self.im.size

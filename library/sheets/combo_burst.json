@@ -1,0 +1,29 @@
+{
+ "id": "combo_burst",
+ "name": "連擊爆框",
+ "category": "ui",
+ "tags": [
+  "連擊",
+  "打擊",
+  "漫畫",
+  "UI"
+ ],
+ "description": "漫畫風的鋸齒爆炸框一下彈開，加上放射速度線，可以在上面疊連擊數字或文字。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/combo_burst.webp",
+ "imagePng": "sheets/combo_burst.png",
+ "imageHalf": "sheets/half/combo_burst.webp",
+ "seed": 613,
+ "bytes": 142340
+}

@@ -1,0 +1,29 @@
+{
+ "id": "heart_pop",
+ "name": "愛心彈出",
+ "category": "ui",
+ "tags": [
+  "愛心",
+  "回血",
+  "UI",
+  "好感"
+ ],
+ "description": "大愛心彈一下，旁邊飄出幾顆小愛心，最後縮小消失，適合回血、按讚或好感度上升。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/heart_pop.webp",
+ "imagePng": "sheets/heart_pop.png",
+ "imageHalf": "sheets/half/heart_pop.webp",
+ "seed": 612,
+ "bytes": 148240
+}

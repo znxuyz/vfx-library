@@ -1,0 +1,29 @@
+{
+ "id": "coin_pop",
+ "name": "金幣彈出",
+ "category": "ui",
+ "tags": [
+  "金幣",
+  "獎勵",
+  "UI",
+  "得分"
+ ],
+ "description": "金幣從下面跳出來，邊轉邊發亮，冒出小閃光後往上淡出，適合撿到錢或得分。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/coin_pop.webp",
+ "imagePng": "sheets/coin_pop.png",
+ "imageHalf": "sheets/half/coin_pop.webp",
+ "seed": 611,
+ "bytes": 108332
+}

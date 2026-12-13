@@ -1,0 +1,29 @@
+{
+ "id": "frost_arrow",
+ "name": "冰晶箭",
+ "category": "projectile",
+ "tags": [
+  "飛行道具",
+  "冰",
+  "箭",
+  "持續"
+ ],
+ "description": "往右飛的冰晶箭頭，後面拖著霜氣和小冰屑，原地循環。",
+ "frameWidth": 320,
+ "frameHeight": 160,
+ "frames": 24,
+ "cols": 8,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.75,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/frost_arrow.webp",
+ "imagePng": "sheets/frost_arrow.png",
+ "imageHalf": "sheets/half/frost_arrow.webp",
+ "seed": 603,
+ "bytes": 152970
+}

@@ -1,0 +1,29 @@
+{
+ "id": "snowfall",
+ "name": "飄雪",
+ "category": "ambient",
+ "tags": [
+  "天氣",
+  "雪",
+  "冬天",
+  "持續"
+ ],
+ "description": "大小不一的雪花慢慢飄落、左右搖擺，近的大、遠的小，可循環鋪滿場景。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 48,
+ "cols": 10,
+ "rows": 5,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/snowfall.webp",
+ "imagePng": "sheets/snowfall.png",
+ "imageHalf": "sheets/half/snowfall.webp",
+ "seed": 702,
+ "bytes": 289940
+}
