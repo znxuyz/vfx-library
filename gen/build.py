@@ -25,10 +25,11 @@ import effects_ui  # noqa: F401,E402
 import effects_ambient  # noqa: F401,E402
 import effects_more  # noqa: F401,E402
 import effects_five  # noqa: F401,E402
+import effects_six  # noqa: F401,E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")
-LIB_VERSION = "0.5.0"
+LIB_VERSION = "0.6.0"
 
 
 def grid(n, fw, fh):

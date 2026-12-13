@@ -1,0 +1,29 @@
+{
+ "id": "shadow_claw",
+ "name": "暗影爪擊",
+ "category": "dark",
+ "tags": [
+  "暗",
+  "爪",
+  "命中",
+  "斬擊"
+ ],
+ "description": "三道紫黑色的爪痕由右上往左下快速抓過，邊緣帶亮紫光，留下一點黑霧散開。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/shadow_claw.webp",
+ "imagePng": "sheets/shadow_claw.png",
+ "imageHalf": "sheets/half/shadow_claw.webp",
+ "seed": 1001,
+ "bytes": 117764
+}

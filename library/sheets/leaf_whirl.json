@@ -1,0 +1,29 @@
+{
+ "id": "leaf_whirl",
+ "name": "落葉旋風",
+ "category": "wind",
+ "tags": [
+  "風",
+  "葉子",
+  "旋轉",
+  "持續"
+ ],
+ "description": "一陣小旋風捲著綠葉和秋葉繞圈往上飛，帶幾道淡淡的風痕，可循環當風系增益或秋天的場景裝飾。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 10,
+ "rows": 5,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/leaf_whirl.webp",
+ "imagePng": "sheets/leaf_whirl.png",
+ "imageHalf": "sheets/half/leaf_whirl.webp",
+ "seed": 1003,
+ "bytes": 321402
+}

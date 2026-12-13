@@ -1,0 +1,30 @@
+{
+ "id": "meteor_shower",
+ "name": "流星雨",
+ "category": "fire",
+ "tags": [
+  "火",
+  "隕石",
+  "範圍",
+  "大招",
+  "落下"
+ ],
+ "description": "幾顆燃燒的小隕石從左上斜斜砸下，一顆接一顆在地面炸出火光和碎石，適合範圍型大招。",
+ "frameWidth": 320,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.8
+ ],
+ "blend": "normal",
+ "image": "sheets/meteor_shower.webp",
+ "imagePng": "sheets/meteor_shower.png",
+ "imageHalf": "sheets/half/meteor_shower.webp",
+ "seed": 1004,
+ "bytes": 329968
+}

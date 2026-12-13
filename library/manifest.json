@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.5.0",
- "count": 71,
+ "version": "0.6.0",
+ "count": 77,
  "categories": {
   "fire": [
    "fire_burst",
@@ -9,7 +9,8 @@
    "fireball",
    "fire_pillar",
    "dragon_breath",
-   "lava_pool"
+   "lava_pool",
+   "meteor_shower"
   ],
   "ice": [
    "ice_shatter",
@@ -29,11 +30,13 @@
   "dark": [
    "void_vortex",
    "dark_burst",
-   "soul_rise"
+   "soul_rise",
+   "shadow_claw"
   ],
   "wind": [
    "wind_slash",
-   "tornado"
+   "tornado",
+   "leaf_whirl"
   ],
   "earth": [
    "rock_burst",
@@ -41,7 +44,8 @@
   ],
   "water": [
    "water_splash",
-   "water_ripple"
+   "water_ripple",
+   "water_geyser"
   ],
   "impact": [
    "hit_spark",
@@ -82,7 +86,8 @@
    "level_up",
    "reward_star",
    "confetti_burst",
-   "sparkle_twinkle"
+   "sparkle_twinkle",
+   "coin_rain"
   ],
   "oriental": [
    "ink_slash",
@@ -110,7 +115,8 @@
   "arcane": [
    "portal_loop",
    "teleport_beam",
-   "summon_flash"
+   "summon_flash",
+   "time_stop"
   ]
  },
  "effects": [
@@ -2175,6 +2181,183 @@
    "imageHalf": "sheets/half/ice_wall.webp",
    "seed": 906,
    "bytes": 541264
+  },
+  {
+   "id": "shadow_claw",
+   "name": "暗影爪擊",
+   "category": "dark",
+   "tags": [
+    "暗",
+    "爪",
+    "命中",
+    "斬擊"
+   ],
+   "description": "三道紫黑色的爪痕由右上往左下快速抓過，邊緣帶亮紫光，留下一點黑霧散開。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 24,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/shadow_claw.webp",
+   "imagePng": "sheets/shadow_claw.png",
+   "imageHalf": "sheets/half/shadow_claw.webp",
+   "seed": 1001,
+   "bytes": 117764
+  },
+  {
+   "id": "coin_rain",
+   "name": "金幣雨",
+   "category": "reward",
+   "tags": [
+    "金幣",
+    "獎勵",
+    "掉落",
+    "持續",
+    "慶祝"
+   ],
+   "description": "金幣從上方一枚枚翻轉著落下，夾著閃光，可循環當寶箱打開、大獎或商店畫面的背景。",
+   "frameWidth": 256,
+   "frameHeight": 384,
+   "frames": 48,
+   "cols": 10,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/coin_rain.webp",
+   "imagePng": "sheets/coin_rain.png",
+   "imageHalf": "sheets/half/coin_rain.webp",
+   "seed": 1002,
+   "bytes": 405646
+  },
+  {
+   "id": "leaf_whirl",
+   "name": "落葉旋風",
+   "category": "wind",
+   "tags": [
+    "風",
+    "葉子",
+    "旋轉",
+    "持續"
+   ],
+   "description": "一陣小旋風捲著綠葉和秋葉繞圈往上飛，帶幾道淡淡的風痕，可循環當風系增益或秋天的場景裝飾。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 10,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/leaf_whirl.webp",
+   "imagePng": "sheets/leaf_whirl.png",
+   "imageHalf": "sheets/half/leaf_whirl.webp",
+   "seed": 1003,
+   "bytes": 321402
+  },
+  {
+   "id": "meteor_shower",
+   "name": "流星雨",
+   "category": "fire",
+   "tags": [
+    "火",
+    "隕石",
+    "範圍",
+    "大招",
+    "落下"
+   ],
+   "description": "幾顆燃燒的小隕石從左上斜斜砸下，一顆接一顆在地面炸出火光和碎石，適合範圍型大招。",
+   "frameWidth": 320,
+   "frameHeight": 384,
+   "frames": 40,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "blend": "normal",
+   "image": "sheets/meteor_shower.webp",
+   "imagePng": "sheets/meteor_shower.png",
+   "imageHalf": "sheets/half/meteor_shower.webp",
+   "seed": 1004,
+   "bytes": 329968
+  },
+  {
+   "id": "time_stop",
+   "name": "時間暫停",
+   "category": "arcane",
+   "tags": [
+    "時間",
+    "時鐘",
+    "暫停",
+    "減速",
+    "持續"
+   ],
+   "description": "一個金色時鐘法陣，指針一格一格走，外圈刻度慢慢反轉，中間有淡藍光一呼一吸，可循環當時間暫停或減速的狀態。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 10,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/time_stop.webp",
+   "imagePng": "sheets/time_stop.png",
+   "imageHalf": "sheets/half/time_stop.webp",
+   "seed": 1005,
+   "bytes": 926346
+  },
+  {
+   "id": "water_geyser",
+   "name": "水柱噴泉",
+   "category": "water",
+   "tags": [
+    "水",
+    "噴發",
+    "地面",
+    "範圍"
+   ],
+   "description": "地面先冒泡，接著一道水柱往上衝，頂端炸開成水花，水滴灑落後水柱縮回地面。",
+   "frameWidth": 256,
+   "frameHeight": 384,
+   "frames": 36,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.88
+   ],
+   "blend": "normal",
+   "image": "sheets/water_geyser.webp",
+   "imagePng": "sheets/water_geyser.png",
+   "imageHalf": "sheets/half/water_geyser.webp",
+   "seed": 1006,
+   "bytes": 407182
   }
  ]
 }

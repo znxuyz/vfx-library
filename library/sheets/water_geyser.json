@@ -1,0 +1,29 @@
+{
+ "id": "water_geyser",
+ "name": "水柱噴泉",
+ "category": "water",
+ "tags": [
+  "水",
+  "噴發",
+  "地面",
+  "範圍"
+ ],
+ "description": "地面先冒泡，接著一道水柱往上衝，頂端炸開成水花，水滴灑落後水柱縮回地面。",
+ "frameWidth": 256,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.88
+ ],
+ "blend": "normal",
+ "image": "sheets/water_geyser.webp",
+ "imagePng": "sheets/water_geyser.png",
+ "imageHalf": "sheets/half/water_geyser.webp",
+ "seed": 1006,
+ "bytes": 407182
+}

@@ -1,0 +1,30 @@
+{
+ "id": "time_stop",
+ "name": "時間暫停",
+ "category": "arcane",
+ "tags": [
+  "時間",
+  "時鐘",
+  "暫停",
+  "減速",
+  "持續"
+ ],
+ "description": "一個金色時鐘法陣，指針一格一格走，外圈刻度慢慢反轉，中間有淡藍光一呼一吸，可循環當時間暫停或減速的狀態。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 48,
+ "cols": 10,
+ "rows": 5,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/time_stop.webp",
+ "imagePng": "sheets/time_stop.png",
+ "imageHalf": "sheets/half/time_stop.webp",
+ "seed": 1005,
+ "bytes": 926346
+}
