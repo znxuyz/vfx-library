@@ -1,0 +1,30 @@
+{
+ "id": "star_rating",
+ "name": "三星評價",
+ "category": "ui",
+ "tags": [
+  "介面",
+  "評價",
+  "星星",
+  "過關",
+  "結算"
+ ],
+ "description": "三顆空的星框排成一列，金色星星從左到右一顆顆砰地填進去，每顆都彈一下並噴小光點，中間那顆比較大，適合關卡結算。",
+ "frameWidth": 384,
+ "frameHeight": 224,
+ "frames": 48,
+ "cols": 6,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/star_rating.webp",
+ "imagePng": "sheets/star_rating.png",
+ "imageHalf": "sheets/half/star_rating.webp",
+ "seed": 1708,
+ "bytes": 378824
+}

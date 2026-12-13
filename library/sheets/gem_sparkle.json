@@ -1,0 +1,30 @@
+{
+ "id": "gem_sparkle",
+ "name": "寶石閃耀",
+ "category": "reward",
+ "tags": [
+  "獎勵",
+  "寶石",
+  "鑽石",
+  "閃光",
+  "循環"
+ ],
+ "description": "一顆藍色切面寶石上下輕輕浮動，光澤從左上掃到右下，旁邊不時冒出十字閃光，原地循環，適合寶石、鑽石或稀有道具。",
+ "frameWidth": 224,
+ "frameHeight": 224,
+ "frames": 36,
+ "cols": 11,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/gem_sparkle.webp",
+ "imagePng": "sheets/gem_sparkle.png",
+ "imageHalf": "sheets/half/gem_sparkle.webp",
+ "seed": 1703,
+ "bytes": 137680
+}

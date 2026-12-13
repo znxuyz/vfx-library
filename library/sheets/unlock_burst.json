@@ -1,0 +1,29 @@
+{
+ "id": "unlock_burst",
+ "name": "解鎖",
+ "category": "ui",
+ "tags": [
+  "介面",
+  "解鎖",
+  "開啟",
+  "新功能"
+ ],
+ "description": "一個金色大鎖頭抖兩下，鎖環彈開往上翹，鎖頭發光後碎成光點往外散，留下一圈金光，適合解鎖新關卡或新功能。",
+ "frameWidth": 256,
+ "frameHeight": 288,
+ "frames": 40,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/unlock_burst.webp",
+ "imagePng": "sheets/unlock_burst.png",
+ "imageHalf": "sheets/half/unlock_burst.webp",
+ "seed": 1706,
+ "bytes": 233556
+}

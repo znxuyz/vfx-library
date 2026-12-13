@@ -2,6 +2,12 @@
 from monsters import Ent, SKILLS, OUT, WHITE, fx, star  # noqa: F401
 
 MAKERS = []
+HOOKS = []  # run after every entity exists, to add skills to older entities
+
+
+def hook(f):
+    HOOKS.append(f)
+    return f
 
 
 def maker(f):
@@ -245,3 +251,21 @@ def bunny():
     SKILLS["fox"].append(dict(id="track", name="追蹤足跡", anim="pounce",
                               fx=[fx("paw_prints", 4, at="self_ground", dy=-4, scale=0.7)]))
     return e
+
+
+# ================================================================== batch 15: rewards on chest and scene
+@hook
+def _rewards():
+    SKILLS["chest"] += [
+        dict(id="gacha", name="稀有抽卡", anim="open",
+             fx=[fx("gacha_glow", 16, at="self_ground", dy=4, scale=0.6)],
+             screen=[{"screen": "flash", "frame": 40, "color": "#fff2c0", "alpha": 0.35, "dur": 0.2}]),
+        dict(id="gem", name="寶石出現", anim="open", fx=[fx("gem_sparkle", 21, at="tip", dy=-30, scale=0.5, dur=2.0)]),
+    ]
+    SKILLS["scene"] += [
+        dict(id="quest", name="任務完成", anim="cast", fx=[fx("quest_check", 4, at="target", dy=-40, scale=0.8)]),
+        dict(id="rating", name="三星評價", anim="cast", fx=[fx("star_rating", 4, at="target", dy=-40, scale=0.9)]),
+        dict(id="unlock", name="解鎖", anim="cast", fx=[fx("unlock_burst", 4, at="target", dy=-40, scale=0.8)]),
+        dict(id="medal", name="獲得獎牌", anim="cast", fx=[fx("medal_drop", 4, at="target", dy=-40, scale=0.8)]),
+        dict(id="xp", name="吸收經驗值", anim="cast", fx=[fx("xp_orbs", 4, at="target", dy=-30, scale=0.9)]),
+    ]

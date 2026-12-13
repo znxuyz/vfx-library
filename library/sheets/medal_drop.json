@@ -1,0 +1,29 @@
+{
+ "id": "medal_drop",
+ "name": "獲得獎牌",
+ "category": "reward",
+ "tags": [
+  "獎勵",
+  "獎牌",
+  "成就",
+  "第一名"
+ ],
+ "description": "一面掛著紅藍緞帶的金牌從上面掉下來彈兩下，停住後牌面閃過一道亮光，背後轉出金色光芒，適合成就解鎖或第一名。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 10,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/medal_drop.webp",
+ "imagePng": "sheets/medal_drop.png",
+ "imageHalf": "sheets/half/medal_drop.webp",
+ "seed": 1707,
+ "bytes": 504080
+}

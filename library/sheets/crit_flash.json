@@ -1,0 +1,29 @@
+{
+ "id": "crit_flash",
+ "name": "暴擊",
+ "category": "ui",
+ "tags": [
+  "介面",
+  "暴擊",
+  "命中",
+  "爆擊"
+ ],
+ "description": "命中點炸出一個紅黃相間的尖刺爆星，中間跳出一個大驚嘆號抖一下，周圍斜線往外射，最後縮小淡掉，適合爆擊或弱點命中。",
+ "frameWidth": 320,
+ "frameHeight": 288,
+ "frames": 24,
+ "cols": 8,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/crit_flash.webp",
+ "imagePng": "sheets/crit_flash.png",
+ "imageHalf": "sheets/half/crit_flash.webp",
+ "seed": 1701,
+ "bytes": 507626
+}

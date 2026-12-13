@@ -1,0 +1,30 @@
+{
+ "id": "gacha_glow",
+ "name": "稀有抽卡光",
+ "category": "reward",
+ "tags": [
+  "獎勵",
+  "抽卡",
+  "稀有",
+  "SSR",
+  "彩虹"
+ ],
+ "description": "地上的魔法陣先轉起來，接著一道彩虹光柱沖天，一張發光卡片從光裡翻轉落下停在中間，背後放射金光和彩色碎星。",
+ "frameWidth": 320,
+ "frameHeight": 416,
+ "frames": 56,
+ "cols": 8,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/gacha_glow.webp",
+ "imagePng": "sheets/gacha_glow.png",
+ "imageHalf": "sheets/half/gacha_glow.webp",
+ "seed": 1702,
+ "bytes": 957274
+}

@@ -111,3 +111,21 @@ EXTRA["taoist"] += [
 EXTRA["archer"] += [
     dict(id="song", name="遊吟之歌", anim="buff", fx=[fx("music_notes", F_BUFF - 6, at="self", dy=-16, scale=0.6, dur=2.0)]),
 ]
+
+# ---- batch 15: rewards and UI
+EXTRA["hero"] += [
+    dict(id="crit", name="會心一擊", anim="slash",
+         fx=[fx("sword_slash_b", F_SLASH, at="tip", scale=0.6), fx("crit_flash", F_SLASH + 3, at="target", scale=0.6)],
+         screen=[{"screen": "slow", "frame": F_SLASH + 3, "factor": 0.3, "dur": 0.15},
+                 {"screen": "shake", "frame": F_SLASH + 3, "power": 4, "dur": 0.3}]),
+]
+EXTRA["rogue"] += [
+    dict(id="crit", name="致命一擊", anim="slash",
+         fx=[fx("hit_slash_x", F_SLASH + 2, at="target", scale=0.55), fx("crit_flash", F_SLASH + 4, at="target", scale=0.6)],
+         screen=[{"screen": "shake", "frame": F_SLASH + 4, "power": 4, "dur": 0.3}]),
+]
+EXTRA["archer"] += [
+    dict(id="headshot", name="爆頭", anim="shoot",
+         fx=[fx("frost_arrow", F_SHOOT, at="tip", scale=0.4, look={"hue": 40}, travel={"to": "target", "speed": 900},
+                hit=fx("crit_flash", 0, scale=0.55))]),
+]

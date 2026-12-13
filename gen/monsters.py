@@ -746,6 +746,9 @@ from monsters_more import MAKERS as _MORE  # noqa: E402
 
 for _mk in (slime, bat, golem, dragon, fairy, fox, turret, totem, chest, crystal, scene, *_MORE):
     ENTS.append(_mk())
+from monsters_more import HOOKS as _HOOKS  # noqa: E402
+for _h in _HOOKS:
+    _h()
 
 RIGS = {e.id: Rig(e.doc()) for e in ENTS}
 

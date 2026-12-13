@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.14.0",
- "count": 135,
+ "version": "0.15.0",
+ "count": 143,
  "categories": {
   "fire": [
    "fire_burst",
@@ -109,7 +109,11 @@
    "sparkle_twinkle",
    "coin_rain",
    "loot_beam",
-   "chest_burst"
+   "chest_burst",
+   "gacha_glow",
+   "gem_sparkle",
+   "xp_orbs",
+   "medal_drop"
   ],
   "oriental": [
    "ink_slash",
@@ -139,7 +143,11 @@
   "ui": [
    "coin_pop",
    "heart_pop",
-   "combo_burst"
+   "combo_burst",
+   "crit_flash",
+   "quest_check",
+   "unlock_burst",
+   "star_rating"
   ],
   "ambient": [
    "rain_splash",
@@ -5116,6 +5124,242 @@
    "imageHalf": "sheets/half/star_dash.webp",
    "seed": 1608,
    "bytes": 167092
+  },
+  {
+   "id": "crit_flash",
+   "name": "暴擊",
+   "category": "ui",
+   "tags": [
+    "介面",
+    "暴擊",
+    "命中",
+    "爆擊"
+   ],
+   "description": "命中點炸出一個紅黃相間的尖刺爆星，中間跳出一個大驚嘆號抖一下，周圍斜線往外射，最後縮小淡掉，適合爆擊或弱點命中。",
+   "frameWidth": 320,
+   "frameHeight": 288,
+   "frames": 24,
+   "cols": 8,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/crit_flash.webp",
+   "imagePng": "sheets/crit_flash.png",
+   "imageHalf": "sheets/half/crit_flash.webp",
+   "seed": 1701,
+   "bytes": 507626
+  },
+  {
+   "id": "gacha_glow",
+   "name": "稀有抽卡光",
+   "category": "reward",
+   "tags": [
+    "獎勵",
+    "抽卡",
+    "稀有",
+    "SSR",
+    "彩虹"
+   ],
+   "description": "地上的魔法陣先轉起來，接著一道彩虹光柱沖天，一張發光卡片從光裡翻轉落下停在中間，背後放射金光和彩色碎星。",
+   "frameWidth": 320,
+   "frameHeight": 416,
+   "frames": 56,
+   "cols": 8,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/gacha_glow.webp",
+   "imagePng": "sheets/gacha_glow.png",
+   "imageHalf": "sheets/half/gacha_glow.webp",
+   "seed": 1702,
+   "bytes": 957274
+  },
+  {
+   "id": "gem_sparkle",
+   "name": "寶石閃耀",
+   "category": "reward",
+   "tags": [
+    "獎勵",
+    "寶石",
+    "鑽石",
+    "閃光",
+    "循環"
+   ],
+   "description": "一顆藍色切面寶石上下輕輕浮動，光澤從左上掃到右下，旁邊不時冒出十字閃光，原地循環，適合寶石、鑽石或稀有道具。",
+   "frameWidth": 224,
+   "frameHeight": 224,
+   "frames": 36,
+   "cols": 11,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/gem_sparkle.webp",
+   "imagePng": "sheets/gem_sparkle.png",
+   "imageHalf": "sheets/half/gem_sparkle.webp",
+   "seed": 1703,
+   "bytes": 137680
+  },
+  {
+   "id": "xp_orbs",
+   "name": "經驗值吸收",
+   "category": "reward",
+   "tags": [
+    "獎勵",
+    "經驗值",
+    "吸收",
+    "光球"
+   ],
+   "description": "打倒敵人後周圍噴出一把綠色經驗光球，停一下後全部繞著弧線被吸向中心，吸到時中心閃一圈綠光，適合拿經驗或吸收能量。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/xp_orbs.webp",
+   "imagePng": "sheets/xp_orbs.png",
+   "imageHalf": "sheets/half/xp_orbs.webp",
+   "seed": 1704,
+   "bytes": 273164
+  },
+  {
+   "id": "quest_check",
+   "name": "任務完成",
+   "category": "ui",
+   "tags": [
+    "介面",
+    "任務",
+    "完成",
+    "打勾",
+    "成功"
+   ],
+   "description": "綠色圓章彈出來，裡面一筆畫出白色勾勾，外圍光環擴散，四周彈出小彩紙，最後輕輕縮小淡掉，適合任務完成或答對。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/quest_check.webp",
+   "imagePng": "sheets/quest_check.png",
+   "imageHalf": "sheets/half/quest_check.webp",
+   "seed": 1705,
+   "bytes": 173002
+  },
+  {
+   "id": "unlock_burst",
+   "name": "解鎖",
+   "category": "ui",
+   "tags": [
+    "介面",
+    "解鎖",
+    "開啟",
+    "新功能"
+   ],
+   "description": "一個金色大鎖頭抖兩下，鎖環彈開往上翹，鎖頭發光後碎成光點往外散，留下一圈金光，適合解鎖新關卡或新功能。",
+   "frameWidth": 256,
+   "frameHeight": 288,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/unlock_burst.webp",
+   "imagePng": "sheets/unlock_burst.png",
+   "imageHalf": "sheets/half/unlock_burst.webp",
+   "seed": 1706,
+   "bytes": 233556
+  },
+  {
+   "id": "medal_drop",
+   "name": "獲得獎牌",
+   "category": "reward",
+   "tags": [
+    "獎勵",
+    "獎牌",
+    "成就",
+    "第一名"
+   ],
+   "description": "一面掛著紅藍緞帶的金牌從上面掉下來彈兩下，停住後牌面閃過一道亮光，背後轉出金色光芒，適合成就解鎖或第一名。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 10,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/medal_drop.webp",
+   "imagePng": "sheets/medal_drop.png",
+   "imageHalf": "sheets/half/medal_drop.webp",
+   "seed": 1707,
+   "bytes": 504080
+  },
+  {
+   "id": "star_rating",
+   "name": "三星評價",
+   "category": "ui",
+   "tags": [
+    "介面",
+    "評價",
+    "星星",
+    "過關",
+    "結算"
+   ],
+   "description": "三顆空的星框排成一列，金色星星從左到右一顆顆砰地填進去，每顆都彈一下並噴小光點，中間那顆比較大，適合關卡結算。",
+   "frameWidth": 384,
+   "frameHeight": 224,
+   "frames": 48,
+   "cols": 6,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/star_rating.webp",
+   "imagePng": "sheets/star_rating.png",
+   "imageHalf": "sheets/half/star_rating.webp",
+   "seed": 1708,
+   "bytes": 378824
   }
  ]
 }

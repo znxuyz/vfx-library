@@ -1,0 +1,30 @@
+{
+ "id": "quest_check",
+ "name": "任務完成",
+ "category": "ui",
+ "tags": [
+  "介面",
+  "任務",
+  "完成",
+  "打勾",
+  "成功"
+ ],
+ "description": "綠色圓章彈出來，裡面一筆畫出白色勾勾，外圍光環擴散，四周彈出小彩紙，最後輕輕縮小淡掉，適合任務完成或答對。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 40,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/quest_check.webp",
+ "imagePng": "sheets/quest_check.png",
+ "imageHalf": "sheets/half/quest_check.webp",
+ "seed": 1705,
+ "bytes": 173002
+}
