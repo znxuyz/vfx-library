@@ -1,0 +1,29 @@
+{
+ "id": "ice_wall",
+ "name": "冰牆",
+ "category": "ice",
+ "tags": [
+  "冰",
+  "防禦",
+  "屏障",
+  "地面"
+ ],
+ "description": "一排冰晶從地面由中間往兩邊竄出結成冰牆，停一下後碎裂崩落，可當防禦技能或擋路的機關。",
+ "frameWidth": 384,
+ "frameHeight": 256,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/ice_wall.webp",
+ "imagePng": "sheets/ice_wall.png",
+ "imageHalf": "sheets/half/ice_wall.webp",
+ "seed": 906,
+ "bytes": 541264
+}

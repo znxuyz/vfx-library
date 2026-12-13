@@ -1,0 +1,29 @@
+{
+ "id": "heal_bloom",
+ "name": "治癒綻放",
+ "category": "status",
+ "tags": [
+  "治療",
+  "花",
+  "回復",
+  "爆發"
+ ],
+ "description": "一朵翠綠的光之花在腳邊綻開，花心放出柔光，十字和葉片往上飄，適合單次大補血。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 36,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/heal_bloom.webp",
+ "imagePng": "sheets/heal_bloom.png",
+ "imageHalf": "sheets/half/heal_bloom.webp",
+ "seed": 905,
+ "bytes": 341110
+}

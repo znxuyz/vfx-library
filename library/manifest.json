@@ -1,23 +1,26 @@
 {
  "name": "vfx-library",
- "version": "0.4.0",
- "count": 65,
+ "version": "0.5.0",
+ "count": 71,
  "categories": {
   "fire": [
    "fire_burst",
    "fire_loop",
    "fireball",
    "fire_pillar",
-   "dragon_breath"
+   "dragon_breath",
+   "lava_pool"
   ],
   "ice": [
    "ice_shatter",
-   "frost_nova"
+   "frost_nova",
+   "ice_wall"
   ],
   "lightning": [
    "lightning_strike",
    "lightning_burst",
-   "lightning_arc"
+   "lightning_arc",
+   "thunder_cloud"
   ],
   "holy": [
    "holy_pillar",
@@ -71,7 +74,9 @@
    "heal_aura",
    "shield_bubble",
    "poison_cloud",
-   "stun_stars"
+   "stun_stars",
+   "power_up",
+   "heal_bloom"
   ],
   "reward": [
    "level_up",
@@ -104,7 +109,8 @@
   ],
   "arcane": [
    "portal_loop",
-   "teleport_beam"
+   "teleport_beam",
+   "summon_flash"
   ]
  },
  "effects": [
@@ -1993,6 +1999,182 @@
    "imageHalf": "sheets/half/soul_rise.webp",
    "seed": 806,
    "bytes": 174658
+  },
+  {
+   "id": "summon_flash",
+   "name": "召喚閃光",
+   "category": "arcane",
+   "tags": [
+    "召喚",
+    "出現",
+    "登場",
+    "閃光"
+   ],
+   "description": "地上的光圈一收一放，中間爆出十字星芒和光芒，角色或怪物就在這一閃之後出場。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 30,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "blend": "normal",
+   "image": "sheets/summon_flash.webp",
+   "imagePng": "sheets/summon_flash.png",
+   "imageHalf": "sheets/half/summon_flash.webp",
+   "seed": 901,
+   "bytes": 398090
+  },
+  {
+   "id": "power_up",
+   "name": "攻擊提升",
+   "category": "status",
+   "tags": [
+    "增益",
+    "攻擊",
+    "怒氣",
+    "持續"
+   ],
+   "description": "腳下冒出紅橘色的氣焰往上竄，箭頭一層層往上推，可循環掛在角色身上表示攻擊力提升。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/power_up.webp",
+   "imagePng": "sheets/power_up.png",
+   "imageHalf": "sheets/half/power_up.webp",
+   "seed": 902,
+   "bytes": 488856
+  },
+  {
+   "id": "lava_pool",
+   "name": "岩漿池",
+   "category": "fire",
+   "tags": [
+    "火",
+    "岩漿",
+    "陷阱",
+    "地面",
+    "持續"
+   ],
+   "description": "一攤發光的岩漿，表面有黑色硬殼慢慢流動，泡泡冒起來啵一聲破掉，可循環當陷阱或地形。",
+   "frameWidth": 320,
+   "frameHeight": 192,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/lava_pool.webp",
+   "imagePng": "sheets/lava_pool.png",
+   "imageHalf": "sheets/half/lava_pool.webp",
+   "seed": 903,
+   "bytes": 1400814
+  },
+  {
+   "id": "thunder_cloud",
+   "name": "雷雲",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "烏雲",
+    "天氣",
+    "持續",
+    "範圍"
+   ],
+   "description": "一朵翻滾的烏雲在頭頂盤旋，雲裡偶爾閃電光，兩次劈下落雷，可循環當持續傷害區域或暴風雨天氣。",
+   "frameWidth": 256,
+   "frameHeight": 384,
+   "frames": 48,
+   "cols": 10,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/thunder_cloud.webp",
+   "imagePng": "sheets/thunder_cloud.png",
+   "imageHalf": "sheets/half/thunder_cloud.webp",
+   "seed": 904,
+   "bytes": 707964
+  },
+  {
+   "id": "heal_bloom",
+   "name": "治癒綻放",
+   "category": "status",
+   "tags": [
+    "治療",
+    "花",
+    "回復",
+    "爆發"
+   ],
+   "description": "一朵翠綠的光之花在腳邊綻開，花心放出柔光，十字和葉片往上飄，適合單次大補血。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 36,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/heal_bloom.webp",
+   "imagePng": "sheets/heal_bloom.png",
+   "imageHalf": "sheets/half/heal_bloom.webp",
+   "seed": 905,
+   "bytes": 341110
+  },
+  {
+   "id": "ice_wall",
+   "name": "冰牆",
+   "category": "ice",
+   "tags": [
+    "冰",
+    "防禦",
+    "屏障",
+    "地面"
+   ],
+   "description": "一排冰晶從地面由中間往兩邊竄出結成冰牆，停一下後碎裂崩落，可當防禦技能或擋路的機關。",
+   "frameWidth": 384,
+   "frameHeight": 256,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/ice_wall.webp",
+   "imagePng": "sheets/ice_wall.png",
+   "imageHalf": "sheets/half/ice_wall.webp",
+   "seed": 906,
+   "bytes": 541264
   }
  ]
 }

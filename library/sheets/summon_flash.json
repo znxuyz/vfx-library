@@ -1,0 +1,29 @@
+{
+ "id": "summon_flash",
+ "name": "召喚閃光",
+ "category": "arcane",
+ "tags": [
+  "召喚",
+  "出現",
+  "登場",
+  "閃光"
+ ],
+ "description": "地上的光圈一收一放，中間爆出十字星芒和光芒，角色或怪物就在這一閃之後出場。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 30,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.8
+ ],
+ "blend": "normal",
+ "image": "sheets/summon_flash.webp",
+ "imagePng": "sheets/summon_flash.png",
+ "imageHalf": "sheets/half/summon_flash.webp",
+ "seed": 901,
+ "bytes": 398090
+}

@@ -1,0 +1,30 @@
+{
+ "id": "thunder_cloud",
+ "name": "雷雲",
+ "category": "lightning",
+ "tags": [
+  "雷",
+  "烏雲",
+  "天氣",
+  "持續",
+  "範圍"
+ ],
+ "description": "一朵翻滾的烏雲在頭頂盤旋，雲裡偶爾閃電光，兩次劈下落雷，可循環當持續傷害區域或暴風雨天氣。",
+ "frameWidth": 256,
+ "frameHeight": 384,
+ "frames": 48,
+ "cols": 10,
+ "rows": 5,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/thunder_cloud.webp",
+ "imagePng": "sheets/thunder_cloud.png",
+ "imageHalf": "sheets/half/thunder_cloud.webp",
+ "seed": 904,
+ "bytes": 707964
+}
