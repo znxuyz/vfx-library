@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特效素材庫預覽</title>
+<meta name="claude:search" content="A preview page for a library of 2D frame-by-frame visual effect sprite sheets: fire, ice, lightning, holy light, dark, wind, earth, water, hits, smoke, explosions and magic circles. Each effect plays on its own small stage; click one to watch it large on a dark, lavender, white or checkerboard ground, change the speed, and mark favourites. Like a game asset store or VFX gallery, with a picks list to copy or send.">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f1fa,#100e1b);--panel:light-dark(#ffffff,#1a1729);--ink:light-dark(#1b1730,#efeaff);
+  --mute:light-dark(#5d5775,#a9a2c4);--line:light-dark(#ddd6ee,#2d2944);--acc:#ffb020;--acc-ink:#1b1306;
+  --floor:#cdc4e4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button{font:inherit;color:inherit}
+header{background:#100e1b;color:#efeaff}
+.top{max-width:1240px;margin:auto;padding:20px 16px 0;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:800;letter-spacing:.02em}
+.top p{margin:0;color:#b9b2d6;max-width:62ch}
+.hero{max-width:1240px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#151223}
+.stage canvas{width:100%;height:100%;display:block}
+.stage[data-bg=lav]{background:var(--floor)}.stage[data-bg=white]{background:#fafafa}
+.stage[data-bg=check],.tile .cv[data-bg=check]{background:repeating-conic-gradient(#9a96a8 0 25%,#d8d5e0 0 50%) 0 0/24px 24px}
+.info h2{margin:0 0 4px;font-size:26px;line-height:1.15}
+.info .meta{color:#b9b2d6;font-size:14px;margin:0 0 10px}
+.info .desc{margin:0 0 14px;color:#e6e0ff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.seg{display:flex;border:1px solid #3a3456;border-radius:10px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:0 12px;min-height:40px;color:#d9d3f2;cursor:pointer}
+.seg button[aria-pressed=true]{background:#efeaff;color:#100e1b}
+.btn{background:#2a2540;border:1px solid #3a3456;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;color:#efeaff}
+.btn.pick[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+label.sp{display:flex;align-items:center;gap:8px;font-size:14px;color:#b9b2d6}
+input[type=range]{width:140px;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cats{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.cats .in{max-width:1240px;margin:auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto}
+.cats button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cats .n{color:var(--mute);font-size:13px;margin-left:4px}
+.cats button[aria-pressed=true] .n{color:inherit;opacity:.7}
+main{max-width:1240px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.tile.on{outline:3px solid var(--acc);outline-offset:-1px}
+.tile .cv{aspect-ratio:1;background:#151223;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.tile .cv[data-bg=lav]{background:var(--floor)}.tile .cv[data-bg=white]{background:#fafafa}
+.tile canvas{width:100%;height:100%;display:block}
+.tile .b{padding:8px 10px 10px;display:flex;gap:6px;align-items:center}
+.tile .nm{flex:1;font-size:15px;font-weight:600;line-height:1.25}
+.tile .nm small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.heart{border:1px solid var(--line);background:transparent;border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-size:13px}
+.heart[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#100e1b;color:#efeaff;border-top:1px solid #2d2944;padding-bottom:env(safe-area-inset-bottom)}
+.bar .in{max-width:1240px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.bar .list{flex:1 1 260px;font-size:14px;color:#d9d3f2;user-select:all;max-height:3.2em;overflow:auto}
+.bar .send{background:var(--acc);color:var(--acc-ink);border:0;font-weight:700}
+.bar .note{font-size:14px;color:#ffd27a}
+.foot{color:var(--mute);font-size:13.5px;margin-top:24px;max-width:70ch}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>特效素材庫</h1>
+    <p id="sub">自己烘焙的 2D 序列幀特效，點任何一格就會在大舞台播放。喜歡的按「選」，最後把清單交給我。</p>
+  </div>
+  <section class="hero">
+    <div class="stage" id="stage" data-bg="dark"><canvas id="big" width="800" height="600" aria-label="特效大舞台"></canvas></div>
+    <div class="info">
+      <h2 id="nm">載入中…</h2>
+      <p class="meta" id="meta"></p>
+      <p class="desc" id="desc"></p>
+      <div class="row">
+        <div class="seg" role="group" aria-label="背景">
+          <button data-bg="dark" aria-pressed="true">深色</button>
+          <button data-bg="lav" aria-pressed="false">地板紫</button>
+          <button data-bg="white" aria-pressed="false">白</button>
+          <button data-bg="check" aria-pressed="false">格紋</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="replay">重播</button>
+        <button class="btn pick" id="pickBig" aria-pressed="false">選這個</button>
+        <label class="sp">速度 <input type="range" id="speed" min="0.25" max="2" step="0.25" value="1"><span id="spv">1×</span></label>
+      </div>
+    </div>
+  </section>
+</header>
+<nav class="cats" aria-label="分類"><div class="in" id="cats"></div></nav>
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="foot">每款都有完整版、半解析度版（給比較慢的平板和 Chromebook）和無損 PNG。法陣有「召喚」和「常駐」兩版，常駐版可以無縫循環。小格子用半解析度播放，大舞台是完整版。</p>
+</main>
+<div class="bar">
+  <div class="in">
+    <strong id="cnt">還沒選</strong>
+    <div class="list" id="list">在格子上按「選」，清單會出現在這裡，可以直接複製給我。</div>
+    <button class="btn" id="copy">複製清單</button>
+    <button class="btn send" id="send" hidden>傳給 Claude</button>
+    <span class="note" id="note" role="status"></span>
+  </div>
+</div>
+<script src="player/vfx-sprite.js"></script>
+<script>
+{
+const CAT = {fire:"火焰",ice:"冰霜",lightning:"雷電",holy:"聖光",dark:"暗影",wind:"風",earth:"大地",water:"水",
+  impact:"打擊",smoke:"煙塵",explosion:"爆炸",circle:"法陣"};
+const $ = s => document.querySelector(s);
+const KEY = "vfx-picks-v1";
+let picks = [];
+try { picks = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { picks = []; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} };
+
+let lib, half, cur = null, bigT = 0, speed = 1, bigSheet = null, curCat = "all";
+const tiles = [];
+const visible = new Set();
+const io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
+
+function el(tag, cls, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+
+function frameAt(m, t, pause) {
+  const n = m.frames, f = Math.floor(t * m.fps);
+  if (m.loop) return f % n;
+  const cyc = n + Math.round(m.fps * pause);
+  const k = f % cyc;
+  return k < n ? k : -1;
+}
+
+function drawFit(ctx, sheet, i, w, h, pad) {
+  ctx.clearRect(0, 0, w, h);
+  if (i < 0 || !sheet) return;
+  const m = sheet.meta, s = Math.min((w * pad) / m.frameWidth, (h * pad) / m.frameHeight);
+  sheet.drawFrame(ctx, i, w / 2 + (m.anchor[0] - 0.5) * m.frameWidth * s, h / 2 + (m.anchor[1] - 0.5) * m.frameHeight * s, { scale: s });
+}
+
+function renderPicks() {
+  const names = picks.map(id => (lib.byId[id] ? lib.byId[id].name + "（" + id + "）" : id));
+  $("#cnt").textContent = picks.length ? "已選 " + picks.length + " 款" : "還沒選";
+  $("#list").textContent = picks.length ? "我選的特效：" + names.join("、") : "在格子上按「選」，清單會出現在這裡，可以直接複製給我。";
+  for (const t of tiles) {
+    const on = picks.includes(t.id);
+    t.heart.setAttribute("aria-pressed", on);
+    t.heart.textContent = on ? "已選" : "選";
+    t.box.classList.toggle("on", on);
+  }
+  if (cur) $("#pickBig").setAttribute("aria-pressed", picks.includes(cur.id));
+  if (cur) $("#pickBig").textContent = picks.includes(cur.id) ? "已選" : "選這個";
+}
+
+function toggle(id) {
+  picks = picks.includes(id) ? picks.filter(x => x !== id) : picks.concat(id);
+  save(); renderPicks(); $("#note").textContent = "";
+}
+
+async function show(id) {
+  const m = lib.byId[id];
+  cur = m; bigT = 0; bigSheet = null;
+  $("#nm").textContent = m.name;
+  $("#meta").textContent = CAT[m.category] + " · " + m.frames + " 格 · " + m.fps + " fps · " + m.frameWidth + "×" + m.frameHeight + (m.loop ? " · 無縫循環" : " · 單次");
+  $("#desc").textContent = m.description;
+  renderPicks();
+  const sh = await lib.sheet(id);
+  if (cur === m) bigSheet = sh;
+}
+
+function buildCats() {
+  const counts = {};
+  for (const e of lib.manifest.effects) counts[e.category] = (counts[e.category] || 0) + 1;
+  const items = [["all", "全部", lib.manifest.effects.length]].concat(Object.keys(counts).map(k => [k, CAT[k] || k, counts[k]]));
+  const box = $("#cats");
+  for (const [k, label, n] of items) {
+    const b = el("button", null, label);
+    b.append(el("span", "n", String(n)));
+    b.setAttribute("aria-pressed", k === curCat);
+    b.onclick = () => {
+      curCat = k;
+      for (const x of box.children) x.setAttribute("aria-pressed", x === b);
+      for (const t of tiles) t.box.hidden = !(k === "all" || t.meta.category === k);
+    };
+    box.append(b);
+  }
+}
+
+function buildGrid() {
+  const g = $("#grid");
+  for (const m of lib.manifest.effects) {
+    const box = el("div", "tile");
+    const cvb = el("button", "cv"); cvb.setAttribute("aria-label", "在大舞台播放 " + m.name); cvb.dataset.bg = $("#stage").dataset.bg;
+    const cv = el("canvas"); cv.width = 220; cv.height = 220; cvb.append(cv);
+    const b = el("div", "b");
+    const nm = el("div", "nm", m.name); nm.append(el("small", null, (CAT[m.category] || m.category) + (m.loop ? " · 循環" : "")));
+    const heart = el("button", "heart", "選"); heart.setAttribute("aria-label", "選擇 " + m.name);
+    b.append(nm, heart); box.append(cvb, b); g.append(box);
+    const t = { id: m.id, meta: m, box, cv, ctx: cv.getContext("2d"), heart, sheet: null, off: Math.random() * 2 };
+    cvb.onclick = () => { show(m.id); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    heart.onclick = () => toggle(m.id);
+    tiles.push(t); io.observe(cv);
+    half.sheet(m.id).then(s => { t.sheet = s; });
+  }
+}
+
+function setBg(bg) {
+  $("#stage").dataset.bg = bg;
+  for (const b of document.querySelectorAll(".seg button")) b.setAttribute("aria-pressed", b.dataset.bg === bg);
+  for (const t of tiles) t.box.querySelector(".cv").dataset.bg = bg;
+}
+
+let last = performance.now(), clock = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now; clock += dt;
+  bigT += dt * speed;
+  const big = $("#big"), bctx = big.getContext("2d");
+  if (cur && bigSheet) drawFit(bctx, bigSheet, frameAt(cur, bigT, 0.6), big.width, big.height, 0.95);
+  for (const t of tiles) {
+    if (!t.sheet || t.box.hidden || !visible.has(t.cv)) continue;
+    drawFit(t.ctx, t.sheet, frameAt(t.meta, clock * speed + t.off, 0.8), t.cv.width, t.cv.height, 1);
+  }
+  requestAnimationFrame(frame);
+}
+
+function sizeBig() {
+  const c = $("#big"), r = c.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+  c.width = Math.round(r.width * d); c.height = Math.round(r.height * d);
+}
+
+for (const b of document.querySelectorAll(".seg button")) b.onclick = () => setBg(b.dataset.bg);
+$("#replay").onclick = () => { bigT = 0; };
+$("#pickBig").onclick = () => { if (cur) toggle(cur.id); };
+$("#speed").oninput = e => { speed = +e.target.value; $("#spv").textContent = speed + "×"; };
+$("#copy").onclick = () => {
+  const txt = $("#list").textContent;
+  navigator.clipboard.writeText(txt).then(() => { $("#note").textContent = "已複製"; }, () => { $("#note").textContent = "複製不了，可以直接選取清單文字"; });
+};
+new ResizeObserver(sizeBig).observe($("#big"));
+
+if (typeof claude !== "undefined" && claude.use) {
+  claude.use("room").then(async room => {
+    const can = await room?.canSendToClaudeSession?.().catch(() => "off");
+    $("#send").hidden = can !== "available";
+    const deliver = "userActivation" in MessageEvent.prototype ? "send" : "stage";
+    $("#send").onclick = () => {
+      $("#note").textContent = "";
+      if (!picks.length) { $("#note").textContent = "先選幾款再傳"; return; }
+      const choice = { picks: picks.slice(), text: $("#list").textContent };
+      room.sendToClaudeSession({ choice }, { deliver })
+        .then(() => { $("#note").textContent = "到對話裡確認一下"; })
+        .catch(() => { $("#note").textContent = "可能沒傳到，複製清單貼給我也可以"; });
+    };
+  }).catch(() => {});
+}
+
+VFX.load("library/manifest.json", { quality: "full" }).then(l => {
+  lib = l;
+  half = VFX.fromManifest(l.manifest, l.base, { quality: "half" });
+  $("#sub").textContent = "自己烘焙的 " + l.manifest.count + " 款 2D 序列幀特效，點任何一格就會在大舞台播放。喜歡的按「選」，最後把清單交給我。";
+  buildCats(); buildGrid(); renderPicks();
+  const start = location.hash.slice(1);
+  show(lib.byId[start] ? start : (lib.byId.circle_ganzhi ? "circle_ganzhi" : l.manifest.effects[0].id));
+  requestAnimationFrame(frame);
+}).catch(() => { $("#nm").textContent = "素材清單載入失敗"; });
+}
+</script>
+</body>
+</html>

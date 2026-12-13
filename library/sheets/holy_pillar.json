@@ -1,0 +1,30 @@
+{
+ "id": "holy_pillar",
+ "name": "聖光柱",
+ "category": "holy",
+ "tags": [
+  "光",
+  "聖",
+  "柱",
+  "大招",
+  "治療"
+ ],
+ "description": "天上降下的金色光柱，地面亮起光環，光粒往上飄。",
+ "frameWidth": 256,
+ "frameHeight": 512,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/holy_pillar.webp",
+ "imagePng": "sheets/holy_pillar.png",
+ "imageHalf": "sheets/half/holy_pillar.webp",
+ "seed": 41,
+ "bytes": 656238
+}

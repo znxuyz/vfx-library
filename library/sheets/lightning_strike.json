@@ -1,0 +1,29 @@
+{
+ "id": "lightning_strike",
+ "name": "落雷",
+ "category": "lightning",
+ "tags": [
+  "雷",
+  "落下",
+  "大招",
+  "命中"
+ ],
+ "description": "雷從天上劈下，先有細細的前導，再一道粗雷閃三下，地面炸出電光。",
+ "frameWidth": 256,
+ "frameHeight": 512,
+ "frames": 28,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/lightning_strike.webp",
+ "imagePng": "sheets/lightning_strike.png",
+ "imageHalf": "sheets/half/lightning_strike.webp",
+ "seed": 31,
+ "bytes": 593784
+}

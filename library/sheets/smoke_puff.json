@@ -1,0 +1,29 @@
+{
+ "id": "smoke_puff",
+ "name": "煙霧團",
+ "category": "smoke",
+ "tags": [
+  "煙",
+  "消失",
+  "登場",
+  "通用"
+ ],
+ "description": "卡通風的一團煙，鼓起再往上飄散，用在角色出現、消失或爆炸收尾。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/smoke_puff.webp",
+ "imagePng": "sheets/smoke_puff.png",
+ "imageHalf": "sheets/half/smoke_puff.webp",
+ "seed": 101,
+ "bytes": 72528
+}

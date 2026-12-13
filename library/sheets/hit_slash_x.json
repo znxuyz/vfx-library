@@ -1,0 +1,29 @@
+{
+ "id": "hit_slash_x",
+ "name": "十字斬痕",
+ "category": "impact",
+ "tags": [
+  "命中",
+  "斬擊",
+  "暴擊",
+  "通用"
+ ],
+ "description": "兩道斬痕交叉劃過，交點爆出白光，適合暴擊或刀劍類命中。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 16,
+ "cols": 10,
+ "rows": 2,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/hit_slash_x.webp",
+ "imagePng": "sheets/hit_slash_x.png",
+ "imageHalf": "sheets/half/hit_slash_x.webp",
+ "seed": 92,
+ "bytes": 130534
+}

@@ -1,0 +1,29 @@
+{
+ "id": "circle_alchemy",
+ "name": "鍊金法陣・召喚",
+ "category": "circle",
+ "tags": [
+  "法陣",
+  "鍊金",
+  "召喚",
+  "大招"
+ ],
+ "description": "青綠色的鍊金法陣：七行星符號、方圓三角的「化圓為方」與四元素。這版會自己畫出來、亮一下再消散，當施法開場。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/circle_alchemy.webp",
+ "imagePng": "sheets/circle_alchemy.png",
+ "imageHalf": "sheets/half/circle_alchemy.webp",
+ "seed": 200,
+ "bytes": 1793780
+}

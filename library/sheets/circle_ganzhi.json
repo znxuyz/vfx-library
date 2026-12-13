@@ -1,0 +1,29 @@
+{
+ "id": "circle_ganzhi",
+ "name": "干支法陣・召喚",
+ "category": "circle",
+ "tags": [
+  "法陣",
+  "干支",
+  "召喚",
+  "大招"
+ ],
+ "description": "朱紅色的干支法陣：外圈十二地支、內圈十天干，中央五行相生相剋。這版會自己畫出來、亮一下再消散，當施法開場。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/circle_ganzhi.webp",
+ "imagePng": "sheets/circle_ganzhi.png",
+ "imageHalf": "sheets/half/circle_ganzhi.webp",
+ "seed": 200,
+ "bytes": 2469972
+}

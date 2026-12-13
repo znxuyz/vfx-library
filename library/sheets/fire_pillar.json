@@ -1,0 +1,29 @@
+{
+ "id": "fire_pillar",
+ "name": "火柱噴發",
+ "category": "fire",
+ "tags": [
+  "火",
+  "柱",
+  "大招",
+  "地面"
+ ],
+ "description": "從地面噴起的火柱，衝上去後從底部燒散。",
+ "frameWidth": 256,
+ "frameHeight": 512,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/fire_pillar.webp",
+ "imagePng": "sheets/fire_pillar.png",
+ "imageHalf": "sheets/half/fire_pillar.webp",
+ "seed": 14,
+ "bytes": 741278
+}

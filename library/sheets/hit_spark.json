@@ -1,0 +1,29 @@
+{
+ "id": "hit_spark",
+ "name": "打擊星芒",
+ "category": "impact",
+ "tags": [
+  "命中",
+  "打擊",
+  "通用",
+  "小"
+ ],
+ "description": "動畫感的打擊星芒，尖刺一閃就收，配一圈衝擊環和火花。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 14,
+ "cols": 10,
+ "rows": 2,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/hit_spark.webp",
+ "imagePng": "sheets/hit_spark.png",
+ "imageHalf": "sheets/half/hit_spark.webp",
+ "seed": 91,
+ "bytes": 138288
+}

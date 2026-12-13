@@ -1,0 +1,29 @@
+{
+ "id": "rock_burst",
+ "name": "岩石崩裂",
+ "category": "earth",
+ "tags": [
+  "土",
+  "爆發",
+  "命中",
+  "碎石"
+ ],
+ "description": "地面裂開，石塊帶三層光影向外彈飛再落下，揚起一圈沙塵。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/rock_burst.webp",
+ "imagePng": "sheets/rock_burst.png",
+ "imageHalf": "sheets/half/rock_burst.webp",
+ "seed": 71,
+ "bytes": 462306
+}

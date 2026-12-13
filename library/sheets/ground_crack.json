@@ -1,0 +1,29 @@
+{
+ "id": "ground_crack",
+ "name": "大地裂痕",
+ "category": "earth",
+ "tags": [
+  "土",
+  "地面",
+  "範圍",
+  "岩漿"
+ ],
+ "description": "地面一路裂開，裂縫裡透出熔岩光，邊緣翹起碎石後慢慢冷卻。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/ground_crack.webp",
+ "imagePng": "sheets/ground_crack.png",
+ "imageHalf": "sheets/half/ground_crack.webp",
+ "seed": 72,
+ "bytes": 355566
+}

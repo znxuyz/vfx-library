@@ -1,0 +1,29 @@
+{
+ "id": "lightning_arc",
+ "name": "電弧",
+ "category": "lightning",
+ "tags": [
+  "雷",
+  "連鎖",
+  "光束",
+  "持續"
+ ],
+ "description": "左到右的電弧，可拉伸當連鎖閃電或電流光束。",
+ "frameWidth": 384,
+ "frameHeight": 128,
+ "frames": 16,
+ "cols": 6,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/lightning_arc.webp",
+ "imagePng": "sheets/lightning_arc.png",
+ "imageHalf": "sheets/half/lightning_arc.webp",
+ "seed": 33,
+ "bytes": 159278
+}

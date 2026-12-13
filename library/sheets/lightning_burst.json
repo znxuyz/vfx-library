@@ -1,0 +1,29 @@
+{
+ "id": "lightning_burst",
+ "name": "雷爆",
+ "category": "lightning",
+ "tags": [
+  "雷",
+  "範圍",
+  "爆發",
+  "俯視"
+ ],
+ "description": "中心雷球爆開，十道閃電向四周劈出並閃爍，適合俯視角範圍傷害。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/lightning_burst.webp",
+ "imagePng": "sheets/lightning_burst.png",
+ "imageHalf": "sheets/half/lightning_burst.webp",
+ "seed": 32,
+ "bytes": 418336
+}

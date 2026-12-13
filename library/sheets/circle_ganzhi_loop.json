@@ -1,0 +1,29 @@
+{
+ "id": "circle_ganzhi_loop",
+ "name": "干支法陣・常駐",
+ "category": "circle",
+ "tags": [
+  "法陣",
+  "干支",
+  "循環",
+  "持續"
+ ],
+ "description": "朱紅色的干支法陣：外圈十二地支、內圈十天干，中央五行相生相剋。這版無縫循環，可以一直踩在腳下。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/circle_ganzhi_loop.webp",
+ "imagePng": "sheets/circle_ganzhi_loop.png",
+ "imageHalf": "sheets/half/circle_ganzhi_loop.webp",
+ "seed": 200,
+ "bytes": 3364208
+}

@@ -1,0 +1,29 @@
+{
+ "id": "circle_tarot",
+ "name": "塔羅法陣・召喚",
+ "category": "circle",
+ "tags": [
+  "法陣",
+  "塔羅",
+  "召喚",
+  "大招"
+ ],
+ "description": "洋紅色的塔羅法陣：大阿爾克那 0 到 XXI 的羅馬數字環，光芒星與中央之眼。這版會自己畫出來、亮一下再消散，當施法開場。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/circle_tarot.webp",
+ "imagePng": "sheets/circle_tarot.png",
+ "imageHalf": "sheets/half/circle_tarot.webp",
+ "seed": 200,
+ "bytes": 2560086
+}

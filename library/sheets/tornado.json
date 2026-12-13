@@ -1,0 +1,29 @@
+{
+ "id": "tornado",
+ "name": "龍捲風",
+ "category": "wind",
+ "tags": [
+  "風",
+  "持續",
+  "龍捲",
+  "控制"
+ ],
+ "description": "可循環的龍捲風，上寬下窄，帶旋轉的氣流層與繞圈的碎屑。",
+ "frameWidth": 256,
+ "frameHeight": 384,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/tornado.webp",
+ "imagePng": "sheets/tornado.png",
+ "imageHalf": "sheets/half/tornado.webp",
+ "seed": 62,
+ "bytes": 327974
+}

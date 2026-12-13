@@ -1,0 +1,29 @@
+{
+ "id": "water_splash",
+ "name": "水花爆濺",
+ "category": "water",
+ "tags": [
+  "水",
+  "爆發",
+  "命中",
+  "俯視"
+ ],
+ "description": "水團炸開成一圈浪花，水珠帶高光向外甩出，最後留下漣漪。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 26,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/water_splash.webp",
+ "imagePng": "sheets/water_splash.png",
+ "imageHalf": "sheets/half/water_splash.webp",
+ "seed": 81,
+ "bytes": 348828
+}

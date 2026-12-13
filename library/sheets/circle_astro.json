@@ -1,0 +1,29 @@
+{
+ "id": "circle_astro",
+ "name": "占星法陣・召喚",
+ "category": "circle",
+ "tags": [
+  "法陣",
+  "占星",
+  "召喚",
+  "大招"
+ ],
+ "description": "靛藍色的占星法陣：十二星座符號、六芒星與羅盤，周圍散著星塵。這版會自己畫出來、亮一下再消散，當施法開場。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/circle_astro.webp",
+ "imagePng": "sheets/circle_astro.png",
+ "imageHalf": "sheets/half/circle_astro.webp",
+ "seed": 200,
+ "bytes": 2634512
+}

@@ -1,0 +1,29 @@
+{
+ "id": "frost_nova",
+ "name": "寒霜新星",
+ "category": "ice",
+ "tags": [
+  "冰",
+  "範圍",
+  "地面",
+  "大招"
+ ],
+ "description": "地面結霜擴散，外圈冰刺依序冒出再碎掉，適合俯視角的範圍招。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/frost_nova.webp",
+ "imagePng": "sheets/frost_nova.png",
+ "imageHalf": "sheets/half/frost_nova.webp",
+ "seed": 22,
+ "bytes": 699564
+}

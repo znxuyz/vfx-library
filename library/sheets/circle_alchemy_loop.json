@@ -1,0 +1,29 @@
+{
+ "id": "circle_alchemy_loop",
+ "name": "鍊金法陣・常駐",
+ "category": "circle",
+ "tags": [
+  "法陣",
+  "鍊金",
+  "循環",
+  "持續"
+ ],
+ "description": "青綠色的鍊金法陣：七行星符號、方圓三角的「化圓為方」與四元素。這版無縫循環，可以一直踩在腳下。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/circle_alchemy_loop.webp",
+ "imagePng": "sheets/circle_alchemy_loop.png",
+ "imageHalf": "sheets/half/circle_alchemy_loop.webp",
+ "seed": 200,
+ "bytes": 2344852
+}

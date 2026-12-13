@@ -1,0 +1,29 @@
+{
+ "id": "water_ripple",
+ "name": "水波漣漪",
+ "category": "water",
+ "tags": [
+  "水",
+  "持續",
+  "地面",
+  "治療"
+ ],
+ "description": "一圈圈往外擴散的水波，地面積水或治療泉水可用，無縫循環。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/water_ripple.webp",
+ "imagePng": "sheets/water_ripple.png",
+ "imageHalf": "sheets/half/water_ripple.webp",
+ "seed": 82,
+ "bytes": 617816
+}

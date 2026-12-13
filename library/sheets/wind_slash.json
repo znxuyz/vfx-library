@@ -1,0 +1,29 @@
+{
+ "id": "wind_slash",
+ "name": "風刃三連",
+ "category": "wind",
+ "tags": [
+  "風",
+  "斬擊",
+  "命中",
+  "連段"
+ ],
+ "description": "三道月牙形風刃接連劃過，刃後拖著半透明氣流，帶速度線。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 20,
+ "cols": 10,
+ "rows": 2,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/wind_slash.webp",
+ "imagePng": "sheets/wind_slash.png",
+ "imageHalf": "sheets/half/wind_slash.webp",
+ "seed": 61,
+ "bytes": 201564
+}

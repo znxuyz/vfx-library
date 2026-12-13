@@ -1,0 +1,194 @@
+"""Impacts, smoke, explosions."""
+import math
+import numpy as np
+from core import (TAU, hexc, smooth, env, ease_out, ease_in, layer, over, add,
+                  toon, bloom, blur)
+from fxkit import (cel_volume, puff_field, Particles, draw_sparks, ring, flash,
+                   star_burst, draw_rgba, rgb8, rock_poly, radial_rays)
+from registry import fx
+from effects_elements import FIRE, SMOKE_WARM, SMOKE_COOL, draw_rocks, draw_shards
+
+
+# ================================================================== impacts
+@fx("hit_spark", "打擊星芒", "impact", frames=14, seed=91,
+    tags=("命中", "打擊", "通用", "小"), desc="動畫感的打擊星芒，尖刺一閃就收，配一圈衝擊環和火花。")
+def hit_spark(c, t, st):
+    img = c.blank()
+    k = ease_out(t / 0.35, 2)
+    a = 1 - smooth(0.25, 0.75, t)
+    s_out = star_burst(c, 8, 0.05, 0.25 + 0.5 * k, 0.07 * (1 - t), rot=0.3, seed=c.seed, jitter=0.35)
+    s_in = star_burst(c, 8, 0.03, (0.18 + 0.35 * k) * 0.8, 0.035 * (1 - t), rot=0.3, seed=c.seed, jitter=0.35)
+    img = over(img, layer(hexc("#ff7a1a"), np.clip(blur(s_out, 2) * 1.6, 0, 1) * a))
+    img = over(img, layer(hexc("#ffd04a"), s_out * a))
+    img = over(img, layer(hexc("#fffdf0"), s_in * a))
+    q = ease_out(t / 0.6, 2)
+    img = add(img, layer(hexc("#ffe2a0"), ring(c, 0.12 + 0.7 * q, 0.03 * (1 - q) + 0.003) * (1 - q)), 0.9)
+    if "sp" not in st:
+        st["sp"] = Particles(np.random.default_rng(c.seed), 16, speed=(1.8, 3.6), size=(0.008, 0.016),
+                             life=(0.4, 0.9), drag=4.0)
+    draw_sparks(img, c, st["sp"], t * 0.6, hexc("#ffb030"), "#fffbe0", tail=0.06)
+    return bloom(img, (3, 8, 16), 0.45, 0.75)
+
+
+@fx("hit_slash_x", "十字斬痕", "impact", frames=16, seed=92,
+    tags=("命中", "斬擊", "暴擊", "通用"), desc="兩道斬痕交叉劃過，交點爆出白光，適合暴擊或刀劍類命中。")
+def hit_slash_x(c, t, st):
+    img = c.blank()
+    for ang, dl in ((0.75, 0.0), (-0.75 + math.pi, 0.12)):
+        q = np.clip((t - dl) / 0.22, 0, 1)
+        if q <= 0:
+            continue
+        fade = 1 - smooth(0.35, 0.8, t - dl)
+        ca, sa = math.cos(ang), math.sin(ang)
+        u = c.X * ca + c.Y * sa
+        v = -c.X * sa + c.Y * ca
+        L = 0.85
+        head = -L + 2 * L * ease_out(q, 3)
+        along = np.clip((u + L) / (head + L + 1e-4), 0, 1)
+        w = 0.07 * np.sin(along * math.pi) ** 0.8 * fade
+        inside = (u > -L) & (u < head)
+        d = np.where(inside, 1 - np.abs(v + 0.08 * (u / L) ** 2) / (w + 1e-4), -1)
+        img = over(img, toon(d, [(0.0, "#7a1030"), (0.15, "#ff4d6a"), (0.45, "#ffd0d8"), (0.7, "#ffffff")]))
+    if t > 0.1:
+        k = (t - 0.1) / 0.9
+        img = add(img, flash(c, 0.25 * (1 - k) + 0.02, "#ffffff", (1 - k) ** 2), 1)
+        img = add(img, layer(hexc("#ff9fb0"), ring(c, 0.1 + 0.6 * ease_out(k), 0.02 * (1 - k) + 0.003) * (1 - k)), 0.8)
+    return bloom(img, (3, 8, 16), 0.4, 0.8)
+
+
+@fx("hit_shock", "衝擊波", "impact", frames=18, seed=93,
+    tags=("命中", "衝擊", "重擊", "地面"), desc="重擊落地的衝擊波：粗白環向外推開，環後跟著一圈塵土碎屑。")
+def hit_shock(c, t, st):
+    img = c.blank()
+    k = ease_out(t, 2.5)
+    r = 0.12 + 0.75 * k
+    w = 0.1 * (1 - k) + 0.01
+    n = c.noise(4, 0.3, t, 2)
+    d = 1 - np.abs(c.R - r) / (w * (0.8 + 0.4 * n))
+    d -= smooth(0.5, 1.0, t) * 1.2
+    img = over(img, toon(d, [(0.0, "#4b5a78"), (0.2, "#a9c2e8"), (0.55, "#ffffff")]))
+    dd = 1 - np.abs(c.R - r * 0.88) / (0.12 + 0.05 * k) + (c.warp_noise(1.8, t * 0.2, 0, 0.6, 5) - 0.5) * 1.0
+    dd -= 0.35 + ease_in(t, 1.3) * 1.1
+    img = over(cel_volume(c, dd * 0.5, ("#6e5a46", "#9c8466", "#c9b08a"), alpha=0.9, depth=0.07, soft=0.02), img)
+    if t < 0.2:
+        img = add(img, flash(c, 0.3, "#ffffff", 1 - t / 0.2), 1)
+    return bloom(img, (3, 8, 16), 0.3, 0.85)
+
+
+# ==================================================================== smoke
+@fx("smoke_puff", "煙霧團", "smoke", frames=24, seed=101,
+    tags=("煙", "消失", "登場", "通用"), desc="卡通風的一團煙，鼓起再往上飄散，用在角色出現、消失或爆炸收尾。")
+def smoke_puff(c, t, st):
+    img = c.blank()
+    k = ease_out(t / 0.4, 2.5)
+    erode = ease_in(np.clip((t - 0.25) / 0.75, 0, 1), 1.6) * 1.2
+    for i, (cx, cy, rr) in enumerate(((0, 0, 0.42), (-0.28, -0.1, 0.28), (0.3, -0.06, 0.3), (0.05, 0.25, 0.3))):
+        X = c.X - cx * (0.4 + 0.6 * k)
+        Y = c.Y - cy * (0.4 + 0.6 * k) - 0.25 * t
+        d = puff_field(c, 0, 0, rr * (0.3 + 0.7 * k), t * 0.3 + i, 3 + i, 0.45, 1.4, X=X, Y=Y) - erode
+        img = over(img, cel_volume(c, d * 0.6, ("#5d6684", "#8c97b3", "#c4cce0", "#eef1f8"),
+                                   depth=0.1, soft=0.03, rim="#3a3f55"))
+    return img
+
+
+@fx("dust_ring", "落地揚塵", "smoke", frames=22, seed=102,
+    tags=("煙", "塵土", "落地", "衝刺"), desc="俯視的一圈揚塵，往外推開後散掉，適合跳躍落地或衝刺起步。")
+def dust_ring(c, t, st):
+    img = c.blank()
+    k = ease_out(t, 2.2)
+    r = 0.15 + 0.6 * k
+    n = c.warp_noise(1.6, t * 0.3, 0.2, 0.8, 4)
+    d = 1 - np.abs(c.R - r) / (0.12 + 0.12 * k) + (n - 0.5) * 0.9 - 0.1 - ease_in(t, 1.5) * 1.3
+    img = over(img, cel_volume(c, d * 0.5, ("#6e5a46", "#9c8466", "#c9b08a", "#eadbb8"), depth=0.08, soft=0.025))
+    if "pb" not in st:
+        st["pb"] = Particles(np.random.default_rng(c.seed), 18, speed=(0.8, 1.6), size=(0.008, 0.016),
+                             life=(0.4, 0.9), drag=3.0, spread_r=0.1)
+    draw_sparks(img, c, st["pb"], t, hexc("#9c8466"), None, tail=0.02)
+    return img
+
+
+# =============================================================== explosions
+@fx("explosion_big", "大爆炸", "explosion", frames=40, w=320, seed=111,
+    tags=("爆炸", "火", "大招", "範圍"), desc="白光一閃後火球膨脹，碎石飛出，暗煙捲上來慢慢散開的大爆炸。")
+def explosion_big(c, t, st):
+    rng = np.random.default_rng(c.seed)
+    if "rk" not in st:
+        st["rk"] = [(rng.uniform(0, TAU), rng.uniform(0.55, 0.95), rng.uniform(0.03, 0.06), rng.uniform(-6, 6),
+                     rock_poly(rng), rng.uniform(0.5, 0.9)) for _ in range(12)]
+        st["emb"] = Particles(rng, 50, speed=(1.6, 3.6), size=(0.007, 0.018), life=(0.4, 1.0),
+                              delay=(0.02, 0.1), drag=2.8, grav=(0, 0.4))
+    img = c.blank()
+    X, Y, R = c.X, c.Y, c.R
+    if t > 0.15:
+        k = (t - 0.15) / 0.85
+        for i, (cx, cy, rr) in enumerate(((0, 0.05, 0.5), (-0.3, -0.05, 0.32), (0.32, 0.0, 0.34), (0.0, 0.35, 0.36))):
+            Xs = X - cx * (0.5 + 0.5 * k)
+            Ys = Y - cy * (0.5 + 0.5 * k) - 0.3 * k
+            d = puff_field(c, 0, 0, rr * (0.4 + 0.6 * ease_out(k, 2)), k * 0.4 + i, 11 + i, 0.8, 2.2, X=Xs, Y=Ys)
+            d -= ease_in(k, 1.6) * 1.3
+            img = over(img, cel_volume(c, d * 0.6, ("#1c1418", "#3a2a2e", "#5e4646", "#8a6a62"), depth=0.08, soft=0.025))
+    grow = ease_out(t / 0.35, 3)
+    rad = 0.12 + 0.48 * grow
+    n = c.warp_noise(2.2, 0.2, -t * 0.3, 1.2, 7, X=X * (1 - 0.4 * grow), Y=Y * (1 - 0.4 * grow) - t * 0.3)
+    q = R / rad
+    d = 1 - q + (n - 0.5) * 0.9
+    d -= ease_in((t - 0.1) / 0.75, 1.5) * (1.0 + 0.5 * (1 - np.clip(q, 0, 1)))
+    img = over(img, toon(d * (1 - 0.3 * t) + 0.15 * env(t, 0, 0.04, 0.1, 0.3), FIRE, jitter=c.noise(6, 0.1, 0.4, 9)))
+    rocks = []
+    for ang, sp, sz, spin, poly, life in st["rk"]:
+        qq = np.clip((t - 0.05) / life, 0, 1)
+        if qq <= 0:
+            continue
+        dist = sp * ease_out(qq, 2)
+        h = 0.3 * math.sin(math.pi * qq) * sp
+        rocks.append((math.cos(ang) * dist, math.sin(ang) * dist + h, sz * (1 + h), spin * qq, poly,
+                      1 - smooth(0.8, 1.0, qq)))
+    img = over(img, draw_rocks(c, rocks))
+    draw_sparks(img, c, st["emb"], t, hexc("#ff8a2a"), "#fff3b0", tail=0.06)
+    if t < 0.25:
+        k = t / 0.25
+        img = add(img, flash(c, 0.35 + 0.4 * k, "#fffbe8", (1 - k) ** 1.5), 1)
+        img = add(img, layer(hexc("#ffe0a0"), ring(c, 0.2 + 0.75 * ease_out(k), 0.04 * (1 - k) + 0.004) * (1 - k)), 0.9)
+    return bloom(img, (3, 10, 28), 0.55, 0.72)
+
+
+ARC = [(0.0, "#1b0f4a"), (0.08, "#5a2bd1"), (0.28, "#9b5cff"), (0.5, "#5fd8ff"), (0.7, "#d8fbff"), (0.85, "#ffffff")]
+
+
+@fx("explosion_arcane", "奧術爆裂", "explosion", frames=32, seed=112,
+    tags=("爆炸", "魔法", "命中", "大招"), desc="紫藍色的魔力爆裂：符文環一閃、能量團炸開、碎晶與光點四散。")
+def explosion_arcane(c, t, st):
+    rng = np.random.default_rng(c.seed)
+    if "sh" not in st:
+        st["sh"] = [(TAU * i / 10 + rng.uniform(-0.2, 0.2), rng.uniform(0.45, 0.85), rng.uniform(0.08, 0.15),
+                     rng.uniform(0.25, 0.38), rng.uniform(0.6, 1.0)) for i in range(10)]
+        st["mt"] = Particles(rng, 36, speed=(0.8, 2.6), size=(0.008, 0.016), life=(0.5, 1.0),
+                             delay=(0.05, 0.2), drag=2.6)
+    img = c.blank()
+    R, A = c.R, c.A
+    rk = env(t, 0.0, 0.08, 0.3, 0.6)
+    if rk > 0.01:
+        rr = 0.55 + 0.1 * t
+        tick = (np.cos(A * 24 + t * 6) > 0.6) * smooth(0.03, 0.0, np.abs(R - rr - 0.05))
+        m = np.maximum(ring(c, rr, 0.012), ring(c, rr + 0.1, 0.006)) + tick
+        img = add(img, layer(hexc("#b98cff"), np.clip(blur(m, 3) * 2, 0, 1) * rk * 0.8), 0.6)
+        img = add(img, layer(hexc("#e8dcff"), np.clip(m, 0, 1) * rk), 0.9)
+    grow = ease_out(t / 0.35, 3)
+    rad = 0.12 + 0.45 * grow
+    n = c.warp_noise(2.6, t * 0.2, 0.3, 1.1, 5)
+    d = 1 - R / rad + (n - 0.5) * 0.85
+    d -= ease_in((t - 0.15) / 0.8, 1.5) * (1.0 + 0.5 * np.clip(1 - R / rad, 0, 1))
+    img = over(img, toon(d * 0.95, ARC, jitter=c.noise(6, 0.3, 0.2, 4)))
+    sh = []
+    for ang, sp, L, W, life in st["sh"]:
+        q = np.clip((t - 0.08) / life, 0, 1)
+        if q <= 0:
+            continue
+        dist = 0.1 + sp * ease_out(q, 3)
+        sh.append((math.cos(ang) * dist, math.sin(ang) * dist, ang, L * (1 - 0.4 * q), L * W, 1 - smooth(0.6, 1.0, q)))
+    img = over(img, draw_shards(c, sh, outline="#1b0f4a", cols=("#3a1d8a", "#7a4dff", "#bfe8ff", "#ffffff")))
+    draw_sparks(img, c, st["mt"], t, hexc("#9fd8ff"), "#ffffff", tail=0.03)
+    if t < 0.22:
+        k = t / 0.22
+        img = add(img, flash(c, 0.3 + 0.3 * k, "#f0e6ff", (1 - k) ** 1.5), 1)
+    return bloom(img, (3, 10, 26), 0.55, 0.7)

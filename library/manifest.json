@@ -1,0 +1,1174 @@
+{
+ "name": "vfx-library",
+ "version": "0.1.0",
+ "count": 38,
+ "categories": {
+  "fire": [
+   "fire_burst",
+   "fire_loop",
+   "fireball",
+   "fire_pillar"
+  ],
+  "ice": [
+   "ice_shatter",
+   "frost_nova"
+  ],
+  "lightning": [
+   "lightning_strike",
+   "lightning_burst",
+   "lightning_arc"
+  ],
+  "holy": [
+   "holy_pillar",
+   "holy_burst"
+  ],
+  "dark": [
+   "void_vortex",
+   "dark_burst"
+  ],
+  "wind": [
+   "wind_slash",
+   "tornado"
+  ],
+  "earth": [
+   "rock_burst",
+   "ground_crack"
+  ],
+  "water": [
+   "water_splash",
+   "water_ripple"
+  ],
+  "impact": [
+   "hit_spark",
+   "hit_slash_x",
+   "hit_shock"
+  ],
+  "smoke": [
+   "smoke_puff",
+   "dust_ring"
+  ],
+  "explosion": [
+   "explosion_big",
+   "explosion_arcane"
+  ],
+  "circle": [
+   "circle_rune",
+   "circle_rune_loop",
+   "circle_tarot",
+   "circle_tarot_loop",
+   "circle_iching",
+   "circle_iching_loop",
+   "circle_astro",
+   "circle_astro_loop",
+   "circle_ganzhi",
+   "circle_ganzhi_loop",
+   "circle_alchemy",
+   "circle_alchemy_loop"
+  ]
+ },
+ "effects": [
+  {
+   "id": "fire_burst",
+   "name": "烈焰爆發",
+   "category": "fire",
+   "tags": [
+    "火",
+    "爆發",
+    "命中",
+    "大招"
+   ],
+   "description": "中心炸開一團火，火舌向外翻捲，最後燒成暗紅煙散掉。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/fire_burst.webp",
+   "imagePng": "sheets/fire_burst.png",
+   "imageHalf": "sheets/half/fire_burst.webp",
+   "seed": 11,
+   "bytes": 497830
+  },
+  {
+   "id": "fire_loop",
+   "name": "持續燃燒",
+   "category": "fire",
+   "tags": [
+    "火",
+    "持續",
+    "地面",
+    "灼燒"
+   ],
+   "description": "可無縫循環的地面火焰，適合灼燒狀態或火焰地帶。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/fire_loop.webp",
+   "imagePng": "sheets/fire_loop.png",
+   "imageHalf": "sheets/half/fire_loop.webp",
+   "seed": 12,
+   "bytes": 538198
+  },
+  {
+   "id": "fireball",
+   "name": "火球飛行",
+   "category": "fire",
+   "tags": [
+    "火",
+    "投射物",
+    "飛行"
+   ],
+   "description": "向右飛的火球，尾焰可循環，旋轉方向即可改飛行方向。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 24,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.62,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/fireball.webp",
+   "imagePng": "sheets/fireball.png",
+   "imageHalf": "sheets/half/fireball.webp",
+   "seed": 13,
+   "bytes": 189520
+  },
+  {
+   "id": "fire_pillar",
+   "name": "火柱噴發",
+   "category": "fire",
+   "tags": [
+    "火",
+    "柱",
+    "大招",
+    "地面"
+   ],
+   "description": "從地面噴起的火柱，衝上去後從底部燒散。",
+   "frameWidth": 256,
+   "frameHeight": 512,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/fire_pillar.webp",
+   "imagePng": "sheets/fire_pillar.png",
+   "imageHalf": "sheets/half/fire_pillar.webp",
+   "seed": 14,
+   "bytes": 741278
+  },
+  {
+   "id": "ice_shatter",
+   "name": "冰晶碎裂",
+   "category": "ice",
+   "tags": [
+    "冰",
+    "命中",
+    "碎裂",
+    "爆發"
+   ],
+   "description": "冰晶在中心凝結後炸開，碎片帶光面暗面向外飛散，留下一圈寒霧。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 28,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/ice_shatter.webp",
+   "imagePng": "sheets/ice_shatter.png",
+   "imageHalf": "sheets/half/ice_shatter.webp",
+   "seed": 21,
+   "bytes": 311842
+  },
+  {
+   "id": "frost_nova",
+   "name": "寒霜新星",
+   "category": "ice",
+   "tags": [
+    "冰",
+    "範圍",
+    "地面",
+    "大招"
+   ],
+   "description": "地面結霜擴散，外圈冰刺依序冒出再碎掉，適合俯視角的範圍招。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/frost_nova.webp",
+   "imagePng": "sheets/frost_nova.png",
+   "imageHalf": "sheets/half/frost_nova.webp",
+   "seed": 22,
+   "bytes": 699564
+  },
+  {
+   "id": "lightning_strike",
+   "name": "落雷",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "落下",
+    "大招",
+    "命中"
+   ],
+   "description": "雷從天上劈下，先有細細的前導，再一道粗雷閃三下，地面炸出電光。",
+   "frameWidth": 256,
+   "frameHeight": 512,
+   "frames": 28,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/lightning_strike.webp",
+   "imagePng": "sheets/lightning_strike.png",
+   "imageHalf": "sheets/half/lightning_strike.webp",
+   "seed": 31,
+   "bytes": 593784
+  },
+  {
+   "id": "lightning_burst",
+   "name": "雷爆",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "範圍",
+    "爆發",
+    "俯視"
+   ],
+   "description": "中心雷球爆開，十道閃電向四周劈出並閃爍，適合俯視角範圍傷害。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 24,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/lightning_burst.webp",
+   "imagePng": "sheets/lightning_burst.png",
+   "imageHalf": "sheets/half/lightning_burst.webp",
+   "seed": 32,
+   "bytes": 418336
+  },
+  {
+   "id": "lightning_arc",
+   "name": "電弧",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "連鎖",
+    "光束",
+    "持續"
+   ],
+   "description": "左到右的電弧，可拉伸當連鎖閃電或電流光束。",
+   "frameWidth": 384,
+   "frameHeight": 128,
+   "frames": 16,
+   "cols": 6,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/lightning_arc.webp",
+   "imagePng": "sheets/lightning_arc.png",
+   "imageHalf": "sheets/half/lightning_arc.webp",
+   "seed": 33,
+   "bytes": 159278
+  },
+  {
+   "id": "holy_pillar",
+   "name": "聖光柱",
+   "category": "holy",
+   "tags": [
+    "光",
+    "聖",
+    "柱",
+    "大招",
+    "治療"
+   ],
+   "description": "天上降下的金色光柱，地面亮起光環，光粒往上飄。",
+   "frameWidth": 256,
+   "frameHeight": 512,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/holy_pillar.webp",
+   "imagePng": "sheets/holy_pillar.png",
+   "imageHalf": "sheets/half/holy_pillar.webp",
+   "seed": 41,
+   "bytes": 656238
+  },
+  {
+   "id": "holy_burst",
+   "name": "聖光綻放",
+   "category": "holy",
+   "tags": [
+    "光",
+    "聖",
+    "爆發",
+    "命中",
+    "治療"
+   ],
+   "description": "金白色光芒從中心綻放，雙層光環與十字閃光，光粒緩緩落下。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 28,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/holy_burst.webp",
+   "imagePng": "sheets/holy_burst.png",
+   "imageHalf": "sheets/half/holy_burst.webp",
+   "seed": 42,
+   "bytes": 600894
+  },
+  {
+   "id": "void_vortex",
+   "name": "虛空漩渦",
+   "category": "dark",
+   "tags": [
+    "暗",
+    "持續",
+    "漩渦",
+    "吸入"
+   ],
+   "description": "紫黑色的旋轉漩渦，中心是吞光的黑洞，可循環當吸入或詛咒地帶。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/void_vortex.webp",
+   "imagePng": "sheets/void_vortex.png",
+   "imageHalf": "sheets/half/void_vortex.webp",
+   "seed": 51,
+   "bytes": 566020
+  },
+  {
+   "id": "dark_burst",
+   "name": "暗影荊棘",
+   "category": "dark",
+   "tags": [
+    "暗",
+    "爆發",
+    "命中",
+    "荊棘"
+   ],
+   "description": "黑紫色荊棘從地面向外刺出，伴隨暗煙，最後枯萎散去。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 30,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/dark_burst.webp",
+   "imagePng": "sheets/dark_burst.png",
+   "imageHalf": "sheets/half/dark_burst.webp",
+   "seed": 52,
+   "bytes": 284338
+  },
+  {
+   "id": "wind_slash",
+   "name": "風刃三連",
+   "category": "wind",
+   "tags": [
+    "風",
+    "斬擊",
+    "命中",
+    "連段"
+   ],
+   "description": "三道月牙形風刃接連劃過，刃後拖著半透明氣流，帶速度線。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 20,
+   "cols": 10,
+   "rows": 2,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/wind_slash.webp",
+   "imagePng": "sheets/wind_slash.png",
+   "imageHalf": "sheets/half/wind_slash.webp",
+   "seed": 61,
+   "bytes": 201564
+  },
+  {
+   "id": "tornado",
+   "name": "龍捲風",
+   "category": "wind",
+   "tags": [
+    "風",
+    "持續",
+    "龍捲",
+    "控制"
+   ],
+   "description": "可循環的龍捲風，上寬下窄，帶旋轉的氣流層與繞圈的碎屑。",
+   "frameWidth": 256,
+   "frameHeight": 384,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/tornado.webp",
+   "imagePng": "sheets/tornado.png",
+   "imageHalf": "sheets/half/tornado.webp",
+   "seed": 62,
+   "bytes": 327974
+  },
+  {
+   "id": "rock_burst",
+   "name": "岩石崩裂",
+   "category": "earth",
+   "tags": [
+    "土",
+    "爆發",
+    "命中",
+    "碎石"
+   ],
+   "description": "地面裂開，石塊帶三層光影向外彈飛再落下，揚起一圈沙塵。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 30,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/rock_burst.webp",
+   "imagePng": "sheets/rock_burst.png",
+   "imageHalf": "sheets/half/rock_burst.webp",
+   "seed": 71,
+   "bytes": 462306
+  },
+  {
+   "id": "ground_crack",
+   "name": "大地裂痕",
+   "category": "earth",
+   "tags": [
+    "土",
+    "地面",
+    "範圍",
+    "岩漿"
+   ],
+   "description": "地面一路裂開，裂縫裡透出熔岩光，邊緣翹起碎石後慢慢冷卻。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/ground_crack.webp",
+   "imagePng": "sheets/ground_crack.png",
+   "imageHalf": "sheets/half/ground_crack.webp",
+   "seed": 72,
+   "bytes": 355566
+  },
+  {
+   "id": "water_splash",
+   "name": "水花爆濺",
+   "category": "water",
+   "tags": [
+    "水",
+    "爆發",
+    "命中",
+    "俯視"
+   ],
+   "description": "水團炸開成一圈浪花，水珠帶高光向外甩出，最後留下漣漪。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 26,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/water_splash.webp",
+   "imagePng": "sheets/water_splash.png",
+   "imageHalf": "sheets/half/water_splash.webp",
+   "seed": 81,
+   "bytes": 348828
+  },
+  {
+   "id": "water_ripple",
+   "name": "水波漣漪",
+   "category": "water",
+   "tags": [
+    "水",
+    "持續",
+    "地面",
+    "治療"
+   ],
+   "description": "一圈圈往外擴散的水波，地面積水或治療泉水可用，無縫循環。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/water_ripple.webp",
+   "imagePng": "sheets/water_ripple.png",
+   "imageHalf": "sheets/half/water_ripple.webp",
+   "seed": 82,
+   "bytes": 617816
+  },
+  {
+   "id": "hit_spark",
+   "name": "打擊星芒",
+   "category": "impact",
+   "tags": [
+    "命中",
+    "打擊",
+    "通用",
+    "小"
+   ],
+   "description": "動畫感的打擊星芒，尖刺一閃就收，配一圈衝擊環和火花。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 14,
+   "cols": 10,
+   "rows": 2,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/hit_spark.webp",
+   "imagePng": "sheets/hit_spark.png",
+   "imageHalf": "sheets/half/hit_spark.webp",
+   "seed": 91,
+   "bytes": 138288
+  },
+  {
+   "id": "hit_slash_x",
+   "name": "十字斬痕",
+   "category": "impact",
+   "tags": [
+    "命中",
+    "斬擊",
+    "暴擊",
+    "通用"
+   ],
+   "description": "兩道斬痕交叉劃過，交點爆出白光，適合暴擊或刀劍類命中。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 16,
+   "cols": 10,
+   "rows": 2,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/hit_slash_x.webp",
+   "imagePng": "sheets/hit_slash_x.png",
+   "imageHalf": "sheets/half/hit_slash_x.webp",
+   "seed": 92,
+   "bytes": 130534
+  },
+  {
+   "id": "hit_shock",
+   "name": "衝擊波",
+   "category": "impact",
+   "tags": [
+    "命中",
+    "衝擊",
+    "重擊",
+    "地面"
+   ],
+   "description": "重擊落地的衝擊波：粗白環向外推開，環後跟著一圈塵土碎屑。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 18,
+   "cols": 10,
+   "rows": 2,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/hit_shock.webp",
+   "imagePng": "sheets/hit_shock.png",
+   "imageHalf": "sheets/half/hit_shock.webp",
+   "seed": 93,
+   "bytes": 146420
+  },
+  {
+   "id": "smoke_puff",
+   "name": "煙霧團",
+   "category": "smoke",
+   "tags": [
+    "煙",
+    "消失",
+    "登場",
+    "通用"
+   ],
+   "description": "卡通風的一團煙，鼓起再往上飄散，用在角色出現、消失或爆炸收尾。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 24,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/smoke_puff.webp",
+   "imagePng": "sheets/smoke_puff.png",
+   "imageHalf": "sheets/half/smoke_puff.webp",
+   "seed": 101,
+   "bytes": 72528
+  },
+  {
+   "id": "dust_ring",
+   "name": "落地揚塵",
+   "category": "smoke",
+   "tags": [
+    "煙",
+    "塵土",
+    "落地",
+    "衝刺"
+   ],
+   "description": "俯視的一圈揚塵，往外推開後散掉，適合跳躍落地或衝刺起步。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 22,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/dust_ring.webp",
+   "imagePng": "sheets/dust_ring.png",
+   "imageHalf": "sheets/half/dust_ring.webp",
+   "seed": 102,
+   "bytes": 112386
+  },
+  {
+   "id": "explosion_big",
+   "name": "大爆炸",
+   "category": "explosion",
+   "tags": [
+    "爆炸",
+    "火",
+    "大招",
+    "範圍"
+   ],
+   "description": "白光一閃後火球膨脹，碎石飛出，暗煙捲上來慢慢散開的大爆炸。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/explosion_big.webp",
+   "imagePng": "sheets/explosion_big.png",
+   "imageHalf": "sheets/half/explosion_big.webp",
+   "seed": 111,
+   "bytes": 568420
+  },
+  {
+   "id": "explosion_arcane",
+   "name": "奧術爆裂",
+   "category": "explosion",
+   "tags": [
+    "爆炸",
+    "魔法",
+    "命中",
+    "大招"
+   ],
+   "description": "紫藍色的魔力爆裂：符文環一閃、能量團炸開、碎晶與光點四散。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/explosion_arcane.webp",
+   "imagePng": "sheets/explosion_arcane.png",
+   "imageHalf": "sheets/half/explosion_arcane.webp",
+   "seed": 112,
+   "bytes": 587472
+  },
+  {
+   "id": "circle_rune",
+   "name": "盧恩法陣・召喚",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "盧恩",
+    "召喚",
+    "大招"
+   ],
+   "description": "冰藍色的北歐盧恩法陣：外圈 24 個古符文，內圈八芒星與三角結。這版會自己畫出來、亮一下再消散，當施法開場。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_rune.webp",
+   "imagePng": "sheets/circle_rune.png",
+   "imageHalf": "sheets/half/circle_rune.webp",
+   "seed": 200,
+   "bytes": 2564486
+  },
+  {
+   "id": "circle_rune_loop",
+   "name": "盧恩法陣・常駐",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "盧恩",
+    "循環",
+    "持續"
+   ],
+   "description": "冰藍色的北歐盧恩法陣：外圈 24 個古符文，內圈八芒星與三角結。這版無縫循環，可以一直踩在腳下。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_rune_loop.webp",
+   "imagePng": "sheets/circle_rune_loop.png",
+   "imageHalf": "sheets/half/circle_rune_loop.webp",
+   "seed": 200,
+   "bytes": 3404910
+  },
+  {
+   "id": "circle_tarot",
+   "name": "塔羅法陣・召喚",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "塔羅",
+    "召喚",
+    "大招"
+   ],
+   "description": "洋紅色的塔羅法陣：大阿爾克那 0 到 XXI 的羅馬數字環，光芒星與中央之眼。這版會自己畫出來、亮一下再消散，當施法開場。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_tarot.webp",
+   "imagePng": "sheets/circle_tarot.png",
+   "imageHalf": "sheets/half/circle_tarot.webp",
+   "seed": 200,
+   "bytes": 2560086
+  },
+  {
+   "id": "circle_tarot_loop",
+   "name": "塔羅法陣・常駐",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "塔羅",
+    "循環",
+    "持續"
+   ],
+   "description": "洋紅色的塔羅法陣：大阿爾克那 0 到 XXI 的羅馬數字環，光芒星與中央之眼。這版無縫循環，可以一直踩在腳下。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_tarot_loop.webp",
+   "imagePng": "sheets/circle_tarot_loop.png",
+   "imageHalf": "sheets/half/circle_tarot_loop.webp",
+   "seed": 200,
+   "bytes": 3498066
+  },
+  {
+   "id": "circle_iching",
+   "name": "易經法陣・召喚",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "易經",
+    "召喚",
+    "大招"
+   ],
+   "description": "金色的易經法陣：六十四刻度、八卦環，中央太極緩緩轉動。這版會自己畫出來、亮一下再消散，當施法開場。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_iching.webp",
+   "imagePng": "sheets/circle_iching.png",
+   "imageHalf": "sheets/half/circle_iching.webp",
+   "seed": 200,
+   "bytes": 2556592
+  },
+  {
+   "id": "circle_iching_loop",
+   "name": "易經法陣・常駐",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "易經",
+    "循環",
+    "持續"
+   ],
+   "description": "金色的易經法陣：六十四刻度、八卦環，中央太極緩緩轉動。這版無縫循環，可以一直踩在腳下。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_iching_loop.webp",
+   "imagePng": "sheets/circle_iching_loop.png",
+   "imageHalf": "sheets/half/circle_iching_loop.webp",
+   "seed": 200,
+   "bytes": 3361604
+  },
+  {
+   "id": "circle_astro",
+   "name": "占星法陣・召喚",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "占星",
+    "召喚",
+    "大招"
+   ],
+   "description": "靛藍色的占星法陣：十二星座符號、六芒星與羅盤，周圍散著星塵。這版會自己畫出來、亮一下再消散，當施法開場。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_astro.webp",
+   "imagePng": "sheets/circle_astro.png",
+   "imageHalf": "sheets/half/circle_astro.webp",
+   "seed": 200,
+   "bytes": 2634512
+  },
+  {
+   "id": "circle_astro_loop",
+   "name": "占星法陣・常駐",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "占星",
+    "循環",
+    "持續"
+   ],
+   "description": "靛藍色的占星法陣：十二星座符號、六芒星與羅盤，周圍散著星塵。這版無縫循環，可以一直踩在腳下。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_astro_loop.webp",
+   "imagePng": "sheets/circle_astro_loop.png",
+   "imageHalf": "sheets/half/circle_astro_loop.webp",
+   "seed": 200,
+   "bytes": 3472260
+  },
+  {
+   "id": "circle_ganzhi",
+   "name": "干支法陣・召喚",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "干支",
+    "召喚",
+    "大招"
+   ],
+   "description": "朱紅色的干支法陣：外圈十二地支、內圈十天干，中央五行相生相剋。這版會自己畫出來、亮一下再消散，當施法開場。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_ganzhi.webp",
+   "imagePng": "sheets/circle_ganzhi.png",
+   "imageHalf": "sheets/half/circle_ganzhi.webp",
+   "seed": 200,
+   "bytes": 2469972
+  },
+  {
+   "id": "circle_ganzhi_loop",
+   "name": "干支法陣・常駐",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "干支",
+    "循環",
+    "持續"
+   ],
+   "description": "朱紅色的干支法陣：外圈十二地支、內圈十天干，中央五行相生相剋。這版無縫循環，可以一直踩在腳下。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_ganzhi_loop.webp",
+   "imagePng": "sheets/circle_ganzhi_loop.png",
+   "imageHalf": "sheets/half/circle_ganzhi_loop.webp",
+   "seed": 200,
+   "bytes": 3364208
+  },
+  {
+   "id": "circle_alchemy",
+   "name": "鍊金法陣・召喚",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "鍊金",
+    "召喚",
+    "大招"
+   ],
+   "description": "青綠色的鍊金法陣：七行星符號、方圓三角的「化圓為方」與四元素。這版會自己畫出來、亮一下再消散，當施法開場。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_alchemy.webp",
+   "imagePng": "sheets/circle_alchemy.png",
+   "imageHalf": "sheets/half/circle_alchemy.webp",
+   "seed": 200,
+   "bytes": 1793780
+  },
+  {
+   "id": "circle_alchemy_loop",
+   "name": "鍊金法陣・常駐",
+   "category": "circle",
+   "tags": [
+    "法陣",
+    "鍊金",
+    "循環",
+    "持續"
+   ],
+   "description": "青綠色的鍊金法陣：七行星符號、方圓三角的「化圓為方」與四元素。這版無縫循環，可以一直踩在腳下。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/circle_alchemy_loop.webp",
+   "imagePng": "sheets/circle_alchemy_loop.png",
+   "imageHalf": "sheets/half/circle_alchemy_loop.webp",
+   "seed": 200,
+   "bytes": 2344852
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "circle_iching_loop",
+ "name": "易經法陣・常駐",
+ "category": "circle",
+ "tags": [
+  "法陣",
+  "易經",
+  "循環",
+  "持續"
+ ],
+ "description": "金色的易經法陣：六十四刻度、八卦環，中央太極緩緩轉動。這版無縫循環，可以一直踩在腳下。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/circle_iching_loop.webp",
+ "imagePng": "sheets/circle_iching_loop.png",
+ "imageHalf": "sheets/half/circle_iching_loop.webp",
+ "seed": 200,
+ "bytes": 3361604
+}

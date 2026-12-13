@@ -1,0 +1,29 @@
+{
+ "id": "circle_rune",
+ "name": "盧恩法陣・召喚",
+ "category": "circle",
+ "tags": [
+  "法陣",
+  "盧恩",
+  "召喚",
+  "大招"
+ ],
+ "description": "冰藍色的北歐盧恩法陣：外圈 24 個古符文，內圈八芒星與三角結。這版會自己畫出來、亮一下再消散，當施法開場。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/circle_rune.webp",
+ "imagePng": "sheets/circle_rune.png",
+ "imageHalf": "sheets/half/circle_rune.webp",
+ "seed": 200,
+ "bytes": 2564486
+}

@@ -1,0 +1,29 @@
+{
+ "id": "fire_burst",
+ "name": "烈焰爆發",
+ "category": "fire",
+ "tags": [
+  "火",
+  "爆發",
+  "命中",
+  "大招"
+ ],
+ "description": "中心炸開一團火，火舌向外翻捲，最後燒成暗紅煙散掉。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/fire_burst.webp",
+ "imagePng": "sheets/fire_burst.png",
+ "imageHalf": "sheets/half/fire_burst.webp",
+ "seed": 11,
+ "bytes": 497830
+}

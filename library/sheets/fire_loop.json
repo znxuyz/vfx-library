@@ -1,0 +1,29 @@
+{
+ "id": "fire_loop",
+ "name": "持續燃燒",
+ "category": "fire",
+ "tags": [
+  "火",
+  "持續",
+  "地面",
+  "灼燒"
+ ],
+ "description": "可無縫循環的地面火焰，適合灼燒狀態或火焰地帶。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/fire_loop.webp",
+ "imagePng": "sheets/fire_loop.png",
+ "imageHalf": "sheets/half/fire_loop.webp",
+ "seed": 12,
+ "bytes": 538198
+}

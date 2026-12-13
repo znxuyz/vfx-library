@@ -1,0 +1,29 @@
+{
+ "id": "dust_ring",
+ "name": "落地揚塵",
+ "category": "smoke",
+ "tags": [
+  "煙",
+  "塵土",
+  "落地",
+  "衝刺"
+ ],
+ "description": "俯視的一圈揚塵，往外推開後散掉，適合跳躍落地或衝刺起步。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 22,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/dust_ring.webp",
+ "imagePng": "sheets/dust_ring.png",
+ "imageHalf": "sheets/half/dust_ring.webp",
+ "seed": 102,
+ "bytes": 112386
+}

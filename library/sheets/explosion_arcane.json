@@ -1,0 +1,29 @@
+{
+ "id": "explosion_arcane",
+ "name": "奧術爆裂",
+ "category": "explosion",
+ "tags": [
+  "爆炸",
+  "魔法",
+  "命中",
+  "大招"
+ ],
+ "description": "紫藍色的魔力爆裂：符文環一閃、能量團炸開、碎晶與光點四散。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/explosion_arcane.webp",
+ "imagePng": "sheets/explosion_arcane.png",
+ "imageHalf": "sheets/half/explosion_arcane.webp",
+ "seed": 112,
+ "bytes": 587472
+}

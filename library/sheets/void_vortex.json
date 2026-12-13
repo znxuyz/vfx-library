@@ -1,0 +1,29 @@
+{
+ "id": "void_vortex",
+ "name": "虛空漩渦",
+ "category": "dark",
+ "tags": [
+  "暗",
+  "持續",
+  "漩渦",
+  "吸入"
+ ],
+ "description": "紫黑色的旋轉漩渦，中心是吞光的黑洞，可循環當吸入或詛咒地帶。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/void_vortex.webp",
+ "imagePng": "sheets/void_vortex.png",
+ "imageHalf": "sheets/half/void_vortex.webp",
+ "seed": 51,
+ "bytes": 566020
+}

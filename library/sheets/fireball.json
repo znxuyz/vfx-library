@@ -1,0 +1,28 @@
+{
+ "id": "fireball",
+ "name": "火球飛行",
+ "category": "fire",
+ "tags": [
+  "火",
+  "投射物",
+  "飛行"
+ ],
+ "description": "向右飛的火球，尾焰可循環，旋轉方向即可改飛行方向。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.62,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/fireball.webp",
+ "imagePng": "sheets/fireball.png",
+ "imageHalf": "sheets/half/fireball.webp",
+ "seed": 13,
+ "bytes": 189520
+}

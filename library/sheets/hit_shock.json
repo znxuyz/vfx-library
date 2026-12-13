@@ -1,0 +1,29 @@
+{
+ "id": "hit_shock",
+ "name": "衝擊波",
+ "category": "impact",
+ "tags": [
+  "命中",
+  "衝擊",
+  "重擊",
+  "地面"
+ ],
+ "description": "重擊落地的衝擊波：粗白環向外推開，環後跟著一圈塵土碎屑。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 18,
+ "cols": 10,
+ "rows": 2,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/hit_shock.webp",
+ "imagePng": "sheets/hit_shock.png",
+ "imageHalf": "sheets/half/hit_shock.webp",
+ "seed": 93,
+ "bytes": 146420
+}

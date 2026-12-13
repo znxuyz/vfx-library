@@ -1,0 +1,29 @@
+{
+ "id": "circle_iching",
+ "name": "易經法陣・召喚",
+ "category": "circle",
+ "tags": [
+  "法陣",
+  "易經",
+  "召喚",
+  "大招"
+ ],
+ "description": "金色的易經法陣：六十四刻度、八卦環，中央太極緩緩轉動。這版會自己畫出來、亮一下再消散，當施法開場。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/circle_iching.webp",
+ "imagePng": "sheets/circle_iching.png",
+ "imageHalf": "sheets/half/circle_iching.webp",
+ "seed": 200,
+ "bytes": 2556592
+}

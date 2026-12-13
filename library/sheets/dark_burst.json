@@ -1,0 +1,29 @@
+{
+ "id": "dark_burst",
+ "name": "暗影荊棘",
+ "category": "dark",
+ "tags": [
+  "暗",
+  "爆發",
+  "命中",
+  "荊棘"
+ ],
+ "description": "黑紫色荊棘從地面向外刺出，伴隨暗煙，最後枯萎散去。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/dark_burst.webp",
+ "imagePng": "sheets/dark_burst.png",
+ "imageHalf": "sheets/half/dark_burst.webp",
+ "seed": 52,
+ "bytes": 284338
+}

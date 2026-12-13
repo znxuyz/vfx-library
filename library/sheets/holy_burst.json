@@ -1,0 +1,30 @@
+{
+ "id": "holy_burst",
+ "name": "聖光綻放",
+ "category": "holy",
+ "tags": [
+  "光",
+  "聖",
+  "爆發",
+  "命中",
+  "治療"
+ ],
+ "description": "金白色光芒從中心綻放，雙層光環與十字閃光，光粒緩緩落下。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 28,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/holy_burst.webp",
+ "imagePng": "sheets/holy_burst.png",
+ "imageHalf": "sheets/half/holy_burst.webp",
+ "seed": 42,
+ "bytes": 600894
+}
