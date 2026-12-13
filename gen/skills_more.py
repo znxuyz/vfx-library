@@ -89,3 +89,25 @@ EXTRA["hero"] += [
     dict(id="missile", name="呼叫飛彈", anim="cast_up", fx=[fx("missile_strike", F_UP, at="self", dx=-20, scale=0.9)],
          screen=[{"screen": "shake", "frame": F_UP + 24, "power": 4, "dur": 0.5}]),
 ]
+
+# ---- batch 14: pets and summons
+EXTRA["priest"] += [
+    dict(id="rainbow", name="彩虹祝福", anim="cast_up", fx=[fx("rainbow_arc", F_UP - 4, at="self_ground", dy=4, scale=0.8)]),
+]
+EXTRA["mage"] += [
+    dict(id="bubble", name="泡泡術", anim="cast_forward", fx=[fx("bubble_pop", F_FWD - 4, at="target_ground", dy=4, scale=0.7)]),
+]
+EXTRA["hero"] += [
+    dict(id="awaken", name="覺醒", anim="buff",
+         fx=[fx("evolve_glow", F_BUFF - 14, at="self_ground", dy=4, scale=0.75)],
+         screen=[{"screen": "flash", "frame": F_BUFF + 20, "color": "#ffffff", "alpha": 0.35, "dur": 0.2}]),
+]
+EXTRA["rogue"] += [
+    dict(id="star_dash", name="星光疾走", anim="dash", afterimages=4, fx=[fx("star_dash", 2, at="self", scale=0.7)]),
+]
+EXTRA["taoist"] += [
+    dict(id="charm", name="魅惑術", anim="cast_forward", fx=[fx("love_hearts", F_FWD, at="target", scale=0.55, dur=1.8)]),
+]
+EXTRA["archer"] += [
+    dict(id="song", name="遊吟之歌", anim="buff", fx=[fx("music_notes", F_BUFF - 6, at="self", dy=-16, scale=0.6, dur=2.0)]),
+]

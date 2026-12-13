@@ -1,0 +1,30 @@
+{
+ "id": "bubble_pop",
+ "name": "泡泡破裂",
+ "category": "pet",
+ "tags": [
+  "寵物",
+  "水",
+  "泡泡",
+  "可愛",
+  "治癒"
+ ],
+ "description": "幾顆透明泡泡從下面冒出來搖搖晃晃往上飄，表面有彩虹反光，飄到上面一顆顆啵一聲破掉，噴出小水滴。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 10,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/bubble_pop.webp",
+ "imagePng": "sheets/bubble_pop.png",
+ "imageHalf": "sheets/half/bubble_pop.webp",
+ "seed": 1604,
+ "bytes": 205180
+}

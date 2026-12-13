@@ -1,0 +1,30 @@
+{
+ "id": "star_dash",
+ "name": "星光衝刺",
+ "category": "pet",
+ "tags": [
+  "寵物",
+  "衝刺",
+  "星星",
+  "拖尾",
+  "移動"
+ ],
+ "description": "一顆亮黃色的星星從左往右快速衝過去，自己邊轉邊發光，後面掉下一串會閃爍的小星星和彩色光尾。",
+ "frameWidth": 480,
+ "frameHeight": 192,
+ "frames": 28,
+ "cols": 5,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.05,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/star_dash.webp",
+ "imagePng": "sheets/star_dash.png",
+ "imageHalf": "sheets/half/star_dash.webp",
+ "seed": 1608,
+ "bytes": 167092
+}

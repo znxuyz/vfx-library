@@ -1,0 +1,519 @@
+{
+ "format": "vfx-rig/1",
+ "id": "bunny",
+ "name": "小兔寵物",
+ "description": "圓滾滾的白色小兔寵物，會蹦跳、唱歌、撒愛心、吹泡泡，還能進化。",
+ "group": "pet",
+ "center": 44.2,
+ "units": "px, y down, degrees clockwise",
+ "frame": {
+  "width": 320,
+  "height": 256,
+  "anchor": [
+   0.4,
+   0.92
+  ]
+ },
+ "outline": 2.5,
+ "outlineColor": "#1b1730",
+ "palette": {
+  "main": {
+   "label": "毛色",
+   "color": "#ffffff"
+  },
+  "pink": {
+   "label": "耳內",
+   "color": "#ffb3cc"
+  },
+  "eye": {
+   "label": "眼睛",
+   "color": "#2a1d3a"
+  },
+  "cheek": {
+   "label": "腮紅",
+   "color": "#ffc4dc"
+  }
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 0,
+   "length": 0.0
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "x": 0.0,
+   "y": -2.6,
+   "angle": -90,
+   "length": 20.8
+  },
+  {
+   "name": "head",
+   "parent": "pelvis",
+   "x": 23.4,
+   "y": 2.6,
+   "angle": 0,
+   "length": 20.8
+  },
+  {
+   "name": "ear_b",
+   "parent": "head",
+   "x": 18.2,
+   "y": -6.5,
+   "angle": -10,
+   "length": 20.8
+  },
+  {
+   "name": "ear_f",
+   "parent": "head",
+   "x": 18.2,
+   "y": 3.9,
+   "angle": 14,
+   "length": 20.8
+  },
+  {
+   "name": "leg_b",
+   "parent": "pelvis",
+   "x": 2.6,
+   "y": -9.1,
+   "angle": 190,
+   "length": 5.2
+  },
+  {
+   "name": "leg_f",
+   "parent": "pelvis",
+   "x": 2.6,
+   "y": 9.1,
+   "angle": 170,
+   "length": 5.2
+  },
+  {
+   "name": "sword",
+   "parent": "head",
+   "x": 5.2,
+   "y": 13.0,
+   "angle": 90,
+   "length": 7.8
+  }
+ ],
+ "parts": [
+  {
+   "bone": "ear_b",
+   "shape": "capsule",
+   "fill": "#ffffff",
+   "z": 0.4,
+   "a": [
+    -0.0,
+    0.0
+   ],
+   "b": [
+    21.16,
+    -0.23
+   ],
+   "r": 5.2
+  },
+  {
+   "bone": "leg_b",
+   "shape": "ellipse",
+   "fill": "#ffffff",
+   "z": 0.5,
+   "at": [
+    2.79,
+    0.83
+   ],
+   "rx": 7.8,
+   "ry": 4.55
+  },
+  {
+   "bone": "pelvis",
+   "shape": "ellipse",
+   "fill": "#ffffff",
+   "z": 1,
+   "at": [
+    13.0,
+    -0.0
+   ],
+   "rx": 18.2,
+   "ry": 15.6
+  },
+  {
+   "bone": "pelvis",
+   "shape": "circle",
+   "fill": "#ffffff",
+   "z": 1.1,
+   "at": [
+    10.4,
+    -18.2
+   ],
+   "r": 5.2
+  },
+  {
+   "bone": "leg_f",
+   "shape": "ellipse",
+   "fill": "#ffffff",
+   "z": 1.5,
+   "at": [
+    2.79,
+    -0.83
+   ],
+   "rx": 7.8,
+   "ry": 4.55
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#ffffff",
+   "z": 2,
+   "at": [
+    7.8,
+    1.3
+   ],
+   "rx": 15.6,
+   "ry": 13.0
+  },
+  {
+   "bone": "ear_f",
+   "shape": "capsule",
+   "fill": "#ffffff",
+   "z": 2.5,
+   "a": [
+    0.0,
+    0.0
+   ],
+   "b": [
+    23.96,
+    -0.62
+   ],
+   "r": 5.46
+  },
+  {
+   "bone": "ear_f",
+   "shape": "capsule",
+   "fill": "#ffb3cc",
+   "z": 2.6,
+   "a": [
+    2.71,
+    0.13
+   ],
+   "b": [
+    21.31,
+    -0.49
+   ],
+   "outline": 0,
+   "r": 2.6
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#2a1d3a",
+   "z": 3,
+   "at": [
+    9.1,
+    9.1
+   ],
+   "outline": 0,
+   "r": 2.6
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "fill": "#ffc4dc",
+   "z": 3,
+   "at": [
+    2.6,
+    9.1
+   ],
+   "outline": 0,
+   "rx": 3.38,
+   "ry": 1.82
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffb3cc",
+   "z": 3,
+   "at": [
+    6.5,
+    16.25
+   ],
+   "outline": 0,
+   "r": 1.56
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffffff",
+   "z": 3.1,
+   "at": [
+    10.14,
+    9.88
+   ],
+   "outline": 0,
+   "r": 0.91
+  }
+ ],
+ "anims": {
+  "idle": {
+   "name": "呼吸",
+   "frames": 32,
+   "fps": 24,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "ear_b": -10,
+      "ear_f": 14,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "ear_b": -20,
+      "ear_f": 20,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 90
+     },
+     "root": [
+      0,
+      -1
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "ear_b": -10,
+      "ear_f": 14,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "hop": {
+   "name": "蹦跳",
+   "frames": 24,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "ear_b": -10,
+      "ear_f": 14,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.2,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "ear_b": -30,
+      "ear_f": -6,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 90
+     },
+     "root": [
+      0,
+      2
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "ear_b": 10,
+      "ear_f": 34,
+      "leg_b": 240,
+      "leg_f": 130,
+      "sword": 90
+     },
+     "root": [
+      6,
+      -22
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "ear_b": -10,
+      "ear_f": 14,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 90
+     },
+     "root": [
+      12,
+      0
+     ],
+     "ease": "in"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "ear_b": -10,
+      "ear_f": 14,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 90
+     },
+     "root": [
+      12,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "happy": {
+   "name": "開心轉圈",
+   "frames": 36,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "ear_b": -10,
+      "ear_f": 14,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 10,
+      "ear_b": -50,
+      "ear_f": 30,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 80
+     },
+     "root": [
+      0,
+      -8
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": -10,
+      "ear_b": 10,
+      "ear_f": 40,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 100
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 10,
+      "ear_b": -50,
+      "ear_f": 30,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 80
+     },
+     "root": [
+      0,
+      -8
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "ear_b": -10,
+      "ear_f": 14,
+      "leg_b": 190,
+      "leg_f": 170,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  }
+ }
+}

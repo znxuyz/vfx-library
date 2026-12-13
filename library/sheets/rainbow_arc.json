@@ -1,0 +1,30 @@
+{
+ "id": "rainbow_arc",
+ "name": "彩虹橋",
+ "category": "pet",
+ "tags": [
+  "寵物",
+  "彩虹",
+  "祝福",
+  "治癒",
+  "可愛"
+ ],
+ "description": "一道七色彩虹從左邊畫到右邊，兩端各冒出一朵小白雲，彩虹上閃著小星星，停一會兒後由左往右淡掉。",
+ "frameWidth": 448,
+ "frameHeight": 256,
+ "frames": 48,
+ "cols": 5,
+ "rows": 10,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/rainbow_arc.webp",
+ "imagePng": "sheets/rainbow_arc.png",
+ "imageHalf": "sheets/half/rainbow_arc.webp",
+ "seed": 1606,
+ "bytes": 497770
+}

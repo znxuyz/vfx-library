@@ -1,0 +1,30 @@
+{
+ "id": "evolve_glow",
+ "name": "進化光繭",
+ "category": "pet",
+ "tags": [
+  "寵物",
+  "進化",
+  "變身",
+  "光",
+  "升級"
+ ],
+ "description": "幾條彩色光帶繞著角色往上纏，包成一顆白色光繭，光繭越來越亮然後炸開，噴出光環和彩色碎光，適合寵物進化或變身。",
+ "frameWidth": 288,
+ "frameHeight": 384,
+ "frames": 52,
+ "cols": 8,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/evolve_glow.webp",
+ "imagePng": "sheets/evolve_glow.png",
+ "imageHalf": "sheets/half/evolve_glow.webp",
+ "seed": 1603,
+ "bytes": 730688
+}

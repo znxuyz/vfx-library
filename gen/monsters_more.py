@@ -196,3 +196,52 @@ def drone():
              screen=[{"screen": "shake", "frame": 58, "power": 3, "dur": 0.4}]),
     ]
     return e
+
+
+# ================================================================== bunny (batch 14)
+@maker
+def bunny():
+    e = Ent("bunny", "小兔寵物", "小兔", "pet", "圓滾滾的白色小兔寵物，會蹦跳、唱歌、撒愛心、吹泡泡，還能進化。", 34, [10, 0], [
+        ("root", None, 0, 0, 0, 0),
+        ("pelvis", "root", 0, -2, -90, 16),
+        ("head", "pelvis", 2, -20, -90, 16),
+        ("ear_b", "head", -3, -34, -100, 16),
+        ("ear_f", "head", 5, -34, -76, 16),
+        ("leg_b", "pelvis", -7, -4, 100, 4),
+        ("leg_f", "pelvis", 7, -4, 80, 4),
+        ("sword", "head", 12, -24, 0, 6),
+    ], {"main": ("毛色", "#ffffff"), "pink": ("耳內", "#ffb3cc"), "eye": ("眼睛", "#2a1d3a"),
+        "cheek": ("腮紅", "#ffc4dc")}, k=1.3)
+    e.part("ear_b", "capsule", "main", 0.4, a=(-3, -34), b=(-6, -50), r=4)
+    e.part("leg_b", "ellipse", "main", 0.5, at=(-8, -2), rx=6, ry=3.5)
+    e.part("pelvis", "ellipse", "main", 1, at=(0, -12), rx=14, ry=12)
+    e.part("pelvis", "circle", "main", 1.1, at=(-14, -10), r=4)
+    e.part("leg_f", "ellipse", "main", 1.5, at=(8, -2), rx=6, ry=3.5)
+    e.part("head", "ellipse", "main", 2, at=(3, -26), rx=12, ry=10)
+    e.part("ear_f", "capsule", "main", 2.5, a=(5, -34), b=(9, -52), r=4.2)
+    e.part("ear_f", "capsule", "pink", 2.6, outline=0, a=(5.6, -36), b=(8.6, -50), r=2)
+    e.part("head", "circle", "eye", 3, outline=0, at=(9, -27), r=2)
+    e.part("head", "circle", WHITE, 3.1, outline=0, at=(9.6, -27.8), r=0.7)
+    e.part("head", "ellipse", "cheek", 3, outline=0, at=(9, -22), rx=2.6, ry=1.4)
+    e.part("head", "circle", "pink", 3, outline=0, at=(14.5, -25), r=1.2)
+    e.anim("idle", "呼吸", 32, 24, [e.key(0), e.key(0.5, (0, -1), ear_b=-110, ear_f=-70), e.key(1)], loop=True)
+    e.anim("hop", "蹦跳", 24, 30, [e.key(0), e.key(0.2, (0, 2), ear_b=-120, ear_f=-96),
+                                  e.key(0.5, (6, -22), "out", ear_b=-80, ear_f=-56, leg_b=150, leg_f=40),
+                                  e.key(0.8, (12, 0), "in"), e.key(1, (12, 0))])
+    e.anim("happy", "開心轉圈", 36, 30, [e.key(0), e.key(0.25, (0, -8), head=-80, ear_b=-130, ear_f=-50),
+                                     e.key(0.5, (0, 0), head=-100, ear_b=-90, ear_f=-60),
+                                     e.key(0.75, (0, -8), head=-80, ear_b=-130, ear_f=-50), e.key(1)])
+    SKILLS["bunny"] = [
+        dict(id="hatch", name="破殼而出", anim="happy", fx=[fx("egg_hatch", 0, at="self_ground", dy=4, scale=0.6)]),
+        dict(id="sing", name="唱歌", anim="happy", fx=[fx("music_notes", 4, at="self", dy=-20, scale=0.55, dur=2.0)]),
+        dict(id="love", name="撒嬌", anim="happy", fx=[fx("love_hearts", 4, at="self", dy=-10, scale=0.5, dur=2.0)]),
+        dict(id="dash", name="星光衝刺", anim="hop", afterimages=3, fx=[fx("star_dash", 6, at="self", scale=0.6)]),
+        dict(id="bubble", name="吹泡泡", anim="happy", fx=[fx("bubble_pop", 8, at="tip", dy=-10, scale=0.55)]),
+        dict(id="evolve", name="進化", anim="happy", fx=[fx("evolve_glow", 0, at="self_ground", dy=4, scale=0.6)],
+             screen=[{"screen": "flash", "frame": 34, "color": "#ffffff", "alpha": 0.4, "dur": 0.2}]),
+    ]
+    SKILLS["fairy"].append(dict(id="rainbow", name="彩虹祝福", anim="cast_up",
+                                fx=[fx("rainbow_arc", 16, at="self_ground", dy=4, scale=0.75)]))
+    SKILLS["fox"].append(dict(id="track", name="追蹤足跡", anim="pounce",
+                              fx=[fx("paw_prints", 4, at="self_ground", dy=-4, scale=0.7)]))
+    return e

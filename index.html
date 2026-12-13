@@ -230,7 +230,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
 const CAT = {fire:"火焰",ice:"冰霜",lightning:"雷電",holy:"聖光",dark:"暗影",wind:"風",earth:"大地",water:"水",
   impact:"打擊",smoke:"煙塵",explosion:"爆炸",circle:"法陣",
   status:"狀態",reward:"獎勵慶祝",oriental:"東方",
-  projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送",character:"角色動作",nature:"自然植物",scifi:"科幻",ultimate:"終極大招",support:"輔助增益"};
+  projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送",character:"角色動作",nature:"自然植物",scifi:"科幻",ultimate:"終極大招",support:"輔助增益",pet:"寵物召喚",boss:"首領招式"};
 const $ = s => document.querySelector(s);
 const KEY = "vfx-picks-v1";
 let picks = [];
@@ -400,7 +400,7 @@ const ANIM = { idle: "待機", cast_forward: "向前施法", cast_up: "舉杖向
 const SCREEN = [["shake", "畫面震動"], ["flash", "閃光"], ["slow", "慢動作"]];
 const CATN = {fire:"火焰",ice:"冰霜",lightning:"雷電",holy:"聖光",dark:"暗影",wind:"風",earth:"大地",water:"水",
   impact:"打擊",smoke:"煙塵",explosion:"爆炸",circle:"法陣",status:"狀態",reward:"獎勵慶祝",oriental:"東方",
-  projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送",character:"角色動作",nature:"自然植物",scifi:"科幻",ultimate:"終極大招",support:"輔助增益"};
+  projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送",character:"角色動作",nature:"自然植物",scifi:"科幻",ultimate:"終極大招",support:"輔助增益",pet:"寵物召喚",boss:"首領招式"};
 const clone = o => JSON.parse(JSON.stringify(o));
 const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 

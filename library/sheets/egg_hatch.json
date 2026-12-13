@@ -1,0 +1,29 @@
+{
+ "id": "egg_hatch",
+ "name": "孵蛋",
+ "category": "pet",
+ "tags": [
+  "寵物",
+  "孵化",
+  "出場",
+  "驚喜"
+ ],
+ "description": "一顆帶花紋的蛋左右搖晃，表面裂出鋸齒裂痕，上半殼彈飛，中間爆出一圈暖光和星星，適合寵物孵化或開箱。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 48,
+ "cols": 10,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.88
+ ],
+ "blend": "normal",
+ "image": "sheets/egg_hatch.webp",
+ "imagePng": "sheets/egg_hatch.png",
+ "imageHalf": "sheets/half/egg_hatch.webp",
+ "seed": 1601,
+ "bytes": 404688
+}

@@ -1,0 +1,30 @@
+{
+ "id": "love_hearts",
+ "name": "愛心環繞",
+ "category": "pet",
+ "tags": [
+  "寵物",
+  "愛心",
+  "好感",
+  "魅力",
+  "循環"
+ ],
+ "description": "五顆粉紅色小愛心繞著中心轉圈，轉到前面時變大、到後面時變小變淡，中間有淡淡的粉光，原地循環，適合好感度或親密。",
+ "frameWidth": 288,
+ "frameHeight": 256,
+ "frames": 40,
+ "cols": 8,
+ "rows": 5,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/love_hearts.webp",
+ "imagePng": "sheets/love_hearts.png",
+ "imageHalf": "sheets/half/love_hearts.webp",
+ "seed": 1607,
+ "bytes": 158088
+}

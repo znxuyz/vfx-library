@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.13.0",
- "count": 127,
+ "version": "0.14.0",
+ "count": 135,
  "categories": {
   "fire": [
    "fire_burst",
@@ -173,6 +173,16 @@
    "holo_scan",
    "glitch_burst",
    "laser_grid"
+  ],
+  "pet": [
+   "egg_hatch",
+   "paw_prints",
+   "evolve_glow",
+   "bubble_pop",
+   "music_notes",
+   "rainbow_arc",
+   "love_hearts",
+   "star_dash"
   ]
  },
  "rigs": [
@@ -1110,6 +1120,40 @@
     },
     "cast": {
      "frames": 34,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "bunny",
+   "name": "小兔寵物",
+   "file": "rigs/bunny.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 32,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "hop": {
+     "frames": 24,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "happy": {
+     "frames": 36,
      "fps": 30,
      "loop": false,
      "events": []
@@ -4834,6 +4878,244 @@
    "imageHalf": "sheets/half/laser_grid.webp",
    "seed": 1508,
    "bytes": 1125632
+  },
+  {
+   "id": "egg_hatch",
+   "name": "孵蛋",
+   "category": "pet",
+   "tags": [
+    "寵物",
+    "孵化",
+    "出場",
+    "驚喜"
+   ],
+   "description": "一顆帶花紋的蛋左右搖晃，表面裂出鋸齒裂痕，上半殼彈飛，中間爆出一圈暖光和星星，適合寵物孵化或開箱。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 10,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.88
+   ],
+   "blend": "normal",
+   "image": "sheets/egg_hatch.webp",
+   "imagePng": "sheets/egg_hatch.png",
+   "imageHalf": "sheets/half/egg_hatch.webp",
+   "seed": 1601,
+   "bytes": 404688
+  },
+  {
+   "id": "paw_prints",
+   "name": "腳印足跡",
+   "category": "pet",
+   "tags": [
+    "寵物",
+    "足跡",
+    "移動",
+    "可愛"
+   ],
+   "description": "一串粉紅色的小貓腳印從左到右一左一右依序蓋出來，每個腳印彈一下，前面的慢慢淡掉，適合寵物走路或追蹤線索。",
+   "frameWidth": 448,
+   "frameHeight": 192,
+   "frames": 36,
+   "cols": 5,
+   "rows": 8,
+   "fps": 24,
+   "loop": false,
+   "anchor": [
+    0.05,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/paw_prints.webp",
+   "imagePng": "sheets/paw_prints.png",
+   "imageHalf": "sheets/half/paw_prints.webp",
+   "seed": 1602,
+   "bytes": 117344
+  },
+  {
+   "id": "evolve_glow",
+   "name": "進化光繭",
+   "category": "pet",
+   "tags": [
+    "寵物",
+    "進化",
+    "變身",
+    "光",
+    "升級"
+   ],
+   "description": "幾條彩色光帶繞著角色往上纏，包成一顆白色光繭，光繭越來越亮然後炸開，噴出光環和彩色碎光，適合寵物進化或變身。",
+   "frameWidth": 288,
+   "frameHeight": 384,
+   "frames": 52,
+   "cols": 8,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/evolve_glow.webp",
+   "imagePng": "sheets/evolve_glow.png",
+   "imageHalf": "sheets/half/evolve_glow.webp",
+   "seed": 1603,
+   "bytes": 730688
+  },
+  {
+   "id": "bubble_pop",
+   "name": "泡泡破裂",
+   "category": "pet",
+   "tags": [
+    "寵物",
+    "水",
+    "泡泡",
+    "可愛",
+    "治癒"
+   ],
+   "description": "幾顆透明泡泡從下面冒出來搖搖晃晃往上飄，表面有彩虹反光，飄到上面一顆顆啵一聲破掉，噴出小水滴。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 10,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/bubble_pop.webp",
+   "imagePng": "sheets/bubble_pop.png",
+   "imageHalf": "sheets/half/bubble_pop.webp",
+   "seed": 1604,
+   "bytes": 205180
+  },
+  {
+   "id": "music_notes",
+   "name": "音符飄揚",
+   "category": "pet",
+   "tags": [
+    "寵物",
+    "音樂",
+    "唱歌",
+    "開心",
+    "循環"
+   ],
+   "description": "彩色的單音符和雙音符從下方輪流冒出來，左右搖擺往上飄再淡掉，原地循環，適合唱歌、跳舞或心情很好。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 48,
+   "cols": 10,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.75
+   ],
+   "blend": "normal",
+   "image": "sheets/music_notes.webp",
+   "imagePng": "sheets/music_notes.png",
+   "imageHalf": "sheets/half/music_notes.webp",
+   "seed": 1605,
+   "bytes": 228468
+  },
+  {
+   "id": "rainbow_arc",
+   "name": "彩虹橋",
+   "category": "pet",
+   "tags": [
+    "寵物",
+    "彩虹",
+    "祝福",
+    "治癒",
+    "可愛"
+   ],
+   "description": "一道七色彩虹從左邊畫到右邊，兩端各冒出一朵小白雲，彩虹上閃著小星星，停一會兒後由左往右淡掉。",
+   "frameWidth": 448,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 5,
+   "rows": 10,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/rainbow_arc.webp",
+   "imagePng": "sheets/rainbow_arc.png",
+   "imageHalf": "sheets/half/rainbow_arc.webp",
+   "seed": 1606,
+   "bytes": 497770
+  },
+  {
+   "id": "love_hearts",
+   "name": "愛心環繞",
+   "category": "pet",
+   "tags": [
+    "寵物",
+    "愛心",
+    "好感",
+    "魅力",
+    "循環"
+   ],
+   "description": "五顆粉紅色小愛心繞著中心轉圈，轉到前面時變大、到後面時變小變淡，中間有淡淡的粉光，原地循環，適合好感度或親密。",
+   "frameWidth": 288,
+   "frameHeight": 256,
+   "frames": 40,
+   "cols": 8,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/love_hearts.webp",
+   "imagePng": "sheets/love_hearts.png",
+   "imageHalf": "sheets/half/love_hearts.webp",
+   "seed": 1607,
+   "bytes": 158088
+  },
+  {
+   "id": "star_dash",
+   "name": "星光衝刺",
+   "category": "pet",
+   "tags": [
+    "寵物",
+    "衝刺",
+    "星星",
+    "拖尾",
+    "移動"
+   ],
+   "description": "一顆亮黃色的星星從左往右快速衝過去，自己邊轉邊發光，後面掉下一串會閃爍的小星星和彩色光尾。",
+   "frameWidth": 480,
+   "frameHeight": 192,
+   "frames": 28,
+   "cols": 5,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.05,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/star_dash.webp",
+   "imagePng": "sheets/star_dash.png",
+   "imageHalf": "sheets/half/star_dash.webp",
+   "seed": 1608,
+   "bytes": 167092
   }
  ]
 }

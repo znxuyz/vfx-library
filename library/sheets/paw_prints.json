@@ -1,0 +1,29 @@
+{
+ "id": "paw_prints",
+ "name": "腳印足跡",
+ "category": "pet",
+ "tags": [
+  "寵物",
+  "足跡",
+  "移動",
+  "可愛"
+ ],
+ "description": "一串粉紅色的小貓腳印從左到右一左一右依序蓋出來，每個腳印彈一下，前面的慢慢淡掉，適合寵物走路或追蹤線索。",
+ "frameWidth": 448,
+ "frameHeight": 192,
+ "frames": 36,
+ "cols": 5,
+ "rows": 8,
+ "fps": 24,
+ "loop": false,
+ "anchor": [
+  0.05,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/paw_prints.webp",
+ "imagePng": "sheets/paw_prints.png",
+ "imageHalf": "sheets/half/paw_prints.webp",
+ "seed": 1602,
+ "bytes": 117344
+}

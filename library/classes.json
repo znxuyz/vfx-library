@@ -236,6 +236,30 @@
        "dur": 0.5
       }
      ]
+    },
+    {
+     "id": "awaken",
+     "name": "覺醒",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "evolve_glow",
+       "frame": 3,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.75
+      }
+     ],
+     "screen": [
+      {
+       "screen": "flash",
+       "frame": 37,
+       "color": "#ffffff",
+       "alpha": 0.35,
+       "dur": 0.2
+      }
+     ]
     }
    ]
   },
@@ -543,6 +567,21 @@
        "scale": 0.75
       }
      ]
+    },
+    {
+     "id": "bubble",
+     "name": "泡泡術",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "bubble_pop",
+       "frame": 11,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.7
+      }
+     ]
     }
    ]
   },
@@ -692,6 +731,21 @@
        "dy": -6,
        "scale": 0.6,
        "dur": 2.0
+      }
+     ]
+    },
+    {
+     "id": "rainbow",
+     "name": "彩虹祝福",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "rainbow_arc",
+       "frame": 15,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.8
       }
      ]
     }
@@ -866,6 +920,22 @@
        "dx": 0,
        "dy": 0,
        "scale": 0.6
+      }
+     ]
+    },
+    {
+     "id": "star_dash",
+     "name": "星光疾走",
+     "anim": "dash",
+     "afterimages": 4,
+     "fx": [
+      {
+       "fx": "star_dash",
+       "frame": 2,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7
       }
      ]
     }
@@ -1089,6 +1159,22 @@
        "scale": 0.7
       }
      ]
+    },
+    {
+     "id": "song",
+     "name": "遊吟之歌",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "music_notes",
+       "frame": 11,
+       "at": "self",
+       "dx": 0,
+       "dy": -16,
+       "scale": 0.6,
+       "dur": 2.0
+      }
+     ]
     }
    ]
   },
@@ -1307,6 +1393,22 @@
        "color": "#fff2b0",
        "alpha": 0.3,
        "dur": 0.3
+      }
+     ]
+    },
+    {
+     "id": "charm",
+     "name": "魅惑術",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "love_hearts",
+       "frame": 15,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.55,
+       "dur": 1.8
       }
      ]
     }
@@ -2034,6 +2136,21 @@
        "scale": 0.55
       }
      ]
+    },
+    {
+     "id": "rainbow",
+     "name": "彩虹祝福",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "rainbow_arc",
+       "frame": 16,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.75
+      }
+     ]
     }
    ]
   },
@@ -2169,6 +2286,21 @@
        "dy": 0,
        "scale": 0.6,
        "dur": 1.6
+      }
+     ]
+    },
+    {
+     "id": "track",
+     "name": "追蹤足跡",
+     "anim": "pounce",
+     "fx": [
+      {
+       "fx": "paw_prints",
+       "frame": 4,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": -4,
+       "scale": 0.7
       }
      ]
     }
@@ -3521,6 +3653,120 @@
        "dx": 0,
        "dy": 4,
        "scale": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bunny",
+   "name": "小兔",
+   "group": "pet",
+   "rig": "rigs/bunny.json",
+   "tip": [
+    13.0,
+    0.0
+   ],
+   "skills": [
+    {
+     "id": "hatch",
+     "name": "破殼而出",
+     "anim": "happy",
+     "fx": [
+      {
+       "fx": "egg_hatch",
+       "frame": 0,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.6
+      }
+     ]
+    },
+    {
+     "id": "sing",
+     "name": "唱歌",
+     "anim": "happy",
+     "fx": [
+      {
+       "fx": "music_notes",
+       "frame": 4,
+       "at": "self",
+       "dx": 0,
+       "dy": -20,
+       "scale": 0.55,
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "id": "love",
+     "name": "撒嬌",
+     "anim": "happy",
+     "fx": [
+      {
+       "fx": "love_hearts",
+       "frame": 4,
+       "at": "self",
+       "dx": 0,
+       "dy": -10,
+       "scale": 0.5,
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "id": "dash",
+     "name": "星光衝刺",
+     "anim": "hop",
+     "afterimages": 3,
+     "fx": [
+      {
+       "fx": "star_dash",
+       "frame": 6,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6
+      }
+     ]
+    },
+    {
+     "id": "bubble",
+     "name": "吹泡泡",
+     "anim": "happy",
+     "fx": [
+      {
+       "fx": "bubble_pop",
+       "frame": 8,
+       "at": "tip",
+       "dx": 0,
+       "dy": -10,
+       "scale": 0.55
+      }
+     ]
+    },
+    {
+     "id": "evolve",
+     "name": "進化",
+     "anim": "happy",
+     "fx": [
+      {
+       "fx": "evolve_glow",
+       "frame": 0,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.6
+      }
+     ],
+     "screen": [
+      {
+       "screen": "flash",
+       "frame": 34,
+       "color": "#ffffff",
+       "alpha": 0.4,
+       "dur": 0.2
       }
      ]
     }
