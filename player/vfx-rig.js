@@ -86,7 +86,8 @@
     h = h.replace("#", "");
     return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
   }
-  function colour(h, tint) {
+  function colour(h, tint, map) {
+    if (map) { var k = h.toLowerCase(); if (map[k]) h = map[k]; }
     var c = hex(h);
     if (tint) {
       var t = hex(tint[0]), m = tint[1];
@@ -95,7 +96,7 @@
     return "rgb(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + ")";
   }
 
-  /** Draw one pose. w from world(); o = { tint: ["#hex", mix], alpha } */
+  /** Draw one pose. w from world(); o = { tint: ["#hex", mix], alpha, colors: { "#old": "#new" } } */
   Rig.prototype.drawPose = function (ctx, w, o) {
     o = o || {};
     var d = this.data, ol = d.outline == null ? 2.5 : d.outline, oc = d.outlineColor || "#1b1730";
@@ -105,7 +106,7 @@
     ctx.lineJoin = "round";
     for (var i = 0; i < this.parts.length; i++) {
       var p = this.parts[i], b = p.bone;
-      var fill = colour(p.fill, o.tint), line = colour(p.line || oc, o.tint);
+      var fill = colour(p.fill, o.tint, o.colors), line = colour(p.line || oc, o.tint, o.colors);
       var out = p.outline == null ? ol : p.outline;
       if (p.shape === "capsule") {
         var A = point(w, b, p.a[0], p.a[1]), B = point(w, b, p.b[0], p.b[1]);
@@ -147,7 +148,10 @@
     this.flipX = !!o.flipX;
     this.fx = o.fx || null; // a VFX Library, for events
     this.speed = 1;
-    this.ghosts = [];
+    this.colors = o.colors || null; // { "#oldhex": "#newhex" }, e.g. from rig.recolorMap(palette)
+    this.target = o.target || { dx: 230, height: 60 };
+    this.tip = o.tip || [60, 0];
+    this.tracked = [];
     this.play(o.anim || Object.keys(rig.anims)[0]);
   }
 
@@ -160,8 +164,98 @@
     this.onEnd = o.onEnd || null;
     this.onEvent = o.onEvent || null;
     this.trail = o.afterimages || 0; // number of ghost copies, e.g. 3 for a dash
+    this.cues = o.cues || [];
+    this.cueFired = {};
     this.done = false;
     return this;
+  };
+
+  /** Play a skill from classes.json: its animation plus its effects. */
+  Player.prototype.cast = function (skill, o) {
+    o = o || {};
+    return this.play(skill.anim, { onEnd: o.onEnd, onEvent: o.onEvent, afterimages: skill.afterimages || 0,
+      cues: skill.fx || [] });
+  };
+
+  /** A named point in rig px relative to the feet, +x = facing direction. */
+  Player.prototype.point = function (name, w) {
+    w = w || this.pose();
+    var tg = this.target, px = w.pelvis[0];
+    switch (name) {
+      case "tip": return point(w, "sword", this.tip[0], this.tip[1]);
+      case "tip_ground": return [point(w, "sword", this.tip[0], this.tip[1])[0], 0];
+      case "self": return [px, -62];
+      case "self_ground": return [px, 0];
+      case "target_ground": return [tg.dx, 0];
+      default: return [tg.dx, -tg.height];
+    }
+  };
+
+  Player.prototype.toScreen = function (p) {
+    return [this.x + p[0] * this.scale * (this.flipX ? -1 : 1), this.y + p[1] * this.scale];
+  };
+
+  Player.prototype._spawnCue = function (c, w, from) {
+    if (!this.fx) return;
+    var p = from || this.point(c.at || "target", w);
+    var at = this.toScreen([p[0] + (c.dx || 0), p[1] + (c.dy || 0)]);
+    var sc = (c.scale == null ? 1 : c.scale) * this.scale;
+    var o = { x: at[0], y: at[1], scale: sc, scaleY: c.scaleY, flipX: this.flipX, alpha: c.alpha, blend: c.blend,
+      speed: (c.speed || 1) * this.speed, look: c.look, loop: c.travel || c.dur ? true : undefined };
+    if (c.dur || c.travel) o.loop = true;
+    var tr = { cue: c, age: 0 };
+    if (c.travel) {
+      var tp = this.point(c.travel.to || "target", w);
+      var to = this.toScreen([tp[0] + (c.travel.dx || 0), tp[1] + (c.travel.dy || 0)]);
+      var dist = Math.hypot(to[0] - at[0], to[1] - at[1]);
+      tr.from = at; tr.to = to; tr.time = Math.max(0.08, dist / ((c.travel.speed || 600) * this.scale));
+      if (!this.flipX) o.rotation = Math.atan2(to[1] - at[1], to[0] - at[0]);
+      else o.rotation = Math.atan2(to[1] - at[1], at[0] - to[0]) * -1;
+    }
+    this.tracked.push(tr);
+    this.fx.spawn(c.fx, o).then(function (e) { tr.e = e; if (tr.dead) e.stop(); });
+  };
+
+  Player.prototype._updateTracked = function (dt) {
+    var keep = [];
+    for (var i = 0; i < this.tracked.length; i++) {
+      var tr = this.tracked[i], c = tr.cue;
+      tr.age += dt;
+      if (tr.from) {
+        var u = Math.min(1, tr.age / tr.time);
+        if (tr.e) { tr.e.x = tr.from[0] + (tr.to[0] - tr.from[0]) * u; tr.e.y = tr.from[1] + (tr.to[1] - tr.from[1]) * u; }
+        if (u >= 1) {
+          if (tr.e) tr.e.stop(); else tr.dead = true;
+          if (c.hit) {
+            var h = c.hit, pos = h.at && h.at !== "target" ? null : [tr.to[0], tr.to[1]];
+            if (pos) this._spawnScreen(h, pos); else this._spawnCue(h, this.pose());
+          }
+          continue;
+        }
+      } else if (c.dur) {
+        var fade = 0.3, left = c.dur - tr.age;
+        if (tr.e) tr.e.opts.alpha = (c.alpha == null ? 1 : c.alpha) * Math.max(0, Math.min(1, left / fade));
+        if (left <= 0) { if (tr.e) tr.e.stop(); else tr.dead = true; continue; }
+      } else if (tr.e && tr.e.done) continue;
+      else if (tr.age > 10) continue;
+      keep.push(tr);
+    }
+    this.tracked = keep;
+  };
+
+  Player.prototype._spawnScreen = function (c, pos) {
+    var sc = (c.scale == null ? 1 : c.scale) * this.scale, dir = this.flipX ? -1 : 1;
+    var o = { x: pos[0] + (c.dx || 0) * this.scale * dir, y: pos[1] + (c.dy || 0) * this.scale, scale: sc,
+      scaleY: c.scaleY, flipX: this.flipX, speed: (c.speed || 1) * this.speed, look: c.look };
+    var tr = { cue: { dur: c.dur, alpha: c.alpha }, age: 0 };
+    if (c.dur) { o.loop = true; this.tracked.push(tr); }
+    this.fx.spawn(c.fx, o).then(function (e) { tr.e = e; if (tr.dead) e.stop(); });
+  };
+
+  /** Stop every effect this character started. */
+  Player.prototype.clearFx = function () {
+    for (var i = 0; i < this.tracked.length; i++) { var tr = this.tracked[i]; if (tr.e) tr.e.stop(); else tr.dead = true; }
+    this.tracked = [];
   };
 
   Player.prototype.progress = function () {
@@ -169,6 +263,7 @@
   };
 
   Player.prototype.update = function (dt) {
+    this._updateTracked(dt * this.speed);
     if (this.done) return;
     this.t += dt * this.speed;
     var a = this.a, u = this.t * a.fps / (a.loop ? a.frames : Math.max(1, a.frames - 1));
@@ -181,6 +276,16 @@
         this.fired[key] = true;
         if (this.fx) this.fx.spawn(e.fx, { x: this.x, y: this.y, scale: this.scale, flipX: this.flipX, speed: this.speed });
         if (this.onEvent) this.onEvent(e);
+      }
+    }
+    if (this.cues.length) {
+      var fr = this.t * a.fps, w = null;
+      for (var j = 0; j < this.cues.length; j++) {
+        if (!this.cueFired[j] && fr >= (this.cues[j].frame || 0)) {
+          this.cueFired[j] = true;
+          w = w || this.pose();
+          this._spawnCue(this.cues[j], w);
+        }
       }
     }
     if (!a.loop && u >= 1) {
@@ -210,19 +315,38 @@
       var p = this.progress();
       for (var k = this.trail; k >= 1; k--) {
         var tg = p - k * 0.04;
-        if (tg > 0.1 && p < 0.75) at(this.pose(tg), { tint: ["#7fd0ff", 0.75], alpha: 0.62 * (1 - k / 4.5) });
+        if (tg > 0.1 && p < 0.75) at(this.pose(tg), { tint: ["#7fd0ff", 0.75], alpha: 0.62 * (1 - k / 4.5), colors: this.colors });
       }
     }
-    at(this.pose());
+    at(this.pose(), { colors: this.colors });
   };
 
   Rig.prototype.player = function (o) { return new Player(this, o); };
+
+  /** palette edits { key: "#new" } -> colour map for Player.colors */
+  Rig.prototype.recolorMap = function (edits) {
+    var pal = this.data.palette || {}, map = {};
+    for (var k in edits) if (pal[k] && edits[k]) map[pal[k].color.toLowerCase()] = edits[k];
+    return map;
+  };
+
+  /** Load classes.json and every rig it names. -> { doc, rigs: { id: Rig } } */
+  function loadClasses(url) {
+    var base = url.replace(/[^/]*$/, "");
+    return fetch(url).then(function (r) { return r.json(); }).then(function (doc) {
+      return Promise.all(doc.classes.map(function (c) { return load(base + c.rig); })).then(function (rs) {
+        var rigs = {};
+        doc.classes.forEach(function (c, i) { rigs[c.id] = rs[i]; });
+        return { doc: doc, rigs: rigs };
+      });
+    });
+  }
 
   function load(url) {
     return fetch(url).then(function (r) { return r.json(); }).then(function (d) { return new Rig(d); });
   }
 
-  var api = { Rig: Rig, Player: Player, load: load, ease: ease };
+  var api = { Rig: Rig, Player: Player, load: load, loadClasses: loadClasses, ease: ease };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VFXRig = api;
 })(typeof self !== "undefined" ? self : this);

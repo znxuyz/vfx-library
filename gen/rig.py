@@ -146,7 +146,7 @@ def ease(u, kind):
     if kind == "in":
         return u ** 3
     if kind == "hold":
-        return 0.0
+        return 0.0 if u < 1 else 1.0
     return u * u * (3 - 2 * u)
 
 

@@ -102,6 +102,37 @@ Promise.all([VFXRig.load("library/rigs/hero.json"), VFX.load("library/manifest.j
 
 要新增角色，照 `gen/hero.py` 寫一份骨頭、形狀和姿勢，再在 `gen/build.py` 匯出即可。
 
+## 職業和招式（vfx-classes/1）
+
+`library/classes.json` 把特效分給六個職業，每個職業有自己的骨架角色和施法動作：劍士（小劍士）、法師、牧師、刺客、弓手、道士，共 38 招。角色檔在 `library/rigs/`，每個都有待機、向前施法、舉杖向天、敲地、強化自己、揮砍、衝刺，弓手多一個拉弓射箭。
+
+每一招寫：用哪段動作，以及在第幾格、從哪裡叫出哪些特效。
+
+```json
+{ "id": "fireball", "name": "火球術", "anim": "cast_forward",
+  "fx": [{ "fx": "fireball", "frame": 15, "at": "tip", "scale": 0.55,
+           "travel": { "to": "target", "speed": 520 },
+           "hit": { "fx": "fire_burst", "at": "target", "scale": 0.75 } }] }
+```
+
+- `at` 是出現位置：`tip` 武器尖端、`tip_ground` 武器下方地面、`self` 自己身上、`self_ground` 自己腳下、`target` 目標、`target_ground` 目標腳下。目標預設在角色前方 230 px、高 60 px。
+- `dx`、`dy` 再微調位置（往角色面向的方向為正），`scale`、`scaleY` 是大小，`speed` 是播放速度。
+- `look: {hue, sat, light}` 幫特效換色（色相轉幾度、鮮豔度、亮度）。
+- `dur` 讓特效循環幾秒；`travel` 讓它從出現位置飛到目標，`hit` 是打中時叫出的特效。
+- 角色換衣服顏色：骨架檔的 `palette` 列出可換的顏色，用 `rig.recolorMap({ main: "#ff5577" })` 產生對照表，傳給 `rig.player({ colors })`。
+
+```js
+VFXRig.loadClasses("library/classes.json").then(({ doc, rigs }) => {
+  const mage = doc.classes.find(c => c.id === "mage");
+  const p = rigs.mage.player({ x: 300, y: 400, scale: 1.5, fx: lib, tip: mage.tip, target: doc.target });
+  p.cast(mage.skills[0], { onEnd: () => p.play("idle") });
+});
+```
+
+預覽頁的「職業招式」可以直接播每一招，按「編輯這招」能改特效種類、出現的格數、位置、大小、換色、持續時間、飛行和打中的特效，也能新增招式和換角色衣服顏色。改的內容存在瀏覽器裡，按「複製設定」會得到一段 `vfx-classes/1` 格式的文字，只含改過的職業，交回來就能收進 `classes.json`。編輯器改不了特效本身的形狀，那要回到 `gen/` 重畫。
+
+招式表在 `gen/classes.py` 的 `SKILLS`，改完執行 `python3 gen/build.py` 或只重建清單。
+
 ## 重新產生
 
 需要 Python 3、numpy、Pillow。
@@ -134,6 +165,7 @@ python3 gen/build.py fire_burst --review   # 另外輸出 _review/ 對照圖（�
 - 飛行道具（原地循環，往右飛，位置由程式移動）：魔法飛彈、火焰彗星、冰晶箭
 - 介面回饋：金幣彈出、愛心彈出、連擊爆框
 - 天氣氛圍（循環）：雨滴水花、飄雪、螢火蟲
+- 第八批（職業）：法師、牧師、刺客、弓手、道士五個骨架角色和各自的施法動作，六個職業共 38 招，預覽頁加上招式編輯器
 - 第七批（角色動作）：小劍士待機（循環）、劍技三連擊（含角色）、三段劍光（橫斬、上挑、重劈落地）、衝刺殘影
 - 第六批：暗影爪擊、金幣雨（循環）、落葉旋風（循環）、流星雨、時間暫停（循環）、水柱噴泉
 - 第五批：召喚閃光、攻擊提升（循環）、岩漿池（循環）、雷雲（循環，含落雷和雨）、治癒綻放、冰牆
@@ -147,6 +179,6 @@ python3 gen/build.py fire_burst --review   # 另外輸出 _review/ 對照圖（�
 
 水墨斬是黑色墨跡，放在很暗的背景上只看得到一圈淡淡的光暈和朱紅墨點，比較適合亮色場景。
 
-骨架角色是「紙偶」式的：四肢是一節節的形狀轉動，沒有衣服飄動或臉部表情變化，動作看起來比手繪動畫硬一點，適合 Q 版或小尺寸的角色。衝刺的殘影在即時播放時只有角色殘影，速度線和塵土只在烘好的圖集裡。
+骨架角色是「紙偶」式的：四肢是一節節的形狀轉動，沒有衣服飄動或臉部表情變化，動作看起來比手繪動畫硬一點，適合 Q 版或小尺寸的角色。衝刺的殘影在即時播放時只有角色殘影，速度線和塵土只在烘好的圖集裡。弓的弦不會跟著拉彎，箭是特效飛出去，不是角色手上的箭。
 
 法陣是正面朝向畫面的。如果遊戲是斜俯視，把 `scaleY` 設小一點就能讓它躺在地上。

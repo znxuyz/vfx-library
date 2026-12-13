@@ -30,7 +30,7 @@ import effects_rig  # noqa: F401,E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")
-LIB_VERSION = "0.7.0"
+LIB_VERSION = "0.8.0"
 
 
 def grid(n, fw, fh):
@@ -122,13 +122,17 @@ def manifest():
     for it in items:
         cats.setdefault(it["category"], []).append(it["id"])
     from hero import hero
+    import classes
     hero.export(os.path.join(OUT, "rigs", "hero.json"))
-    rigs = [{"id": "hero", "name": hero.d["name"], "file": "rigs/hero.json", "format": hero.d["format"],
-             "frame": hero.d["frame"],
-             "anims": {k: {"frames": a["frames"], "fps": a["fps"], "loop": a.get("loop", False),
-                           "events": a.get("events", [])} for k, a in hero.anims.items()}}]
+    classes.export(OUT)
+    rigs = []
+    for r in [hero] + list(classes.RIGS.values()):
+        rigs.append({"id": r.d["id"], "name": r.d["name"], "file": f"rigs/{r.d['id']}.json", "format": r.d["format"],
+                     "frame": r.d["frame"],
+                     "anims": {k: {"frames": a["frames"], "fps": a["fps"], "loop": a.get("loop", False),
+                                   "events": a.get("events", [])} for k, a in r.anims.items()}})
     m = {"name": "vfx-library", "version": LIB_VERSION, "count": len(items),
-         "categories": cats, "rigs": rigs, "effects": items}
+         "categories": cats, "rigs": rigs, "classes": "classes.json", "effects": items}
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf8") as f:
         json.dump(m, f, ensure_ascii=False, indent=1)
     return m

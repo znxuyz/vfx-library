@@ -1,0 +1,825 @@
+{
+ "format": "vfx-classes/1",
+ "units": "rig px at scale 1; +x is the way the character faces",
+ "target": {
+  "dx": 230,
+  "height": 60
+ },
+ "points": {
+  "tip": "武器尖端（法杖頂、刀尖、弓、符咒），在特效出現那一格的位置",
+  "tip_ground": "武器尖端正下方的地面",
+  "self": "角色身體中央",
+  "self_ground": "角色腳下",
+  "target": "目標身體中央（預設在角色前方 230 像素）",
+  "target_ground": "目標腳下"
+ },
+ "classes": [
+  {
+   "id": "hero",
+   "name": "劍士",
+   "rig": "rigs/hero.json",
+   "tip": [
+    66,
+    0
+   ],
+   "skills": [
+    {
+     "id": "combo3",
+     "name": "劍技三連擊",
+     "anim": "combo3",
+     "fx": []
+    },
+    {
+     "id": "wind_blade",
+     "name": "風刃三連",
+     "anim": "slash",
+     "fx": [
+      {
+       "fx": "wind_slash",
+       "frame": 10,
+       "at": "target",
+       "dx": -60,
+       "dy": 0,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "cross_cut",
+     "name": "十字斬",
+     "anim": "slash",
+     "fx": [
+      {
+       "fx": "hit_slash_x",
+       "frame": 12,
+       "at": "target",
+       "dx": -80,
+       "dy": 0,
+       "scale": 1.0
+      },
+      {
+       "fx": "hit_spark",
+       "frame": 14,
+       "at": "target",
+       "dx": -80,
+       "dy": 0,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "bamboo",
+     "name": "竹葉斬",
+     "anim": "slash",
+     "fx": [
+      {
+       "fx": "bamboo_slash",
+       "frame": 10,
+       "at": "target",
+       "dx": -50,
+       "dy": 0,
+       "scale": 0.7
+      }
+     ]
+    },
+    {
+     "id": "quake",
+     "name": "大地重擊",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "ground_crack",
+       "frame": 16,
+       "at": "tip_ground",
+       "dx": 45,
+       "dy": -10,
+       "scale": 0.8,
+       "scaleY": 0.5
+      },
+      {
+       "fx": "rock_burst",
+       "frame": 18,
+       "at": "tip_ground",
+       "dx": 45,
+       "dy": -40,
+       "scale": 0.7
+      },
+      {
+       "fx": "dust_ring",
+       "frame": 16,
+       "at": "tip_ground",
+       "dx": 45,
+       "dy": -30,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "dash",
+     "name": "衝刺",
+     "anim": "dash",
+     "afterimages": 3,
+     "fx": [
+      {
+       "fx": "dust_ring",
+       "frame": 4,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": -30,
+       "scale": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mage",
+   "name": "法師",
+   "rig": "rigs/mage.json",
+   "tip": [
+    62,
+    0
+   ],
+   "skills": [
+    {
+     "id": "fireball",
+     "name": "火球術",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "fireball",
+       "frame": 15,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.55,
+       "travel": {
+        "to": "target",
+        "speed": 520
+       },
+       "hit": {
+        "fx": "fire_burst",
+        "frame": 0,
+        "at": "target",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.75
+       }
+      }
+     ]
+    },
+    {
+     "id": "frost_nova",
+     "name": "冰霜新星",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "frost_nova",
+       "frame": 16,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 1.1
+      },
+      {
+       "fx": "ice_shatter",
+       "frame": 22,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7
+      }
+     ]
+    },
+    {
+     "id": "thunder",
+     "name": "落雷",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "thunder_cloud",
+       "frame": 13,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": -150,
+       "scale": 0.7,
+       "dur": 1.3
+      },
+      {
+       "fx": "lightning_strike",
+       "frame": 25,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "meteor",
+     "name": "流星雨",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "meteor_shower",
+       "frame": 19,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 10,
+       "scale": 0.9
+      }
+     ]
+    },
+    {
+     "id": "dragon",
+     "name": "龍息",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "dragon_breath",
+       "frame": 15,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.85
+      }
+     ]
+    },
+    {
+     "id": "arcane",
+     "name": "奧術飛彈",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "magic_missile",
+       "frame": 15,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.5,
+       "travel": {
+        "to": "target",
+        "speed": 640
+       },
+       "hit": {
+        "fx": "explosion_arcane",
+        "frame": 0,
+        "at": "target",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "id": "summon",
+     "name": "占星召喚",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "circle_astro",
+       "frame": 9,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": -4,
+       "scale": 0.8,
+       "scaleY": 0.42
+      },
+      {
+       "fx": "summon_flash",
+       "frame": 27,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "time_stop",
+     "name": "時間暫停",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "time_stop",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.9,
+       "dur": 2.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "priest",
+   "name": "牧師",
+   "rig": "rigs/priest.json",
+   "tip": [
+    58,
+    0
+   ],
+   "skills": [
+    {
+     "id": "heal",
+     "name": "治癒綻放",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "heal_bloom",
+       "frame": 17,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "heal_aura",
+     "name": "治癒光環",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "heal_aura",
+       "frame": 17,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 8,
+       "scale": 0.75,
+       "dur": 2.5
+      }
+     ]
+    },
+    {
+     "id": "holy_pillar",
+     "name": "聖光柱",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "holy_pillar",
+       "frame": 19,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "holy_burst",
+     "name": "聖光綻放",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "holy_burst",
+       "frame": 18,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "shield",
+     "name": "守護護盾",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "shield_bubble",
+       "frame": 17,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.75,
+       "dur": 2.5
+      }
+     ]
+    },
+    {
+     "id": "power_up",
+     "name": "攻擊提升",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "power_up",
+       "frame": 17,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 8,
+       "scale": 0.7,
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "id": "level_up",
+     "name": "升級祝福",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "level_up",
+       "frame": 19,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 6,
+       "scale": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rogue",
+   "name": "刺客",
+   "rig": "rigs/rogue.json",
+   "tip": [
+    38,
+    0
+   ],
+   "skills": [
+    {
+     "id": "claw",
+     "name": "暗影爪擊",
+     "anim": "slash",
+     "fx": [
+      {
+       "fx": "shadow_claw",
+       "frame": 11,
+       "at": "target",
+       "dx": -40,
+       "dy": 0,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "thorns",
+     "name": "暗影荊棘",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "dark_burst",
+       "frame": 18,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "vortex",
+     "name": "虛空漩渦",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "void_vortex",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.8,
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "id": "poison",
+     "name": "毒霧",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "poison_cloud",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.85,
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "id": "reap",
+     "name": "靈魂收割",
+     "anim": "slash",
+     "fx": [
+      {
+       "fx": "hit_spark",
+       "frame": 13,
+       "at": "target",
+       "dx": -60,
+       "dy": 0,
+       "scale": 0.6
+      },
+      {
+       "fx": "soul_rise",
+       "frame": 16,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7
+      }
+     ]
+    },
+    {
+     "id": "shadow_step",
+     "name": "影步",
+     "anim": "dash",
+     "afterimages": 3,
+     "fx": [
+      {
+       "fx": "smoke_puff",
+       "frame": 3,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6
+      },
+      {
+       "fx": "smoke_puff",
+       "frame": 14,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archer",
+   "name": "弓手",
+   "rig": "rigs/archer.json",
+   "tip": [
+    0,
+    0
+   ],
+   "skills": [
+    {
+     "id": "frost_arrow",
+     "name": "冰晶箭",
+     "anim": "shoot",
+     "fx": [
+      {
+       "fx": "frost_arrow",
+       "frame": 19,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.55,
+       "travel": {
+        "to": "target",
+        "speed": 900
+       },
+       "hit": {
+        "fx": "ice_shatter",
+        "frame": 0,
+        "at": "target",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "id": "comet",
+     "name": "火焰彗星",
+     "anim": "shoot",
+     "fx": [
+      {
+       "fx": "comet_fire",
+       "frame": 19,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6,
+       "travel": {
+        "to": "target",
+        "speed": 760
+       },
+       "hit": {
+        "fx": "explosion_big",
+        "frame": 0,
+        "at": "target",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "id": "thunder_arrow",
+     "name": "雷光箭",
+     "anim": "shoot",
+     "fx": [
+      {
+       "fx": "frost_arrow",
+       "frame": 19,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.55,
+       "look": {
+        "hue": -150,
+        "sat": 1.3,
+        "light": 1.1
+       },
+       "travel": {
+        "to": "target",
+        "speed": 1000
+       },
+       "hit": {
+        "fx": "lightning_burst",
+        "frame": 0,
+        "at": "target",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "id": "gale",
+     "name": "龍捲之矢",
+     "anim": "shoot",
+     "fx": [
+      {
+       "fx": "magic_missile",
+       "frame": 19,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.45,
+       "look": {
+        "hue": 70,
+        "sat": 0.9,
+        "light": 1.05
+       },
+       "travel": {
+        "to": "target",
+        "speed": 800
+       },
+       "hit": {
+        "fx": "tornado",
+        "frame": 0,
+        "at": "target_ground",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.6,
+        "dur": 1.8
+       }
+      }
+     ]
+    },
+    {
+     "id": "leaf",
+     "name": "落葉旋風",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "leaf_whirl",
+       "frame": 17,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 8,
+       "scale": 0.75,
+       "dur": 2.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taoist",
+   "name": "道士",
+   "rig": "rigs/taoist.json",
+   "tip": [
+    30,
+    0
+   ],
+   "skills": [
+    {
+     "id": "talisman",
+     "name": "符咒燃燒",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "talisman_burn",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7
+      }
+     ]
+    },
+    {
+     "id": "ink",
+     "name": "水墨斬",
+     "anim": "slash",
+     "fx": [
+      {
+       "fx": "ink_slash",
+       "frame": 11,
+       "at": "target",
+       "dx": -50,
+       "dy": 0,
+       "scale": 0.65
+      }
+     ]
+    },
+    {
+     "id": "sakura",
+     "name": "櫻花旋風",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "sakura_storm",
+       "frame": 17,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.85,
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "ganzhi",
+     "name": "干支法陣",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "circle_ganzhi",
+       "frame": 12,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": -4,
+       "scale": 0.8,
+       "scaleY": 0.42
+      },
+      {
+       "fx": "spirit_wisps",
+       "frame": 20,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7,
+       "dur": 1.8
+      }
+     ]
+    },
+    {
+     "id": "iching",
+     "name": "易經法陣",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "circle_iching",
+       "frame": 13,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": -4,
+       "scale": 0.8,
+       "scaleY": 0.42
+      },
+      {
+       "fx": "lightning_burst",
+       "frame": 31,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6
+      }
+     ]
+    },
+    {
+     "id": "clouds",
+     "name": "祥雲護體",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "auspicious_clouds",
+       "frame": 17,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": -10,
+       "scale": 0.8,
+       "dur": 2.4
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

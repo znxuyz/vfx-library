@@ -1,6 +1,6 @@
 {
  "name": "vfx-library",
- "version": "0.7.0",
+ "version": "0.8.0",
  "count": 83,
  "categories": {
   "fire": [
@@ -175,10 +175,337 @@
      "fps": 30,
      "loop": false,
      "events": []
+    },
+    "cast_forward": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_up": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_ground": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "buff": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "slash": {
+     "frames": 24,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "mage",
+   "name": "小法師",
+   "file": "rigs/mage.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 32,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "cast_forward": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_up": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_ground": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "buff": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "slash": {
+     "frames": 24,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "dash": {
+     "frames": 28,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "priest",
+   "name": "小牧師",
+   "file": "rigs/priest.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 32,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "cast_forward": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_up": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_ground": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "buff": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "slash": {
+     "frames": 24,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "dash": {
+     "frames": 28,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "rogue",
+   "name": "小刺客",
+   "file": "rigs/rogue.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 32,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "cast_forward": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_up": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_ground": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "buff": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "slash": {
+     "frames": 24,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "dash": {
+     "frames": 28,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "archer",
+   "name": "小弓手",
+   "file": "rigs/archer.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 32,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "cast_forward": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_up": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_ground": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "buff": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "slash": {
+     "frames": 24,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "shoot": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "dash": {
+     "frames": 28,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "taoist",
+   "name": "小道士",
+   "file": "rigs/taoist.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 32,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "cast_forward": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_up": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast_ground": {
+     "frames": 36,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "buff": {
+     "frames": 40,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "slash": {
+     "frames": 24,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "dash": {
+     "frames": 28,
+     "fps": 30,
+     "loop": false,
+     "events": []
     }
    }
   }
  ],
+ "classes": "classes.json",
  "effects": [
   {
    "id": "fire_burst",

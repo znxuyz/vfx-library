@@ -1,0 +1,1481 @@
+{
+ "format": "vfx-rig/1",
+ "id": "priest",
+ "name": "小牧師",
+ "description": "白色長袍、頭上有光環、拿十字杖，負責治療、護盾和聖光。",
+ "units": "px, y down, degrees clockwise",
+ "frame": {
+  "width": 320,
+  "height": 256,
+  "anchor": [
+   0.4,
+   0.92
+  ]
+ },
+ "outline": 2.5,
+ "outlineColor": "#1b1730",
+ "palette": {
+  "hair": {
+   "label": "頭髮",
+   "color": "#8a5a3a"
+  },
+  "main": {
+   "label": "衣服",
+   "color": "#f4efe2"
+  },
+  "dark": {
+   "label": "衣服暗面",
+   "color": "#d9d0bc"
+  },
+  "legs": {
+   "label": "褲子",
+   "color": "#c9bfa8"
+  },
+  "legs_d": {
+   "label": "褲子暗面",
+   "color": "#b3a990"
+  },
+  "boot": {
+   "label": "鞋子",
+   "color": "#8a6a4a"
+  },
+  "accent": {
+   "label": "點綴色",
+   "color": "#5fb8ff"
+  },
+  "belt": {
+   "label": "腰帶",
+   "color": "#ffcf3a"
+  },
+  "trim": {
+   "label": "衣襬",
+   "color": "#ffcf3a"
+  }
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0,
+   "y": 0,
+   "angle": 0,
+   "length": 0
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "x": 0,
+   "y": -58,
+   "angle": -90,
+   "length": 10
+  },
+  {
+   "name": "chest",
+   "parent": "pelvis",
+   "x": 10,
+   "y": 0,
+   "angle": 0,
+   "length": 26
+  },
+  {
+   "name": "head",
+   "parent": "chest",
+   "x": 26,
+   "y": 0,
+   "angle": 0,
+   "length": 30
+  },
+  {
+   "name": "arm_b_up",
+   "parent": "chest",
+   "x": 22,
+   "y": -2,
+   "angle": 180,
+   "length": 18
+  },
+  {
+   "name": "arm_b_lo",
+   "parent": "arm_b_up",
+   "x": 18,
+   "y": 0,
+   "angle": 0,
+   "length": 16
+  },
+  {
+   "name": "thigh_b",
+   "parent": "pelvis",
+   "x": 0,
+   "y": -3,
+   "angle": 180,
+   "length": 28
+  },
+  {
+   "name": "shin_b",
+   "parent": "thigh_b",
+   "x": 28,
+   "y": 0,
+   "angle": 0,
+   "length": 28
+  },
+  {
+   "name": "thigh_f",
+   "parent": "pelvis",
+   "x": 0,
+   "y": 3,
+   "angle": 180,
+   "length": 28
+  },
+  {
+   "name": "shin_f",
+   "parent": "thigh_f",
+   "x": 28,
+   "y": 0,
+   "angle": 0,
+   "length": 28
+  },
+  {
+   "name": "arm_f_up",
+   "parent": "chest",
+   "x": 22,
+   "y": 2,
+   "angle": 180,
+   "length": 18
+  },
+  {
+   "name": "arm_f_lo",
+   "parent": "arm_f_up",
+   "x": 18,
+   "y": 0,
+   "angle": 0,
+   "length": 16
+  },
+  {
+   "name": "sword",
+   "parent": "arm_f_lo",
+   "x": 17,
+   "y": 0,
+   "angle": 0,
+   "length": 68
+  }
+ ],
+ "parts": [
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "at": [
+    54,
+    -4
+   ],
+   "rx": 15,
+   "ry": 4,
+   "fill": "#ffe27a",
+   "z": 0.5
+  },
+  {
+   "bone": "arm_b_up",
+   "shape": "capsule",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    18,
+    0
+   ],
+   "r": 5,
+   "fill": "#d9d0bc",
+   "z": 1
+  },
+  {
+   "bone": "arm_b_lo",
+   "shape": "capsule",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    15,
+    0
+   ],
+   "r": 4.5,
+   "fill": "#d9d0bc",
+   "z": 2
+  },
+  {
+   "bone": "arm_b_lo",
+   "shape": "circle",
+   "at": [
+    17,
+    0
+   ],
+   "r": 5,
+   "fill": "#ffd9b8",
+   "z": 3
+  },
+  {
+   "bone": "thigh_b",
+   "shape": "capsule",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    28,
+    0
+   ],
+   "r": 6.5,
+   "fill": "#b3a990",
+   "z": 4
+  },
+  {
+   "bone": "shin_b",
+   "shape": "capsule",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    24,
+    0
+   ],
+   "r": 5.5,
+   "fill": "#b3a990",
+   "z": 5
+  },
+  {
+   "bone": "shin_b",
+   "shape": "capsule",
+   "a": [
+    25,
+    0
+   ],
+   "b": [
+    27,
+    -9
+   ],
+   "r": 5,
+   "fill": "#8a6a4a",
+   "z": 6
+  },
+  {
+   "bone": "chest",
+   "shape": "poly",
+   "pts": [
+    [
+     22,
+     6
+    ],
+    [
+     24,
+     -14
+    ],
+    [
+     16,
+     -26
+    ],
+    [
+     10,
+     -22
+    ],
+    [
+     16,
+     -6
+    ]
+   ],
+   "fill": "#5fb8ff",
+   "z": 7
+  },
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "pts": [
+    [
+     -4,
+     -13
+    ],
+    [
+     -4,
+     14
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     12,
+     -14
+    ]
+   ],
+   "fill": "#d9d0bc",
+   "z": 8
+  },
+  {
+   "bone": "chest",
+   "shape": "capsule",
+   "a": [
+    -6,
+    0
+   ],
+   "b": [
+    18,
+    0
+   ],
+   "r": 13,
+   "fill": "#f4efe2",
+   "z": 9
+  },
+  {
+   "bone": "chest",
+   "shape": "capsule",
+   "a": [
+    -8,
+    -11
+   ],
+   "b": [
+    -8,
+    11
+   ],
+   "r": 2.5,
+   "fill": "#ffcf3a",
+   "z": 10
+  },
+  {
+   "bone": "thigh_f",
+   "shape": "capsule",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    28,
+    0
+   ],
+   "r": 6.5,
+   "fill": "#c9bfa8",
+   "z": 11
+  },
+  {
+   "bone": "shin_f",
+   "shape": "capsule",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    24,
+    0
+   ],
+   "r": 5.5,
+   "fill": "#c9bfa8",
+   "z": 12
+  },
+  {
+   "bone": "shin_f",
+   "shape": "capsule",
+   "a": [
+    25,
+    0
+   ],
+   "b": [
+    27,
+    -9
+   ],
+   "r": 5,
+   "fill": "#8a6a4a",
+   "z": 13
+  },
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "pts": [
+    [
+     2,
+     -15
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     -34,
+     19
+    ],
+    [
+     -40,
+     12
+    ],
+    [
+     -40,
+     -16
+    ],
+    [
+     -34,
+     -19
+    ]
+   ],
+   "fill": "#f4efe2",
+   "z": 13.5
+  },
+  {
+   "bone": "pelvis",
+   "shape": "poly",
+   "outline": 0,
+   "pts": [
+    [
+     -34,
+     -17
+    ],
+    [
+     -34,
+     17
+    ],
+    [
+     -39,
+     11
+    ],
+    [
+     -39,
+     -15
+    ]
+   ],
+   "fill": "#ffcf3a",
+   "z": 13.6
+  },
+  {
+   "bone": "chest",
+   "shape": "capsule",
+   "a": [
+    18,
+    0
+   ],
+   "b": [
+    24,
+    0
+   ],
+   "r": 8,
+   "fill": "#5fb8ff",
+   "z": 14
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "at": [
+    20,
+    0
+   ],
+   "r": 24,
+   "fill": "#ffd9b8",
+   "z": 15
+  },
+  {
+   "bone": "head",
+   "shape": "poly",
+   "pts": [
+    [
+     8,
+     -25
+    ],
+    [
+     24,
+     -29
+    ],
+    [
+     40,
+     -24
+    ],
+    [
+     48,
+     -10
+    ],
+    [
+     47,
+     6
+    ],
+    [
+     41,
+     18
+    ],
+    [
+     33,
+     25
+    ],
+    [
+     30,
+     15
+    ],
+    [
+     27,
+     23
+    ],
+    [
+     26,
+     9
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     21,
+     -4
+    ],
+    [
+     12,
+     -6
+    ],
+    [
+     6,
+     -16
+    ]
+   ],
+   "fill": "#8a5a3a",
+   "z": 16
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "at": [
+    17,
+    14
+   ],
+   "rx": 3.8,
+   "ry": 6,
+   "fill": "#1b1730",
+   "outline": 0,
+   "z": 17
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "at": [
+    20,
+    15
+   ],
+   "r": 1.6,
+   "fill": "#ffffff",
+   "outline": 0,
+   "z": 18
+  },
+  {
+   "bone": "head",
+   "shape": "capsule",
+   "a": [
+    5,
+    18
+   ],
+   "b": [
+    5,
+    21
+   ],
+   "r": 0.9,
+   "fill": "#1b1730",
+   "outline": 0,
+   "z": 18
+  },
+  {
+   "bone": "head",
+   "shape": "ellipse",
+   "at": [
+    9,
+    13
+   ],
+   "rx": 4,
+   "ry": 2.2,
+   "fill": "#ffaaa0",
+   "outline": 0,
+   "z": 18
+  },
+  {
+   "bone": "sword",
+   "shape": "capsule",
+   "a": [
+    -36,
+    0
+   ],
+   "b": [
+    66,
+    0
+   ],
+   "r": 3,
+   "fill": "#f3dfa0",
+   "z": 19
+  },
+  {
+   "bone": "sword",
+   "shape": "capsule",
+   "a": [
+    52,
+    -10
+   ],
+   "b": [
+    52,
+    10
+   ],
+   "r": 2.8,
+   "fill": "#ffcf3a",
+   "z": 20
+  },
+  {
+   "bone": "sword",
+   "shape": "circle",
+   "at": [
+    52,
+    0
+   ],
+   "r": 4,
+   "fill": "#5fb8ff",
+   "z": 21
+  },
+  {
+   "bone": "arm_f_up",
+   "shape": "capsule",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    18,
+    0
+   ],
+   "r": 5,
+   "fill": "#f4efe2",
+   "z": 23
+  },
+  {
+   "bone": "arm_f_lo",
+   "shape": "capsule",
+   "a": [
+    0,
+    0
+   ],
+   "b": [
+    15,
+    0
+   ],
+   "r": 4.5,
+   "fill": "#f4efe2",
+   "z": 24
+  },
+  {
+   "bone": "arm_f_lo",
+   "shape": "circle",
+   "at": [
+    17,
+    0
+   ],
+   "r": 5.5,
+   "fill": "#ffd9b8",
+   "z": 25
+  }
+ ],
+ "anims": {
+  "idle": {
+   "frames": 32,
+   "fps": 24,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -1,
+      "head": -2,
+      "arm_b_up": 205,
+      "arm_b_lo": -44,
+      "thigh_b": 188,
+      "shin_b": 1,
+      "thigh_f": 170,
+      "shin_f": 15,
+      "arm_f_up": 170,
+      "arm_f_lo": -109,
+      "sword": -65
+     },
+     "root": [
+      0,
+      2
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "cast_forward": {
+   "frames": 36,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -6,
+      "head": 1,
+      "arm_b_up": 151,
+      "arm_b_lo": -50,
+      "thigh_b": 198,
+      "shin_b": -13,
+      "thigh_f": 160,
+      "shin_f": 22,
+      "arm_f_up": -54,
+      "arm_f_lo": -10,
+      "sword": 30
+     },
+     "root": [
+      -6,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.42,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 12,
+      "head": -4,
+      "arm_b_up": 228,
+      "arm_b_lo": -20,
+      "thigh_b": 205,
+      "shin_b": -3,
+      "thigh_f": 145,
+      "shin_f": 33,
+      "arm_f_up": 68,
+      "arm_f_lo": -5,
+      "sword": -10
+     },
+     "root": [
+      10,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 12,
+      "head": -4,
+      "arm_b_up": 228,
+      "arm_b_lo": -20,
+      "thigh_b": 205,
+      "shin_b": -3,
+      "thigh_f": 145,
+      "shin_f": 33,
+      "arm_f_up": 68,
+      "arm_f_lo": -5,
+      "sword": -10
+     },
+     "root": [
+      10,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "cast_up": {
+   "frames": 40,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 6,
+      "head": -2,
+      "arm_b_up": 194,
+      "arm_b_lo": -40,
+      "thigh_b": 204,
+      "shin_b": 6,
+      "thigh_f": 158,
+      "shin_f": 44,
+      "arm_f_up": 124,
+      "arm_f_lo": -40,
+      "sword": -60
+     },
+     "root": [
+      0,
+      4
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.48,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -6,
+      "head": -6,
+      "arm_b_up": 26,
+      "arm_b_lo": -12,
+      "thigh_b": 188,
+      "shin_b": -6,
+      "thigh_f": 172,
+      "shin_f": 6,
+      "arm_f_up": 1,
+      "arm_f_lo": 3,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -4
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.78,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -6,
+      "head": -6,
+      "arm_b_up": 26,
+      "arm_b_lo": -12,
+      "thigh_b": 188,
+      "shin_b": -6,
+      "thigh_f": 172,
+      "shin_f": 6,
+      "arm_f_up": 1,
+      "arm_f_lo": 3,
+      "sword": 0
+     },
+     "root": [
+      0,
+      -4
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "cast_ground": {
+   "frames": 36,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -6,
+      "head": -6,
+      "arm_b_up": 26,
+      "arm_b_lo": -12,
+      "thigh_b": 188,
+      "shin_b": -6,
+      "thigh_f": 172,
+      "shin_f": 6,
+      "arm_f_up": -9,
+      "arm_f_lo": -5,
+      "sword": 5
+     },
+     "root": [
+      0,
+      -6
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.46,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -86,
+      "chest": 16,
+      "head": -4,
+      "arm_b_up": 130,
+      "arm_b_lo": 30,
+      "thigh_b": 211,
+      "shin_b": -25,
+      "thigh_f": 131,
+      "shin_f": 55,
+      "arm_f_up": 110,
+      "arm_f_lo": 30,
+      "sword": 16
+     },
+     "root": [
+      6,
+      6
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.78,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -86,
+      "chest": 16,
+      "head": -4,
+      "arm_b_up": 130,
+      "arm_b_lo": 30,
+      "thigh_b": 211,
+      "shin_b": -25,
+      "thigh_f": 131,
+      "shin_f": 55,
+      "arm_f_up": 110,
+      "arm_f_lo": 30,
+      "sword": 16
+     },
+     "root": [
+      6,
+      6
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "buff": {
+   "frames": 40,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -2,
+      "head": -4,
+      "arm_b_up": 122,
+      "arm_b_lo": -80,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 112,
+      "arm_f_lo": -80,
+      "sword": -30
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -8,
+      "head": -8,
+      "arm_b_up": 58,
+      "arm_b_lo": -22,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 118,
+      "arm_f_lo": -80,
+      "sword": -30
+     },
+     "root": [
+      0,
+      -6
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -8,
+      "head": -8,
+      "arm_b_up": 58,
+      "arm_b_lo": -22,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 118,
+      "arm_f_lo": -80,
+      "sword": -30
+     },
+     "root": [
+      0,
+      -6
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "slash": {
+   "frames": 24,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.3,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": -6,
+      "head": 2,
+      "arm_b_up": 191,
+      "arm_b_lo": -25,
+      "thigh_b": 194,
+      "shin_b": -9,
+      "thigh_f": 162,
+      "shin_f": 20,
+      "arm_f_up": -29,
+      "arm_f_lo": -25,
+      "sword": 0
+     },
+     "root": [
+      -4,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.55,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 12,
+      "head": -6,
+      "arm_b_up": 218,
+      "arm_b_lo": -20,
+      "thigh_b": 202,
+      "shin_b": 6,
+      "thigh_f": 148,
+      "shin_f": 30,
+      "arm_f_up": 93,
+      "arm_f_lo": -10,
+      "sword": 20
+     },
+     "root": [
+      14,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 12,
+      "head": -6,
+      "arm_b_up": 218,
+      "arm_b_lo": -20,
+      "thigh_b": 202,
+      "shin_b": 6,
+      "thigh_f": 148,
+      "shin_f": 30,
+      "arm_f_up": 93,
+      "arm_f_lo": -10,
+      "sword": 20
+     },
+     "root": [
+      14,
+      0
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "dash": {
+   "frames": 28,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0.0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      -120,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.14,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 10,
+      "head": -4,
+      "arm_b_up": 190,
+      "arm_b_lo": -40,
+      "thigh_b": 200,
+      "shin_b": 20,
+      "thigh_f": 150,
+      "shin_f": 32,
+      "arm_f_up": 155,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      -128,
+      4
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.45,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -82,
+      "chest": 12,
+      "head": -6,
+      "arm_b_up": 90,
+      "arm_b_lo": -30,
+      "thigh_b": 222,
+      "shin_b": 10,
+      "thigh_f": 122,
+      "shin_f": 55,
+      "arm_f_up": 230,
+      "arm_f_lo": 15,
+      "sword": -3
+     },
+     "root": [
+      110,
+      2
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -82,
+      "chest": 12,
+      "head": -6,
+      "arm_b_up": 90,
+      "arm_b_lo": -30,
+      "thigh_b": 222,
+      "shin_b": 10,
+      "thigh_f": 122,
+      "shin_f": 55,
+      "arm_f_up": 230,
+      "arm_f_lo": 15,
+      "sword": -3
+     },
+     "root": [
+      112,
+      2
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1.0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "chest": 2,
+      "head": -2,
+      "arm_b_up": 198,
+      "arm_b_lo": -40,
+      "thigh_b": 190,
+      "shin_b": -5,
+      "thigh_f": 168,
+      "shin_f": 14,
+      "arm_f_up": 163,
+      "arm_f_lo": -105,
+      "sword": -65
+     },
+     "root": [
+      110,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  }
+ }
+}
