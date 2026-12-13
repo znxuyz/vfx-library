@@ -1,0 +1,29 @@
+{
+ "id": "soul_rise",
+ "name": "靈魂升天",
+ "category": "dark",
+ "tags": [
+  "靈魂",
+  "陣亡",
+  "幽靈",
+  "消失"
+ ],
+ "description": "地上冒出一團暗紫煙，一個半透明的小幽靈搖搖晃晃往上飄，越飄越淡，適合角色倒下或召喚幽靈。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 40,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/soul_rise.webp",
+ "imagePng": "sheets/soul_rise.png",
+ "imageHalf": "sheets/half/soul_rise.webp",
+ "seed": 806,
+ "bytes": 174658
+}

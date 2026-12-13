@@ -1,0 +1,29 @@
+{
+ "id": "teleport_beam",
+ "name": "傳送光柱",
+ "category": "arcane",
+ "tags": [
+  "傳送",
+  "瞬移",
+  "出現",
+  "消失"
+ ],
+ "description": "腳下藍色光圈亮起，光柱一閃把角色包住，方塊光點往上飄散，最後縮成一條線消失。",
+ "frameWidth": 256,
+ "frameHeight": 384,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/teleport_beam.webp",
+ "imagePng": "sheets/teleport_beam.png",
+ "imageHalf": "sheets/half/teleport_beam.webp",
+ "seed": 805,
+ "bytes": 196908
+}

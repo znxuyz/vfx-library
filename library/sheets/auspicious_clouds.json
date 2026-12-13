@@ -1,0 +1,29 @@
+{
+ "id": "auspicious_clouds",
+ "name": "祥雲",
+ "category": "oriental",
+ "tags": [
+  "祥雲",
+  "東方",
+  "仙氣",
+  "持續"
+ ],
+ "description": "幾朵帶捲紋的金邊祥雲左右緩緩飄動，可循環當仙境背景、登場底座或稱號裝飾。",
+ "frameWidth": 320,
+ "frameHeight": 192,
+ "frames": 48,
+ "cols": 8,
+ "rows": 6,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/auspicious_clouds.webp",
+ "imagePng": "sheets/auspicious_clouds.png",
+ "imageHalf": "sheets/half/auspicious_clouds.webp",
+ "seed": 801,
+ "bytes": 546766
+}

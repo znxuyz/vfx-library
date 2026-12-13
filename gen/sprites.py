@@ -119,6 +119,12 @@ class Canvas:
         ImageDraw.Draw(lay).line([a, b], fill=_rgb(col, alpha), width=max(1, int(width * self.c.W / 2)))
         self.im.alpha_composite(lay)
 
+    def polyline(self, pts, width, col, alpha=1.0):
+        px = [self.c.to_px(x, y) for x, y in pts]
+        lay = Image.new("RGBA", self.im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(lay).line(px, fill=_rgb(col, alpha), width=max(1, int(width * self.c.W / 2)), joint="curve")
+        self.im.alpha_composite(lay)
+
     def _paste(self, im, ox, oy):
         W, H = self.im.size
         x0, y0 = max(0, ox), max(0, oy)

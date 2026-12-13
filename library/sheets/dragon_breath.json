@@ -1,0 +1,29 @@
+{
+ "id": "dragon_breath",
+ "name": "龍息火焰",
+ "category": "fire",
+ "tags": [
+  "火",
+  "龍",
+  "噴射",
+  "大招"
+ ],
+ "description": "從左邊噴向右邊的錐形火焰，越遠越寬、翻滾著往前推，最後收細熄掉並留下火星。",
+ "frameWidth": 384,
+ "frameHeight": 192,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.06,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/dragon_breath.webp",
+ "imagePng": "sheets/dragon_breath.png",
+ "imageHalf": "sheets/half/dragon_breath.webp",
+ "seed": 802,
+ "bytes": 816664
+}

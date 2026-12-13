@@ -1,13 +1,14 @@
 {
  "name": "vfx-library",
- "version": "0.3.0",
- "count": 59,
+ "version": "0.4.0",
+ "count": 65,
  "categories": {
   "fire": [
    "fire_burst",
    "fire_loop",
    "fireball",
-   "fire_pillar"
+   "fire_pillar",
+   "dragon_breath"
   ],
   "ice": [
    "ice_shatter",
@@ -24,7 +25,8 @@
   ],
   "dark": [
    "void_vortex",
-   "dark_burst"
+   "dark_burst",
+   "soul_rise"
   ],
   "wind": [
    "wind_slash",
@@ -81,7 +83,9 @@
    "ink_slash",
    "talisman_burn",
    "spirit_wisps",
-   "sakura_storm"
+   "sakura_storm",
+   "auspicious_clouds",
+   "bamboo_slash"
   ],
   "projectile": [
    "magic_missile",
@@ -97,6 +101,10 @@
    "rain_splash",
    "snowfall",
    "fireflies"
+  ],
+  "arcane": [
+   "portal_loop",
+   "teleport_beam"
   ]
  },
  "effects": [
@@ -1811,6 +1819,180 @@
    "imageHalf": "sheets/half/fireflies.webp",
    "seed": 703,
    "bytes": 231404
+  },
+  {
+   "id": "auspicious_clouds",
+   "name": "祥雲",
+   "category": "oriental",
+   "tags": [
+    "祥雲",
+    "東方",
+    "仙氣",
+    "持續"
+   ],
+   "description": "幾朵帶捲紋的金邊祥雲左右緩緩飄動，可循環當仙境背景、登場底座或稱號裝飾。",
+   "frameWidth": 320,
+   "frameHeight": 192,
+   "frames": 48,
+   "cols": 8,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/auspicious_clouds.webp",
+   "imagePng": "sheets/auspicious_clouds.png",
+   "imageHalf": "sheets/half/auspicious_clouds.webp",
+   "seed": 801,
+   "bytes": 546766
+  },
+  {
+   "id": "dragon_breath",
+   "name": "龍息火焰",
+   "category": "fire",
+   "tags": [
+    "火",
+    "龍",
+    "噴射",
+    "大招"
+   ],
+   "description": "從左邊噴向右邊的錐形火焰，越遠越寬、翻滾著往前推，最後收細熄掉並留下火星。",
+   "frameWidth": 384,
+   "frameHeight": 192,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.06,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/dragon_breath.webp",
+   "imagePng": "sheets/dragon_breath.png",
+   "imageHalf": "sheets/half/dragon_breath.webp",
+   "seed": 802,
+   "bytes": 816664
+  },
+  {
+   "id": "bamboo_slash",
+   "name": "竹葉斬",
+   "category": "oriental",
+   "tags": [
+    "竹",
+    "斬擊",
+    "東方",
+    "風"
+   ],
+   "description": "一道翠綠刀光斜劈過去，帶起一陣竹葉打轉飄落，武俠感的斬擊。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 28,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/bamboo_slash.webp",
+   "imagePng": "sheets/bamboo_slash.png",
+   "imageHalf": "sheets/half/bamboo_slash.webp",
+   "seed": 803,
+   "bytes": 139226
+  },
+  {
+   "id": "portal_loop",
+   "name": "傳送門",
+   "category": "arcane",
+   "tags": [
+    "傳送",
+    "門",
+    "魔法",
+    "持續"
+   ],
+   "description": "直立的紫藍色漩渦傳送門，邊框發光、裡面螺旋一直往中心轉，可循環。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/portal_loop.webp",
+   "imagePng": "sheets/portal_loop.png",
+   "imageHalf": "sheets/half/portal_loop.webp",
+   "seed": 804,
+   "bytes": 740604
+  },
+  {
+   "id": "teleport_beam",
+   "name": "傳送光柱",
+   "category": "arcane",
+   "tags": [
+    "傳送",
+    "瞬移",
+    "出現",
+    "消失"
+   ],
+   "description": "腳下藍色光圈亮起，光柱一閃把角色包住，方塊光點往上飄散，最後縮成一條線消失。",
+   "frameWidth": 256,
+   "frameHeight": 384,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/teleport_beam.webp",
+   "imagePng": "sheets/teleport_beam.png",
+   "imageHalf": "sheets/half/teleport_beam.webp",
+   "seed": 805,
+   "bytes": 196908
+  },
+  {
+   "id": "soul_rise",
+   "name": "靈魂升天",
+   "category": "dark",
+   "tags": [
+    "靈魂",
+    "陣亡",
+    "幽靈",
+    "消失"
+   ],
+   "description": "地上冒出一團暗紫煙，一個半透明的小幽靈搖搖晃晃往上飄，越飄越淡，適合角色倒下或召喚幽靈。",
+   "frameWidth": 256,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/soul_rise.webp",
+   "imagePng": "sheets/soul_rise.png",
+   "imageHalf": "sheets/half/soul_rise.webp",
+   "seed": 806,
+   "bytes": 174658
   }
  ]
 }

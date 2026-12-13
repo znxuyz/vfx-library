@@ -1,0 +1,29 @@
+{
+ "id": "portal_loop",
+ "name": "傳送門",
+ "category": "arcane",
+ "tags": [
+  "傳送",
+  "門",
+  "魔法",
+  "持續"
+ ],
+ "description": "直立的紫藍色漩渦傳送門，邊框發光、裡面螺旋一直往中心轉，可循環。",
+ "frameWidth": 256,
+ "frameHeight": 320,
+ "frames": 40,
+ "cols": 10,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/portal_loop.webp",
+ "imagePng": "sheets/portal_loop.png",
+ "imageHalf": "sheets/half/portal_loop.webp",
+ "seed": 804,
+ "bytes": 740604
+}

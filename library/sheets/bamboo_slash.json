@@ -1,0 +1,29 @@
+{
+ "id": "bamboo_slash",
+ "name": "竹葉斬",
+ "category": "oriental",
+ "tags": [
+  "竹",
+  "斬擊",
+  "東方",
+  "風"
+ ],
+ "description": "一道翠綠刀光斜劈過去，帶起一陣竹葉打轉飄落，武俠感的斬擊。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 28,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/bamboo_slash.webp",
+ "imagePng": "sheets/bamboo_slash.png",
+ "imageHalf": "sheets/half/bamboo_slash.webp",
+ "seed": 803,
+ "bytes": 139226
+}
