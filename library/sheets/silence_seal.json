@@ -1,0 +1,29 @@
+{
+ "id": "silence_seal",
+ "name": "沉默封印",
+ "category": "status",
+ "tags": [
+  "狀態",
+  "沉默",
+  "封印",
+  "禁止施法"
+ ],
+ "description": "角色面前浮著一圈慢慢轉的紫色符文環，中間是一個被打叉的對話框，外圈一閃一閃，表示被封住不能施法。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.7
+ ],
+ "blend": "normal",
+ "image": "sheets/silence_seal.webp",
+ "imagePng": "sheets/silence_seal.png",
+ "imageHalf": "sheets/half/silence_seal.webp",
+ "seed": 1906,
+ "bytes": 337964
+}

@@ -1,0 +1,29 @@
+{
+ "id": "curse_mark",
+ "name": "詛咒印記",
+ "category": "status",
+ "tags": [
+  "狀態",
+  "詛咒",
+  "暗",
+  "印記"
+ ],
+ "description": "角色頭上浮著一個暗紫色的骷髏符印，跟心跳一樣一縮一脹，周圍冒出黑紫色的煙絲往上飄，表示中了詛咒。",
+ "frameWidth": 256,
+ "frameHeight": 288,
+ "frames": 36,
+ "cols": 10,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.75
+ ],
+ "blend": "normal",
+ "image": "sheets/curse_mark.webp",
+ "imagePng": "sheets/curse_mark.png",
+ "imageHalf": "sheets/half/curse_mark.webp",
+ "seed": 1908,
+ "bytes": 543502
+}

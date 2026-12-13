@@ -140,3 +140,21 @@ EXTRA["priest"] += [
 EXTRA["taoist"] += [
     dict(id="fog", name="迷霧陣", anim="cast_ground", fx=[fx("fog_drift", F_GND - 4, at="target_ground", dy=-10, scale=0.9, dur=2.4)]),
 ]
+
+# ---- batch 17: status ailments on the target
+EXTRA["mage"] += [
+    dict(id="ignite", name="點燃", anim="cast_forward", fx=[fx("burn_status", F_FWD + 2, at="target_ground", scale=0.6, dur=2.0)]),
+    dict(id="deep_freeze", name="冰封術", anim="cast_ground", fx=[fx("freeze_encase", F_GND, at="target_ground", scale=0.75)]),
+    dict(id="slow", name="緩速術", anim="cast_forward", fx=[fx("slow_clock", F_FWD + 2, at="target", scale=0.7, dur=2.0)]),
+]
+EXTRA["priest"] += [
+    dict(id="silence", name="沉默術", anim="cast_forward", fx=[fx("silence_seal", F_FWD + 2, at="target", dy=-20, scale=0.6, dur=2.0)]),
+    dict(id="lullaby", name="安眠曲", anim="buff", fx=[fx("sleep_zzz", F_BUFF, at="target", dy=-50, scale=0.6, dur=2.4)]),
+]
+EXTRA["taoist"] += [
+    dict(id="curse", name="詛咒符", anim="cast_forward", fx=[fx("curse_mark", F_FWD + 2, at="target", dy=-50, scale=0.55, dur=2.2)]),
+    dict(id="confuse", name="迷魂術", anim="cast_forward", fx=[fx("confusion_swirl", F_FWD + 2, at="target", dy=-60, scale=0.55, dur=2.2)]),
+]
+EXTRA["rogue"] += [
+    dict(id="charm", name="魅惑之吻", anim="cast_forward", fx=[fx("charm_hearts", F_FWD + 2, at="target", dy=-60, scale=0.55, dur=2.2)]),
+]

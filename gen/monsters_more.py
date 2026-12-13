@@ -289,3 +289,19 @@ def _ambience():
              fx=[fx("god_rays", 0, dy=-100, scale=1.0, dur=3.0, **mid),
                  fx("fog_drift", 0, at="target_ground", dx=-40, dy=-20, scale=1.0, dur=3.0)]),
     ]
+
+
+# ================================================================== batch 17: monsters inflict status
+@hook
+def _status():
+    SKILLS["ghost"] += [
+        dict(id="curse", name="怨靈詛咒", anim="cast", fx=[fx("curse_mark", 16, at="target", dy=-50, scale=0.55, dur=2.2)]),
+        dict(id="terrify", name="驚嚇", anim="wail", fx=[fx("confusion_swirl", 16, at="target", dy=-60, scale=0.55, dur=2.0)]),
+    ]
+    SKILLS["mushroom"] += [
+        dict(id="sleep_spore", name="催眠孢子", anim="puff", fx=[fx("sleep_zzz", 18, at="target", dy=-50, scale=0.6, dur=2.4)]),
+    ]
+    SKILLS["fairy"] += [
+        dict(id="charm", name="妖精魅惑", anim=SKILLS["fairy"][0]["anim"],
+             fx=[fx("charm_hearts", 14, at="target", dy=-60, scale=0.55, dur=2.2)]),
+    ]

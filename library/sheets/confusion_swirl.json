@@ -1,0 +1,29 @@
+{
+ "id": "confusion_swirl",
+ "name": "混亂",
+ "category": "status",
+ "tags": [
+  "狀態",
+  "混亂",
+  "暈眩",
+  "問號"
+ ],
+ "description": "頭頂一個彩色螺旋不停打轉，三個黃色問號繞著它晃來晃去、忽大忽小，表示角色混亂、搞不清楚方向。",
+ "frameWidth": 256,
+ "frameHeight": 224,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.8
+ ],
+ "blend": "normal",
+ "image": "sheets/confusion_swirl.webp",
+ "imagePng": "sheets/confusion_swirl.png",
+ "imageHalf": "sheets/half/confusion_swirl.webp",
+ "seed": 1905,
+ "bytes": 176652
+}

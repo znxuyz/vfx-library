@@ -1,0 +1,29 @@
+{
+ "id": "slow_clock",
+ "name": "緩速",
+ "category": "status",
+ "tags": [
+  "狀態",
+  "緩速",
+  "時間",
+  "減速"
+ ],
+ "description": "角色背後浮出半透明的藍色時鐘，指針慢慢轉一圈，外圈一節節的刻度在閃，下面掉落細細的沙粒，表示動作被拖慢。",
+ "frameWidth": 256,
+ "frameHeight": 288,
+ "frames": 48,
+ "cols": 10,
+ "rows": 5,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.75
+ ],
+ "blend": "normal",
+ "image": "sheets/slow_clock.webp",
+ "imagePng": "sheets/slow_clock.png",
+ "imageHalf": "sheets/half/slow_clock.webp",
+ "seed": 1907,
+ "bytes": 239122
+}

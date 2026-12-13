@@ -1,0 +1,29 @@
+{
+ "id": "charm_hearts",
+ "name": "魅惑",
+ "category": "status",
+ "tags": [
+  "狀態",
+  "魅惑",
+  "愛心",
+  "混亂"
+ ],
+ "description": "頭上一圈粉紅愛心像光環一樣斜斜繞著轉，前面的大、後面的小，中間一團淡粉紅的心形霧氣一跳一跳，表示被迷住了。",
+ "frameWidth": 288,
+ "frameHeight": 224,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.75
+ ],
+ "blend": "normal",
+ "image": "sheets/charm_hearts.webp",
+ "imagePng": "sheets/charm_hearts.png",
+ "imageHalf": "sheets/half/charm_hearts.webp",
+ "seed": 1904,
+ "bytes": 218120
+}

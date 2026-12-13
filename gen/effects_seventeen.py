@@ -1,0 +1,247 @@
+"""Seventeenth batch: status ailments (loops that sit on a character).
+
+burn, freeze encase, sleep, charm, confusion, silence, slow, curse.
+"""
+import math
+import numpy as np
+from core import TAU, hexc, smooth, layer, over, toon, bloom, ease_out, splat, blur
+from fxkit import flash, ring, radial_rays
+from registry import fx
+from sprites import Canvas
+from effects_sixteen import _flame, _loop_noise
+
+
+def _cyc(i, n, t, speed=1.0):
+    """Phase 0..1 of the i-th of n staggered looping items."""
+    return (t * speed + i / n) % 1.0
+
+
+def _seg_path(cv, pts, x, y, s, ang, width, col, alpha=1.0):
+    ca, sa = math.cos(ang), math.sin(ang)
+    out = [(x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s) for u, v in pts]
+    cv.polyline(out, width, col, alpha)
+
+
+Z_PTS = [(-0.5, 0.5), (0.5, 0.5), (-0.5, -0.5), (0.5, -0.5)]
+Q_PTS = [(-0.45, 0.45)] + [(0.45 * math.cos(a), 0.3 + 0.45 * math.sin(a)) for a in np.linspace(math.pi * 0.95, -math.pi * 0.45, 12)] + [(0.0, -0.25), (0.0, -0.45)]
+
+
+# ================================================================ burn
+@fx("burn_status", "燃燒狀態", "status", frames=24, fps=24, loop=True, w=256, h=288, seed=1901,
+    tags=("狀態", "燃燒", "火", "持續傷害"), anchor=(0.5, 0.85),
+    desc="角色身上冒出三簇小火苗輪流竄高，火星一路往上飄，底下一圈暗紅熱氣，可以一直循環當作燃燒中的持續傷害。")
+def burn_status(c, t, st):
+    img = c.blank()
+    gy = -c.ar * 0.7
+    heat = smooth(0.9, 0.2, np.hypot(c.X / 0.75, (c.Y - gy) / 0.3))
+    img = over(img, layer(hexc("#ff4a1a"), heat * 0.28))
+    cols = [(0.0, "#c8280e"), (0.25, "#ff7a1a"), (0.55, "#ffd23a"), (0.8, "#fff6d0")]
+    for i, (cx, h) in enumerate([(-0.35, 0.75), (0.0, 1.05), (0.33, 0.8)]):
+        ph = 0.85 + 0.15 * math.sin((t + i * 0.37) * TAU)
+        fl, _ = _flame(c, (t + i * 0.31) % 1, cx, gy, h * ph, 0.22, c.seed + i, cols)
+        img = over(img, fl)
+    rng = np.random.default_rng(c.seed)
+    for i in range(14):
+        p = _cyc(i, 14, t, 1)
+        x0 = rng.uniform(-0.45, 0.45)
+        x = x0 + 0.08 * math.sin(p * TAU * 1.5 + i)
+        y = gy + 0.3 + p * 1.5
+        splat(img, c, x, y, 0.018 * (1 - p * 0.6), hexc("#ffb03a"), a=(1 - p) * smooth(0, 0.1, p), core=hexc("#fff2c0"))
+    return bloom(img, (2, 6, 14), 0.35, 0.8)
+
+
+# ================================================================ freeze encase
+@fx("freeze_encase", "冰封", "status", frames=32, fps=30, w=288, h=320, seed=1902,
+    tags=("狀態", "冰凍", "冰封", "定身"), anchor=(0.5, 0.88),
+    desc="地上先結一圈白霜，接著一根根冰晶從腳邊往上長，合成一座藍色冰柱把角色封住，表面一道亮光掃過，最後閃幾顆冰星。")
+def freeze_encase(c, t, st):
+    img = c.blank()
+    gy = -c.ar * 0.78
+    fr = smooth(0.0, 0.25, t)
+    frost = smooth(0.9 * fr, 0.6 * fr, np.hypot(c.X, (c.Y - gy) / 0.22)) * (fr > 0.01)
+    img = over(img, layer(hexc("#e6f6ff"), frost * 0.8))
+    cv = Canvas(c)
+    rng = np.random.default_rng(c.seed)
+    shards = [(-0.42, 0.55, 0.35), (0.42, 0.6, -0.3), (-0.22, 0.95, 0.15), (0.24, 0.9, -0.12), (0.0, 1.25, 0.0),
+              (-0.55, 0.35, 0.6), (0.56, 0.38, -0.55)]
+    order = sorted(range(len(shards)), key=lambda k: shards[k][1])
+    for rank, k in enumerate(order):
+        x, L, a = shards[k]
+        g = ease_out(smooth(0.1 + rank * 0.05, 0.3 + rank * 0.05, t), 3)
+        if g <= 0.01:
+            continue
+        Lg = L * g
+        pts = [(-0.2, 0), (0.2, 0), (0.12, 0.8), (0, 1.0), (-0.12, 0.8)]
+        pts = [(u * 0.9, v) for u, v in pts]
+        ca, sa = math.cos(a), math.sin(a)
+        poly = [(x + (u * Lg * 0.55) * ca - (v * Lg) * sa, gy + (u * Lg * 0.55) * sa + (v * Lg) * ca) for u, v in pts]
+        cv.sprite([((px - x) / 0.5, (py - gy) / 0.5) for px, py in poly], x, gy, 0.5, 0,
+                  fill="#8fd8ff", line="#2a6fb8", hi="#e8f8ff", lw=0.06,
+                  shine=(t - 0.55) * 4 - 1 if t > 0.5 else None)
+    img = over(img, cv.layer())
+    for i in range(6):
+        q = smooth(0.6 + i * 0.05, 0.75 + i * 0.05, t) * (1 - smooth(0.85 + i * 0.02, 1.0, t))
+        if q > 0.01:
+            x, y = rng.uniform(-0.5, 0.5), gy + rng.uniform(0.3, 1.2)
+            cv2 = Canvas(c)
+            cv2.sprite("star4", x, y, 0.09 * q, 0.3, fill="#ffffff", line="#9fdcff", lw=0.12)
+            img = over(img, cv2.layer())
+    img = over(img, flash(c, 0.6 * smooth(0.3, 0.45, t) * (1 - smooth(0.45, 0.6, t)) + 0.01, "#dff4ff", 0.6, 0, gy + 0.5))
+    return bloom(img, (2, 6, 14), 0.3, 0.85)
+
+
+# ================================================================ sleep
+@fx("sleep_zzz", "睡眠", "status", frames=36, fps=20, loop=True, w=224, h=256, seed=1903,
+    tags=("狀態", "睡眠", "催眠", "Zzz"), anchor=(0.3, 0.85),
+    desc="頭頂冒出一個個藍紫色的 Z 字，從小變大一邊左右搖擺一邊往右上飄走，旁邊還有小泡泡，一直循環表示睡著了。")
+def sleep_zzz(c, t, st):
+    img = c.blank()
+    cv = Canvas(c)
+    n = 3
+    for i in range(n):
+        p = _cyc(i, n, t)
+        x = -0.45 + p * 0.85 + 0.08 * math.sin(p * TAU)
+        y = -c.ar * 0.6 + p * c.ar * 1.35
+        s = 0.1 + 0.18 * ease_out(p, 2)
+        a = smooth(0, 0.15, p) * (1 - smooth(0.75, 1.0, p))
+        ang = 0.25 * math.sin(p * TAU + i)
+        _seg_path(cv, Z_PTS, x, y, s, ang, 0.075 * s / 0.2 + 0.03, "#3a2f8a", a)
+        _seg_path(cv, Z_PTS, x, y, s, ang, 0.04 * s / 0.2 + 0.015, "#bfb8ff", a)
+    for i in range(4):
+        p = _cyc(i, 4, t, 1)
+        x = -0.55 + 0.25 * i + 0.05 * math.sin(p * 9)
+        y = -c.ar * 0.7 + p * c.ar * 1.0
+        cv.ellipse(x, y, 0.025 + 0.02 * p, line="#c8d6ff", width=0.012, alpha=(1 - p) * smooth(0, 0.15, p))
+    img = over(img, cv.layer())
+    return img
+
+
+# ================================================================ charm
+@fx("charm_hearts", "魅惑", "status", frames=36, fps=24, loop=True, w=288, h=224, seed=1904,
+    tags=("狀態", "魅惑", "愛心", "混亂"), anchor=(0.5, 0.75),
+    desc="頭上一圈粉紅愛心像光環一樣斜斜繞著轉，前面的大、後面的小，中間一團淡粉紅的心形霧氣一跳一跳，表示被迷住了。")
+def charm_hearts(c, t, st):
+    img = c.blank()
+    beat = 0.5 + 0.5 * math.sin(t * TAU * 3)
+    haze = smooth(0.55, 0.0, np.hypot(c.X / 0.9, (c.Y + 0.05) / 0.35))
+    img = over(img, layer(hexc("#ff8ac8"), haze * (0.15 + 0.12 * beat)))
+    items = []
+    n = 5
+    for i in range(n):
+        a = (t + i / n) * TAU
+        x, y, z = 0.62 * math.cos(a), 0.16 * math.sin(a), math.sin(a)
+        items.append((z, x, y))
+    for z, x, y in sorted(items):
+        cv = Canvas(c)
+        s = 0.17 + 0.07 * (-z)
+        cv.sprite("heart", x, y - 0.0, s * (1 + 0.1 * beat), 0, fill="#ff5fa8" if z < 0 else "#e04a92",
+                  line="#8a1450", hi="#ffd0e8", lw=0.14, alpha=0.65 + 0.35 * (-z * 0.5 + 0.5))
+        img = over(img, cv.layer())
+    return bloom(img, (2, 6), 0.25, 0.85)
+
+
+# ================================================================ confusion
+@fx("confusion_swirl", "混亂", "status", frames=32, fps=24, loop=True, w=256, h=224, seed=1905,
+    tags=("狀態", "混亂", "暈眩", "問號"), anchor=(0.5, 0.8),
+    desc="頭頂一個彩色螺旋不停打轉，三個黃色問號繞著它晃來晃去、忽大忽小，表示角色混亂、搞不清楚方向。")
+def confusion_swirl(c, t, st):
+    img = c.blank()
+    X, Y = c.X, (c.Y + 0.05) / 0.45
+    R = np.hypot(X, Y)
+    ang = np.arctan2(Y, X)
+    spiral = np.sin(ang * 1 - R * 22 + t * TAU * 2)
+    m = smooth(0.4, 0.8, spiral) * smooth(0.55, 0.45, R) * smooth(0.02, 0.06, R)
+    hue = R * 8 - t * TAU
+    rgb = np.stack([0.6 + 0.4 * np.sin(hue), 0.6 + 0.4 * np.sin(hue + 2.1), 0.6 + 0.4 * np.sin(hue + 4.2)], -1).astype(np.float32)
+    img = over(img, layer(rgb, m * 0.9))
+    for i in range(3):
+        a = (t + i / 3) * TAU
+        x, y = 0.68 * math.cos(a), 0.2 * math.sin(a) + 0.05
+        s = 0.19 * (1 + 0.2 * math.sin(t * TAU * 2 + i * 2))
+        cv = Canvas(c)
+        tilt = 0.3 * math.sin(t * TAU * 2 + i)
+        _seg_path(cv, Q_PTS[:-1], x, y, s, tilt, 0.07, "#6a4a00")
+        _seg_path(cv, Q_PTS[:-1], x, y, s, tilt, 0.035, "#ffd23a")
+        dx, dy = Q_PTS[-1]
+        ca, sa = math.cos(tilt), math.sin(tilt)
+        cv.ellipse(x + (dx * ca - dy * sa) * s, y + (dx * sa + dy * ca) * s - 0.03, 0.03, fill="#ffd23a", line="#6a4a00", width=0.015)
+        img = over(img, cv.layer())
+    return img
+
+
+# ================================================================ silence
+@fx("silence_seal", "沉默封印", "status", frames=32, fps=24, loop=True, w=256, h=256, seed=1906,
+    tags=("狀態", "沉默", "封印", "禁止施法"), anchor=(0.5, 0.7),
+    desc="角色面前浮著一圈慢慢轉的紫色符文環，中間是一個被打叉的對話框，外圈一閃一閃，表示被封住不能施法。")
+def silence_seal(c, t, st):
+    img = c.blank()
+    pulse = 0.5 + 0.5 * math.sin(t * TAU * 2)
+    ang = np.arctan2(c.Y, c.X) + t * TAU
+    ticks = (np.sin(ang * 12) > 0.3) * 1.0
+    m = ring(c, 0.68, 0.03, 0.6) + ring(c, 0.58, 0.015, 0.6) * ticks
+    img = over(img, layer(hexc("#b05aff"), np.clip(m, 0, 1) * (0.7 + 0.3 * pulse)))
+    img = over(img, layer(hexc("#5a1a9a"), smooth(0.6, 0.2, c.R) * 0.3))
+    cv = Canvas(c)
+    bub = [(math.cos(a) * 0.85, math.sin(a) * 0.62 + 0.1) for a in np.linspace(0, TAU, 28, endpoint=False)]
+    bub = bub[:20] + [(-0.45, -0.7)] + bub[21:]
+    cv.sprite(bub, 0, 0.0, 0.42, 0, fill="#ffffff", line="#3a1a6a", lw=0.1)
+    k = 0.22
+    cv.line(-k, -k + 0.04, k, k + 0.04, 0.07, "#e02a4a")
+    cv.line(-k, k + 0.04, k, -k + 0.04, 0.07, "#e02a4a")
+    img = over(img, cv.layer())
+    return bloom(img, (2, 6), 0.3, 0.85)
+
+
+# ================================================================ slow
+@fx("slow_clock", "緩速", "status", frames=48, fps=24, loop=True, w=256, h=288, seed=1907,
+    tags=("狀態", "緩速", "時間", "減速"), anchor=(0.5, 0.75),
+    desc="角色背後浮出半透明的藍色時鐘，指針慢慢轉一圈，外圈一節節的刻度在閃，下面掉落細細的沙粒，表示動作被拖慢。")
+def slow_clock(c, t, st):
+    img = c.blank()
+    cy = 0.08
+    R = np.hypot(c.X, c.Y - cy)
+    img = over(img, layer(hexc("#7ac8ff"), smooth(0.62, 0.55, R) * 0.22))
+    img = over(img, layer(hexc("#bfe6ff"), ring(c, 0.6, 0.025, 0.6, 0, cy)))
+    ang = np.arctan2(c.Y - cy, c.X)
+    tick = smooth(0.985, 0.995, np.cos((ang - math.pi / 2) * 12)) * smooth(0.45, 0.5, R) * smooth(0.58, 0.54, R)
+    img = over(img, layer(hexc("#ffffff"), tick))
+    cv = Canvas(c)
+    a1 = math.pi / 2 - t * TAU
+    a2 = math.pi / 2 - t * TAU / 12 - 1.0
+    cv.line(0, cy, 0.44 * math.cos(a1), cy + 0.44 * math.sin(a1), 0.035, "#e8f6ff")
+    cv.line(0, cy, 0.3 * math.cos(a2), cy + 0.3 * math.sin(a2), 0.05, "#e8f6ff")
+    cv.ellipse(0, cy, 0.05, fill="#ffffff", line="#3a7ac8", width=0.02)
+    img = over(img, cv.layer())
+    rng = np.random.default_rng(c.seed)
+    for i in range(16):
+        p = _cyc(i, 16, t, 2)
+        x = rng.uniform(-0.4, 0.4)
+        splat(img, c, x, cy - 0.55 - p * 0.6, 0.012, hexc("#cfeaff"), a=(1 - p) * smooth(0, 0.1, p))
+    return bloom(img, (2, 6), 0.25, 0.85)
+
+
+# ================================================================ curse
+@fx("curse_mark", "詛咒印記", "status", frames=36, fps=24, loop=True, w=256, h=288, seed=1908,
+    tags=("狀態", "詛咒", "暗", "印記"), anchor=(0.5, 0.75),
+    desc="角色頭上浮著一個暗紫色的骷髏符印，跟心跳一樣一縮一脹，周圍冒出黑紫色的煙絲往上飄，表示中了詛咒。")
+def curse_mark(c, t, st):
+    img = c.blank()
+    beat = max(0.0, math.sin(t * TAU * 2)) ** 3
+    cy = 0.2
+    n = _loop_noise(c, 3.0, t, c.seed, X=c.X * 1.5, Y=c.Y * 0.8, speed=1.5)
+    R = np.hypot(c.X, (c.Y - cy) * 0.8)
+    wisp = smooth(0.55, 0.75, n) * smooth(0.75, 0.2, R) * smooth(-0.6, 0.0, c.Y)
+    img = over(img, layer(hexc("#2a0a3a"), wisp * 0.75))
+    img = over(img, layer(hexc("#8a2aca"), smooth(0.62, 0.68, n) * smooth(0.6, 0.2, R) * 0.6))
+    s = 0.36 * (1 + 0.12 * beat)
+    img = over(img, layer(hexc("#b04aff"), smooth(s * 1.6, s * 0.4, R) * (0.3 + 0.3 * beat)))
+    cv = Canvas(c)
+    skull = [(math.cos(a) * 0.8, math.sin(a) * 0.7 + 0.15) for a in np.linspace(math.pi * 1.25, -math.pi * 0.25, 20)]
+    skull += [(0.45, -0.45), (0.45, -0.75), (-0.45, -0.75), (-0.45, -0.45)]
+    cv.sprite(skull, 0, cy, s, 0, fill="#e9d8ff", line="#3a0a5a", lw=0.1)
+    for ex in (-0.3, 0.3):
+        cv.ellipse(ex * s, cy + 0.08 * s, 0.2 * s, fill="#3a0a5a")
+        cv.ellipse(ex * s, cy + 0.08 * s, 0.07 * s, fill="#ff4aff", alpha=0.5 + 0.5 * beat)
+    cv.sprite([(0, 0.15), (0.12, -0.12), (-0.12, -0.12)], 0, cy - 0.22 * s, s, 0, fill="#3a0a5a", line="#3a0a5a", lw=0.1)
+    img = over(img, cv.layer())
+    return bloom(img, (2, 6, 14), 0.3, 0.8)

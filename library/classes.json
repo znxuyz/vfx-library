@@ -619,6 +619,53 @@
        "scale": 0.7
       }
      ]
+    },
+    {
+     "id": "ignite",
+     "name": "點燃",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "burn_status",
+       "frame": 17,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6,
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "id": "deep_freeze",
+     "name": "冰封術",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "freeze_encase",
+       "frame": 16,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "slow",
+     "name": "緩速術",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "slow_clock",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.7,
+       "dur": 2.0
+      }
+     ]
     }
    ]
   },
@@ -799,6 +846,38 @@
        "dy": -40,
        "scale": 0.9,
        "dur": 2.2
+      }
+     ]
+    },
+    {
+     "id": "silence",
+     "name": "沉默術",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "silence_seal",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": -20,
+       "scale": 0.6,
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "id": "lullaby",
+     "name": "安眠曲",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "sleep_zzz",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": -50,
+       "scale": 0.6,
+       "dur": 2.4
       }
      ]
     }
@@ -1020,6 +1099,22 @@
        "frame": 14,
        "power": 4,
        "dur": 0.3
+      }
+     ]
+    },
+    {
+     "id": "charm",
+     "name": "魅惑之吻",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "charm_hearts",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": -60,
+       "scale": 0.55,
+       "dur": 2.2
       }
      ]
     }
@@ -1554,6 +1649,38 @@
        "dy": -10,
        "scale": 0.9,
        "dur": 2.4
+      }
+     ]
+    },
+    {
+     "id": "curse",
+     "name": "詛咒符",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "curse_mark",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": -50,
+       "scale": 0.55,
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "id": "confuse",
+     "name": "迷魂術",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "confusion_swirl",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": -60,
+       "scale": 0.55,
+       "dur": 2.2
       }
      ]
     }
@@ -2294,6 +2421,22 @@
        "dx": 0,
        "dy": 4,
        "scale": 0.75
+      }
+     ]
+    },
+    {
+     "id": "charm",
+     "name": "妖精魅惑",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "charm_hearts",
+       "frame": 14,
+       "at": "target",
+       "dx": 0,
+       "dy": -60,
+       "scale": 0.55,
+       "dur": 2.2
       }
      ]
     }
@@ -3731,6 +3874,38 @@
        "scale": 0.6
       }
      ]
+    },
+    {
+     "id": "curse",
+     "name": "怨靈詛咒",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "curse_mark",
+       "frame": 16,
+       "at": "target",
+       "dx": 0,
+       "dy": -50,
+       "scale": 0.55,
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "id": "terrify",
+     "name": "驚嚇",
+     "anim": "wail",
+     "fx": [
+      {
+       "fx": "confusion_swirl",
+       "frame": 16,
+       "at": "target",
+       "dx": 0,
+       "dy": -60,
+       "scale": 0.55,
+       "dur": 2.0
+      }
+     ]
     }
    ]
   },
@@ -3809,6 +3984,22 @@
        "dy": -40,
        "scale": 0.5,
        "dur": 1.4
+      }
+     ]
+    },
+    {
+     "id": "sleep_spore",
+     "name": "催眠孢子",
+     "anim": "puff",
+     "fx": [
+      {
+       "fx": "sleep_zzz",
+       "frame": 18,
+       "at": "target",
+       "dx": 0,
+       "dy": -50,
+       "scale": 0.6,
+       "dur": 2.4
       }
      ]
     }

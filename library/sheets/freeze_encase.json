@@ -1,0 +1,29 @@
+{
+ "id": "freeze_encase",
+ "name": "冰封",
+ "category": "status",
+ "tags": [
+  "狀態",
+  "冰凍",
+  "冰封",
+  "定身"
+ ],
+ "description": "地上先結一圈白霜，接著一根根冰晶從腳邊往上長，合成一座藍色冰柱把角色封住，表面一道亮光掃過，最後閃幾顆冰星。",
+ "frameWidth": 288,
+ "frameHeight": 320,
+ "frames": 32,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.88
+ ],
+ "blend": "normal",
+ "image": "sheets/freeze_encase.webp",
+ "imagePng": "sheets/freeze_encase.png",
+ "imageHalf": "sheets/half/freeze_encase.webp",
+ "seed": 1902,
+ "bytes": 185944
+}
