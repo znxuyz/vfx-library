@@ -1,6 +1,6 @@
 {
  "name": "vfx-library",
- "version": "0.22.0",
+ "version": "0.23.0",
  "count": 183,
  "categories": {
   "fire": [
@@ -1668,7 +1668,7 @@
    "imagePng": "sheets/wind_slash.png",
    "imageHalf": "sheets/half/wind_slash.webp",
    "seed": 61,
-   "bytes": 201564
+   "bytes": 234180
   },
   {
    "id": "tornado",
@@ -1697,7 +1697,7 @@
    "imagePng": "sheets/tornado.png",
    "imageHalf": "sheets/half/tornado.webp",
    "seed": 62,
-   "bytes": 327974
+   "bytes": 487186
   },
   {
    "id": "rock_burst",
@@ -1726,7 +1726,7 @@
    "imagePng": "sheets/rock_burst.png",
    "imageHalf": "sheets/half/rock_burst.webp",
    "seed": 71,
-   "bytes": 462306
+   "bytes": 561588
   },
   {
    "id": "ground_crack",
@@ -1755,7 +1755,7 @@
    "imagePng": "sheets/ground_crack.png",
    "imageHalf": "sheets/half/ground_crack.webp",
    "seed": 72,
-   "bytes": 355566
+   "bytes": 406340
   },
   {
    "id": "water_splash",
@@ -1784,7 +1784,7 @@
    "imagePng": "sheets/water_splash.png",
    "imageHalf": "sheets/half/water_splash.webp",
    "seed": 81,
-   "bytes": 348828
+   "bytes": 448698
   },
   {
    "id": "water_ripple",
@@ -1813,7 +1813,7 @@
    "imagePng": "sheets/water_ripple.png",
    "imageHalf": "sheets/half/water_ripple.webp",
    "seed": 82,
-   "bytes": 617816
+   "bytes": 770182
   },
   {
    "id": "hit_spark",
@@ -2393,7 +2393,7 @@
    "imagePng": "sheets/heal_aura.png",
    "imageHalf": "sheets/half/heal_aura.webp",
    "seed": 301,
-   "bytes": 809822
+   "bytes": 926514
   },
   {
    "id": "shield_bubble",
@@ -2422,7 +2422,7 @@
    "imagePng": "sheets/shield_bubble.png",
    "imageHalf": "sheets/half/shield_bubble.webp",
    "seed": 302,
-   "bytes": 972922
+   "bytes": 1144900
   },
   {
    "id": "poison_cloud",
@@ -2451,7 +2451,7 @@
    "imagePng": "sheets/poison_cloud.png",
    "imageHalf": "sheets/half/poison_cloud.webp",
    "seed": 303,
-   "bytes": 297640
+   "bytes": 462586
   },
   {
    "id": "stun_stars",
@@ -2480,7 +2480,7 @@
    "imagePng": "sheets/stun_stars.png",
    "imageHalf": "sheets/half/stun_stars.webp",
    "seed": 304,
-   "bytes": 207292
+   "bytes": 307490
   },
   {
    "id": "level_up",
@@ -2828,7 +2828,7 @@
    "imagePng": "sheets/coin_pop.png",
    "imageHalf": "sheets/half/coin_pop.webp",
    "seed": 611,
-   "bytes": 108332
+   "bytes": 157942
   },
   {
    "id": "heart_pop",
@@ -2857,7 +2857,7 @@
    "imagePng": "sheets/heart_pop.png",
    "imageHalf": "sheets/half/heart_pop.webp",
    "seed": 612,
-   "bytes": 148240
+   "bytes": 227192
   },
   {
    "id": "combo_burst",
@@ -2886,7 +2886,7 @@
    "imagePng": "sheets/combo_burst.png",
    "imageHalf": "sheets/half/combo_burst.webp",
    "seed": 613,
-   "bytes": 142340
+   "bytes": 274462
   },
   {
    "id": "rain_splash",
@@ -2915,7 +2915,7 @@
    "imagePng": "sheets/rain_splash.png",
    "imageHalf": "sheets/half/rain_splash.webp",
    "seed": 701,
-   "bytes": 143816
+   "bytes": 201552
   },
   {
    "id": "snowfall",
@@ -2944,7 +2944,7 @@
    "imagePng": "sheets/snowfall.png",
    "imageHalf": "sheets/half/snowfall.webp",
    "seed": 702,
-   "bytes": 289940
+   "bytes": 529364
   },
   {
    "id": "fireflies",
@@ -2973,7 +2973,7 @@
    "imagePng": "sheets/fireflies.png",
    "imageHalf": "sheets/half/fireflies.webp",
    "seed": 703,
-   "bytes": 231404
+   "bytes": 238608
   },
   {
    "id": "auspicious_clouds",
@@ -3205,7 +3205,7 @@
    "imagePng": "sheets/power_up.png",
    "imageHalf": "sheets/half/power_up.webp",
    "seed": 902,
-   "bytes": 488856
+   "bytes": 591014
   },
   {
    "id": "lava_pool",
@@ -3294,7 +3294,7 @@
    "imagePng": "sheets/heal_bloom.png",
    "imageHalf": "sheets/half/heal_bloom.webp",
    "seed": 905,
-   "bytes": 341110
+   "bytes": 400860
   },
   {
    "id": "ice_wall",
@@ -3411,7 +3411,7 @@
    "imagePng": "sheets/leaf_whirl.png",
    "imageHalf": "sheets/half/leaf_whirl.webp",
    "seed": 1003,
-   "bytes": 321402
+   "bytes": 613196
   },
   {
    "id": "meteor_shower",
@@ -3500,7 +3500,7 @@
    "imagePng": "sheets/water_geyser.png",
    "imageHalf": "sheets/half/water_geyser.webp",
    "seed": 1006,
-   "bytes": 407182
+   "bytes": 537630
   },
   {
    "id": "hero_idle",
@@ -3529,7 +3529,7 @@
    "imagePng": "sheets/hero_idle.png",
    "imageHalf": "sheets/half/hero_idle.webp",
    "seed": 1101,
-   "bytes": 121504
+   "bytes": 210372
   },
   {
    "id": "sword_combo_3hit",
@@ -3559,7 +3559,7 @@
    "imagePng": "sheets/sword_combo_3hit.png",
    "imageHalf": "sheets/half/sword_combo_3hit.webp",
    "seed": 1102,
-   "bytes": 383004
+   "bytes": 586544
   },
   {
    "id": "sword_slash_a",
@@ -3588,7 +3588,7 @@
    "imagePng": "sheets/sword_slash_a.png",
    "imageHalf": "sheets/half/sword_slash_a.webp",
    "seed": 1110,
-   "bytes": 46156
+   "bytes": 66476
   },
   {
    "id": "sword_slash_b",
@@ -3617,7 +3617,7 @@
    "imagePng": "sheets/sword_slash_b.png",
    "imageHalf": "sheets/half/sword_slash_b.webp",
    "seed": 1110,
-   "bytes": 49222
+   "bytes": 69372
   },
   {
    "id": "sword_slash_c",
@@ -3646,7 +3646,7 @@
    "imagePng": "sheets/sword_slash_c.png",
    "imageHalf": "sheets/half/sword_slash_c.webp",
    "seed": 1110,
-   "bytes": 127236
+   "bytes": 154848
   },
   {
    "id": "hero_dash",
@@ -3675,7 +3675,7 @@
    "imagePng": "sheets/hero_dash.png",
    "imageHalf": "sheets/half/hero_dash.webp",
    "seed": 1103,
-   "bytes": 183878
+   "bytes": 287008
   },
   {
    "id": "laser_beam",
@@ -3881,7 +3881,7 @@
    "imagePng": "sheets/shield_break.png",
    "imageHalf": "sheets/half/shield_break.webp",
    "seed": 1107,
-   "bytes": 353514
+   "bytes": 437976
   },
   {
    "id": "acid_spit",
@@ -3940,7 +3940,7 @@
    "imagePng": "sheets/spike_trap.png",
    "imageHalf": "sheets/half/spike_trap.webp",
    "seed": 1109,
-   "bytes": 157218
+   "bytes": 247556
   },
   {
    "id": "chest_burst",
@@ -4028,7 +4028,7 @@
    "imagePng": "sheets/enrage_aura.png",
    "imageHalf": "sheets/half/enrage_aura.webp",
    "seed": 1112,
-   "bytes": 1183666
+   "bytes": 1213626
   },
   {
    "id": "ghost_wail",
@@ -4086,7 +4086,7 @@
    "imagePng": "sheets/web_shot.png",
    "imageHalf": "sheets/half/web_shot.webp",
    "seed": 1202,
-   "bytes": 348682
+   "bytes": 456556
   },
   {
    "id": "poison_bubbles",
@@ -4116,7 +4116,7 @@
    "imagePng": "sheets/poison_bubbles.png",
    "imageHalf": "sheets/half/poison_bubbles.webp",
    "seed": 1203,
-   "bytes": 199232
+   "bytes": 405842
   },
   {
    "id": "spore_cloud",
@@ -4175,7 +4175,7 @@
    "imagePng": "sheets/slime_splat.png",
    "imageHalf": "sheets/half/slime_splat.webp",
    "seed": 1205,
-   "bytes": 107960
+   "bytes": 188480
   },
   {
    "id": "shadow_tendrils",
@@ -4411,7 +4411,7 @@
    "imagePng": "sheets/tidal_wave.png",
    "imageHalf": "sheets/half/tidal_wave.webp",
    "seed": 1305,
-   "bytes": 318296
+   "bytes": 494416
   },
   {
    "id": "sandstorm",
@@ -4442,7 +4442,7 @@
    "imagePng": "sheets/sandstorm.png",
    "imageHalf": "sheets/half/sandstorm.webp",
    "seed": 1306,
-   "bytes": 2030578
+   "bytes": 2125464
   },
   {
    "id": "vine_whip",
@@ -4471,7 +4471,7 @@
    "imagePng": "sheets/vine_whip.png",
    "imageHalf": "sheets/half/vine_whip.webp",
    "seed": 1307,
-   "bytes": 126148
+   "bytes": 208326
   },
   {
    "id": "thunder_orb",
@@ -5006,7 +5006,7 @@
    "imagePng": "sheets/egg_hatch.png",
    "imageHalf": "sheets/half/egg_hatch.webp",
    "seed": 1601,
-   "bytes": 404688
+   "bytes": 473270
   },
   {
    "id": "paw_prints",
@@ -5035,7 +5035,7 @@
    "imagePng": "sheets/paw_prints.png",
    "imageHalf": "sheets/half/paw_prints.webp",
    "seed": 1602,
-   "bytes": 117344
+   "bytes": 342704
   },
   {
    "id": "evolve_glow",
@@ -5065,7 +5065,7 @@
    "imagePng": "sheets/evolve_glow.png",
    "imageHalf": "sheets/half/evolve_glow.webp",
    "seed": 1603,
-   "bytes": 730688
+   "bytes": 830168
   },
   {
    "id": "bubble_pop",
@@ -5095,7 +5095,7 @@
    "imagePng": "sheets/bubble_pop.png",
    "imageHalf": "sheets/half/bubble_pop.webp",
    "seed": 1604,
-   "bytes": 205180
+   "bytes": 293922
   },
   {
    "id": "music_notes",
@@ -5125,7 +5125,7 @@
    "imagePng": "sheets/music_notes.png",
    "imageHalf": "sheets/half/music_notes.webp",
    "seed": 1605,
-   "bytes": 228468
+   "bytes": 467760
   },
   {
    "id": "rainbow_arc",
@@ -5155,7 +5155,7 @@
    "imagePng": "sheets/rainbow_arc.png",
    "imageHalf": "sheets/half/rainbow_arc.webp",
    "seed": 1606,
-   "bytes": 497770
+   "bytes": 829140
   },
   {
    "id": "love_hearts",
@@ -5185,7 +5185,7 @@
    "imagePng": "sheets/love_hearts.png",
    "imageHalf": "sheets/half/love_hearts.webp",
    "seed": 1607,
-   "bytes": 158088
+   "bytes": 305492
   },
   {
    "id": "star_dash",
@@ -5215,7 +5215,7 @@
    "imagePng": "sheets/star_dash.png",
    "imageHalf": "sheets/half/star_dash.webp",
    "seed": 1608,
-   "bytes": 167092
+   "bytes": 206104
   },
   {
    "id": "crit_flash",
@@ -5244,7 +5244,7 @@
    "imagePng": "sheets/crit_flash.png",
    "imageHalf": "sheets/half/crit_flash.webp",
    "seed": 1701,
-   "bytes": 507626
+   "bytes": 667606
   },
   {
    "id": "gacha_glow",
@@ -5363,7 +5363,7 @@
    "imagePng": "sheets/quest_check.png",
    "imageHalf": "sheets/half/quest_check.webp",
    "seed": 1705,
-   "bytes": 173002
+   "bytes": 300056
   },
   {
    "id": "unlock_burst",
@@ -5392,7 +5392,7 @@
    "imagePng": "sheets/unlock_burst.png",
    "imageHalf": "sheets/half/unlock_burst.webp",
    "seed": 1706,
-   "bytes": 233556
+   "bytes": 304536
   },
   {
    "id": "medal_drop",
@@ -5451,7 +5451,7 @@
    "imagePng": "sheets/star_rating.png",
    "imageHalf": "sheets/half/star_rating.webp",
    "seed": 1708,
-   "bytes": 378824
+   "bytes": 545360
   },
   {
    "id": "campfire",
@@ -5541,7 +5541,7 @@
    "imagePng": "sheets/fog_drift.png",
    "imageHalf": "sheets/half/fog_drift.webp",
    "seed": 1803,
-   "bytes": 688082
+   "bytes": 802556
   },
   {
    "id": "aurora",
@@ -5571,7 +5571,7 @@
    "imagePng": "sheets/aurora.png",
    "imageHalf": "sheets/half/aurora.webp",
    "seed": 1804,
-   "bytes": 1103814
+   "bytes": 1212400
   },
   {
    "id": "dust_motes",
@@ -5601,7 +5601,7 @@
    "imagePng": "sheets/dust_motes.png",
    "imageHalf": "sheets/half/dust_motes.webp",
    "seed": 1805,
-   "bytes": 221514
+   "bytes": 264050
   },
   {
    "id": "falling_leaves",
@@ -5631,7 +5631,7 @@
    "imagePng": "sheets/falling_leaves.png",
    "imageHalf": "sheets/half/falling_leaves.webp",
    "seed": 1806,
-   "bytes": 127036
+   "bytes": 309394
   },
   {
    "id": "wind_gust",
@@ -5660,7 +5660,7 @@
    "imagePng": "sheets/wind_gust.png",
    "imageHalf": "sheets/half/wind_gust.webp",
    "seed": 1807,
-   "bytes": 35308
+   "bytes": 98430
   },
   {
    "id": "god_rays",
@@ -5690,7 +5690,7 @@
    "imagePng": "sheets/god_rays.png",
    "imageHalf": "sheets/half/god_rays.webp",
    "seed": 1808,
-   "bytes": 672178
+   "bytes": 686162
   },
   {
    "id": "burn_status",
@@ -5719,7 +5719,7 @@
    "imagePng": "sheets/burn_status.png",
    "imageHalf": "sheets/half/burn_status.webp",
    "seed": 1901,
-   "bytes": 207518
+   "bytes": 267404
   },
   {
    "id": "freeze_encase",
@@ -5748,7 +5748,7 @@
    "imagePng": "sheets/freeze_encase.png",
    "imageHalf": "sheets/half/freeze_encase.webp",
    "seed": 1902,
-   "bytes": 185944
+   "bytes": 286904
   },
   {
    "id": "sleep_zzz",
@@ -5777,7 +5777,7 @@
    "imagePng": "sheets/sleep_zzz.png",
    "imageHalf": "sheets/half/sleep_zzz.webp",
    "seed": 1903,
-   "bytes": 94282
+   "bytes": 185852
   },
   {
    "id": "charm_hearts",
@@ -5806,7 +5806,7 @@
    "imagePng": "sheets/charm_hearts.png",
    "imageHalf": "sheets/half/charm_hearts.webp",
    "seed": 1904,
-   "bytes": 218120
+   "bytes": 371918
   },
   {
    "id": "confusion_swirl",
@@ -5835,7 +5835,7 @@
    "imagePng": "sheets/confusion_swirl.png",
    "imageHalf": "sheets/half/confusion_swirl.webp",
    "seed": 1905,
-   "bytes": 176652
+   "bytes": 340060
   },
   {
    "id": "silence_seal",
@@ -5864,7 +5864,7 @@
    "imagePng": "sheets/silence_seal.png",
    "imageHalf": "sheets/half/silence_seal.webp",
    "seed": 1906,
-   "bytes": 337964
+   "bytes": 495608
   },
   {
    "id": "slow_clock",
@@ -5893,7 +5893,7 @@
    "imagePng": "sheets/slow_clock.png",
    "imageHalf": "sheets/half/slow_clock.webp",
    "seed": 1907,
-   "bytes": 239122
+   "bytes": 452458
   },
   {
    "id": "curse_mark",
@@ -5922,7 +5922,7 @@
    "imagePng": "sheets/curse_mark.png",
    "imageHalf": "sheets/half/curse_mark.webp",
    "seed": 1908,
-   "bytes": 543502
+   "bytes": 867920
   },
   {
    "id": "meteor_impact",
@@ -6191,7 +6191,7 @@
    "imagePng": "sheets/revive_feathers.png",
    "imageHalf": "sheets/half/revive_feathers.webp",
    "seed": 2101,
-   "bytes": 427574
+   "bytes": 578308
   },
   {
    "id": "regen_leaves",
@@ -6220,7 +6220,7 @@
    "imagePng": "sheets/regen_leaves.png",
    "imageHalf": "sheets/half/regen_leaves.webp",
    "seed": 2102,
-   "bytes": 236490
+   "bytes": 319238
   },
   {
    "id": "mana_restore",
@@ -6249,7 +6249,7 @@
    "imagePng": "sheets/mana_restore.png",
    "imageHalf": "sheets/half/mana_restore.webp",
    "seed": 2103,
-   "bytes": 112688
+   "bytes": 548680
   },
   {
    "id": "cleanse_wave",
@@ -6278,7 +6278,7 @@
    "imagePng": "sheets/cleanse_wave.png",
    "imageHalf": "sheets/half/cleanse_wave.webp",
    "seed": 2104,
-   "bytes": 148708
+   "bytes": 210114
   },
   {
    "id": "haste_wind",
@@ -6307,7 +6307,7 @@
    "imagePng": "sheets/haste_wind.png",
    "imageHalf": "sheets/half/haste_wind.webp",
    "seed": 2105,
-   "bytes": 117444
+   "bytes": 243966
   },
   {
    "id": "barrier_dome",
@@ -6337,7 +6337,7 @@
    "imagePng": "sheets/barrier_dome.png",
    "imageHalf": "sheets/half/barrier_dome.webp",
    "seed": 2106,
-   "bytes": 388778
+   "bytes": 747398
   },
   {
    "id": "buff_arrows",
@@ -6366,7 +6366,7 @@
    "imagePng": "sheets/buff_arrows.png",
    "imageHalf": "sheets/half/buff_arrows.webp",
    "seed": 2107,
-   "bytes": 81738
+   "bytes": 149108
   },
   {
    "id": "debuff_arrows",
@@ -6395,7 +6395,7 @@
    "imagePng": "sheets/debuff_arrows.png",
    "imageHalf": "sheets/half/debuff_arrows.webp",
    "seed": 2108,
-   "bytes": 59366
+   "bytes": 136472
   },
   {
    "id": "boss_portal",

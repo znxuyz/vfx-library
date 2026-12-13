@@ -79,31 +79,64 @@ def regen_leaves(c, t, st):
     tags=("輔助", "魔力", "MP", "回復"), anchor=(0.5, 0.85),
     desc="一圈藍色光點從四周繞著螺旋往角色身上吸進去，身體亮起一層藍光往上掃，最後頭頂冒出一顆藍色水滴閃一下，表示魔力補滿。")
 def mana_restore(c, t, st):
+    from shine import hot, shock, rays, glint, light_dots
+    from core import add
     img = c.blank()
     gy = -c.ar * 0.75
+    # cool blue haze that builds up around the body
+    hz = smooth(0.0, 0.3, t) * (1 - smooth(0.85, 1.0, t))
+    Rb = np.hypot(c.X / 0.45, (c.Y - gy - 0.6) / 0.85)
+    img = add(img, layer(hexc("#2a7aff"), smooth(1.2, 0.1, Rb) * 0.35 * hz), 1.0)
+    # ground rune ring
+    rq = smooth(0.0, 0.2, t) * (1 - smooth(0.85, 1.0, t))
+    img = add(img, shock(c, 0, gy, 0.42 + 0.03 * math.sin(t * TAU * 3), 0.012,
+                         ("#ffffff", "#7ad8ff", "#2a6aff", "#10208a"), sy=0.28, a=rq, sig=5), 1.0)
+    # spiralling motes with short trails
     rng = np.random.default_rng(c.seed)
-    for i in range(30):
-        a0, r0 = rng.uniform(0, TAU), rng.uniform(0.55, 0.9)
-        d0 = rng.uniform(0, 0.25)
-        q = (t - d0) / 0.45
-        if 0 < q < 1:
-            rr = r0 * (1 - ease_in(q, 2))
-            aa = a0 + q * 4
-            cy = gy + 0.5 + 0.3 * q
-            x, y = rr * math.cos(aa), cy + rr * math.sin(aa) * 0.6
-            splat(img, c, x, y, 0.026, hexc("#6ac8ff"), smooth(0, 0.15, q), core=hexc("#e0f6ff"))
+    for i in range(34):
+        a0, r0 = rng.uniform(0, TAU), rng.uniform(0.55, 0.95)
+        d0 = rng.uniform(0, 0.3)
+        pts = []
+        for k in range(5):
+            q = (t - d0 - k * 0.018) / 0.45
+            if 0 < q < 1:
+                rr = r0 * (1 - ease_in(q, 2))
+                aa = a0 + q * 4
+                cy = gy + 0.4 + 0.45 * q
+                pts.append((rr * math.cos(aa), cy + rr * math.sin(aa) * 0.6, 0.016 * (1 - k * 0.17)))
+        if pts:
+            q = (t - d0) / 0.45
+            light_dots(img, c, pts, "#5ab8ff", "#f0fbff", a=smooth(0, 0.12, q) * (1 - smooth(0.85, 1, q)))
+    # bright sweep up the body
     sw = smooth(0.4, 0.75, t)
-    band = smooth(0.12, 0.0, np.abs(c.Y - (gy + sw * 1.2))) * smooth(0.35, 0.2, np.abs(c.X))
-    img = over(img, layer(hexc("#8ad8ff"), band * (sw > 0) * (1 - smooth(0.7, 0.8, t))))
-    q = smooth(0.65, 0.8, t) * (1 - smooth(0.88, 1.0, t))
+    if 0.4 < t < 0.8:
+        yb = gy + sw * 1.25
+        band = smooth(0.07, 0.0, np.abs(c.Y - yb)) * smooth(0.38, 0.18, np.abs(c.X))
+        img = add(img, hot(c, band, ("#ffffff", "#8ae0ff", "#2a8aff", "#1030a0"), sig=8,
+                           a=1 - smooth(0.7, 0.8, t)), 1.0)
+    # rising sparkles after the sweep
+    for i in range(16):
+        ph = (t * 1.6 + i / 16) % 1.0
+        if t > 0.45:
+            x = 0.32 * math.sin(i * 2.3 + ph * 4)
+            y = gy + 0.1 + ph * 1.4
+            light_dots(img, c, [(x, y, 0.01)], "#8ad8ff", a=smooth(0.45, 0.55, t) * (1 - ph) * (1 - smooth(0.9, 1, t)))
+    # mana drop pops over the head
+    q = smooth(0.65, 0.8, t) * (1 - smooth(0.9, 1.0, t))
     if q > 0.01:
+        hy = gy + 1.38
         cv = Canvas(c)
         drop = [(0, 1)] + [(0.6 * math.cos(a), -0.1 + 0.6 * math.sin(a)) for a in np.linspace(0.3, math.pi - 0.3 - TAU, 18)]
-        s = 0.22 * (0.7 + 0.3 * ease_out(q, 3))
-        cv.sprite(drop, 0, gy + 1.35, s, 0, fill="#4aa8ff", line="#1a4a9a", hi="#d0f0ff", lw=0.12, alpha=q)
+        s = 0.2 * (0.7 + 0.3 * ease_out(q, 3))
+        img = add(img, flash(c, 0.35, "#6ac0ff", q * 0.6, 0, hy), 1.0)
+        img = add(img, rays(c, 0, hy, 7, 0.08, 0.42, 6, c.seed + 3, t * 2, "#9ae0ff", a=q * 0.8), 1.0)
+        cv.sprite(drop, 0, hy, s, 0, fill="#3a9aff", line="#0a3a9a", hi="#e0f6ff", lw=0.12, alpha=q, shine=-0.6 + 1.4 * smooth(0.7, 0.9, t))
         img = over(img, cv.layer())
-        img = over(img, flash(c, 0.25, "#bfe8ff", q * 0.5, 0, gy + 1.35))
-    return bloom(img, (2, 6, 14), 0.3, 0.85)
+        img = add(img, glint(c, -0.05, hy + 0.06, 0.16, "#ffffff", a=q, rot=t * 2), 1.0)
+        pk = smooth(0.65, 0.72, t) * (1 - smooth(0.72, 0.85, t))
+        img = add(img, shock(c, 0, hy, 0.1 + 0.45 * smooth(0.65, 0.88, t), 0.012,
+                             ("#ffffff", "#8ae0ff", "#2a6aff"), a=pk * 1.5 + 0.0, sig=4), 1.0)
+    return img
 
 
 # ================================================================ cleanse

@@ -225,23 +225,63 @@ def slow_clock(c, t, st):
     tags=("狀態", "詛咒", "暗", "印記"), anchor=(0.5, 0.75),
     desc="角色頭上浮著一個暗紫色的骷髏符印，跟心跳一樣一縮一脹，周圍冒出黑紫色的煙絲往上飄，表示中了詛咒。")
 def curse_mark(c, t, st):
+    from shine import hot, shock, glint, light_dots
+    from fxkit import stroke_mask
+    from core import add
     img = c.blank()
     beat = max(0.0, math.sin(t * TAU * 2)) ** 3
     cy = 0.2
-    n = _loop_noise(c, 3.0, t, c.seed, X=c.X * 1.5, Y=c.Y * 0.8, speed=1.5)
     R = np.hypot(c.X, (c.Y - cy) * 0.8)
-    wisp = smooth(0.55, 0.75, n) * smooth(0.75, 0.2, R) * smooth(-0.6, 0.0, c.Y)
-    img = over(img, layer(hexc("#2a0a3a"), wisp * 0.75))
-    img = over(img, layer(hexc("#8a2aca"), smooth(0.62, 0.68, n) * smooth(0.6, 0.2, R) * 0.6))
+    # dark miasma pool behind the sigil
+    n = _loop_noise(c, 2.2, t, c.seed, X=c.X * 1.2, Y=c.Y * 1.2, speed=1.0)
+    img = over(img, layer(hexc("#1a0628"), smooth(0.85, 0.2, R) * (0.35 + 0.35 * n)))
+    # sinuous smoke tendrils curling upward (loop seamlessly)
+    paths = []
+    for i in range(7):
+        ph = (t + i / 7) % 1.0
+        x0 = (i / 6 - 0.5) * 0.5
+        pts = []
+        for k in range(16):
+            u = k / 15
+            y = cy + 0.1 + u * 0.75 + ph * 0.2
+            x = x0 * (1 + u * 1.4) + 0.1 * u * math.sin(u * 7 - ph * TAU * 2 + i * 1.7)
+            pts.append((x, y))
+        paths.append((pts, 1.0 - 0.5 * ph))
+    tm = stroke_mask(c, paths, 0.02)
+    fade = smooth(cy + 0.95, cy + 0.35, c.Y) * smooth(cy + 0.1, cy + 0.3, c.Y)
+    img = add(img, hot(c, tm * fade, ("#ff9aff", "#b03aff", "#5a0a9a", "#20042e"), sig=6, a=0.75, hdr=1.0,
+                       core_m=0.35), 1.0)
+    # pulsing aura and rune ring
     s = 0.36 * (1 + 0.12 * beat)
-    img = over(img, layer(hexc("#b04aff"), smooth(s * 1.6, s * 0.4, R) * (0.3 + 0.3 * beat)))
+    img = add(img, layer(hexc("#b04aff"), smooth(s * 1.7, s * 0.3, R) * (0.25 + 0.35 * beat)), 1.0)
+    rr = s * 1.45
+    R = np.hypot(c.X, c.Y - cy)
+    ang = np.arctan2(c.Y - cy, c.X)
+    tick = (0.5 + 0.5 * np.cos(ang * 12 + t * TAU)) ** 8
+    ringm = smooth(0.012, 0.0, np.abs(R - rr)) + smooth(0.03, 0.0, np.abs(R - rr - 0.03)) * tick
+    img = add(img, hot(c, np.clip(ringm, 0, 1), ("#ffd0ff", "#c04aff", "#5a0a9a"), sig=5,
+                       a=0.6 + 0.4 * beat, hdr=1.0), 1.0)
     cv = Canvas(c)
     skull = [(math.cos(a) * 0.8, math.sin(a) * 0.7 + 0.15) for a in np.linspace(math.pi * 1.25, -math.pi * 0.25, 20)]
     skull += [(0.45, -0.45), (0.45, -0.75), (-0.45, -0.75), (-0.45, -0.45)]
     cv.sprite(skull, 0, cy, s, 0, fill="#e9d8ff", line="#3a0a5a", lw=0.1)
     for ex in (-0.3, 0.3):
         cv.ellipse(ex * s, cy + 0.08 * s, 0.2 * s, fill="#3a0a5a")
-        cv.ellipse(ex * s, cy + 0.08 * s, 0.07 * s, fill="#ff4aff", alpha=0.5 + 0.5 * beat)
     cv.sprite([(0, 0.15), (0.12, -0.12), (-0.12, -0.12)], 0, cy - 0.22 * s, s, 0, fill="#3a0a5a", line="#3a0a5a", lw=0.1)
     img = over(img, cv.layer())
-    return bloom(img, (2, 6, 14), 0.3, 0.8)
+    # glowing eyes
+    for ex in (-0.3, 0.3):
+        light_dots(img, c, [(ex * s, cy + 0.08 * s, 0.03 + 0.015 * beat)], "#ff3aff", "#ffe0ff", a=0.7 + 0.3 * beat)
+    if beat > 0.3:
+        img = add(img, glint(c, 0.3 * s, cy + 0.08 * s, 0.12 * beat, "#ffc0ff", a=beat, rot=0.4), 1.0)
+    # drifting cursed embers (loop)
+    rng = np.random.default_rng(c.seed)
+    pts = []
+    for i in range(18):
+        p = _cyc(i, 18, t, 1)
+        x = rng.uniform(-0.45, 0.45) + 0.05 * math.sin(p * TAU + i)
+        pts.append((x, cy - 0.45 + p * 1.0, 0.012 * (1 - p * 0.6)))
+    for (x, y, r), i in zip(pts, range(18)):
+        p = _cyc(i, 18, t, 1)
+        light_dots(img, c, [(x, y, r)], "#c04aff", "#ffd0ff", a=smooth(0, 0.15, p) * (1 - p))
+    return img
