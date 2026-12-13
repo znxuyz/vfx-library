@@ -213,6 +213,29 @@
        "scale": 0.8
       }
      ]
+    },
+    {
+     "id": "missile",
+     "name": "呼叫飛彈",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "missile_strike",
+       "frame": 19,
+       "at": "self",
+       "dx": -20,
+       "dy": 0,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 43,
+       "power": 4,
+       "dur": 0.5
+      }
+     ]
     }
    ]
   },
@@ -481,6 +504,45 @@
        "scale": 0.85
       }
      ]
+    },
+    {
+     "id": "emp",
+     "name": "電磁脈衝",
+     "anim": "cast_up",
+     "fx": [
+      {
+       "fx": "emp_pulse",
+       "frame": 17,
+       "at": "self",
+       "dx": 0,
+       "dy": -10,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "flash",
+       "frame": 19,
+       "color": "#cfeaff",
+       "alpha": 0.3,
+       "dur": 0.15
+      }
+     ]
+    },
+    {
+     "id": "warp",
+     "name": "傳送術",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "warp_in",
+       "frame": 9,
+       "at": "self_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.75
+      }
+     ]
     }
    ]
   },
@@ -614,6 +676,22 @@
        "dx": 0,
        "dy": 4,
        "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "hex_shield",
+     "name": "能量護盾",
+     "anim": "buff",
+     "fx": [
+      {
+       "fx": "hex_shield",
+       "frame": 13,
+       "at": "self",
+       "dx": 0,
+       "dy": -6,
+       "scale": 0.6,
+       "dur": 2.0
       }
      ]
     }
@@ -758,6 +836,36 @@
        "frame": 25,
        "factor": 0.35,
        "dur": 0.15
+      }
+     ]
+    },
+    {
+     "id": "laser_trap",
+     "name": "雷射陷阱",
+     "anim": "cast_ground",
+     "fx": [
+      {
+       "fx": "laser_grid",
+       "frame": 12,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 6,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "hack",
+     "name": "駭入干擾",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "glitch_burst",
+       "frame": 17,
+       "at": "target",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6
       }
      ]
     }
@@ -937,6 +1045,48 @@
        "scale": 0.9,
        "dur": 2.4,
        "alphaTo": 0
+      }
+     ]
+    },
+    {
+     "id": "plasma",
+     "name": "電漿箭",
+     "anim": "shoot",
+     "fx": [
+      {
+       "fx": "plasma_bolt",
+       "frame": 19,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.4,
+       "travel": {
+        "to": "target",
+        "speed": 760
+       },
+       "hit": {
+        "fx": "glitch_burst",
+        "frame": 0,
+        "at": "target",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.5
+       }
+      }
+     ]
+    },
+    {
+     "id": "scan",
+     "name": "鷹眼掃描",
+     "anim": "cast_forward",
+     "fx": [
+      {
+       "fx": "holo_scan",
+       "frame": 11,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.7
       }
      ]
     }
@@ -2279,6 +2429,53 @@
        }
       }
      ]
+    },
+    {
+     "id": "missile",
+     "name": "飛彈攻擊",
+     "anim": "fire",
+     "fx": [
+      {
+       "fx": "missile_strike",
+       "frame": 2,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.8
+      }
+     ]
+    },
+    {
+     "id": "laser_grid",
+     "name": "雷射網陣",
+     "anim": "charge",
+     "fx": [
+      {
+       "fx": "energy_charge",
+       "frame": 3,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.4,
+       "dur": 1.0
+      },
+      {
+       "fx": "laser_grid",
+       "frame": 30,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 6,
+       "scale": 0.8
+      }
+     ],
+     "screen": [
+      {
+       "screen": "shake",
+       "frame": 58,
+       "power": 3,
+       "dur": 0.4
+      }
+     ]
     }
    ]
   },
@@ -3204,6 +3401,126 @@
          "light": 1.0
         }
        }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drone",
+   "name": "無人機",
+   "group": "monster",
+   "rig": "rigs/drone.json",
+   "tip": [
+    14.4,
+    0.0
+   ],
+   "skills": [
+    {
+     "id": "plasma",
+     "name": "電漿彈",
+     "anim": "fire",
+     "fx": [
+      {
+       "fx": "muzzle_flash",
+       "frame": 8,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.35,
+       "look": {
+        "hue": 160
+       }
+      },
+      {
+       "fx": "plasma_bolt",
+       "frame": 8,
+       "at": "tip",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.45,
+       "travel": {
+        "to": "target",
+        "speed": 700
+       },
+       "hit": {
+        "fx": "glitch_burst",
+        "frame": 0,
+        "at": "target",
+        "dx": 0,
+        "dy": 0,
+        "scale": 0.5
+       }
+      }
+     ]
+    },
+    {
+     "id": "emp",
+     "name": "電磁脈衝",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "emp_pulse",
+       "frame": 16,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.9
+      }
+     ],
+     "screen": [
+      {
+       "screen": "flash",
+       "frame": 17,
+       "color": "#cfeaff",
+       "alpha": 0.3,
+       "dur": 0.15
+      }
+     ]
+    },
+    {
+     "id": "shield",
+     "name": "六角護盾",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "hex_shield",
+       "frame": 15,
+       "at": "self",
+       "dx": 0,
+       "dy": 0,
+       "scale": 0.6,
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "id": "scan",
+     "name": "全息掃描",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "holo_scan",
+       "frame": 14,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.7
+      }
+     ]
+    },
+    {
+     "id": "warp",
+     "name": "傳送降落",
+     "anim": "cast",
+     "fx": [
+      {
+       "fx": "warp_in",
+       "frame": 12,
+       "at": "target_ground",
+       "dx": 0,
+       "dy": 4,
+       "scale": 0.7
       }
      ]
     }

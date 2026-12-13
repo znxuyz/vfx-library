@@ -146,3 +146,53 @@ def spider():
                     hit=fx("slime_splat", 0, scale=0.6, look={"hue": 150, "sat": 1.0, "light": 1.0}))]),
     ]
     return e
+
+
+# ================================================================== drone (batch 13)
+@maker
+def drone():
+    e = Ent("drone", "偵察無人機", "無人機", "monster", "飄在空中的小型科幻無人機，會射電漿彈、放電磁脈衝、開六角護盾和全息掃描。", 64, [12, 0], [
+        ("root", None, 0, 0, 0, 0),
+        ("pelvis", "root", 0, -52, -90, 12),
+        ("head", "pelvis", 0, -64, -90, 8),
+        ("arm_b", "pelvis", -12, -60, 165, 14),
+        ("arm_f", "pelvis", 12, -60, 15, 14),
+        ("sword", "pelvis", 6, -44, 0, 12),
+    ], {"main": ("外殼", "#dfe6ef"), "dark": ("機身", "#3a4a5e"), "eye": ("鏡頭", "#3affc8"),
+        "rotor": ("旋翼", "#9fb2c8")}, k=1.2)
+    e.part("arm_b", "capsule", "dark", 0.5, a=(-10, -60), b=(-26, -64), r=2.2)
+    e.part("arm_b", "ellipse", "rotor", 0.6, at=(-27, -67), rx=11, ry=2)
+    e.part("pelvis", "ellipse", "dark", 1, at=(0, -50), rx=16, ry=11)
+    e.part("pelvis", "ellipse", "main", 1.5, at=(0, -53), rx=14, ry=8)
+    e.part("sword", "capsule", "dark", 2, a=(4, -42), b=(16, -42), r=2.4)
+    e.part("head", "circle", "dark", 3, at=(6, -54), r=6)
+    e.part("head", "circle", "eye", 4, outline=0, at=(7, -54), r=3.6)
+    e.part("head", "circle", WHITE, 5, outline=0, at=(8, -55.5), r=1.2)
+    e.part("arm_f", "capsule", "dark", 3.5, a=(10, -60), b=(26, -64), r=2.2)
+    e.part("arm_f", "ellipse", "rotor", 3.6, at=(27, -67), rx=11, ry=2)
+    e.anim("idle", "懸停", 24, 24, [e.key(0), e.key(0.25, (0, -3), arm_b=170, arm_f=10), e.key(0.5, (0, -5)),
+                                  e.key(0.75, (0, -3), arm_b=160, arm_f=20), e.key(1)], loop=True)
+    e.anim("fire", "開火", 24, 30, [e.key(0), e.key(0.25, (-2, 0), pelvis=-86),
+                                   e.key(0.4, (-8, 0), "out", pelvis=-98), e.key(0.7, (-2, 0)), e.key(1)])
+    e.anim("cast", "充能釋放", 34, 30, [e.key(0), e.key(0.4, (0, -10), arm_b=200, arm_f=-20),
+                                    e.key(0.5, (0, -4), "out", arm_b=150, arm_f=30),
+                                    e.key(0.85, (0, -4), "linear", arm_b=152, arm_f=28), e.key(1)])
+    SKILLS["drone"] = [
+        dict(id="plasma", name="電漿彈", anim="fire",
+             fx=[fx("muzzle_flash", 8, at="tip", scale=0.35, look={"hue": 160}),
+                 fx("plasma_bolt", 8, at="tip", scale=0.45, travel={"to": "target", "speed": 700},
+                    hit=fx("glitch_burst", 0, scale=0.5))]),
+        dict(id="emp", name="電磁脈衝", anim="cast", fx=[fx("emp_pulse", 16, at="self", scale=0.9)],
+             screen=[{"screen": "flash", "frame": 17, "color": "#cfeaff", "alpha": 0.3, "dur": 0.15}]),
+        dict(id="shield", name="六角護盾", anim="cast", fx=[fx("hex_shield", 15, at="self", scale=0.6, dur=2.0)]),
+        dict(id="scan", name="全息掃描", anim="cast", fx=[fx("holo_scan", 14, at="target_ground", dy=4, scale=0.7)]),
+        dict(id="warp", name="傳送降落", anim="cast", fx=[fx("warp_in", 12, at="target_ground", dy=4, scale=0.7)]),
+    ]
+    SKILLS["turret"] += [
+        dict(id="missile", name="飛彈攻擊", anim="fire", fx=[fx("missile_strike", 2, at="tip", scale=0.8)]),
+        dict(id="laser_grid", name="雷射網陣", anim="charge",
+             fx=[fx("energy_charge", 3, at="tip", scale=0.4, dur=1.0),
+                 fx("laser_grid", 30, at="target_ground", dy=6, scale=0.8)],
+             screen=[{"screen": "shake", "frame": 58, "power": 3, "dur": 0.4}]),
+    ]
+    return e

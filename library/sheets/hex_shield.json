@@ -1,0 +1,30 @@
+{
+ "id": "hex_shield",
+ "name": "六角能量盾",
+ "category": "scifi",
+ "tags": [
+  "科幻",
+  "護盾",
+  "防禦",
+  "持續",
+  "循環"
+ ],
+ "description": "一顆由六角格子組成的淡藍色能量護罩，邊緣發亮，一條掃描光帶由下往上掃過，格子會隨機閃一下，原地循環。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 32,
+ "cols": 8,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/hex_shield.webp",
+ "imagePng": "sheets/hex_shield.png",
+ "imageHalf": "sheets/half/hex_shield.webp",
+ "seed": 1503,
+ "bytes": 1341054
+}

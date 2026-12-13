@@ -1,0 +1,29 @@
+{
+ "id": "plasma_bolt",
+ "name": "電漿彈",
+ "category": "scifi",
+ "tags": [
+  "科幻",
+  "飛行道具",
+  "能量",
+  "循環"
+ ],
+ "description": "一顆青綠色電漿彈頭往右飛，後面拖著抖動的能量尾巴和細電弧，原地循環，位置由程式移動。",
+ "frameWidth": 320,
+ "frameHeight": 160,
+ "frames": 16,
+ "cols": 8,
+ "rows": 2,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.75,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/plasma_bolt.webp",
+ "imagePng": "sheets/plasma_bolt.png",
+ "imageHalf": "sheets/half/plasma_bolt.webp",
+ "seed": 1501,
+ "bytes": 120878
+}

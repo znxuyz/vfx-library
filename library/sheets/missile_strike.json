@@ -1,0 +1,29 @@
+{
+ "id": "missile_strike",
+ "name": "飛彈攻擊",
+ "category": "scifi",
+ "tags": [
+  "科幻",
+  "飛彈",
+  "爆炸",
+  "拋物線"
+ ],
+ "description": "一枚小飛彈從左邊發射，畫出弧線飛到右邊，後面留下一串白煙，落地時爆出橘紅色火球和衝擊環。",
+ "frameWidth": 512,
+ "frameHeight": 288,
+ "frames": 40,
+ "cols": 5,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.08,
+  0.6
+ ],
+ "blend": "normal",
+ "image": "sheets/missile_strike.webp",
+ "imagePng": "sheets/missile_strike.png",
+ "imageHalf": "sheets/half/missile_strike.webp",
+ "seed": 1505,
+ "bytes": 338562
+}

@@ -1,0 +1,30 @@
+{
+ "id": "glitch_burst",
+ "name": "故障干擾",
+ "category": "scifi",
+ "tags": [
+  "科幻",
+  "故障",
+  "數位",
+  "干擾",
+  "命中"
+ ],
+ "description": "一團洋紅和青色的數位方塊突然炸開，色版錯位、橫向雜訊條亂跳，最後碎成像素點消失，適合駭客或數位系命中。",
+ "frameWidth": 288,
+ "frameHeight": 288,
+ "frames": 24,
+ "cols": 8,
+ "rows": 3,
+ "fps": 24,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/glitch_burst.webp",
+ "imagePng": "sheets/glitch_burst.png",
+ "imageHalf": "sheets/half/glitch_burst.webp",
+ "seed": 1507,
+ "bytes": 194256
+}

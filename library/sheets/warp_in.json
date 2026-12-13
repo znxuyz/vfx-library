@@ -1,0 +1,29 @@
+{
+ "id": "warp_in",
+ "name": "傳送降落",
+ "category": "scifi",
+ "tags": [
+  "科幻",
+  "傳送",
+  "出場",
+  "光柱"
+ ],
+ "description": "一道細光柱從天上打下來，地上展開圓形傳送環，光柱變寬時有橫向掃描線，最後收成一點光，碎光往上飄。",
+ "frameWidth": 256,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.92
+ ],
+ "blend": "normal",
+ "image": "sheets/warp_in.webp",
+ "imagePng": "sheets/warp_in.png",
+ "imageHalf": "sheets/half/warp_in.webp",
+ "seed": 1504,
+ "bytes": 263230
+}

@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.12.0",
- "count": 119,
+ "version": "0.13.0",
+ "count": 127,
  "categories": {
   "fire": [
    "fire_burst",
@@ -163,6 +163,16 @@
   ],
   "nature": [
    "vine_whip"
+  ],
+  "scifi": [
+   "plasma_bolt",
+   "emp_pulse",
+   "hex_shield",
+   "warp_in",
+   "missile_strike",
+   "holo_scan",
+   "glitch_burst",
+   "laser_grid"
   ]
  },
  "rigs": [
@@ -1066,6 +1076,40 @@
     },
     "bite": {
      "frames": 26,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    }
+   }
+  },
+  {
+   "id": "drone",
+   "name": "偵察無人機",
+   "file": "rigs/drone.json",
+   "format": "vfx-rig/1",
+   "frame": {
+    "width": 320,
+    "height": 256,
+    "anchor": [
+     0.4,
+     0.92
+    ]
+   },
+   "anims": {
+    "idle": {
+     "frames": 24,
+     "fps": 24,
+     "loop": true,
+     "events": []
+    },
+    "fire": {
+     "frames": 24,
+     "fps": 30,
+     "loop": false,
+     "events": []
+    },
+    "cast": {
+     "frames": 34,
      "fps": 30,
      "loop": false,
      "events": []
@@ -4554,6 +4598,242 @@
    "imageHalf": "sheets/half/dragon_spirit.webp",
    "seed": 1408,
    "bytes": 603166
+  },
+  {
+   "id": "plasma_bolt",
+   "name": "電漿彈",
+   "category": "scifi",
+   "tags": [
+    "科幻",
+    "飛行道具",
+    "能量",
+    "循環"
+   ],
+   "description": "一顆青綠色電漿彈頭往右飛，後面拖著抖動的能量尾巴和細電弧，原地循環，位置由程式移動。",
+   "frameWidth": 320,
+   "frameHeight": 160,
+   "frames": 16,
+   "cols": 8,
+   "rows": 2,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.75,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/plasma_bolt.webp",
+   "imagePng": "sheets/plasma_bolt.png",
+   "imageHalf": "sheets/half/plasma_bolt.webp",
+   "seed": 1501,
+   "bytes": 120878
+  },
+  {
+   "id": "emp_pulse",
+   "name": "電磁脈衝",
+   "category": "scifi",
+   "tags": [
+    "科幻",
+    "範圍",
+    "電",
+    "爆發",
+    "癱瘓"
+   ],
+   "description": "中心一閃，藍色電磁波環一圈圈往外擴，環上爬著細電弧，最後留下一圈淡淡的六角格紋後消失。",
+   "frameWidth": 352,
+   "frameHeight": 352,
+   "frames": 32,
+   "cols": 7,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/emp_pulse.webp",
+   "imagePng": "sheets/emp_pulse.png",
+   "imageHalf": "sheets/half/emp_pulse.webp",
+   "seed": 1502,
+   "bytes": 1111854
+  },
+  {
+   "id": "hex_shield",
+   "name": "六角能量盾",
+   "category": "scifi",
+   "tags": [
+    "科幻",
+    "護盾",
+    "防禦",
+    "持續",
+    "循環"
+   ],
+   "description": "一顆由六角格子組成的淡藍色能量護罩，邊緣發亮，一條掃描光帶由下往上掃過，格子會隨機閃一下，原地循環。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/hex_shield.webp",
+   "imagePng": "sheets/hex_shield.png",
+   "imageHalf": "sheets/half/hex_shield.webp",
+   "seed": 1503,
+   "bytes": 1341054
+  },
+  {
+   "id": "warp_in",
+   "name": "傳送降落",
+   "category": "scifi",
+   "tags": [
+    "科幻",
+    "傳送",
+    "出場",
+    "光柱"
+   ],
+   "description": "一道細光柱從天上打下來，地上展開圓形傳送環，光柱變寬時有橫向掃描線，最後收成一點光，碎光往上飄。",
+   "frameWidth": 256,
+   "frameHeight": 384,
+   "frames": 36,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.92
+   ],
+   "blend": "normal",
+   "image": "sheets/warp_in.webp",
+   "imagePng": "sheets/warp_in.png",
+   "imageHalf": "sheets/half/warp_in.webp",
+   "seed": 1504,
+   "bytes": 263230
+  },
+  {
+   "id": "missile_strike",
+   "name": "飛彈攻擊",
+   "category": "scifi",
+   "tags": [
+    "科幻",
+    "飛彈",
+    "爆炸",
+    "拋物線"
+   ],
+   "description": "一枚小飛彈從左邊發射，畫出弧線飛到右邊，後面留下一串白煙，落地時爆出橘紅色火球和衝擊環。",
+   "frameWidth": 512,
+   "frameHeight": 288,
+   "frames": 40,
+   "cols": 5,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.08,
+    0.6
+   ],
+   "blend": "normal",
+   "image": "sheets/missile_strike.webp",
+   "imagePng": "sheets/missile_strike.png",
+   "imageHalf": "sheets/half/missile_strike.webp",
+   "seed": 1505,
+   "bytes": 338562
+  },
+  {
+   "id": "holo_scan",
+   "name": "全息掃描",
+   "category": "scifi",
+   "tags": [
+    "科幻",
+    "掃描",
+    "介面",
+    "鎖定"
+   ],
+   "description": "目標四周出現綠色的鎖定框角，一片半透明掃描光幕由上往下再往上掃過，帶著網格線和小數字條，最後框角收合閃一下。",
+   "frameWidth": 256,
+   "frameHeight": 352,
+   "frames": 40,
+   "cols": 10,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "blend": "normal",
+   "image": "sheets/holo_scan.webp",
+   "imagePng": "sheets/holo_scan.png",
+   "imageHalf": "sheets/half/holo_scan.webp",
+   "seed": 1506,
+   "bytes": 130086
+  },
+  {
+   "id": "glitch_burst",
+   "name": "故障干擾",
+   "category": "scifi",
+   "tags": [
+    "科幻",
+    "故障",
+    "數位",
+    "干擾",
+    "命中"
+   ],
+   "description": "一團洋紅和青色的數位方塊突然炸開，色版錯位、橫向雜訊條亂跳，最後碎成像素點消失，適合駭客或數位系命中。",
+   "frameWidth": 288,
+   "frameHeight": 288,
+   "frames": 24,
+   "cols": 8,
+   "rows": 3,
+   "fps": 24,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/glitch_burst.webp",
+   "imagePng": "sheets/glitch_burst.png",
+   "imageHalf": "sheets/half/glitch_burst.webp",
+   "seed": 1507,
+   "bytes": 194256
+  },
+  {
+   "id": "laser_grid",
+   "name": "雷射網陣",
+   "category": "scifi",
+   "tags": [
+    "科幻",
+    "雷射",
+    "陷阱",
+    "地面",
+    "範圍"
+   ],
+   "description": "地面上紅色雷射線從兩側掃進來交叉成一張網，網格閃爍充能，最後整片一亮炸開，適合陷阱或科技範圍攻擊。",
+   "frameWidth": 416,
+   "frameHeight": 256,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.75
+   ],
+   "blend": "normal",
+   "image": "sheets/laser_grid.webp",
+   "imagePng": "sheets/laser_grid.png",
+   "imageHalf": "sheets/half/laser_grid.webp",
+   "seed": 1508,
+   "bytes": 1125632
   }
  ]
 }

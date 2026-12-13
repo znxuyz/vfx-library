@@ -1,0 +1,29 @@
+{
+ "id": "holo_scan",
+ "name": "全息掃描",
+ "category": "scifi",
+ "tags": [
+  "科幻",
+  "掃描",
+  "介面",
+  "鎖定"
+ ],
+ "description": "目標四周出現綠色的鎖定框角，一片半透明掃描光幕由上往下再往上掃過，帶著網格線和小數字條，最後框角收合閃一下。",
+ "frameWidth": 256,
+ "frameHeight": 352,
+ "frames": 40,
+ "cols": 10,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.9
+ ],
+ "blend": "normal",
+ "image": "sheets/holo_scan.webp",
+ "imagePng": "sheets/holo_scan.png",
+ "imageHalf": "sheets/half/holo_scan.webp",
+ "seed": 1506,
+ "bytes": 130086
+}

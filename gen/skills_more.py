@@ -63,3 +63,29 @@ EXTRA["taoist"] += [
          fx=[fx("dragon_spirit", F_UP - 6, at="target_ground", dy=6, scale=0.9)],
          screen=[{"screen": "flash", "frame": F_UP + 20, "color": "#fff2b0", "alpha": 0.3, "dur": 0.3}]),
 ]
+
+# ---- batch 13: sci-fi
+EXTRA["mage"] += [
+    dict(id="emp", name="電磁脈衝", anim="cast_up", fx=[fx("emp_pulse", F_UP - 2, at="self", dy=-10, scale=0.9)],
+         screen=[{"screen": "flash", "frame": F_UP, "color": "#cfeaff", "alpha": 0.3, "dur": 0.15}]),
+    dict(id="warp", name="傳送術", anim="buff", fx=[fx("warp_in", F_BUFF - 8, at="self_ground", dy=4, scale=0.75)]),
+]
+EXTRA["archer"] += [
+    dict(id="plasma", name="電漿箭", anim="shoot",
+         fx=[fx("plasma_bolt", F_SHOOT, at="tip", scale=0.4, travel={"to": "target", "speed": 760},
+                hit=fx("glitch_burst", 0, scale=0.5))]),
+    dict(id="scan", name="鷹眼掃描", anim="cast_forward",
+         fx=[fx("holo_scan", F_FWD - 4, at="target_ground", dy=4, scale=0.7)]),
+]
+EXTRA["rogue"] += [
+    dict(id="laser_trap", name="雷射陷阱", anim="cast_ground",
+         fx=[fx("laser_grid", F_GND - 4, at="target_ground", dy=6, scale=0.8)]),
+    dict(id="hack", name="駭入干擾", anim="cast_forward", fx=[fx("glitch_burst", F_FWD + 2, at="target", scale=0.6)]),
+]
+EXTRA["priest"] += [
+    dict(id="hex_shield", name="能量護盾", anim="buff", fx=[fx("hex_shield", F_BUFF - 4, at="self", dy=-6, scale=0.6, dur=2.0)]),
+]
+EXTRA["hero"] += [
+    dict(id="missile", name="呼叫飛彈", anim="cast_up", fx=[fx("missile_strike", F_UP, at="self", dx=-20, scale=0.9)],
+         screen=[{"screen": "shake", "frame": F_UP + 24, "power": 4, "dur": 0.5}]),
+]

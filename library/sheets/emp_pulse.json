@@ -1,0 +1,30 @@
+{
+ "id": "emp_pulse",
+ "name": "電磁脈衝",
+ "category": "scifi",
+ "tags": [
+  "科幻",
+  "範圍",
+  "電",
+  "爆發",
+  "癱瘓"
+ ],
+ "description": "中心一閃，藍色電磁波環一圈圈往外擴，環上爬著細電弧，最後留下一圈淡淡的六角格紋後消失。",
+ "frameWidth": 352,
+ "frameHeight": 352,
+ "frames": 32,
+ "cols": 7,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/emp_pulse.webp",
+ "imagePng": "sheets/emp_pulse.png",
+ "imageHalf": "sheets/half/emp_pulse.webp",
+ "seed": 1502,
+ "bytes": 1111854
+}

@@ -1,0 +1,483 @@
+{
+ "format": "vfx-rig/1",
+ "id": "drone",
+ "name": "偵察無人機",
+ "description": "飄在空中的小型科幻無人機，會射電漿彈、放電磁脈衝、開六角護盾和全息掃描。",
+ "group": "monster",
+ "center": 76.8,
+ "units": "px, y down, degrees clockwise",
+ "frame": {
+  "width": 320,
+  "height": 256,
+  "anchor": [
+   0.4,
+   0.92
+  ]
+ },
+ "outline": 2.5,
+ "outlineColor": "#1b1730",
+ "palette": {
+  "main": {
+   "label": "外殼",
+   "color": "#dfe6ef"
+  },
+  "dark": {
+   "label": "機身",
+   "color": "#3a4a5e"
+  },
+  "eye": {
+   "label": "鏡頭",
+   "color": "#3affc8"
+  },
+  "rotor": {
+   "label": "旋翼",
+   "color": "#9fb2c8"
+  }
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 0,
+   "length": 0.0
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "x": 0.0,
+   "y": -62.4,
+   "angle": -90,
+   "length": 14.4
+  },
+  {
+   "name": "head",
+   "parent": "pelvis",
+   "x": 14.4,
+   "y": -0.0,
+   "angle": 0,
+   "length": 9.6
+  },
+  {
+   "name": "arm_b",
+   "parent": "pelvis",
+   "x": 9.6,
+   "y": -14.4,
+   "angle": 255,
+   "length": 16.8
+  },
+  {
+   "name": "arm_f",
+   "parent": "pelvis",
+   "x": 9.6,
+   "y": 14.4,
+   "angle": 105,
+   "length": 16.8
+  },
+  {
+   "name": "sword",
+   "parent": "pelvis",
+   "x": -9.6,
+   "y": 7.2,
+   "angle": 90,
+   "length": 14.4
+  }
+ ],
+ "parts": [
+  {
+   "bone": "arm_b",
+   "shape": "capsule",
+   "fill": "#3a4a5e",
+   "z": 0.5,
+   "a": [
+    -2.32,
+    -0.62
+   ],
+   "b": [
+    14.99,
+    8.98
+   ],
+   "r": 2.64
+  },
+  {
+   "bone": "arm_b",
+   "shape": "ellipse",
+   "fill": "#9fb2c8",
+   "z": 0.6,
+   "at": [
+    15.21,
+    12.77
+   ],
+   "rx": 13.2,
+   "ry": 2.4
+  },
+  {
+   "bone": "pelvis",
+   "shape": "ellipse",
+   "fill": "#3a4a5e",
+   "z": 1,
+   "at": [
+    -2.4,
+    0.0
+   ],
+   "rx": 19.2,
+   "ry": 13.2
+  },
+  {
+   "bone": "pelvis",
+   "shape": "ellipse",
+   "fill": "#dfe6ef",
+   "z": 1.5,
+   "at": [
+    1.2,
+    -0.0
+   ],
+   "rx": 16.8,
+   "ry": 9.6
+  },
+  {
+   "bone": "sword",
+   "shape": "capsule",
+   "fill": "#3a4a5e",
+   "z": 2,
+   "a": [
+    -2.4,
+    2.4
+   ],
+   "b": [
+    12.0,
+    2.4
+   ],
+   "r": 2.88
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#3a4a5e",
+   "z": 3,
+   "at": [
+    -12.0,
+    7.2
+   ],
+   "r": 7.2
+  },
+  {
+   "bone": "arm_f",
+   "shape": "capsule",
+   "fill": "#3a4a5e",
+   "z": 3.5,
+   "a": [
+    -2.32,
+    0.62
+   ],
+   "b": [
+    14.99,
+    -8.98
+   ],
+   "r": 2.64
+  },
+  {
+   "bone": "arm_f",
+   "shape": "ellipse",
+   "fill": "#9fb2c8",
+   "z": 3.6,
+   "at": [
+    15.21,
+    -12.77
+   ],
+   "rx": 13.2,
+   "ry": 2.4
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#3affc8",
+   "z": 4,
+   "at": [
+    -12.0,
+    8.4
+   ],
+   "outline": 0,
+   "r": 4.32
+  },
+  {
+   "bone": "head",
+   "shape": "circle",
+   "fill": "#ffffff",
+   "z": 5,
+   "at": [
+    -10.2,
+    9.6
+   ],
+   "outline": 0,
+   "r": 1.44
+  }
+ ],
+ "anims": {
+  "idle": {
+   "name": "懸停",
+   "frames": 24,
+   "fps": 24,
+   "loop": true,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 255,
+      "arm_f": 105,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 260,
+      "arm_f": 100,
+      "sword": 90
+     },
+     "root": [
+      0,
+      -3
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 255,
+      "arm_f": 105,
+      "sword": 90
+     },
+     "root": [
+      0,
+      -5
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 250,
+      "arm_f": 110,
+      "sword": 90
+     },
+     "root": [
+      0,
+      -3
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 255,
+      "arm_f": 105,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "fire": {
+   "name": "開火",
+   "frames": 24,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 255,
+      "arm_f": 105,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -86,
+      "head": -4,
+      "arm_b": 251,
+      "arm_f": 101,
+      "sword": 86
+     },
+     "root": [
+      -2,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.4,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -98,
+      "head": 8,
+      "arm_b": 263,
+      "arm_f": 113,
+      "sword": 98
+     },
+     "root": [
+      -8,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.7,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 255,
+      "arm_f": 105,
+      "sword": 90
+     },
+     "root": [
+      -2,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 255,
+      "arm_f": 105,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  },
+  "cast": {
+   "name": "充能釋放",
+   "frames": 34,
+   "fps": 30,
+   "loop": false,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 255,
+      "arm_f": 105,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.4,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 290,
+      "arm_f": 70,
+      "sword": 90
+     },
+     "root": [
+      0,
+      -10
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 240,
+      "arm_f": 120,
+      "sword": 90
+     },
+     "root": [
+      0,
+      -4
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.85,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 242,
+      "arm_f": 118,
+      "sword": 90
+     },
+     "root": [
+      0,
+      -4
+     ],
+     "ease": "linear"
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": 0.0,
+      "pelvis": -90,
+      "head": 0,
+      "arm_b": 255,
+      "arm_f": 105,
+      "sword": 90
+     },
+     "root": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    }
+   ]
+  }
+ }
+}

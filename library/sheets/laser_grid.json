@@ -1,0 +1,30 @@
+{
+ "id": "laser_grid",
+ "name": "雷射網陣",
+ "category": "scifi",
+ "tags": [
+  "科幻",
+  "雷射",
+  "陷阱",
+  "地面",
+  "範圍"
+ ],
+ "description": "地面上紅色雷射線從兩側掃進來交叉成一張網，網格閃爍充能，最後整片一亮炸開，適合陷阱或科技範圍攻擊。",
+ "frameWidth": 416,
+ "frameHeight": 256,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.75
+ ],
+ "blend": "normal",
+ "image": "sheets/laser_grid.webp",
+ "imagePng": "sheets/laser_grid.png",
+ "imageHalf": "sheets/half/laser_grid.webp",
+ "seed": 1508,
+ "bytes": 1125632
+}
