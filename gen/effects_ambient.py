@@ -35,7 +35,32 @@ def rain_splash(c, t, st):
                 h = 0.12 * math.sin(math.pi * b)
                 cv.ellipse(x + math.cos(ang) * d * 1.3, y + h * (0.6 + 0.4 * math.sin(ang)), 0.012 * (1 - b * 0.5),
                            fill="#a9d0ff", alpha=al)
-    return cv.layer()
+    from core import add
+    from shine import hot, light_dots, glint
+    img = c.blank()
+    # glowing rain lines behind the crisp ones
+    m = np.zeros_like(c.X)
+    from fxkit import stroke_mask
+    paths = []
+    for x, ph, k, br in p["streak"]:
+        a = (t * k + ph) % 1
+        y = 1.1 - a * 2.4
+        xx = x + a * 0.35
+        if br > 0.75:
+            paths.append(([(xx, y), (xx - 0.05, y + 0.22)], 1.0))
+    if paths:
+        img = add(img, hot(c, stroke_mask(c, paths, 0.012), ("#ffffff", "#bfe0ff", "#4a8aff", "#1a2a6a"), sig=4, a=0.85), 1.0)
+    img = over(img, cv.layer())
+    for x, y, ph, k in p["splash"]:
+        a = (t * k + ph) % 1
+        if a < 0.55:
+            b = a / 0.55
+            ring_m = smooth(0.012, 0.0, np.abs(np.hypot(c.X - x, (c.Y - y) / 0.3) - (0.04 + 0.14 * b)))
+            img = add(img, layer(hexc("#bfe0ff") * 1.2, ring_m * (1 - b) * 0.6), 1.0)
+            if b < 0.25:
+                light_dots(img, c, [(x, y + 0.01, 0.014)], "#cfe8ff", a=1 - b / 0.25)
+                img = add(img, glint(c, x, y + 0.02, 0.09, "#ffffff", a=(1 - b / 0.25) * 0.9), 1.0)
+    return img
 
 
 @fx("snowfall", "飄雪", "ambient", frames=48, fps=24, loop=True, w=256, seed=702,

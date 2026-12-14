@@ -79,31 +79,83 @@ def hit_shock(c, t, st):
 @fx("smoke_puff", "煙霧團", "smoke", frames=24, seed=101,
     tags=("煙", "消失", "登場", "通用"), desc="卡通風的一團煙，鼓起再往上飄散，用在角色出現、消失或爆炸收尾。")
 def smoke_puff(c, t, st):
+    from shine import shock, glint, light_dots, hot
     img = c.blank()
     k = ease_out(t / 0.4, 2.5)
     erode = ease_in(np.clip((t - 0.25) / 0.75, 0, 1), 1.6) * 1.2
+    # the "poof": a quick white pop and a ring before the cloud fills in
+    pq = smooth(0.0, 0.05, t) * (1 - smooth(0.05, 0.25, t))
+    img = add(img, flash(c, 0.5, "#ffffff", pq * 0.8, 0, 0), 1.0)
+    rq = smooth(0.0, 0.4, t)
+    if rq < 1:
+        img = add(img, shock(c, 0, -0.05, 0.15 + 0.7 * ease_out(rq, 2.5), 0.02,
+                             ("#ffffff", "#e6ecff", "#9aa8d0", "#4a5478"), sy=0.8, a=(1 - rq) * 0.9, sig=4), 1.0)
+    # little puffs thrown sideways
+    rng = np.random.default_rng(c.seed)
+    for i in range(7):
+        ang = rng.uniform(0, TAU)
+        dist = (0.45 + rng.uniform(0, 0.3)) * ease_out(min(1, t / 0.5), 2.5)
+        px, py = math.cos(ang) * dist, math.sin(ang) * dist * 0.7 + 0.2 * t
+        rr = (0.07 + rng.uniform(0, 0.05)) * (1 - ease_in(t, 1.4))
+        if rr > 0.01:
+            d = puff_field(c, px, py, rr, t * 0.5 + i, 20 + i, 0.4, 1.6) - erode * 0.6
+            img = over(img, cel_volume(c, d * 0.6, ("#5d6684", "#8c97b3", "#c4cce0", "#f4f6fb"),
+                                       depth=0.08, soft=0.03, rim="#3a3f55"))
     for i, (cx, cy, rr) in enumerate(((0, 0, 0.42), (-0.28, -0.1, 0.28), (0.3, -0.06, 0.3), (0.05, 0.25, 0.3))):
         X = c.X - cx * (0.4 + 0.6 * k)
         Y = c.Y - cy * (0.4 + 0.6 * k) - 0.25 * t
         d = puff_field(c, 0, 0, rr * (0.3 + 0.7 * k), t * 0.3 + i, 3 + i, 0.45, 1.4, X=X, Y=Y) - erode
-        img = over(img, cel_volume(c, d * 0.6, ("#5d6684", "#8c97b3", "#c4cce0", "#eef1f8"),
+        img = over(img, cel_volume(c, d * 0.6, ("#5d6684", "#8c97b3", "#c4cce0", "#f4f6fb"),
                                    depth=0.1, soft=0.03, rim="#3a3f55"))
+    # cartoon stars popping out of the cloud
+    for i in range(6):
+        q = (t - 0.08 - i * 0.05) / 0.45
+        if 0 < q < 1:
+            ang = i * 1.9 + 0.4
+            r = 0.35 + 0.35 * ease_out(q, 2)
+            x, y = math.cos(ang) * r, math.sin(ang) * r * 0.8 + 0.15
+            a = smooth(0, 0.15, q) * (1 - smooth(0.6, 1, q))
+            img = add(img, glint(c, x, y, 0.12 * (1 - 0.5 * q), "#ffffff", a=a, rot=q * 3), 1.0)
+            light_dots(img, c, [(x, y, 0.012)], "#dfe6ff", a=a)
     return img
 
 
 @fx("dust_ring", "落地揚塵", "smoke", frames=22, seed=102,
     tags=("煙", "塵土", "落地", "衝刺"), desc="俯視的一圈揚塵，往外推開後散掉，適合跳躍落地或衝刺起步。")
 def dust_ring(c, t, st):
+    from shine import shock, light_dots
     img = c.blank()
     k = ease_out(t, 2.2)
     r = 0.15 + 0.6 * k
+    # impact: a warm ground shock and a short flash
+    img = add(img, flash(c, 0.35, "#fff2d0", (1 - smooth(0.0, 0.2, t)) * 0.7, 0, 0), 1.0)
+    sq = smooth(0.0, 0.5, t)
+    if sq < 1:
+        img = add(img, shock(c, 0, 0, 0.1 + 0.85 * ease_out(sq, 2.5), 0.016,
+                             ("#ffffff", "#ffe2a8", "#c99a5a", "#5a3a1a"), sy=1.0, a=(1 - sq), sig=5), 1.0)
     n = c.warp_noise(1.6, t * 0.3, 0.2, 0.8, 4)
     d = 1 - np.abs(c.R - r) / (0.12 + 0.12 * k) + (n - 0.5) * 0.9 - 0.1 - ease_in(t, 1.5) * 1.3
-    img = over(img, cel_volume(c, d * 0.5, ("#6e5a46", "#9c8466", "#c9b08a", "#eadbb8"), depth=0.08, soft=0.025))
+    img = over(img, cel_volume(c, d * 0.5, ("#6e5a46", "#9c8466", "#c9b08a", "#f4e6c4"), depth=0.08, soft=0.025,
+                               rim="#4a3a2a"))
+    # puffs riding on the ring
+    for i in range(10):
+        ang = i * TAU / 10 + 0.3
+        rr = r * (0.95 + 0.1 * math.sin(i * 3.1))
+        s0 = (0.07 + 0.03 * math.sin(i * 1.7)) * (1 - ease_in(t, 1.3))
+        if s0 > 0.01:
+            pd = puff_field(c, math.cos(ang) * rr, math.sin(ang) * rr, s0, t * 0.4 + i, 40 + i, 0.4, 1.5)
+            img = over(img, cel_volume(c, pd * 0.55, ("#6e5a46", "#9c8466", "#c9b08a", "#f4e6c4"),
+                                       depth=0.06, soft=0.025, rim="#4a3a2a"))
     if "pb" not in st:
-        st["pb"] = Particles(np.random.default_rng(c.seed), 18, speed=(0.8, 1.6), size=(0.008, 0.016),
+        st["pb"] = Particles(np.random.default_rng(c.seed), 26, speed=(0.8, 1.8), size=(0.008, 0.018),
                              life=(0.4, 0.9), drag=3.0, spread_r=0.1)
-    draw_sparks(img, c, st["pb"], t, hexc("#9c8466"), None, tail=0.02)
+    draw_sparks(img, c, st["pb"], t, hexc("#9c8466"), "#f4e6c4", tail=0.03)
+    # a few glinting pebbles
+    for i in range(8):
+        ang = i * 0.8 + 0.2
+        q = min(1, t / 0.6)
+        x, y = math.cos(ang) * (0.2 + 0.7 * ease_out(q, 2)), math.sin(ang) * (0.2 + 0.7 * ease_out(q, 2))
+        light_dots(img, c, [(x, y, 0.008)], "#ffd890", a=(1 - q) * 0.9)
     return img
 
 

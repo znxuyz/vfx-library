@@ -90,10 +90,36 @@ def web_shot(c, t, st):
             spirals.append((pts, 1.0))
     if spirals:
         m = np.maximum(m, stroke_mask(c, spirals, 0.008))
-    img = over(img, layer(hexc("#6a6488"), np.roll(m, 3, axis=0) * 0.5 * fade))
+    from shine import hot, shock, glint, light_dots
+    SILK = ("#ffffff", "#ece6ff", "#9a7aff", "#3a1a7a")
+    img = add(img, hot(c, m, SILK, sig=5, a=fade * 0.55), 1.0)
+    img = over(img, layer(hexc("#6a6488"), np.roll(m, 3, axis=0) * 0.4 * fade))
     img = over(img, layer(hexc("#f4f2ff"), m * fade))
     if t < 0.12:
-        img = add(img, flash(c, 0.2, "#ffffff", 1 - t / 0.12), 1)
+        img = add(img, flash(c, 0.25, "#ffffff", 1 - t / 0.12), 1)
+    sq = smooth(0.0, 0.35, t)
+    if sq < 1:
+        img = add(img, shock(c, 0, 0, 0.05 + 0.85 * ease_out(sq, 2.5), 0.01, SILK, a=(1 - sq), sig=4), 1.0)
+    # glowing tips while the strands shoot out
+    if out < 1:
+        light_dots(img, c, [(math.cos(a) * L * out, math.sin(a) * L * out, 0.014) for a, L in zip(angs, lens)],
+                   "#c8b8ff", a=1.0)
+    # dew drops on the finished rings, with a light that runs round the web
+    run = (t * 1.5) % 1.0
+    for k in range(rings):
+        rk = 0.12 + k * 0.11
+        if wrap * rings < k + 1:
+            break
+        for j, a1 in enumerate(angs):
+            if (j + k) % 2:
+                continue
+            x, y = math.cos(a1) * rk, math.sin(a1) * rk
+            tw = 0.55 + 0.45 * math.sin(t * 18 + j * 2 + k)
+            light_dots(img, c, [(x, y, 0.011)], "#c8e8ff", a=fade * tw)
+            if abs(((j / n) - run + 0.5) % 1.0 - 0.5) < 0.04 and k % 2 == 0:
+                img = add(img, glint(c, x, y, 0.13, "#ffffff", a=fade, rot=0.4), 1.0)
+    if 0.55 < t < 0.75:
+        img = add(img, glint(c, 0, 0, 0.35, "#ffffff", a=math.sin((t - 0.55) / 0.2 * math.pi), rot=0.2), 1.0)
     return img
 
 
@@ -182,6 +208,26 @@ def slime_splat(c, t, st):
         r = st["d"].size[i] * (1 - age[i] * 0.4)
         splat(img, c, x[i], y[i], r, hexc("#4fc25e"), 1.0, soft=0.15, tail=(x[i] - vx[i] * 0.04, y[i] - vy[i] * 0.04),
               core=hexc("#bff5c6"))
+        splat(img, c, x[i] - r * 0.35, y[i] + r * 0.35, r * 0.28, hexc("#ffffff"), 0.9, soft=0.3)
+    from shine import shock, glint, light_dots
+    GOO = ("#ffffff", "#c8ffb0", "#4fd84a", "#1a6a20")
+    # splat impact: flash and a squashed ring on the ground
+    img = add(img, flash(c, 0.3, "#e8ffd0", (1 - smooth(0.0, 0.18, t)) * 0.8, 0, gy + 0.1), 1.0)
+    sq = smooth(0.0, 0.45, t)
+    if sq < 1:
+        img = add(img, shock(c, 0, gy, 0.08 + 0.8 * ease_out(sq, 2.5), 0.014, GOO, sy=0.25, a=(1 - sq) * 1.1, sig=4), 1.0)
+    # wet shine on the puddle: a moving highlight streak and little bubbles
+    pa = (1 - shrink) * smooth(0.05, 0.2, t)
+    hl = smooth(0.04, 0.0, np.abs(c.Y - gy - 0.04 - 0.02 * np.sin(c.X * 6))) * smooth(0.45 * k, 0.1 * k, np.abs(c.X + 0.1 - 0.15 * t))
+    img = add(img, layer(hexc("#f4fff0"), hl * 0.7 * pa), 1.0)
+    for i in range(7):
+        ph = (t * 2.2 + i / 7) % 1.0
+        bx = (i / 6 - 0.5) * 0.9 * k
+        r = 0.012 + 0.018 * ph
+        if pa > 0.05:
+            light_dots(img, c, [(bx, gy + 0.03 + 0.03 * math.sin(i), r)], "#9ff0a8", a=pa * (1 - ph) * 0.9)
+    if 0.12 < t < 0.4:
+        img = add(img, glint(c, -0.12, gy + 0.18, 0.2, "#ffffff", a=math.sin((t - 0.12) / 0.28 * math.pi), rot=0.3), 1.0)
     return img
 
 

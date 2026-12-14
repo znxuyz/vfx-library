@@ -1929,7 +1929,7 @@
    "imagePng": "sheets/smoke_puff.png",
    "imageHalf": "sheets/half/smoke_puff.webp",
    "seed": 101,
-   "bytes": 72528
+   "bytes": 151436
   },
   {
    "id": "dust_ring",
@@ -1958,7 +1958,7 @@
    "imagePng": "sheets/dust_ring.png",
    "imageHalf": "sheets/half/dust_ring.webp",
    "seed": 102,
-   "bytes": 112386
+   "bytes": 250416
   },
   {
    "id": "explosion_big",
@@ -2828,7 +2828,7 @@
    "imagePng": "sheets/coin_pop.png",
    "imageHalf": "sheets/half/coin_pop.webp",
    "seed": 611,
-   "bytes": 157942
+   "bytes": 527364
   },
   {
    "id": "heart_pop",
@@ -2915,7 +2915,7 @@
    "imagePng": "sheets/rain_splash.png",
    "imageHalf": "sheets/half/rain_splash.webp",
    "seed": 701,
-   "bytes": 201552
+   "bytes": 476330
   },
   {
    "id": "snowfall",
@@ -4086,7 +4086,7 @@
    "imagePng": "sheets/web_shot.png",
    "imageHalf": "sheets/half/web_shot.webp",
    "seed": 1202,
-   "bytes": 456556
+   "bytes": 904582
   },
   {
    "id": "poison_bubbles",
@@ -4175,7 +4175,7 @@
    "imagePng": "sheets/slime_splat.png",
    "imageHalf": "sheets/half/slime_splat.webp",
    "seed": 1205,
-   "bytes": 188480
+   "bytes": 216988
   },
   {
    "id": "shadow_tendrils",
@@ -6366,7 +6366,7 @@
    "imagePng": "sheets/buff_arrows.png",
    "imageHalf": "sheets/half/buff_arrows.webp",
    "seed": 2107,
-   "bytes": 149108
+   "bytes": 466136
   },
   {
    "id": "debuff_arrows",
@@ -6395,7 +6395,7 @@
    "imagePng": "sheets/debuff_arrows.png",
    "imageHalf": "sheets/half/debuff_arrows.webp",
    "seed": 2108,
-   "bytes": 136472
+   "bytes": 483810
   },
   {
    "id": "boss_portal",

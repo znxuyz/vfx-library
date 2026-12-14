@@ -233,38 +233,70 @@ def barrier_dome(c, t, st):
 
 
 # ================================================================ stat up / down
-def _stat_arrows(c, t, up, fill, line, glow):
+def _stat_arrows(c, t, up, fill, line, glow, cols):
+    """Stat up / down: glowing arrows that shoot up (or sink down) through a
+    pulsing ground ring, with light columns, comet trails and sparkles."""
+    from shine import hot, comet, shock, glint, light_dots
+    from fxkit import stroke_mask
+    from core import add
     img = c.blank()
     gy = -c.ar * 0.72
-    Rr = np.hypot(c.X, (c.Y - gy) / 0.22)
     pulse = smooth(0.0, 0.15, t) * (1 - smooth(0.8, 1.0, t))
-    img = over(img, layer(hexc(glow), smooth(0.6, 0.3, Rr) * 0.3 * pulse))
+    # ground pool and rings
+    Rr = np.hypot(c.X, (c.Y - gy) / 0.26)
+    img = add(img, layer(hexc(glow), smooth(0.75, 0.05, Rr) * 0.45 * pulse), 1.0)
+    img = add(img, shock(c, 0, gy, 0.46 + 0.03 * math.sin(t * TAU * 4), 0.014, cols, sy=0.26, a=pulse, sig=5), 1.0)
+    q0 = smooth(0.0, 0.35, t)
+    if q0 < 1:
+        img = add(img, shock(c, 0, gy, 0.1 + 0.75 * ease_out(q0, 2), 0.012, cols, sy=0.26, a=(1 - q0) * 1.2, sig=4), 1.0)
+    # soft light columns behind the arrows
+    for x in (-0.35, 0.0, 0.35):
+        col = smooth(0.11, 0.0, np.abs(c.X - x)) * smooth(gy - 0.05, gy + 0.1, c.Y) * smooth(gy + 1.55, gy + 0.4, c.Y)
+        img = add(img, layer(hexc(cols[2]), col * 0.28 * pulse * (0.7 + 0.3 * math.sin(t * TAU * 2 + x * 5))), 1.0)
     cv = Canvas(c)
+    outline = []
     for k, (x, d) in enumerate([(-0.35, 0.0), (0.0, 0.12), (0.35, 0.24), (-0.18, 0.36), (0.2, 0.48)]):
         q = (t - d) / 0.45
         if not 0 < q < 1:
             continue
-        a = smooth(0, 0.15, q) * (1 - smooth(0.7, 1.0, q))
+        a = smooth(0, 0.12, q) * (1 - smooth(0.75, 1.0, q))
+        sz = 0.22 * (0.8 + 0.2 * ease_out(min(1, q * 3), 3))
         if up:
             y = gy + 0.2 + ease_out(q, 2) * 1.0
-            ang = 0
+            ang, sg = 0, 1
         else:
             y = gy + 1.2 - ease_in(q, 2) * 1.0
-            ang = math.pi
-        cv.sprite(ARROW, x, y, 0.22, ang, fill=fill, line=line, hi="#ffffff", lw=0.14, alpha=a)
+            ang, sg = math.pi, -1
+        # comet trail behind the arrow
+        tl = 0.45 * (1 - q) + 0.1
+        img = add(img, comet(c, x, y - sg * 0.15, x, y - sg * (0.15 + tl), 0.06, cols, sig=5, a=a * 0.9), 1.0)
+        pts = [(x + px * sz * sg, y + py * sz * sg) for px, py in ARROW]
+        outline.append((pts + [pts[0]], 1.0, a))
+        cv.sprite(ARROW, x, y, sz, ang, fill=fill, line=line, hi=None, lw=0.1, alpha=a,
+                  shine=-0.8 + 1.8 * ((q * 1.6) % 1.0))
+        if q < 0.25:
+            img = add(img, glint(c, x, y + sg * sz, 0.22, "#ffffff", a=(1 - q / 0.25), rot=0.3), 1.0)
+    for pts, ws, a in outline:
+        img = add(img, hot(c, stroke_mask(c, [(pts, ws)], 0.03), cols, sig=6, a=a), 1.0)
     img = over(img, cv.layer())
-    return bloom(img, (2, 6), 0.25, 0.85)
+    # sparkles drifting the same way as the arrows
+    for i in range(22):
+        ph = (t * 1.3 + i / 22) % 1.0
+        x = 0.55 * math.sin(i * 2.7)
+        y = gy + (0.05 + ph * 1.4 if up else 1.45 - ph * 1.4)
+        light_dots(img, c, [(x, y, 0.009 + 0.006 * (i % 3))], cols[1], a=pulse * math.sin(ph * math.pi))
+    return img
 
 
 @fx("buff_arrows", "能力提升", "support", frames=30, fps=30, w=256, h=320, seed=2107,
     tags=("輔助", "增益", "攻擊提升", "箭頭"), anchor=(0.5, 0.85),
     desc="腳下亮起紅橘光圈，五個紅橘色的粗箭頭一個接一個從地上往上衝，越衝越淡，表示攻擊力或能力值提升。")
 def buff_arrows(c, t, st):
-    return _stat_arrows(c, t, True, "#ff7a3a", "#8a2a0a", "#ffb07a")
+    return _stat_arrows(c, t, True, "#ff7a3a", "#8a2a0a", "#ff8a3a", ("#ffffff", "#ffc27a", "#ff5a1a", "#8a1a00"))
 
 
 @fx("debuff_arrows", "能力下降", "support", frames=30, fps=30, w=256, h=320, seed=2108,
     tags=("輔助", "減益", "防禦下降", "箭頭"), anchor=(0.5, 0.85),
     desc="頭頂冒出五個藍紫色的粗箭頭一個接一個往下沉進角色身體，腳下一圈暗藍色光暈，表示防禦或能力值被削弱。")
 def debuff_arrows(c, t, st):
-    return _stat_arrows(c, t, False, "#6a7aff", "#1a1a6a", "#5a5ac8")
+    return _stat_arrows(c, t, False, "#6a7aff", "#1a1a6a", "#4a4ad8", ("#ffffff", "#aab4ff", "#4a5aff", "#20107a"))

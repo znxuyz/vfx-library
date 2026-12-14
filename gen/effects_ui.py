@@ -74,6 +74,18 @@ def coin_pop(c, t, st):
     spin = math.cos(TAU * t * 1.5)
     sx = max(0.08, abs(spin))
     face = "#ffcf3a" if spin > 0 else "#e8a91c"
+    from shine import rays, shock, glint, light_dots, hot
+    GOLD = ("#ffffff", "#ffe27a", "#ffaa1a", "#8a4a00")
+    # gold light behind the coin
+    gl = smooth(0.15, 0.35, t) * al
+    img = add(img, layer(hexc("#ffb020"), smooth(0.6, 0.0, np.hypot(c.X, c.Y - y)) * 0.35 * gl), 1.0)
+    img = add(img, rays(c, 0, y, 8, 0.2, 0.85, 7, c.seed, t * 3, "#ffd860", a=gl * 0.8), 1.0)
+    rim = smooth(0.03, 0.0, np.abs(np.hypot(c.X / max(0.08, sx), c.Y - y) - 0.3)) * smooth(0.0, 0.1, t)
+    img = add(img, hot(c, rim, GOLD, sig=5, a=al * 0.8), 1.0)
+    pk = smooth(0.3, 0.36, t)
+    if 0.3 < t < 0.75:
+        q = (t - 0.3) / 0.45
+        img = add(img, shock(c, 0, y, 0.3 + 0.5 * ease_out(q, 2.5), 0.012, GOLD, a=(1 - q) * pk, sig=4), 1.0)
     cv = Canvas(c)
     if 0.25 < t < 0.75:
         b = (t - 0.25) / 0.5
@@ -88,7 +100,15 @@ def coin_pop(c, t, st):
     if sx > 0.35:
         cv.sprite("star5", 0, y, 0.13, fill="#f0b020", line="#a8620a", alpha=al, sx=sx, lw=0.18)
     img = over(img, cv.layer())
-    return bloom(img, (3, 8, 16), 0.25, 0.85)
+    if spin > 0.6:
+        img = add(img, glint(c, -0.1 * sx, y + 0.1, 0.25, "#ffffff", a=al * smooth(0.6, 0.95, spin), rot=0.3), 1.0)
+    for i in range(14):
+        ph = (t * 1.4 + i / 14) % 1.0
+        if t > 0.2:
+            x = 0.42 * math.sin(i * 2.4 + ph)
+            light_dots(img, c, [(x, y - 0.3 + ph * 0.8, 0.008 + 0.005 * (i % 3))], "#ffd860",
+                       a=al * smooth(0.2, 0.3, t) * math.sin(ph * math.pi))
+    return img
 
 
 @fx("heart_pop", "愛心彈出", "ui", frames=32, fps=30, w=256, seed=612,
