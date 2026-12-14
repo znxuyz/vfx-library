@@ -1,6 +1,6 @@
 {
  "name": "vfx-library",
- "version": "0.23.0",
+ "version": "0.24.0",
  "count": 183,
  "categories": {
   "fire": [
@@ -3793,7 +3793,7 @@
    "imagePng": "sheets/roar_wave.png",
    "imageHalf": "sheets/half/roar_wave.webp",
    "seed": 1104,
-   "bytes": 730384
+   "bytes": 980858
   },
   {
    "id": "defeat_poof",
@@ -3998,7 +3998,7 @@
    "imagePng": "sheets/monster_bite.png",
    "imageHalf": "sheets/half/monster_bite.webp",
    "seed": 1111,
-   "bytes": 168598
+   "bytes": 327810
   },
   {
    "id": "enrage_aura",
@@ -5982,7 +5982,7 @@
    "imagePng": "sheets/judgment_sword.png",
    "imageHalf": "sheets/half/judgment_sword.webp",
    "seed": 2002,
-   "bytes": 724504
+   "bytes": 1600928
   },
   {
    "id": "black_hole",
@@ -6132,7 +6132,7 @@
    "imagePng": "sheets/thunder_god.png",
    "imageHalf": "sheets/half/thunder_god.webp",
    "seed": 2007,
-   "bytes": 1928236
+   "bytes": 3075970
   },
   {
    "id": "phoenix_rise",

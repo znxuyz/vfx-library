@@ -97,26 +97,41 @@ def energy_charge(c, t, st):
     tags=("首領", "怒吼", "震波", "範圍"),
     desc="從中心一圈圈往外推的半透明震波，帶著扭曲的波紋線和一點塵土，適合怪物怒吼、首領登場或範圍擊退。")
 def roar_wave(c, t, st):
+    from shine import hot, shock, rays, glint
     img = c.blank()
-    for i in range(3):
-        q = (t - i * 0.14) / 0.7
+    # roaring core: hot orange-white burst that pulses
+    pulse = (1 - smooth(0.0, 0.5, t)) * (0.8 + 0.2 * math.sin(t * 60))
+    img = add(img, flash(c, 0.4, "#ff7a2a", 0.6 * pulse), 1.0)
+    img = add(img, hot(c, smooth(0.16, 0.0, c.R) * pulse, ("#ffffff", "#ffd07a", "#ff5a1a", "#8a1a0a"), sig=8), 1.0)
+    # shockwave rings, each with a distortion halo and a hot crest
+    for i in range(4):
+        q = (t - i * 0.11) / 0.68
         if q <= 0 or q >= 1:
             continue
         k = ease_out(q, 2)
-        r = 0.1 + 0.85 * k
-        wob = (c.noise(3, i, q, 5 + i) - 0.5) * 0.06
-        w = 0.07 * (1 - k) + 0.012
-        a = (1 - q) ** 1.2
-        img = over(img, layer(hexc("#ffe2c8"), smooth(0.25, 0.0, np.abs(c.R - r + wob) - w) * 0.25 * a))
-        img = over(img, layer(hexc("#ffffff"), smooth(w, w * 0.3, np.abs(c.R - r + wob)) * 0.85 * a))
-        img = over(img, layer(hexc("#ff8a5a"), smooth(w * 0.6, 0, np.abs(c.R - r * 0.92 + wob)) * 0.5 * a))
+        r = 0.08 + 0.88 * k
+        wob = (c.noise(3, i, q, 5 + i) - 0.5) * 0.05
+        a = (1 - q) ** 1.1
+        D = np.abs(c.R - r + wob)
+        img = add(img, layer(hexc("#ff9a5a"), smooth(0.22, 0.0, D) * 0.22 * a), 1.0)
+        w = 0.03 * (1 - k) + 0.008
+        cols = ("#ffffff", "#ffd8a0", "#ff6a2a", "#7a1a0a") if i % 2 == 0 else ("#fff4e0", "#ffb0a0", "#ff3a3a", "#5a0a1a")
+        img = add(img, hot(c, smooth(w, 0.0, D), cols, sig=6, a=a, hdr=1.15), 1.0)
+    # speed lines streaming outward
+    if t < 0.75:
+        img = add(img, rays(c, 0, 0, 13, 0.15 + 0.6 * t, 0.45 + 0.8 * t, 14, c.seed, t * 3, "#ffe0c0",
+                            a=0.55 * (1 - smooth(0.4, 0.75, t)), hdr=1.1), 1.0)
+    # flying grit and embers
     if "p" not in st:
-        st["p"] = Particles(np.random.default_rng(c.seed), 26, speed=(1.0, 2.0), size=(0.008, 0.016),
-                            life=(0.4, 0.8), drag=2.5, spread_r=0.15)
+        rng = np.random.default_rng(c.seed)
+        st["p"] = Particles(rng, 26, speed=(1.0, 2.0), size=(0.008, 0.016), life=(0.4, 0.8), drag=2.5, spread_r=0.15)
+        st["e"] = Particles(rng, 40, speed=(1.2, 2.6), size=(0.006, 0.014), life=(0.3, 0.7), drag=2.0, spread_r=0.1)
     draw_sparks(img, c, st["p"], t, hexc("#c9b08a"), None, tail=0.04)
-    if t < 0.12:
-        img = add(img, flash(c, 0.35, "#fff2e0", 1 - t / 0.12), 1)
-    return bloom(img, (3, 8, 16), 0.25, 0.85)
+    draw_sparks(img, c, st["e"], t, hexc("#ff8a3a") * 1.3, "#fff2d0", tail=0.06)
+    if t < 0.14:
+        img = add(img, flash(c, 0.55, "#fff2e0", 1 - t / 0.14), 1)
+        img = add(img, glint(c, 0, 0, 0.5, "#fff4e0", a=1 - t / 0.14, rot=0.3), 1.0)
+    return img
 
 
 # ================================================================ defeat poof
@@ -325,10 +340,28 @@ def chest_burst(c, t, st):
     tags=("咬", "怪物", "命中", "野獸"),
     desc="上下兩排白色尖牙的殘影猛地咬合，咬合瞬間噴出紅色衝擊光和碎星，適合野獸、龍或怪物的近戰攻擊。")
 def monster_bite(c, t, st):
+    from shine import hot, shock, rays, glint
     img = c.blank()
     close = ease_in(np.clip(t / 0.3, 0, 1), 2.5)
     gap = 0.55 * (1 - close) + 0.02
-    fade = 1 - smooth(0.4, 0.8, t)
+    fade = 1 - smooth(0.45, 0.85, t)
+    # menacing red glow between the jaws as they close
+    pre = smooth(0.0, 0.25, t) * (1 - smooth(0.3, 0.5, t))
+    img = add(img, layer(hexc("#ff1a2a"), smooth(0.7, 0.0, np.hypot(c.X / 1.1, c.Y / max(gap, 0.08))) * 0.5 * pre), 1.0)
+    # speed streaks behind each jaw
+    for side in (1, -1):
+        if t < 0.32:
+            for k in range(3):
+                gk = 0.55 * (1 - ease_in(np.clip((t - 0.03 * (k + 1)) / 0.3, 0, 1), 2.5)) + 0.02
+                m = smooth(0.02, 0.0, np.abs(c.Y - side * (gk + 0.05))) * smooth(0.62, 0.4, np.abs(c.X))
+                img = add(img, layer(hexc("#ff6a6a"), m * 0.25 * (1 - k / 3)), 1.0)
+    # glowing jaw outline
+    jaw = np.zeros_like(c.X)
+    for side in (1, -1):
+        y0 = side * gap
+        yy = y0 + side * 0.08 * (1 - (c.X / 0.6) ** 2) + side * 0.05
+        jaw = np.maximum(jaw, smooth(0.025, 0.0, np.abs(c.Y - yy)) * (np.abs(c.X) < 0.62))
+    img = add(img, hot(c, jaw * fade, ("#ffd0c0", "#ff3a3a", "#a00a2a", "#3a0010"), sig=6, a=0.9, hdr=1.0, core_m=0.4), 1.0)
     cv = Canvas(c)
     for side in (1, -1):
         y0 = side * gap
@@ -338,14 +371,30 @@ def monster_bite(c, t, st):
             yb = y0 + side * 0.08 * (1 - (x / 0.6) ** 2)
             L = 0.28 if i in (0, 5) else 0.2
             pts = [(-0.075 / L, 0), (0, -side), (0.075 / L, 0)]
-            cv.sprite(pts, float(x), yb, L, fill="#fff8f0", line="#5a1020", hi=None, alpha=fade, lw=0.03 / L)
+            cv.sprite(pts, float(x), yb, L, fill="#fff8f0", line="#5a1020", hi="#ffffff", alpha=fade, lw=0.03 / L,
+                      shine=-0.6 + 1.4 * smooth(0.15, 0.35, t))
     img = over(img, cv.layer())
-    if 0.25 < t < 0.7:
-        q = (t - 0.25) / 0.45
-        m = star_burst(c, 8, 0.05, 0.35 + 0.3 * ease_out(q, 2), 0.05, rot=0.3, seed=9)
-        img = add(img, layer(hexc("#ff4a3a"), m * (1 - q)), 1)
-        img = add(img, flash(c, 0.25, "#fff0e0", (1 - q) ** 2), 1)
-    return bloom(img, (3, 8, 16), 0.35, 0.8)
+    # tooth-tip glints
+    if t < 0.32:
+        for x in (-0.48, 0.48):
+            for side in (1, -1):
+                img = add(img, glint(c, x, side * (gap - 0.06), 0.09, "#ffe0e0", a=0.8 * (1 - t / 0.32), rot=0.4), 1.0)
+    # the snap: hot crimson burst, shock ring, rays, sparks
+    if 0.26 < t < 0.85:
+        q = (t - 0.26) / 0.59
+        m = star_burst(c, 9, 0.05, 0.4 + 0.35 * ease_out(q, 2), 0.06, rot=0.3, seed=9)
+        img = add(img, hot(c, m * (1 - q), ("#ffffff", "#ffb0a0", "#ff2a2a", "#7a0018"), sig=7, hdr=1.2), 1.0)
+        img = add(img, flash(c, 0.45, "#ff5a4a", 0.7 * (1 - q) ** 2), 1)
+        img = add(img, flash(c, 0.22, "#fff4ea", (1 - q) ** 2), 1)
+        img = add(img, shock(c, 0, 0, 0.15 + 0.7 * ease_out(q, 2), 0.02, ("#ffffff", "#ff8a7a", "#d0102a", "#4a0010"),
+                             sy=0.55, a=(1 - q), sig=5), 1.0)
+        img = add(img, rays(c, 0, 0, 9, 0.1, 0.7 + 0.3 * q, 10, c.seed, 0.3, "#ffb0a0", a=(1 - q) * 0.8), 1.0)
+        img = add(img, glint(c, 0, 0, 0.45 * (1 - q * 0.5), "#fff0f0", a=1 - q, rot=0.2), 1.0)
+        if "p" not in st:
+            st["p"] = Particles(np.random.default_rng(c.seed), 34, speed=(1.2, 2.6), size=(0.008, 0.02),
+                                life=(0.25, 0.55), drag=2.5, spread_r=0.05)
+        draw_sparks(img, c, st["p"], q * 0.6, hexc("#ff5a3a") * 1.3, "#fff0d0", tail=0.06)
+    return img
 
 
 # ================================================================ enrage aura

@@ -10,7 +10,7 @@ from fxkit import flash, ring, radial_rays, star_burst, cel_volume, puff_field, 
 from registry import fx
 from sprites import Canvas
 from effects_sixteen import _loop_noise
-from shine import hot, comet, shock, rays, glint, Sub
+from shine import hot, comet, shock, rays, glint, light_dots, Sub
 
 FIRE = ("#8a2a0a", "#ff6a1a", "#ffc83a", "#fff6d0")
 SMOKE = ("#3a3036", "#6a5a5a", "#9a8a84")
@@ -99,44 +99,80 @@ def meteor_impact(c, t, st):
 def judgment_sword(c, t, st):
     img = c.blank()
     gy = -c.ar * 0.8
-    beam = smooth(0.0, 0.15, t) * (1 - smooth(0.7, 1.0, t))
-    img = over(img, layer(hexc("#ffe8a0"), smooth(0.35, 0.05, np.abs(c.X)) * beam * 0.35))
     td = 0.3
+    # heavens part: golden light pillar and sky glow
+    beam = smooth(0.0, 0.15, t) * (1 - smooth(0.7, 1.0, t))
+    img = add(img, layer(hexc("#ffcf6a"), smooth(c.ar * 1.4, 0, c.ar - c.Y) * smooth(0.9, 0.0, np.abs(c.X)) * 0.25 * beam), 1.0)
+    img = add(img, hot(c, smooth(0.28, 0.0, np.abs(c.X)) * smooth(gy - 0.1, gy + 0.3, c.Y) * beam * 0.55,
+                       ("#fffbe8", "#ffe08a", "#ffb02a", "#8a5a0a"), sig=10, a=0.8, hdr=1.0, core_m=0.3), 1.0)
+    # holy circle on the ground
+    cq = smooth(0.0, 0.25, t) * (1 - smooth(0.8, 1.0, t))
+    for k, (rr, w) in enumerate(((0.62, 0.012), (0.5, 0.008))):
+        img = add(img, shock(c, 0, gy, rr, w, ("#ffffff", "#ffe08a", "#ff9a1a", "#6a3a00"), sy=0.24, a=cq, sig=4), 1.0)
+    A = np.arctan2((c.Y - gy) / 0.24, c.X)
+    D = np.hypot(c.X, (c.Y - gy) / 0.24)
+    tick = (0.5 + 0.5 * np.cos(A * 16 + t * 4)) ** 10 * smooth(0.04, 0.0, np.abs(D - 0.56))
+    img = add(img, hot(c, tick * cq, ("#ffffff", "#ffe08a", "#ff9a1a"), sig=3, a=0.9), 1.0)
+    # the sword falls, trailing light
     u = ease_in(min(t / td, 1), 3)
     tipy = c.ar * 1.3 - (c.ar * 1.3 - gy + 0.05) * u
     fade = 1 - smooth(0.75, 0.95, t)
-    cv = Canvas(c)
     L = 1.45
+    if t < td:
+        tr = smooth(tipy + L + 1.3 * u + 0.2, tipy + 0.2, c.Y) * smooth(tipy - 0.05, tipy + 0.2, c.Y) * smooth(0.13, 0.0, np.abs(c.X))
+        img = add(img, hot(c, tr * u, ("#ffffff", "#fff0b0", "#ffc03a", "#a8600a"), sig=8, a=0.9), 1.0)
+    # blade glow
+    blade_m = smooth(0.0, 0.18, c.Y - tipy) * smooth(0.01, -0.01, np.abs(c.X) - 0.12 * np.clip((c.Y - tipy) / 0.18, 0, 1)) \
+        * smooth(tipy + L + 0.02, tipy + L - 0.02, c.Y)
+    img = add(img, hot(c, blade_m * fade, ("#ffffff", "#fff0b0", "#ffb02a", "#a8600a"), sig=12, a=0.45, hdr=0.9, core_m=0.0), 1.0)
+    cv = Canvas(c)
     blade = [(0, 0), (0.12, 0.18), (0.1, L), (-0.1, L), (-0.12, 0.18)]
-    s = 1.0
-    cv.sprite([(x / s, y / s) for x, y in blade], 0, tipy, s, 0, fill="#fff6d8", line="#a8761a", hi="#ffffff", lw=0.03,
+    cv.sprite(blade, 0, tipy, 1.0, 0, fill="#ffeeb8", line="#b07a10", hi=None, lw=0.03,
               alpha=fade, shine=(t - 0.3) * 3 - 0.5 if t > 0.3 else None)
+    cv.sprite([(-0.015, 0.2), (0.015, 0.2), (0.015, L - 0.05), (-0.015, L - 0.05)], 0, tipy, 1.0, 0, fill="#e0a83a",
+              line="#e0a83a", lw=0.01, alpha=fade * 0.8)
     cv.sprite([(-0.4, 0), (0.4, 0), (0.32, 0.1), (-0.32, 0.1)], 0, tipy + L, 1.0, 0, fill="#ffd23a", line="#8a5a0a",
               lw=0.05, alpha=fade)
-    cv.sprite([(-0.06, 0), (0.06, 0), (0.06, 0.32), (-0.06, 0.32)], 0, tipy + L + 0.1, 1.0, 0, fill="#c8761a",
+    cv.sprite([(-0.06, 0), (0.06, 0), (0.06, 0.32), (-0.06, 0.32)], 0, tipy + L + 0.1, 1.0, 0, fill="#e0a02a",
               line="#6a3a0a", lw=0.08, alpha=fade)
-    cv.ellipse(0, tipy + L + 0.46, 0.07, fill="#ffd23a", line="#8a5a0a", width=0.02, alpha=fade)
+    cv.ellipse(0, tipy + L + 0.46, 0.07, fill="#ffe23a", line="#8a5a0a", width=0.02, alpha=fade)
+    # gem in the guard
+    img = add(img, glint(c, 0, tipy + L + 0.05, 0.2, "#fff6d0", a=fade * (0.6 + 0.4 * math.sin(t * 20)), rot=t * 3), 1.0)
     if t > td:
         q = (t - td) / (1 - td)
-        img = over(img, flash(c, 1.2 * (1 - smooth(0, 0.3, q)) + 0.01, "#fffbe0", 0.9, 0, gy))
-        cross = (smooth(0.04, 0.0, np.abs(c.X)) + smooth(0.04, 0.0, np.abs(c.Y - gy - 0.15)) * smooth(0.9, 0.2, np.abs(c.X)))
-        img = over(img, layer(hexc("#ffffff"), np.clip(cross, 0, 1) * (1 - smooth(0.0, 0.5, q))))
-        sw = ease_out(q, 2)
-        Rr = np.hypot(c.X, (c.Y - gy) / 0.2)
-        img = over(img, layer(hexc("#ffd23a"), smooth(0.05, 0.0, np.abs(Rr - 0.15 - 0.85 * sw)) * (1 - q) * (c.Y > gy - 0.2)))
-        for k, px in enumerate((-0.6, -0.3, 0.3, 0.6)):
+        img = add(img, flash(c, 0.95 * (1 - smooth(0, 0.3, q)) + 0.01, "#fff4c8", 0.9, 0, gy, soft=0.95), 1.0)
+        # cross of light
+        cross = np.clip(smooth(0.035, 0.0, np.abs(c.X)) * smooth(gy - 0.1, gy + 0.05, c.Y)
+                        + smooth(0.03, 0.0, np.abs(c.Y - gy - 0.15)) * smooth(1.0, 0.1, np.abs(c.X)), 0, 1)
+        img = add(img, hot(c, cross * (1 - smooth(0.0, 0.55, q)), ("#ffffff", "#fff0b0", "#ffb02a", "#8a5a0a"), sig=9), 1.0)
+        img = add(img, rays(c, 0, gy + 0.15, 11, 0.1, 1.2, 8, c.seed, q, "#ffe8a0", a=(1 - smooth(0.0, 0.6, q)) * 0.8), 1.0)
+        for k in range(2):
+            qq = smooth(0.0 + k * 0.1, 0.6 + k * 0.1, q)
+            if 0 < qq < 1:
+                img = add(img, shock(c, 0, gy, 0.12 + 0.95 * ease_out(qq, 2), 0.025 * (1 - qq) + 0.006,
+                                     ("#ffffff", "#ffe08a", "#ff9a1a", "#6a3a00"), sy=0.24, a=1 - qq, sig=6), 1.0)
+        # light columns erupt
+        for k, px in enumerate((-0.7, -0.4, 0.4, 0.7)):
             pq = smooth(0.1 + k * 0.05, 0.25 + k * 0.05, q) * (1 - smooth(0.6, 0.9, q))
-            col = smooth(0.06, 0.0, np.abs(c.X - px)) * (c.Y > gy) * smooth(gy + 1.4 * pq + 0.1, gy + 1.4 * pq - 0.3, c.Y)
-            img = over(img, layer(hexc("#fff0b0"), col * pq))
+            if pq > 0.01:
+                col = smooth(0.045, 0.0, np.abs(c.X - px)) * (c.Y > gy) * smooth(gy + 1.5 * pq + 0.1, gy + 1.5 * pq - 0.4, c.Y)
+                img = add(img, hot(c, col * pq, ("#ffffff", "#fff0b0", "#ffc03a", "#8a5a0a"), sig=7, hdr=1.1), 1.0)
+                img = add(img, glint(c, px, gy + 1.5 * pq, 0.14, "#fff6d0", a=pq), 1.0)
+        if "p" not in st:
+            st["p"] = Particles(np.random.default_rng(c.seed), 50, origin=(0, gy + 0.05), speed=(1.0, 2.4),
+                                angle=(0.15, math.pi - 0.15), size=(0.008, 0.02), life=(0.3, 0.8), drag=2.0)
+        draw_sparks(img, c, st["p"], q, hexc("#ffc83a") * 1.3, "#fffbe0", 0.05)
     img = over(img, cv.layer())
-    if t > 0.75:
+    if t > 0.72:
         rng = np.random.default_rng(c.seed)
-        for i in range(24):
-            pq = (t - 0.75) / 0.25
+        pq = (t - 0.72) / 0.28
+        pts = []
+        for i in range(40):
             x = rng.uniform(-0.15, 0.15)
             y0 = rng.uniform(gy, gy + 1.5)
-            splat(img, c, x + rng.uniform(-0.3, 0.3) * pq, y0 + pq * 0.4, 0.015, hexc("#fff2a0"), 1 - pq)
-    return bloom(img, (3, 8, 20), 0.4, 0.82)
+            pts.append((x + rng.uniform(-0.4, 0.4) * pq, y0 + pq * 0.5, 0.012))
+        light_dots(img, c, pts, "#ffd23a", "#fffbe0", a=1 - pq)
+    return img
 
 
 # ================================================================ black hole
@@ -326,26 +362,66 @@ def thunder_god(c, t, st):
     gy = -c.ar * 0.82
     top = c.ar * 0.78
     cl = smooth(0.0, 0.15, t) * (1 - smooth(0.85, 1.0, t))
+    # dark sky and storm cloud lit from inside
+    img = over(img, layer(hexc("#0a0820"), smooth(top - 1.0, top + 0.2, c.Y) * 0.45 * cl))
     d = puff_field(c, 0, top + 0.05, 1.1, t * 1.5, c.seed, lumps=1.0, Y=(c.Y - top) * 3.0 + top)
-    img = over(img, cel_volume(c, d - 0.3, ("#1a1430", "#3a2e5a", "#5a4a8a"), depth=0.04, alpha=cl))
+    img = over(img, cel_volume(c, d - 0.3, ("#1a1430", "#3a2e5a", "#6a5aa8"), depth=0.04, alpha=cl))
     rng = np.random.default_rng(c.seed)
-    strikes = st.setdefault("s", [(x, 0.12 + k * 0.12, jagged_path(rng, (x + rng.uniform(-0.2, 0.2), top), (x, gy), 6, 0.22))
+    for k in range(6):
+        fx_, ft = rng.uniform(-0.8, 0.8), rng.uniform(0.05, 0.85)
+        fq = max(0.0, 1 - abs(t - ft) / 0.04)
+        if fq > 0:
+            img = add(img, layer(hexc("#8a9aff"), smooth(0.5, 0.0, np.hypot(c.X - fx_, (c.Y - top) * 2)) * (d > 0.25) * fq * 0.7), 1.0)
+    strikes = st.setdefault("s", [(x, 0.12 + k * 0.12, jagged_path(rng, (x + rng.uniform(-0.2, 0.2), top), (x, gy), 6, 0.22),
+                                   [jagged_path(rng, (x + rng.uniform(-0.15, 0.15), top - rng.uniform(0.3, 0.9)),
+                                                (x + rng.uniform(-0.5, 0.5), top - rng.uniform(0.9, 1.4)), 5, 0.3)
+                                    for _ in range(3)])
                                   for k, x in enumerate((-0.55, 0.45, -0.15, 0.7, 0.0))])
-    for k, (x, ts, pts) in enumerate(strikes):
-        q = (t - ts) / 0.12
+    BOLT = ("#ffffff", "#c8f0ff", "#4a8aff", "#3a1a9a")
+    for k, (x, ts, pts, branches) in enumerate(strikes):
+        q = (t - ts) / 0.14
+        big = k == len(strikes) - 1
         if 0 <= q <= 1:
-            big = k == len(strikes) - 1
-            a = 1 - smooth(0.4, 1.0, q)
-            m = stroke_mask(c, [(pts, 1.0)], 0.05 if big else 0.025)
-            img = over(img, energy(c, m, "#ffffff", "#8ad8ff", "#5a6aff", 10, 1.2, a))
-            img = over(img, flash(c, 0.25 if not big else 0.5, "#c8ecff", a, x, gy))
+            flick = 1.0 if (int(q * 9) % 3) else 0.6
+            a = (1 - smooth(0.45, 1.0, q)) * flick
+            m = stroke_mask(c, [(pts, 1.0)] + [(b, 0.5) for b in branches], 0.06 if big else 0.03)
+            img = add(img, hot(c, m, BOLT, sig=12 if big else 8, a=a, hdr=1.3), 1.0)
+            img = add(img, flash(c, 0.35 if not big else 0.6, "#a8d8ff", a * 0.8, x, gy), 1.0)
+            img = add(img, glint(c, x, gy + 0.03, 0.35 if not big else 0.6, "#e0f4ff", a=a, rot=0.2 * k), 1.0)
+        # each impact leaves a ring, sparks and crawling arcs
+        qi = (t - ts) / 0.45
+        if 0 < qi < 1 and not big:
+            img = add(img, shock(c, x, gy, 0.05 + 0.4 * ease_out(qi, 2), 0.012, BOLT, sy=0.25, a=1 - qi, sig=4), 1.0)
+            P = st.setdefault(("p", k), Particles(np.random.default_rng(c.seed + k), 18, origin=(x, gy + 0.02),
+                                                   speed=(0.8, 1.8), angle=(0.2, math.pi - 0.2), size=(0.006, 0.014),
+                                                   life=(0.2, 0.5), drag=2.0, grav=(0, -3)))
+            draw_sparks(img, c, P, qi * 0.45, hexc("#8ad8ff") * 1.3, "#ffffff", 0.05)
+            if qi < 0.6:
+                r2 = np.random.default_rng(c.seed + k * 7 + int(qi * 12))
+                arcs = [(jagged_path(r2, (x, gy + 0.02), (x + s * r2.uniform(0.15, 0.35), gy + r2.uniform(-0.02, 0.05)), 4, 0.4), 1.0)
+                        for s in (-1, 1)]
+                img = add(img, hot(c, stroke_mask(c, arcs, 0.01), BOLT, sig=4, a=1 - qi / 0.6), 1.0)
     tb = strikes[-1][1]
     if t > tb:
         q = (t - tb) / (1 - tb)
-        img = over(img, flash(c, 2.0 * (1 - smooth(0.0, 0.2, q)) + 0.01, "#eaf6ff", 0.8))
-        Rr = np.hypot(c.X, (c.Y - gy) / 0.2)
-        img = over(img, layer(hexc("#8ad8ff"), smooth(0.05, 0.0, np.abs(Rr - 0.1 - 0.8 * ease_out(q, 2))) * (1 - q) * (c.Y > gy - 0.2)))
-    return bloom(img, (3, 8, 20), 0.4, 0.8)
+        img = add(img, flash(c, 0.95 * (1 - smooth(0.0, 0.25, q)) + 0.01, "#eaf6ff", 0.95, 0, gy + 0.4, soft=0.95), 1.0)
+        img = add(img, rays(c, 0, gy, 13, 0.1, 1.3, 8, c.seed, q, "#a8e0ff", a=(1 - smooth(0.0, 0.5, q)) * 0.9), 1.0)
+        for k in range(2):
+            qq = smooth(0.0 + k * 0.1, 0.65 + k * 0.1, q)
+            if 0 < qq < 1:
+                img = add(img, shock(c, 0, gy, 0.1 + 1.0 * ease_out(qq, 2), 0.03 * (1 - qq) + 0.006, BOLT,
+                                     sy=0.22, a=1 - qq, sig=6), 1.0)
+        P = st.setdefault("pb", Particles(np.random.default_rng(c.seed + 99), 60, origin=(0, gy + 0.03), speed=(1.0, 2.8),
+                                           angle=(0.1, math.pi - 0.1), size=(0.008, 0.02), life=(0.3, 0.8), drag=2.0,
+                                           grav=(0, -2)))
+        draw_sparks(img, c, P, q, hexc("#8ad8ff") * 1.3, "#ffffff", 0.06)
+        # lingering ground arcs
+        if q < 0.8:
+            r2 = np.random.default_rng(c.seed + int(q * 20))
+            arcs = [(jagged_path(r2, (0, gy + 0.03), (r2.uniform(-0.9, 0.9), gy + r2.uniform(-0.05, 0.08)), 5, 0.35), 1.0)
+                    for _ in range(5)]
+            img = add(img, hot(c, stroke_mask(c, arcs, 0.012), BOLT, sig=5, a=1 - q / 0.8), 1.0)
+    return img
 
 
 # ================================================================ phoenix
