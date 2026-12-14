@@ -104,8 +104,32 @@ def paw_prints(c, t, st):
             ca, sa = math.cos(ang), math.sin(ang)
             px, py = dx * sz * 0.85, dy * sz
             cv.ellipse(x + px * ca - py * sa, y + px * sa + py * ca, sz * 0.36, fill="#ff86ae", alpha=fade, sy=1.2)
-    img = cv.layer()
-    return bloom(img, (2, 6), 0.15, 0.9)
+    from core import add, splat
+    from shine import shock, glint, light_dots
+    PINK = ("#ffffff", "#ffc8dc", "#ff5a9a", "#8a1a4a")
+    img = c.blank()
+    for i in range(n):
+        t0 = 0.04 + i * 0.09
+        q = (t - t0) / 0.1
+        if q <= 0:
+            continue
+        x = -0.82 + i * 0.27
+        y = 0.12 if i % 2 else -0.12
+        fade = 1 - smooth(0.0, 1.0, (t - t0 - 0.3) / 0.4)
+        if fade <= 0:
+            continue
+        splat(img, c, x, y + 0.03, 0.2, hexc("#ff6aa0") * 0.8, 0.35 * fade, soft=1.0)
+        pq = min(1.0, q / 2.5)
+        if pq < 1:
+            img = add(img, shock(c, x, y + 0.02, 0.06 + 0.18 * ease_out(pq, 2.5), 0.008, PINK, a=(1 - pq) * 1.1, sig=3), 1.0)
+            img = add(img, glint(c, x + 0.08, y + 0.12, 0.12 * (1 - pq), "#ffffff", a=1 - pq, rot=0.3), 1.0)
+            for j in range(4):
+                a = j * TAU / 4 + i
+                d = 0.1 + 0.12 * ease_out(pq, 2)
+                light_dots(img, c, [(x + math.cos(a) * d, y + 0.03 + math.sin(a) * d * 0.8, 0.008)], "#ff9ac0",
+                           a=1 - pq)
+    img = over(img, cv.layer())
+    return img
 
 
 # ================================================================ evolve cocoon

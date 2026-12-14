@@ -197,27 +197,55 @@ def silence_seal(c, t, st):
     tags=("狀態", "緩速", "時間", "減速"), anchor=(0.5, 0.75),
     desc="角色背後浮出半透明的藍色時鐘，指針慢慢轉一圈，外圈一節節的刻度在閃，下面掉落細細的沙粒，表示動作被拖慢。")
 def slow_clock(c, t, st):
+    from shine import hot, shock, glint, light_dots
+    from fxkit import stroke_mask
+    from core import add
+    TIME = ("#ffffff", "#bfe8ff", "#3a9aff", "#14206a")
     img = c.blank()
     cy = 0.08
     R = np.hypot(c.X, c.Y - cy)
-    img = over(img, layer(hexc("#7ac8ff"), smooth(0.62, 0.55, R) * 0.22))
-    img = over(img, layer(hexc("#bfe6ff"), ring(c, 0.6, 0.025, 0.6, 0, cy)))
     ang = np.arctan2(c.Y - cy, c.X)
-    tick = smooth(0.985, 0.995, np.cos((ang - math.pi / 2) * 12)) * smooth(0.45, 0.5, R) * smooth(0.58, 0.54, R)
-    img = over(img, layer(hexc("#ffffff"), tick))
-    cv = Canvas(c)
+    # deep blue face with a slow shimmer
+    sh = 0.5 + 0.5 * np.cos(ang * 2 - t * TAU)
+    img = over(img, layer(hexc("#0e2a6a"), smooth(0.62, 0.5, R) * (0.35 + 0.1 * sh)))
+    # ripples of slowed time spreading out (seamless: two staggered rings)
+    for k in range(2):
+        q = (t * 2 + k * 0.5) % 1.0
+        img = add(img, shock(c, 0, cy, 0.62 + 0.35 * q, 0.01, TIME, a=(1 - q) * 0.7, sig=4), 1.0)
+    # rim and an inner gear ring that turns one tooth per loop
+    img = add(img, hot(c, smooth(0.02, 0.0, np.abs(R - 0.6)), TIME, sig=6, a=1.0), 1.0)
+    teeth = 24
+    gear = smooth(0.012, 0.0, np.abs(R - 0.36)) + smooth(0.6, 0.9, np.cos((ang - t * TAU / teeth) * teeth)) * \
+        smooth(0.33, 0.35, R) * smooth(0.41, 0.39, R)
+    img = add(img, hot(c, np.clip(gear, 0, 1), ("#e8f6ff", "#7ac8ff", "#2a6ad8", "#0a1a5a"), sig=3, a=0.55), 1.0)
+    # 12 ticks lighting up in turn
+    lit = (t * 12) % 12
+    for i in range(12):
+        a0 = math.pi / 2 - i * TAU / 12
+        on = max(0.0, 1 - ((lit - i) % 12) / 3.0)
+        x0, y0, x1, y1 = 0.47 * math.cos(a0), cy + 0.47 * math.sin(a0), 0.55 * math.cos(a0), cy + 0.55 * math.sin(a0)
+        m = stroke_mask(c, [([(x0, y0), (x1, y1)], 1.0)], 0.018 if i % 3 else 0.03)
+        img = add(img, hot(c, m, TIME, sig=3, a=0.45 + 0.55 * on), 1.0)
+        if on > 0.9:
+            img = add(img, glint(c, x1, y1, 0.14, "#ffffff", a=on, rot=0.3), 1.0)
+    # glowing hands
     a1 = math.pi / 2 - t * TAU
     a2 = math.pi / 2 - t * TAU / 12 - 1.0
-    cv.line(0, cy, 0.44 * math.cos(a1), cy + 0.44 * math.sin(a1), 0.035, "#e8f6ff")
-    cv.line(0, cy, 0.3 * math.cos(a2), cy + 0.3 * math.sin(a2), 0.05, "#e8f6ff")
+    hm = stroke_mask(c, [([(0, cy), (0.44 * math.cos(a1), cy + 0.44 * math.sin(a1))], 1.0),
+                         ([(0, cy), (0.3 * math.cos(a2), cy + 0.3 * math.sin(a2))], 1.6)], 0.028)
+    img = add(img, hot(c, hm, TIME, sig=5, a=1.0), 1.0)
+    cv = Canvas(c)
     cv.ellipse(0, cy, 0.05, fill="#ffffff", line="#3a7ac8", width=0.02)
     img = over(img, cv.layer())
+    light_dots(img, c, [(0.44 * math.cos(a1), cy + 0.44 * math.sin(a1), 0.018)], "#9ad8ff")
+    # glowing sand falling slowly below the clock
     rng = np.random.default_rng(c.seed)
-    for i in range(16):
-        p = _cyc(i, 16, t, 2)
+    for i in range(20):
+        p = _cyc(i, 20, t, 2)
         x = rng.uniform(-0.4, 0.4)
-        splat(img, c, x, cy - 0.55 - p * 0.6, 0.012, hexc("#cfeaff"), a=(1 - p) * smooth(0, 0.1, p))
-    return bloom(img, (2, 6), 0.25, 0.85)
+        light_dots(img, c, [(x, cy - 0.6 - p * 0.55, 0.008 + 0.005 * (i % 3))], "#9ad8ff",
+                   a=(1 - p) * smooth(0, 0.1, p))
+    return img
 
 
 # ================================================================ curse

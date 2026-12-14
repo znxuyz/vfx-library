@@ -5,7 +5,7 @@ wind gust, god rays.
 """
 import math
 import numpy as np
-from core import TAU, hexc, smooth, layer, over, toon, bloom, ease_out, ease_in, splat, blur
+from core import TAU, hexc, smooth, layer, over, toon, bloom, ease_out, ease_in, splat, blur, add
 from fxkit import flash, Particles, draw_sparks, ring
 from registry import fx
 from sprites import Canvas
@@ -128,7 +128,14 @@ def aurora(c, t, st):
     tags=("場景", "灰塵", "光點", "室內", "循環"),
     desc="空氣中漂浮著一顆顆暖白色的小光塵，慢慢地繞圈漂動、忽明忽暗，原地循環，適合老房子、圖書館或陽光照進來的室內。")
 def dust_motes(c, t, st):
+    from shine import glint
     img = c.blank()
+    # slanted sun shafts that breathe slowly (seamless loop)
+    u = c.X * 0.8 + c.Y * 0.6
+    for k, (off, w) in enumerate(((-0.45, 0.16), (0.05, 0.24), (0.5, 0.12))):
+        br = 0.5 + 0.5 * math.sin(TAU * t + k * 2.1)
+        sh = smooth(w, 0.0, np.abs(u - off)) * smooth(1.2, 0.2, np.abs(c.X * 0.6 - c.Y * 0.8))
+        img = add(img, layer(hexc("#ffdca0"), sh * (0.12 + 0.1 * br)), 1.0)
     if "m" not in st:
         r = np.random.default_rng(c.seed)
         st["m"] = [(r.uniform(-0.85, 0.85), r.uniform(-0.85, 0.85), r.uniform(0.05, 0.14), r.choice([1, 2]),
@@ -138,8 +145,11 @@ def dust_motes(c, t, st):
         x = x0 + math.cos(a) * rad
         y = y0 + math.sin(a * 0.5 + ph) * rad * 0.6
         tw = 0.45 + 0.55 * (0.5 + 0.5 * math.sin(TAU * t * 3 * k + ph))
-        splat(img, c, x, y, s, hexc("#fff0c8"), tw * 0.9, soft=0.5, core=hexc("#ffffff"))
-    return bloom(img, (2, 6), 0.3, 0.6)
+        splat(img, c, x, y, s * 3.5, hexc("#ffd890") * 0.6, tw * 0.25, soft=1.0)
+        splat(img, c, x, y, s, hexc("#fff0c8") * 1.2, tw * 0.95, soft=0.4, core=hexc("#ffffff") * 1.4)
+        if tw > 0.95 and s > 0.018:
+            img = add(img, glint(c, x, y, 0.1, "#fff6dc", a=(tw - 0.95) / 0.05, rot=ph), 1.0)
+    return img
 
 
 # ================================================================ falling leaves
@@ -158,8 +168,28 @@ def falling_leaves(c, t, st):
         x = x0 + 0.15 * math.sin(u * TAU * 2 + w)
         flip = math.cos(u * TAU * 3 + w)
         ang = 0.6 * math.sin(u * TAU * 2 + w)
-        cv.sprite("leaf", x, y, s, ang=ang, sx=max(abs(flip), 0.15), fill=col, line="#5a2a0a", lw=0.1)
-    return cv.layer()
+        cv.sprite("leaf", x, y, s, ang=ang, sx=max(abs(flip), 0.15), fill=col, line="#5a2a0a", lw=0.1,
+                  shine=(-0.6 + 1.2 * (0.5 + 0.5 * flip)) if flip > 0 else None)
+    from core import splat
+    from shine import glint
+    img = c.blank()
+    # warm glow behind each leaf, a glint when a leaf turns its face to the light
+    for x0, ph, s, w, k, col in st["l"]:
+        u = (t * k + ph) % 1
+        y = c.ar * 1.1 - u * c.ar * 2.2
+        x = x0 + 0.15 * math.sin(u * TAU * 2 + w)
+        flip = math.cos(u * TAU * 3 + w)
+        splat(img, c, x, y, s * 2.4, hexc(col) * 0.8, 0.28, soft=1.0)
+        if flip > 0.93:
+            img = add(img, glint(c, x + s * 0.3, y + s * 0.3, 0.12, "#fff2c8", a=(flip - 0.93) / 0.07, rot=w), 1.0)
+    img = over(img, cv.layer())
+    # a few drifting golden specks
+    for i in range(14):
+        u = (t * (1 + i % 2) + i / 14) % 1
+        x = -0.8 + 1.6 * ((i * 0.37) % 1) + 0.08 * math.sin(u * TAU * 2 + i)
+        y = c.ar * 1.05 - u * c.ar * 2.1
+        splat(img, c, x, y, 0.008, hexc("#ffd890") * 1.3, 0.8 * math.sin(u * math.pi), soft=0.5)
+    return img
 
 
 # ==================================================================== wind gust

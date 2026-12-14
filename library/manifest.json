@@ -2973,7 +2973,7 @@
    "imagePng": "sheets/fireflies.png",
    "imageHalf": "sheets/half/fireflies.webp",
    "seed": 703,
-   "bytes": 238608
+   "bytes": 380392
   },
   {
    "id": "auspicious_clouds",
@@ -3559,7 +3559,7 @@
    "imagePng": "sheets/sword_combo_3hit.png",
    "imageHalf": "sheets/half/sword_combo_3hit.webp",
    "seed": 1102,
-   "bytes": 586544
+   "bytes": 732674
   },
   {
    "id": "sword_slash_a",
@@ -3588,7 +3588,7 @@
    "imagePng": "sheets/sword_slash_a.png",
    "imageHalf": "sheets/half/sword_slash_a.webp",
    "seed": 1110,
-   "bytes": 66476
+   "bytes": 116882
   },
   {
    "id": "sword_slash_b",
@@ -3617,7 +3617,7 @@
    "imagePng": "sheets/sword_slash_b.png",
    "imageHalf": "sheets/half/sword_slash_b.webp",
    "seed": 1110,
-   "bytes": 69372
+   "bytes": 106630
   },
   {
    "id": "sword_slash_c",
@@ -3646,7 +3646,7 @@
    "imagePng": "sheets/sword_slash_c.png",
    "imageHalf": "sheets/half/sword_slash_c.webp",
    "seed": 1110,
-   "bytes": 154848
+   "bytes": 237766
   },
   {
    "id": "hero_dash",
@@ -5035,7 +5035,7 @@
    "imagePng": "sheets/paw_prints.png",
    "imageHalf": "sheets/half/paw_prints.webp",
    "seed": 1602,
-   "bytes": 342704
+   "bytes": 591912
   },
   {
    "id": "evolve_glow",
@@ -5601,7 +5601,7 @@
    "imagePng": "sheets/dust_motes.png",
    "imageHalf": "sheets/half/dust_motes.webp",
    "seed": 1805,
-   "bytes": 264050
+   "bytes": 1410416
   },
   {
    "id": "falling_leaves",
@@ -5631,7 +5631,7 @@
    "imagePng": "sheets/falling_leaves.png",
    "imageHalf": "sheets/half/falling_leaves.webp",
    "seed": 1806,
-   "bytes": 309394
+   "bytes": 659378
   },
   {
    "id": "wind_gust",
@@ -5893,7 +5893,7 @@
    "imagePng": "sheets/slow_clock.png",
    "imageHalf": "sheets/half/slow_clock.webp",
    "seed": 1907,
-   "bytes": 452458
+   "bytes": 1776862
   },
   {
    "id": "curse_mark",

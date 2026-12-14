@@ -76,8 +76,21 @@ def trail(c, t, hit, org, Lt=0.085):
     m = blur(m, 2.2 * s)
     fade = 1 - smooth(we, we + Lt, t) * 0.6
     m = m * fade
-    img = layer(hexc(cols[0]), np.clip(blur(m, 5 * s) * 1.6, 0, 1) * 0.55)
-    img = over(img, toon(m, [(0.06, cols[0]), (0.28, cols[1]), (0.62, cols[2])]))
+    from shine import hot, light_dots, glint
+    far = "#a02a00" if hit == "c" else "#1a2a9a"
+    img = hot(c, m * 1.25, (cols[2], cols[1], cols[0], far), sig=4.5 * s, a=1.0, hdr=1.35)
+    img = over(img, toon(m, [(0.55, cols[1]), (0.8, cols[2])]))
+    # sparkles shed from the blade's outer edge, a glint riding the tip
+    rng = np.random.default_rng(int(t1 * 1000) % 997)
+    for k in range(0, K - 1, 3):
+        if rng.random() < 0.6:
+            x, y = to_e(c, pts[k][-1])
+            off = rng.uniform(0.0, 0.06)
+            light_dots(img, c, [(x + off * rng.uniform(-1, 1), y + off * rng.uniform(-1, 1), 0.006 + 0.008 * rng.random())],
+                       cols[1], a=fade * (k + 1) / K)
+    if t <= we:
+        x, y = to_e(c, pts[-1][-1])
+        img = add(img, glint(c, x, y, 0.16 * wsc, "#ffffff", a=fade, rot=t * 9), 1.0)
     return img
 
 
@@ -91,6 +104,13 @@ def spark(c, t, hit, org, cv):
     w = world_at("combo3", ts, org)
     x, y = to_e(c, hero.point(w, "sword", 60, 0))
     s = 0.2 * (1 - ease_out(q, 2)) + 0.02
+    from shine import shock, rays, glint
+    st_img = cv.__dict__.setdefault("_glow", [])
+    pal = ("#ffffff", cols[1], cols[0], "#1a2a9a")
+    st_img.append(shock(c, x, y, 0.05 + 0.4 * ease_out(q, 2.5), 0.012, pal, a=(1 - q) * 1.2, sig=4))
+    st_img.append(rays(c, x, y, 9, 0.04, 0.5 * (1 - q * 0.5), 8, 77, q * 2, cols[1], a=(1 - q)))
+    st_img.append(glint(c, x, y, 0.4 * (1 - q * 0.6), "#ffffff", a=1 - q, rot=0.3))
+    st_img.append(flash(c, 0.25 * (1 - q) + 0.02, "#ffffff", (1 - q) * 0.8, x, y))
     cv.sprite("star4", x, y, s * 1.4, ang=0.3, fill="#ffffff", line=cols[0], alpha=1 - q, lw=0.1)
     cv.sprite("star4", x, y, s * 0.9, ang=0.3 + math.pi / 4, fill=cols[1], line=cols[0], alpha=1 - q, lw=0.12)
     for j in range(6):
@@ -113,7 +133,19 @@ def slam(c, t, org, st, img, cv):
     G = np.hypot(c.X - x, (c.Y - y) * 3.2)
     ring = smooth(0.045, 0.0, np.abs(G - (0.1 + 0.85 * e))) * (1 - b) ** 1.3
     img = over(img, layer(hexc("#ff8a2a"), smooth(0.6 * e + 0.12, 0.0, G) * (1 - b) ** 1.5 * 0.5))
-    img = over(img, toon(ring, [(0.15, "#ff7a1a"), (0.5, "#ffcf3a"), (0.85, "#fff8dc")]))
+    from shine import hot, rays, glint, light_dots
+    GOLD = ("#ffffff", "#ffe27a", "#ff8a1a", "#8a2a00")
+    img = add(img, hot(c, np.clip(ring * 1.4, 0, 1), GOLD, sig=4 * c.ss, a=1.0), 1.0)
+    ring2 = smooth(0.03, 0.0, np.abs(G - (0.05 + 1.2 * ease_out(min(1, b * 1.4), 2)))) * (1 - min(1, b * 1.4))
+    img = add(img, hot(c, ring2, GOLD, sig=3 * c.ss, a=0.8), 1.0)
+    img = add(img, rays(c, x, y + 0.05, 10, 0.05, 0.75 * (1 - b * 0.6), 7, 33, b * 2, "#ffd060", a=(1 - b) ** 1.5), 1.0)
+    img = add(img, glint(c, x, y + 0.06, 0.55 * (1 - b * 0.7), "#ffffff", a=(1 - smooth(0.0, 0.5, b)), rot=0.25), 1.0)
+    for i in range(18):
+        a = 0.2 + (math.pi - 0.4) * i / 17
+        d = (0.15 + 0.75 * ease_out(b, 2)) * (0.6 + 0.4 * ((i * 7) % 5) / 4)
+        hh = math.sin(a) * d * 0.55 - 1.2 * b * b
+        light_dots(img, c, [(x + math.cos(a) * d * 1.2, y + 0.03 + hh, 0.007 + 0.004 * (i % 3))], "#ffc04a",
+                   a=(1 - b))
     # light pillar rising from the impact
     pil = smooth(0.09 * (1 - b) + 0.01, 0.0, np.abs(c.X - x)) * smooth(-0.05, 0.05, c.Y - y) * \
         smooth(0.9 * (1 - b) + 0.1, 0.0, c.Y - y) * (1 - smooth(0.0, 0.6, b))
@@ -130,8 +162,8 @@ def slam(c, t, org, st, img, cv):
                   fill="#8a6a52", line="#2a1a14", alpha=float(1 - age[i]))
     for j, (dx, r0) in enumerate([(-0.3, 0.09), (0.3, 0.1), (-0.12, 0.08), (0.14, 0.08), (0.48, 0.06), (-0.46, 0.06)]):
         r = r0 * (0.6 + 0.9 * e)
-        cv.ellipse(x + dx * (0.5 + 0.9 * e), y + 0.03 + 0.05 * e, r, fill="#d9c7b0", line="#6a4f3a", width=0.006,
-                   alpha=(1 - b) * 0.85)
+        cv.ellipse(x + dx * (0.5 + 0.9 * e), y + 0.03 + 0.05 * e, r, fill="#e8d6bc", line="#8a6a4a", width=0.006,
+                   alpha=(1 - b) ** 1.4 * 0.6)
     return img
 
 
@@ -141,8 +173,10 @@ def _fx_layers(c, t, st, hits, org):
     for h in hits:
         tr = trail(c, t, h, org)
         if tr is not None:
-            img = over(img, tr)
+            img = add(img, tr, 1.0)
         spark(c, t, h, org, cv)
+        for g in cv.__dict__.pop("_glow", []):
+            img = add(img, g, 1.0)
         if h == "c":
             img = slam(c, t, org, st, img, cv)
     return img, cv

@@ -90,16 +90,20 @@ def fireflies(c, t, st):
         r = np.random.default_rng(c.seed)
         st["p"] = [(r.uniform(-0.6, 0.6), r.uniform(-0.6, 0.6), int(r.choice([1, 2])), int(r.choice([1, 2])),
                     r.random(), r.random(), r.uniform(0.12, 0.25)) for _ in range(12)]
+    from core import add, splat
+    from shine import glint, light_dots
     img = c.blank()
-    cv = Canvas(c)
+    pos = lambda x0, y0, kx, ky, px, amp, tt: (x0 + amp * math.sin(TAU * (tt * kx + px)),
+                                               y0 + amp * 0.7 * math.sin(TAU * (tt * ky + px * 1.7) + 1.0))
     for x0, y0, kx, ky, px, pb, amp in st["p"]:
-        x = x0 + amp * math.sin(TAU * (t * kx + px))
-        y = y0 + amp * 0.7 * math.sin(TAU * (t * ky + px * 1.7) + 1.0)
+        x, y = pos(x0, y0, kx, ky, px, amp, t)
         blink = 0.5 + 0.5 * math.cos(TAU * (t * 2 + pb))
         v = blink ** 2
-        R = np.hypot(c.X - x, c.Y - y)
-        img = over(img, layer(hexc("#d8ff5a"), smooth(0.16, 0.0, R) ** 2 * 0.55 * v))
-        cv.ellipse(x, y, 0.018 + 0.01 * v, fill="#f6ffc0" if v > 0.3 else "#a8c050", line="#6f7f18", width=0.006,
-                   alpha=0.35 + 0.65 * v)
-    img = over(img, cv.layer())
-    return bloom(img, (3, 9, 18), 0.4, 0.75)
+        # wide soft glow, then a faint trail of where it just flew
+        splat(img, c, x, y, 0.2, hexc("#9aff3a") * 0.7, 0.35 * v, soft=1.0)
+        trail = [pos(x0, y0, kx, ky, px, amp, t - k * 0.012) + (0.01 * (1 - k / 7),) for k in range(1, 7)]
+        light_dots(img, c, trail, "#c8ff5a", "#f6ffc0", a=0.35 * v)
+        light_dots(img, c, [(x, y, 0.016 + 0.01 * v)], "#d8ff5a", "#ffffe8", a=0.35 + 0.65 * v)
+        if v > 0.85:
+            img = add(img, glint(c, x, y, 0.13 * v, "#f6ffc0", a=(v - 0.85) / 0.15, rot=px * 6), 1.0)
+    return img
