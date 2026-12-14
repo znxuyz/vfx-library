@@ -10,8 +10,13 @@
  * tablets and Chromebooks) or "png" (lossless).
  *
  * spawn options: x, y, scale, scaleY, flipX, rotation, alpha, blend, speed,
- * loop, onEnd, and look: { hue (degrees), sat (1 = as is), light (1 = as is) }
- * to recolour an effect, e.g. a blue fire with { hue: 180 }.
+ * loop, onEnd, and look, which changes how the effect itself looks:
+ *   baked once per look (cached): hue (degrees), sat, light, contrast
+ *   (1 = as is), tint: ["#dark", "#mid", "#light"] + tintMix (0..1) to repaint
+ *   it with a new colour ramp, glow (0..2) for an extra soft halo;
+ *   drawn live: trail (afterimages) + trailGap (frames), mirror ("x", "y" or
+ *   a number of radial copies), from / to (play only part, 0..1), and
+ *   sparks: { n, color, size, speed, spread } for extra glowing particles.
  * Over the effect's life (one play, or `life` seconds for loops):
  * grow (scale at the end, 1 = same), alphaTo (alpha at the end), spin
  * (degrees per second) and rot (a fixed turn in degrees).
@@ -55,6 +60,9 @@
 
   function Effect(sheet, o) {
     this.sheet = sheet;
+    var L = o.look || {}, n = sheet.meta.frames;
+    this.f0 = Math.max(0, Math.min(n - 1, Math.floor((L.from || 0) * n)));
+    this.f1 = Math.max(this.f0 + 1, Math.min(n, Math.ceil((L.to == null ? 1 : L.to) * n)));
     this.x = o.x || 0;
     this.y = o.y || 0;
     this.opts = o;
@@ -65,17 +73,18 @@
     this.onEnd = o.onEnd || null;
   }
 
-  Effect.prototype.frame = function () {
-    var m = this.sheet.meta;
-    var f = Math.floor(this.t * m.fps);
-    return this.loop ? f % m.frames : Math.min(f, m.frames - 1);
+  Effect.prototype.frame = function (back) {
+    var m = this.sheet.meta, N = this.f1 - this.f0;
+    var f = Math.floor(this.t * m.fps) - (back || 0);
+    if (this.loop) return this.f0 + (((f % N) + N) % N);
+    return f < 0 ? -1 : this.f0 + Math.min(f, N - 1);
   };
 
   Effect.prototype.update = function (dt) {
     if (this.done) return;
     this.t += dt * this.speed;
     var m = this.sheet.meta;
-    if (!this.loop && this.t * m.fps >= m.frames) {
+    if (!this.loop && this.t * m.fps >= this.f1 - this.f0) {
       this.done = true;
       if (this.onEnd) this.onEnd(this);
     }
@@ -83,7 +92,7 @@
 
   /** 0..1 through the effect's life: one play, or opts.life seconds (0 if a loop has no life). */
   Effect.prototype.life = function () {
-    var m = this.sheet.meta, L = this.opts.life || (this.loop ? 0 : m.frames / m.fps);
+    var m = this.sheet.meta, L = this.opts.life || (this.loop ? 0 : (this.f1 - this.f0) / m.fps);
     return L ? Math.min(1, this.t / L) : 0;
   };
 
@@ -98,14 +107,86 @@
       q.rotation = (o.rotation || 0) + ((o.rot || 0) + (o.spin || 0) * this.t) * Math.PI / 180;
       o = q;
     }
-    this.sheet.drawFrame(ctx, this.frame(), this.x, this.y, o);
+    drawLooked(ctx, this.sheet, this, this.x, this.y, o);
   };
+
+  // copies for look.mirror: "x", "y" or a number of radial copies
+  function mirrors(o) {
+    var M = o.look && o.look.mirror;
+    if (!M) return [o];
+    var out = [o], q;
+    if (M === "x" || M === "y") {
+      q = {}; for (var k in o) q[k] = o[k];
+      if (M === "x") q.flipX = !o.flipX; else q.scaleY = -(o.scaleY == null ? 1 : o.scaleY);
+      out.push(q);
+      return out;
+    }
+    var n = Math.max(1, Math.min(12, M | 0));
+    for (var i = 1; i < n; i++) {
+      q = {}; for (var k2 in o) q[k2] = o[k2];
+      q.rotation = (o.rotation || 0) + i * 2 * Math.PI / n;
+      out.push(q);
+    }
+    return out;
+  }
+
+  function rnd(seed) { var x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+
+  /** Extra glowing particles around the anchor (look.sparks). */
+  function drawSparks(ctx, x, y, o, t, life) {
+    var S = o.look.sparks, n = Math.min(80, S.n || 12), sc = Math.abs(o.scale == null ? 1 : o.scale);
+    var col = S.color || "#ffe08a", size = (S.size || 4) * sc, speed = (S.speed || 160) * sc, spread = (S.spread || 360) * Math.PI / 180;
+    var span = life || 1, base = (o.rotation || 0) - Math.PI / 2;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha *= o.alpha == null ? 1 : o.alpha;
+    for (var i = 0; i < n; i++) {
+      var born = rnd(i + 1) * span * 0.7, lt = 0.35 + rnd(i + 7) * 0.5, age = (t - born) / lt;
+      if (age < 0 || age > 1) continue;
+      var a = base + (rnd(i + 3) - 0.5) * spread, v = speed * (0.5 + rnd(i + 5));
+      var d = v * lt * (1 - Math.pow(1 - age, 2)), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d;
+      var r = size * (0.6 + rnd(i + 9) * 0.8) * (1 - age * 0.7), al = 1 - age;
+      var g = ctx.createRadialGradient(px, py, 0, px, py, r * 3);
+      g.addColorStop(0, "rgba(255,255,255," + al + ")");
+      g.addColorStop(0.25, hexA(col, al));
+      g.addColorStop(1, hexA(col, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(px, py, r * 3, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = hexA(col, al * 0.8); ctx.lineWidth = r * 0.8;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(a) * r * 4, py - Math.sin(a) * r * 4); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function hexA(h, a) {
+    var v = parseInt(h.slice(1), 16);
+    return "rgba(" + (v >> 16 & 255) + "," + (v >> 8 & 255) + "," + (v & 255) + "," + Math.max(0, a).toFixed(3) + ")";
+  }
+
+  /** Draw an effect's current frame with look.trail, look.mirror and look.sparks. */
+  function drawLooked(ctx, sheet, e, x, y, o) {
+    var L = o.look || {}, list = mirrors(o), tr = Math.min(8, L.trail | 0), gap = Math.max(1, L.trailGap || 2);
+    for (var k = tr; k >= 1; k--) {
+      var fb = e.frame(k * gap);
+      if (fb < 0) continue;
+      for (var j = 0; j < list.length; j++) {
+        var q = {}; for (var kk in list[j]) q[kk] = list[j][kk];
+        q.alpha = (q.alpha == null ? 1 : q.alpha) * 0.55 * (1 - k / (tr + 1));
+        sheet.drawFrame(ctx, fb, x, y, q);
+      }
+    }
+    var f = e.frame();
+    for (var i = 0; i < list.length; i++) sheet.drawFrame(ctx, f, x, y, list[i]);
+    if (L.sparks && L.sparks.n) drawSparks(ctx, x, y, o, e.t, e.loop ? (e.opts.life || 1) : (e.f1 - e.f0) / sheet.meta.fps);
+  }
 
   Effect.prototype.stop = function () { this.done = true; };
 
   /** Recolour an image: hue rotation (degrees), saturation and brightness factors.
    *  Returns a canvas; works the same in every browser (no ctx.filter). */
-  function recolor(img, look) {
+  function hex3(h) { var v = parseInt(h.slice(1), 16); return [v >> 16 & 255, v >> 8 & 255, v & 255]; }
+
+  function recolor(img, look, cell) {
     var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
     var cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
@@ -114,6 +195,8 @@
     var d = cx.getImageData(0, 0, w, h), p = d.data;
     var a = (look.hue || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
     var sat = look.sat == null ? 1 : look.sat, li = look.light == null ? 1 : look.light;
+    var con = look.contrast == null ? 1 : look.contrast;
+    var T = look.tint && look.tintMix ? look.tint.map(hex3) : null, tm = look.tintMix || 0;
     // hue rotation matrix (as in SVG feColorMatrix hueRotate)
     var m = [0.213 + c * 0.787 - s * 0.213, 0.715 - c * 0.715 - s * 0.715, 0.072 - c * 0.072 + s * 0.928,
       0.213 - c * 0.213 + s * 0.143, 0.715 + c * 0.285 + s * 0.140, 0.072 - c * 0.072 - s * 0.283,
@@ -123,19 +206,79 @@
       var r = p[i], g = p[i + 1], b = p[i + 2];
       var R = m[0] * r + m[1] * g + m[2] * b, G = m[3] * r + m[4] * g + m[5] * b, B = m[6] * r + m[7] * g + m[8] * b;
       var L = 0.2126 * R + 0.7152 * G + 0.0722 * B;
-      p[i] = (L + (R - L) * sat) * li;
-      p[i + 1] = (L + (G - L) * sat) * li;
-      p[i + 2] = (L + (B - L) * sat) * li;
+      R = (L + (R - L) * sat) * li; G = (L + (G - L) * sat) * li; B = (L + (B - L) * sat) * li;
+      if (con !== 1) { R = 128 + (R - 128) * con; G = 128 + (G - 128) * con; B = 128 + (B - 128) * con; }
+      if (T) {
+        var u = Math.pow(Math.max(0, Math.min(1, (0.2126 * R + 0.7152 * G + 0.0722 * B) / 255)), 1.6), A0, A1, v;
+        if (u < 0.5) { A0 = T[0]; A1 = T[1]; v = u * 2; } else { A0 = T[1]; A1 = T[2]; v = u * 2 - 1; }
+        R += (A0[0] + (A1[0] - A0[0]) * v - R) * tm;
+        G += (A0[1] + (A1[1] - A0[1]) * v - G) * tm;
+        B += (A0[2] + (A1[2] - A0[2]) * v - B) * tm;
+      }
+      p[i] = R; p[i + 1] = G; p[i + 2] = B;
     }
+    if (look.glow && cell) addGlow(p, w, h, cell[0], cell[1], look.glow);
     cx.putImageData(d, 0, 0);
     return cv;
   }
 
+  // soft halo per frame cell: blur a quarter-size copy of each cell and add it back
+  function addGlow(p, w, h, cw, ch, amt) {
+    var k = 4, sw = Math.max(1, Math.round(cw / k)), shh = Math.max(1, Math.round(ch / k));
+    var rad = Math.max(2, Math.round(Math.min(sw, shh) * 0.05));
+    var buf = new Float32Array(sw * shh * 4), tmp = new Float32Array(sw * shh * 4);
+    function box(src, dst, horiz) {
+      var len = horiz ? sw : shh, lines = horiz ? shh : sw;
+      for (var ln = 0; ln < lines; ln++) for (var c = 0; c < 4; c++) {
+        var acc = 0, cnt = 0, idx = function (j) { return ((horiz ? ln * sw + j : j * sw + ln) * 4) + c; };
+        for (var j = -rad; j <= rad; j++) if (j >= 0 && j < len) { acc += src[idx(j)]; cnt++; }
+        for (var j2 = 0; j2 < len; j2++) {
+          dst[idx(j2)] = acc / (2 * rad + 1);
+          var jo = j2 - rad, ji = j2 + rad + 1;
+          if (jo >= 0) acc -= src[idx(jo)];
+          if (ji < len) acc += src[idx(ji)];
+        }
+      }
+    }
+    for (var y0 = 0; y0 + ch <= h + 1; y0 += ch) for (var x0 = 0; x0 + cw <= w + 1; x0 += cw) {
+      buf.fill(0);
+      for (var y = 0; y < shh; y++) for (var x = 0; x < sw; x++) {
+        var sx = Math.min(w - 1, x0 + x * k + 1), sy = Math.min(h - 1, y0 + y * k + 1), si = (sy * w + sx) * 4, a = p[si + 3] / 255;
+        var bi = (y * sw + x) * 4;
+        buf[bi] = p[si] * a; buf[bi + 1] = p[si + 1] * a; buf[bi + 2] = p[si + 2] * a; buf[bi + 3] = a;
+      }
+      for (var pass = 0; pass < 2; pass++) { box(buf, tmp, true); box(tmp, buf, false); }
+      for (var yy = 0; yy < ch && y0 + yy < h; yy++) for (var xx = 0; xx < cw && x0 + xx < w; xx++) {
+        // bilinear sample of the small blurred copy, so the halo has no blocks
+        var fx = Math.max(0, Math.min(sw - 1.001, xx / k - 0.5)), fy = Math.max(0, Math.min(shh - 1.001, yy / k - 0.5));
+        var bx = fx | 0, by = fy | 0, ux = fx - bx, uy = fy - by, bx1 = Math.min(sw - 1, bx + 1), by1 = Math.min(shh - 1, by + 1);
+        var i00 = (by * sw + bx) * 4, i10 = (by * sw + bx1) * 4, i01 = (by1 * sw + bx) * 4, i11 = (by1 * sw + bx1) * 4;
+        var w00 = (1 - ux) * (1 - uy), w10 = ux * (1 - uy), w01 = (1 - ux) * uy, w11 = ux * uy;
+        var sa = buf[i00 + 3] * w00 + buf[i10 + 3] * w10 + buf[i01 + 3] * w01 + buf[i11 + 3] * w11;
+        var ga = Math.min(1, sa * amt * 1.6);
+        if (ga < 0.003) continue;
+        var di = ((y0 + yy) * w + x0 + xx) * 4, da = p[di + 3] / 255, inv = 1 / Math.max(1e-4, sa);
+        var gr = (buf[i00] * w00 + buf[i10] * w10 + buf[i01] * w01 + buf[i11] * w11) * inv;
+        var gg = (buf[i00 + 1] * w00 + buf[i10 + 1] * w10 + buf[i01 + 1] * w01 + buf[i11 + 1] * w11) * inv;
+        var gb = (buf[i00 + 2] * w00 + buf[i10 + 2] * w10 + buf[i01 + 2] * w01 + buf[i11 + 2] * w11) * inv;
+        // add the halo light under the existing pixel ("screen"-like), keep colours saturated
+        var na = da + ga * (1 - da);
+        var cr = (p[di] * da + gr * ga * (1 - da * 0.5)) / Math.max(1e-4, na);
+        var cg = (p[di + 1] * da + gg * ga * (1 - da * 0.5)) / Math.max(1e-4, na);
+        var cb = (p[di + 2] * da + gb * ga * (1 - da * 0.5)) / Math.max(1e-4, na);
+        p[di] = Math.min(255, cr); p[di + 1] = Math.min(255, cg); p[di + 2] = Math.min(255, cb); p[di + 3] = Math.min(255, na * 255);
+      }
+    }
+  }
+
+  // only the parts of a look that are baked into the image
   function lookKey(look) {
     if (!look) return "";
     var h = Math.round(look.hue || 0), s = look.sat == null ? 1 : +look.sat, l = look.light == null ? 1 : +look.light;
-    if (!h && s === 1 && l === 1) return "";
-    return h + "/" + s.toFixed(2) + "/" + l.toFixed(2);
+    var c = look.contrast == null ? 1 : +look.contrast, g = +(look.glow || 0);
+    var t = look.tint && look.tintMix ? look.tint.join(",") + "@" + (+look.tintMix).toFixed(2) : "";
+    if (!h && s === 1 && l === 1 && c === 1 && !g && !t) return "";
+    return h + "/" + s.toFixed(2) + "/" + l.toFixed(2) + (c !== 1 || g || t ? "/" + c.toFixed(2) + "/" + g.toFixed(2) + "/" + t : "");
   }
 
   function Library(manifest, base, quality) {
@@ -165,17 +308,27 @@
     return this.sheets[id];
   };
 
-  /** The same sheet recoloured with look { hue, sat, light }; cached per look. */
+  /** The same sheet with a look's baked parts applied; cached per look. */
   Library.prototype.sheetLook = function (id, look) {
     var k = lookKey(look);
     if (!k) return this.sheet(id);
     var key = id + "@" + k;
-    if (this.sheets[key]) return this.sheets[key];
+    if (this.sheets[key]) { this._touch(key); return this.sheets[key]; }
     var self = this;
+    this._touch(key);
     this.sheets[key] = this.sheet(id).then(function (sh) {
-      return (self.ready[key] = new Sheet(sh.meta, recolor(sh.img, look), sh.k !== 1));
+      var cell = [Math.round(sh.meta.frameWidth * sh.k), Math.round(sh.meta.frameHeight * sh.k)];
+      return (self.ready[key] = new Sheet(sh.meta, recolor(sh.img, look, cell), sh.k !== 1));
     });
     return this.sheets[key];
+  };
+
+  // keep only the last few recoloured sheets: each one is a full-size image in memory
+  Library.prototype._touch = function (key) {
+    var q = this._looks || (this._looks = []), i = q.indexOf(key);
+    if (i >= 0) q.splice(i, 1);
+    q.push(key);
+    while (q.length > (this.maxLooks || 24)) { var old = q.shift(); delete this.sheets[old]; delete this.ready[old]; }
   };
 
   /** Start an effect now if its sheet (and look) is already loaded; null otherwise. */
@@ -227,5 +380,6 @@
     return new Library(manifest, base || "", (o && o.quality) || "full");
   }
 
-  root.VFX = { load: load, fromManifest: fromManifest, recolor: recolor, Sheet: Sheet, Effect: Effect, Library: Library };
+  root.VFX = { load: load, fromManifest: fromManifest, recolor: recolor, lookKey: lookKey, drawLooked: drawLooked,
+    Sheet: Sheet, Effect: Effect, Library: Library };
 })(typeof window !== "undefined" ? window : globalThis);

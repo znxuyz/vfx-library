@@ -59,6 +59,23 @@ main{max-width:1240px;margin:auto;padding:16px}
 .bar .list{flex:1 1 260px;font-size:14px;color:#d9d3f2;user-select:all;max-height:3.2em;overflow:auto}
 .bar .send{background:var(--acc);color:var(--acc-ink);border:0;font-weight:700}
 .bar .note{font-size:14px;color:#ffd27a}
+.lookwb{margin-top:12px;border:1px solid #2d2944;border-radius:12px;background:#17142a}
+.lookwb>summary{cursor:pointer;padding:10px 12px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.lookwb>summary small{margin-left:auto;color:#b9b2d6;font-weight:400;font-size:13px}
+.lookwb .in{padding:0 12px 12px;max-height:70vh;overflow:auto}
+.lookwb h4{margin:10px 0 6px;font-size:14px;color:#b9b2d6}
+.lookwb .f>span:first-child{color:#b9b2d6}
+.lookwb .f select{background:#100e1b;color:#efeaff;border-color:#2d2944}
+.lookwb .btn{background:#100e1b;color:#efeaff;border-color:#3a3556}
+.lktip{color:#b9b2d6;font-size:13.5px;margin:0 0 8px}
+.lkjson{font:12px/1.4 ui-monospace,Menlo,monospace;color:#d9d3f2;background:#100e1b;border-radius:8px;padding:8px;user-select:all;word-break:break-all}
+#lookimg{max-width:100%;background:repeating-conic-gradient(#2a2540 0 25%,#1d1a2e 0 50%) 0 0/16px 16px;border-radius:8px}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.lchips .btn{min-height:38px;padding:0 12px;border-width:2px}
+.lcols{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;color:var(--mute)}
+.lookwb .lcols{color:#b9b2d6}
+.lcols input[type=color]{width:44px;height:36px;border:0;background:none;padding:0}
+.f input[type=color]{width:56px;height:36px;border:0;background:none;padding:0}
 .foot{color:var(--mute);font-size:13.5px;margin-top:24px;max-width:70ch}
 .skbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 18px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:760px){.skbox{grid-template-columns:minmax(0,1fr)}}
@@ -89,6 +106,8 @@ main{max-width:1240px;margin:auto;padding:16px}
 .cue>summary small{color:var(--mute);font-weight:400}
 .cue .in{padding:0 12px 12px}
 .cue .in h4{margin:10px 0 6px;font-size:14px;color:var(--mute)}
+.lksub{border:1px dashed var(--line);border-radius:10px;margin:8px 0;padding:0 10px}
+.lksub>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14.5px}
 .chk{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px}
 .chk input{width:22px;height:22px;accent-color:var(--acc)}
 .col{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:8px;align-items:center;margin:0 0 6px;font-size:14px}
@@ -141,6 +160,21 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
         <button class="btn pick" id="pickBig" aria-pressed="false">選這個</button>
         <label class="sp">速度 <input type="range" id="speed" min="0.25" max="2" step="0.25" value="1"><span id="spv">1×</span></label>
       </div>
+      <details class="lookwb" id="lookwb">
+        <summary>改這款的外觀<small id="lookstate">原樣</small></summary>
+        <div class="in">
+          <p class="lktip">換顏色、整組換成火冰毒暗等屬性、加光暈、殘影、鏡像、粒子，或只播其中一段。改完可以存成新的序列圖。</p>
+          <div id="lookbox"></div>
+          <div class="row">
+            <button class="btn" id="lookreset">全部還原</button>
+            <button class="btn" id="lookcopy">複製設定</button>
+            <button class="btn pick" id="lookexp">存成序列圖</button>
+          </div>
+          <p class="lktip" id="looknote"></p>
+          <p class="lkjson" id="lookjson" hidden></p>
+          <img id="lookimg" alt="改過外觀的序列圖" hidden>
+        </div>
+      </details>
     </div>
   </section>
 </header>
@@ -187,7 +221,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
   </section>
   <section class="ed" id="ed" hidden aria-labelledby="edh">
     <h2 id="edh">編輯招式</h2>
-    <p class="edtip">改了會馬上存在這台裝置的瀏覽器裡，下次打開還在。可以改特效種類、時間點、位置、大小、顏色、連發、散開、旋轉、飛行弧線，也能加畫面震動、閃光和慢動作，還能幫角色換顏色。特效本身的形狀要我重新畫，這裡改不了。</p>
+    <p class="edtip">改了會馬上存在這台裝置的瀏覽器裡，下次打開還在。可以改特效種類、時間點、位置、大小、連發、散開、旋轉、飛行弧線，也能加畫面震動、閃光和慢動作，還能幫角色換顏色。每個特效的「特效外觀」可以調色、整組換成火冰毒暗等屬性、加光暈和殘影、左右對稱或放射複製、只播其中一段，或額外噴出光點粒子。</p>
     <div class="row">
       <button class="btn" id="edundo" disabled>↶ 上一步</button>
       <button class="btn" id="edredo" disabled>↷ 下一步</button>
@@ -225,6 +259,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
   </div>
 </div>
 <script src="player/vfx-sprite.js"></script>
+<script src="player/vfx-look-ui.js"></script>
 <script>
 {
 const CAT = {fire:"火焰",ice:"冰霜",lightning:"雷電",holy:"聖光",dark:"暗影",wind:"風",earth:"大地",water:"水",
@@ -237,7 +272,7 @@ let picks = [];
 try { picks = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { picks = []; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} };
 
-let lib, half, cur = null, bigT = 0, speed = 1, bigSheet = null, curCat = "all";
+let lib, half, cur = null, bigT = 0, speed = 1, bigSheet = null, curCat = "all", bigLook = null, bigFx = null;
 const tiles = [];
 const visible = new Set();
 const io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
@@ -285,8 +320,30 @@ async function show(id) {
   $("#meta").textContent = CAT[m.category] + " · " + m.frames + " 格 · " + m.fps + " fps · " + m.frameWidth + "×" + m.frameHeight + (m.loop ? " · 無縫循環" : " · 單次");
   $("#desc").textContent = m.description;
   renderPicks();
-  const sh = await lib.sheet(id);
-  if (cur === m) bigSheet = sh;
+  await bakeBig();
+}
+
+// load the big stage's sheet with the baked parts of bigLook
+async function bakeBig() {
+  const m = cur; if (!m) return;
+  const sh = await (bigLook ? lib.sheetLook(m.id, bigLook) : lib.sheet(m.id));
+  if (cur === m) { bigSheet = sh; bigFx = new VFX.Effect(sh, { look: bigLook || {}, loop: true }); }
+}
+
+// draw frame time t of the big effect with the whole look (trail, mirror, sparks)
+function drawBig(ctx, w, h, t) {
+  ctx.clearRect(0, 0, w, h);
+  const m = cur, e = bigFx, L = bigLook || {};
+  if (!e || !bigSheet) return;
+  const N = e.f1 - e.f0, dur = N / m.fps;
+  let tt = t;
+  if (!m.loop) { tt = t % (dur + 0.6); if (tt >= dur) return; }
+  e.t = tt; e.loop = true;
+  const pad = typeof L.mirror === "number" ? 0.55 : L.mirror ? 0.75 : 0.95;
+  const s = Math.min((w * pad) / m.frameWidth, (h * pad) / m.frameHeight);
+  const x = w / 2 + (m.anchor[0] - 0.5) * m.frameWidth * s, y = h / 2 + (m.anchor[1] - 0.5) * m.frameHeight * s;
+  e.opts.life = dur;
+  VFX.drawLooked(ctx, bigSheet, e, x, y, { scale: s, look: L });
 }
 
 function buildCats() {
@@ -336,7 +393,7 @@ function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now; clock += dt;
   bigT += dt * speed;
   const big = $("#big"), bctx = big.getContext("2d");
-  if (cur && bigSheet) drawFit(bctx, bigSheet, frameAt(cur, bigT, 0.6), big.width, big.height, 0.95);
+  if (cur && bigSheet) drawBig(bctx, big.width, big.height, bigT);
   for (const t of tiles) {
     if (!t.sheet || t.box.hidden || !visible.has(t.cv)) continue;
     drawFit(t.ctx, t.sheet, frameAt(t.meta, clock * speed + t.off, 0.8), t.cv.width, t.cv.height, 1);
@@ -352,6 +409,58 @@ function sizeBig() {
 for (const b of document.querySelectorAll(".seg button")) b.onclick = () => setBg(b.dataset.bg);
 $("#replay").onclick = () => { bigT = 0; };
 $("#pickBig").onclick = () => { if (cur) toggle(cur.id); };
+
+function lookSummary(L) {
+  if (!L) return "原樣";
+  const b = [];
+  if (L.hue || L.sat != null || L.light != null || L.contrast != null) b.push("調色");
+  if (L.tintMix) b.push("換屬性");
+  if (L.glow) b.push("光暈");
+  if (L.trail) b.push("殘影");
+  if (L.mirror) b.push("鏡像");
+  if (L.from || L.to != null) b.push("只播一段");
+  if (L.sparks) b.push("粒子");
+  return b.join("・") || "原樣";
+}
+function buildLookBench() {
+  const box = $("#lookbox"); box.textContent = "";
+  lookControls(box, () => bigLook, {
+    set: L => { bigLook = L; $("#lookstate").textContent = lookSummary(L); },
+    input: () => { if (bigSheet) bigFx = new VFX.Effect(bigSheet, { look: bigLook || {}, loop: true }); },
+    commit: () => { bakeBig(); $("#lookjson").hidden = true; }
+  });
+}
+buildLookBench();
+$("#lookreset").onclick = () => { bigLook = null; $("#lookstate").textContent = "原樣"; buildLookBench(); bakeBig(); };
+$("#lookcopy").onclick = () => {
+  const txt = JSON.stringify({ fx: cur && cur.id, look: bigLook || {} });
+  const j = $("#lookjson"); j.textContent = txt; j.hidden = false;
+  const done = ok => { $("#looknote").textContent = ok ? "已複製，貼給我就能收進素材庫。" : "複製不了，下面的文字可以長按選取。"; };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); else done(false);
+};
+$("#lookexp").onclick = async () => {
+  const m = cur; if (!m) return;
+  const note = $("#looknote"); note.textContent = "畫圖中…";
+  await bakeBig();
+  const sh = bigSheet, L = bigLook || {}, e = new VFX.Effect(sh, { look: L, loop: false });
+  const N = e.f1 - e.f0, cols = Math.min(N, m.cols || 8), rows = Math.ceil(N / cols);
+  const k = Math.min(1, 4096 / (cols * m.frameWidth), 4096 / (rows * m.frameHeight));
+  const fw = Math.round(m.frameWidth * k), fh = Math.round(m.frameHeight * k);
+  const out = el("canvas"); out.width = cols * fw; out.height = rows * fh;
+  const c = out.getContext("2d");
+  e.opts.life = N / m.fps;
+  for (let i = 0; i < N; i++) {
+    const x0 = (i % cols) * fw, y0 = Math.floor(i / cols) * fh;
+    c.save(); c.beginPath(); c.rect(x0, y0, fw, fh); c.clip();
+    e.t = (i + 0.5) / m.fps;
+    VFX.drawLooked(c, sh, e, x0 + m.anchor[0] * fw, y0 + m.anchor[1] * fh, { scale: k, look: L });
+    c.restore();
+  }
+  try {
+    const img = $("#lookimg"); img.src = out.toDataURL("image/png"); img.hidden = false;
+    note.textContent = N + " 格，每格 " + fw + "×" + fh + "，一排 " + cols + " 格，" + m.fps + " fps，背景透明。手機長按圖片可以存起來。";
+  } catch (err) { note.textContent = "這個瀏覽器不讓我把畫面存成圖片。"; }
+};
 $("#speed").oninput = e => { speed = +e.target.value; $("#spv").textContent = speed + "×"; };
 $("#copy").onclick = () => {
   const txt = $("#list").textContent;
@@ -712,12 +821,10 @@ function cueBox(s, c, i) {
   box.append(opt("透明度", c, "alpha", 0.1, 1, 0.05, 1, v => Math.round(v * 100) + "%"));
   box.append(check("發光疊加（深色背景更亮）", c.blend === "lighter", v => { if (v) c.blend = "lighter"; else delete c.blend; }));
 
-  box.append(el("h4", null, "顏色"));
-  const look = () => c.look || (c.look = {});
-  const tidyLook = () => { if (c.look && !c.look.hue && (c.look.sat == null || c.look.sat === 1) && (c.look.light == null || c.look.light === 1)) delete c.look; };
-  box.append(slider("換色", c.look || {}, "hue", -180, 180, 5, 0, deg, v => { look().hue = v; tidyLook(); }));
-  box.append(slider("鮮豔度", c.look || {}, "sat", 0, 2, 0.05, 1, x2, v => { look().sat = v; tidyLook(); }));
-  box.append(slider("亮度", c.look || {}, "light", 0.3, 1.6, 0.05, 1, x2, v => { look().light = v; tidyLook(); }));
+  const lk = el("details", "lksub"); lk.append(el("summary", null, "特效外觀：顏色、換屬性、光暈、殘影、鏡像、粒子"));
+  const lkin = el("div"); lk.append(lkin);
+  lookControls(lkin, () => c.look, { set: L => { if (L) c.look = L; else delete c.look; }, input: () => changed(false), commit: () => changed(true) });
+  box.append(lk);
 
   box.append(el("h4", null, "連發和散開"));
   box.append(opt("連發幾次", c, "count", 1, 12, 1, 1, v => (v > 1 ? v + " 次" : "一次")));
@@ -815,7 +922,7 @@ function screenBox(s, x, i) {
 
 function renderEditor(keepOpen) {
   const box = $("#edskill");
-  const open = keepOpen ? [...box.querySelectorAll("details")].map(d => d.open) : [];
+  const open = keepOpen ? [...box.querySelectorAll("details.cue")].map(d => d.open) : [];
   box.textContent = "";
   const s = skill();
   if (!s) return;
@@ -838,19 +945,19 @@ function renderEditor(keepOpen) {
   add.onclick = () => {
     const f = Math.min(15, rigs[curC].anims[s.anim].frames - 1);
     s.fx.push({ fx: "hit_spark", frame: f, at: "target", dx: 0, dy: 0, scale: 0.8 });
-    renderEditor(true); box.querySelectorAll("details")[s.fx.length - 1].open = true; changed(true);
+    renderEditor(true); box.querySelectorAll("details.cue")[s.fx.length - 1].open = true; changed(true);
   };
   const addS = el("button", "btn", "＋ 加畫面效果");
   addS.onclick = () => {
     (s.screen = s.screen || []).push({ screen: "shake", frame: Math.min(15, rigs[curC].anims[s.anim].frames - 1), power: 6, dur: 0.4 });
-    renderEditor(true); box.querySelectorAll("details")[s.fx.length + s.screen.length - 1].open = true; changed(true);
+    renderEditor(true); box.querySelectorAll("details.cue")[s.fx.length + s.screen.length - 1].open = true; changed(true);
   };
   const nw = el("button", "btn", "＋ 新招式");
   nw.onclick = () => {
     const id = "my_" + Date.now().toString(36);
     const prefer = ["cast_forward", "cast", "pulse", "bite"].find(a => anims.includes(a)) || anims[0];
     work[curC].skills.push({ id, name: "我的招式", anim: prefer, fx: [{ fx: "hit_spark", frame: 12, at: "target", dx: 0, dy: 0, scale: 0.8 }] });
-    curS = id; renderSkills(); renderEditor(); box.querySelector("details").open = true; changed(true);
+    curS = id; renderSkills(); renderEditor(); box.querySelector("details.cue").open = true; changed(true);
   };
   const cp = el("button", "btn", "複製這招");
   cp.onclick = () => {
