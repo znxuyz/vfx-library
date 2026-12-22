@@ -227,6 +227,17 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
       <button class="btn" id="mechreset">重新擺怪</button>
     </div>
   </section>
+  <section class="arcbox" id="stress" aria-labelledby="stressh">
+    <h2 id="stressh">畫質壓力測試（在你自己的平板上量）</h2>
+    <p class="edtip">同時放很多特效，看低、中、高三種畫質在這台機器上跑多順。每秒 50 格以上很順，30 格以下就會覺得卡。拿學生的平板開這頁按「開始」，就知道那台該用哪一級。</p>
+    <div class="row">
+      <span class="arctier" id="stresstier" role="group" aria-label="畫質"><button class="btn" data-t="high" aria-pressed="false">高畫質</button><button class="btn" data-t="mid" aria-pressed="true">中畫質</button><button class="btn" data-t="low" aria-pressed="false">低畫質</button></span>
+      <span class="arctier" id="stressn" role="group" aria-label="同時幾個特效"><button class="btn" data-n="10" aria-pressed="false">10 個</button><button class="btn" data-n="20" aria-pressed="true">20 個</button><button class="btn" data-n="40" aria-pressed="false">40 個</button></span>
+      <button class="btn" id="stressgo" aria-pressed="false">開始</button>
+    </div>
+    <div class="arcst mechst"><canvas id="stresscv" width="960" height="540" aria-label="壓力測試畫面"></canvas></div>
+    <p class="ednote" id="stressinfo" aria-live="polite">載入中…</p>
+  </section>
   <section class="skbox" id="skills" aria-labelledby="skh">
     <div class="skstage">
       <div class="stage" id="skst" data-bg="lav"><canvas id="skcv" width="960" height="540" aria-label="角色施放技能"></canvas></div>
@@ -1284,5 +1295,6 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
 })();
 </script>
 <script src="player/mech-demo.js"></script>
+<script src="player/stress-demo.js"></script>
 </body>
 </html>

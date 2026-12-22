@@ -214,6 +214,8 @@ lib.setTier("low");                                                           //
 
 真的平板有顯示卡，會比這快很多；這組數字是拿來比三檔差多少。平板建議「中」，舊平板和 Chromebook 建議「低」。
 
+預覽頁的「畫質壓力測試」可以直接在學生的平板上量：選畫質和同時幾個特效，按開始，會顯示每秒幾格和最慢的那幾格要多久（`player/stress-demo.js`）。
+
 ### 地下城 three.js（live/arcade/04e-vfx.js）
 
 `ArcVFX.setTier("high" | "mid" | "low")`：
