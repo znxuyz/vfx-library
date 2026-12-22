@@ -26,7 +26,9 @@ def revive_feathers(c, t, st):
     img = c.blank()
     gy = -c.ar * 0.8
     beam = smooth(0.0, 0.2, t) * (1 - smooth(0.75, 1.0, t))
-    img = over(img, layer(hexc("#fff0b8"), smooth(0.42, 0.1, np.abs(c.X)) * beam * 0.45))
+    # soft light shaft: widest at the ground, fading out towards the top
+    shaft = smooth(0.34 - 0.12 * np.clip((c.Y + c.ar) / (2 * c.ar), 0, 1), 0.02, np.abs(c.X)) * smooth(c.ar, c.ar * 0.2, c.Y)
+    img = over(img, layer(hexc("#fff0b8"), shaft * beam * 0.5))
     Rr = np.hypot(c.X, (c.Y - gy) / 0.22)
     cf = smooth(0.1, 0.3, t) * (1 - smooth(0.8, 1.0, t))
     img = over(img, layer(hexc("#ffe08a"), (smooth(0.03, 0.0, np.abs(Rr - 0.55)) + smooth(0.02, 0.0, np.abs(Rr - 0.45))) * cf))

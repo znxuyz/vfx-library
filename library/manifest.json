@@ -6173,7 +6173,7 @@
    "imagePng": "sheets/thunder_god.png",
    "imageHalf": "sheets/half/thunder_god.webp",
    "seed": 2007,
-   "bytes": 3075970
+   "bytes": 3100438
   },
   {
    "id": "phoenix_rise",
@@ -6232,7 +6232,7 @@
    "imagePng": "sheets/revive_feathers.png",
    "imageHalf": "sheets/half/revive_feathers.webp",
    "seed": 2101,
-   "bytes": 864970
+   "bytes": 949094
   },
   {
    "id": "regen_leaves",
