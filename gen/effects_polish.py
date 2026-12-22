@@ -555,7 +555,7 @@ for _e in _LIGHT:
 
 
 # ================================================================== round 11
-@upgrade("golden_bell", glam=1.1,
+@upgrade("golden_bell", glam=0.7,
          desc="一口半透明的金色大鐘罩從天而降罩住角色，鐘身發著金光、刻紋閃亮，落地時噹一聲震出金色光環和光芒，最後慢慢淡掉；適合金鐘罩、護體或無敵。")
 def golden_bell(c, t, st, old):
     img = old(c, t, st)
