@@ -173,7 +173,7 @@ def missile_strike(c, t, st):
     # smoke trail
     if "s" not in st:
         r = np.random.default_rng(c.seed)
-        st["s"] = [(i / 34, r.uniform(-0.02, 0.02), r.uniform(0.8, 1.2)) for i in range(34)]
+        st["s"] = [(i / 90, r.uniform(-0.015, 0.015), r.uniform(0.8, 1.2)) for i in range(90)]
     u_now = min(t / T, 1.0)
     for u, j, k in st["s"]:
         if u > u_now:
@@ -182,9 +182,9 @@ def missile_strike(c, t, st):
         age = (t - u * T) / 0.6
         if age > 1:
             continue
-        rr = (0.025 + 0.05 * age) * k
-        a = (1 - age) ** 1.5 * 0.8
-        splat(img, c, x + j, y + j + age * 0.05, rr, hexc("#d8dde6"), a, soft=0.5)
+        rr = (0.03 + 0.06 * age) * k
+        a = (1 - age) ** 1.5 * 0.45
+        splat(img, c, x + j, y + j + age * 0.05, rr, hexc("#d8dde6"), a, soft=0.9)
     cv = Canvas(c)
     if t < T:
         x, y = path(u_now)
