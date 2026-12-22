@@ -50,6 +50,10 @@
       now: "一塊 4 秒的毒區：區內的怪移速 -80%，每 0.5 秒 8 點毒傷。",
       next: "毒區改成引力井：把區內的怪慢慢吸到中心，毒傷照舊；4 秒到時井口塌陷，每隻還在裡面的怪再吃「6 點 × 被吸住的怪數」（最多 24 點）。",
       bal: "毒傷不變（每隻 64 點）；塌陷是多吸幾隻才有的獎勵，1 隻只多 6 點、4 隻以上每隻多 24 點。" },
+    { id: "saturn", school: "占星", name: "土星 Saturn → 星環收束", col: "#d8c090",
+      now: "隕石星環繞身 4 秒、從外往內收緊，每顆撞到怪 14 點並推開。",
+      next: "星環照樣繞身收緊，但每顆撞到只打 8 點、在怪身上疊 1 層「引力」（最多 5 層）；4 秒到時星環收成一點，每隻怪照層數再吃 6 點 × 層數。",
+      bal: "撞到的次數一樣時：改前每下 14，提案每下 8 加收尾每層 6，合計同樣 14；差別是要讓怪一直待在環裡才拿得滿。" },
   ];
 
   let lib = null;
@@ -57,13 +61,13 @@
     lib = l;
     lib.preload(["hit_spark", "hit_slash_x", "wind_slash", "holy_pillar", "water_splash", "sword_slash_a", "sword_slash_b",
       "sword_slash_c", "freeze_encase", "shield_break", "poison_bubbles", "defeat_poof", "summon_flash", "crit_flash",
-      "shadow_claw", "explosion_toxic"]).catch(() => {});
+      "shadow_claw", "explosion_toxic", "rock_burst"]).catch(() => {});
   }).catch(() => {});
   const fx = (id, x, y, s, o) => { if (lib) lib.spawn(id, Object.assign({ x, y, scale: s || 0.5 }, o || {})).catch(() => {}); };
 
   /* ---- 場上的東西 ---- */
   const P = { x: 170, y: H / 2, tx: 170, ty: H / 2, r: 16, dash: null, trail: [] };
-  let foes = [], pops = [], links = [], shots = [], later = [], fans = [], wells = [], twin = null, autoOn = true, autoT = 0, t = 0;
+  let foes = [], pops = [], links = [], shots = [], later = [], fans = [], wells = [], rings = [], twin = null, autoOn = true, autoT = 0, t = 0;
   const spawnFoe = () => ({ hx: rand(420, W - 90), hy: rand(90, H - 80), x: 0, y: 0, vx: rand(-20, 20), vy: rand(-20, 20), r: 20,
     hp: 120, max: 120, hit: 0, yin: 0, mark: null, tether: 0, frozen: 0, dot: null, kb: null, dead: 0 });
   const place = e => { e.x = e.hx; e.y = e.hy; return e; };
@@ -223,6 +227,13 @@
     fx("summon_flash", c.x, c.y, 0.4);
   };
 
+  CAST.saturn = (o) => {
+    const tgt = nearest(o, 1, null, 900)[0];
+    if (o === P && tgt && dist(P, tgt) > 120) { P.tx = tgt.x - 40; P.ty = tgt.y; }   // 試玩場比較大:自動走進怪群
+    rings.push({ c: o, t0: t, end: t + 4, hit: new Map() });
+    fx("summon_flash", o.x, o.y, 0.35);
+  };
+
   function cast(id, from) {
     from = from || P;
     CAST[id](from);
@@ -255,7 +266,7 @@
   show(SK[0]);
   $m("#mechcast").onclick = () => cast(cur.id);
   $m("#mechauto").onclick = e => { autoOn = !autoOn; e.currentTarget.setAttribute("aria-pressed", String(autoOn)); };
-  $m("#mechreset").onclick = () => { foes = []; for (let i = 0; i < 6; i++) foes.push(place(spawnFoe())); links = []; shots = []; later = []; fans = []; wells = []; twin = null; };
+  $m("#mechreset").onclick = () => { foes = []; for (let i = 0; i < 6; i++) foes.push(place(spawnFoe())); links = []; shots = []; later = []; fans = []; wells = []; rings = []; twin = null; };
   const toArena = ev => { const r = cv.getBoundingClientRect(); return { x: (ev.clientX - r.left) * W / r.width, y: (ev.clientY - r.top) * H / r.height }; };
   cv.addEventListener("pointerdown", ev => { const p = toArena(ev); P.tx = p.x; P.ty = p.y; });
   document.addEventListener("keydown", ev => {
@@ -330,6 +341,26 @@
       }
     });
     wells = wells.filter(w => !w.done);
+    rings.forEach(R => {
+      const k = Math.min(1, (t - R.t0) / 4), rad = 170 - 110 * k, cx = R.c.x, cy = R.c.y;
+      R.rad = rad;
+      for (let i = 0; i < 4; i++) {
+        const a = i / 4 * TAU + (t - R.t0) * 2.6, rx = cx + Math.cos(a) * rad, ry = cy + Math.sin(a) * rad * 0.8;
+        alive().forEach(e => {
+          const key = e, last = R.hit.get(key) || { t: -9, n: 0 };
+          if (Math.hypot(e.x - rx, e.y - ry) < e.r + 14 && t - last.t > 0.5) {
+            last.t = t; last.n = Math.min(5, last.n + 1); R.hit.set(key, last); e.grav = last.n;
+            damage(e, 8, { col: "#e8d8a8" }); fx("rock_burst", e.x, e.y, 0.25); knock(e, { x: rx, y: ry }, 30);
+          }
+        });
+      }
+      if (R.end <= t && !R.done) {
+        R.done = 1;
+        fx("explosion_big", cx, cy, 0.4);
+        R.hit.forEach((v, e) => { if (!e.dead) { damage(e, 6 * v.n, { col: "#ffe8a8", big: true, noScale: true }); } e.grav = 0; });
+      }
+    });
+    rings = rings.filter(R => !R.done);
     if (twin && twin.end < t) twin = null;
     pops.forEach(p => p.t += dt); pops = pops.filter(p => p.t < 0.9);
     if (lib) lib.update(dt);
@@ -357,6 +388,15 @@
         g.lineDashOffset = -t * 60; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke();
       }
       g.setLineDash([]);
+    });
+    // 星環
+    rings.forEach(R => {
+      const cx = R.c.x, cy = R.c.y;
+      g.strokeStyle = "rgba(216,192,144,.35)"; g.lineWidth = 2; g.beginPath(); g.ellipse(cx, cy, R.rad || 170, (R.rad || 170) * 0.8, 0, 0, TAU); g.stroke();
+      for (let i = 0; i < 4; i++) {
+        const a = i / 4 * TAU + (t - R.t0) * 2.6;
+        glowDot(cx + Math.cos(a) * (R.rad || 170), cy + Math.sin(a) * (R.rad || 170) * 0.8, 18, "rgba(255,224,160,.9)", 1);
+      }
     });
     // 毒井和鐮刀
     wells.forEach(w => {
@@ -398,6 +438,7 @@
       if (e.mark) { g.fillStyle = "#ffe08a"; g.font = "bold 13px sans-serif"; g.fillText("帳 " + e.mark.rec, e.x, e.y - e.r - 20); }
       if (e.seal) { g.fillStyle = "#ff9ad8"; g.font = "bold 13px sans-serif"; g.fillText("封存 " + e.seal.rec, e.x, e.y + e.r + 36); }
       if (e.dot && e.dot.end > t) { g.fillStyle = "#c070ff"; g.fillText("毒", e.x + e.r + 8, e.y - e.r); }
+      if (e.grav) { g.fillStyle = "#e8d8a8"; g.font = "bold 13px sans-serif"; g.fillText("引力 " + e.grav, e.x, e.y - e.r - 34); }
     });
     // 玩家
     glowDot(P.x, P.y, 34, "rgba(255,240,200,.6)", 0.7);
