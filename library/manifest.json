@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
  "version": "0.28.0",
- "count": 196,
+ "count": 201,
  "categories": {
   "fire": [
    "fire_burst",
@@ -45,14 +45,16 @@
    "soul_rise",
    "shadow_claw",
    "ghost_wail",
-   "shadow_tendrils"
+   "shadow_tendrils",
+   "void_orb"
   ],
   "wind": [
    "wind_slash",
    "tornado",
    "leaf_whirl",
    "sandstorm",
-   "wind_gust"
+   "wind_gust",
+   "wind_barrier"
   ],
   "earth": [
    "rock_burst",
@@ -66,7 +68,8 @@
    "water_ripple",
    "water_geyser",
    "slime_splat",
-   "tidal_wave"
+   "tidal_wave",
+   "whirlpool"
   ],
   "impact": [
    "hit_spark",
@@ -74,7 +77,8 @@
    "hit_shock",
    "muzzle_flash",
    "roar_wave",
-   "monster_bite"
+   "monster_bite",
+   "heavy_smash"
   ],
   "smoke": [
    "smoke_puff",
@@ -185,7 +189,8 @@
    "teleport_beam",
    "summon_flash",
    "time_stop",
-   "energy_charge"
+   "energy_charge",
+   "mana_burst"
   ],
   "character": [
    "hero_idle",
@@ -7022,6 +7027,153 @@
    "imageHalf": "sheets/half/holy_nova.webp",
    "seed": 2705,
    "bytes": 1018370
+  },
+  {
+   "id": "whirlpool",
+   "name": "漩渦水流",
+   "category": "water",
+   "tags": [
+    "水",
+    "漩渦",
+    "控制",
+    "持續",
+    "循環"
+   ],
+   "description": "地上一個藍色大漩渦一直往中心捲，水流一圈圈帶著白色浪花和高光旋轉，中心是深藍的洞，外圈有水珠被甩出來，可循環當吸怪的水系控場或水域地形。",
+   "frameWidth": 352,
+   "frameHeight": 288,
+   "frames": 40,
+   "cols": 7,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.55
+   ],
+   "blend": "normal",
+   "image": "sheets/whirlpool.webp",
+   "imagePng": "sheets/whirlpool.png",
+   "imageHalf": "sheets/half/whirlpool.webp",
+   "seed": 2901,
+   "bytes": 1239036
+  },
+  {
+   "id": "void_orb",
+   "name": "虛空暗球",
+   "category": "dark",
+   "tags": [
+    "暗影",
+    "投射物",
+    "飛行",
+    "詛咒"
+   ],
+   "description": "一顆黑紫色的虛空球往右飛，球心是黑洞般的暗核、外圈一圈發亮的紫邊，幾條暗影觸鬚繞著球轉，後面拖著一條紫黑色的煙尾和小光點，可循環當飛行中的暗系投射物。",
+   "frameWidth": 384,
+   "frameHeight": 192,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/void_orb.webp",
+   "imagePng": "sheets/void_orb.png",
+   "imageHalf": "sheets/half/void_orb.webp",
+   "seed": 2902,
+   "bytes": 366452
+  },
+  {
+   "id": "mana_burst",
+   "name": "法力迸裂",
+   "category": "arcane",
+   "tags": [
+    "奧術",
+    "魔法",
+    "爆發",
+    "命中"
+   ],
+   "description": "一個紫色的魔法符印先在中心亮起、轉一圈縮緊，接著碎成一片片發光的符文碎片往外飛射，兩圈紫色光環擴散，中間閃出星芒，適合奧術系命中或法力爆發。",
+   "frameWidth": 352,
+   "frameHeight": 352,
+   "frames": 32,
+   "cols": 7,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/mana_burst.webp",
+   "imagePng": "sheets/mana_burst.png",
+   "imageHalf": "sheets/half/mana_burst.webp",
+   "seed": 2903,
+   "bytes": 822654
+  },
+  {
+   "id": "heavy_smash",
+   "name": "重擊落地",
+   "category": "impact",
+   "tags": [
+    "打擊",
+    "地面",
+    "重擊",
+    "暈眩"
+   ],
+   "description": "重武器砸到地上的瞬間：白色衝擊星芒一閃，地面炸出一圈衝擊環和放射狀裂痕，碎石和塵土往兩邊噴，塵土慢慢落下散開，適合巨人、錘子、大劍的重擊。",
+   "frameWidth": 448,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 5,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.62
+   ],
+   "blend": "normal",
+   "image": "sheets/heavy_smash.webp",
+   "imagePng": "sheets/heavy_smash.png",
+   "imageHalf": "sheets/half/heavy_smash.webp",
+   "seed": 2904,
+   "bytes": 563316
+  },
+  {
+   "id": "wind_barrier",
+   "name": "旋風護壁",
+   "category": "wind",
+   "tags": [
+    "風",
+    "護盾",
+    "持續",
+    "反彈",
+    "循環"
+   ],
+   "description": "角色周圍捲起一圈半透明的青色旋風牆，好幾條發亮的風帶一前一後繞著身體往上轉，夾著葉片和光點，腳下有風環，可循環當擋飛行道具的風盾或閃避提升。",
+   "frameWidth": 320,
+   "frameHeight": 352,
+   "frames": 36,
+   "cols": 8,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "blend": "normal",
+   "image": "sheets/wind_barrier.webp",
+   "imagePng": "sheets/wind_barrier.png",
+   "imageHalf": "sheets/half/wind_barrier.webp",
+   "seed": 2905,
+   "bytes": 575552
   }
  ]
 }

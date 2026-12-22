@@ -1,0 +1,29 @@
+{
+ "id": "void_orb",
+ "name": "虛空暗球",
+ "category": "dark",
+ "tags": [
+  "暗影",
+  "投射物",
+  "飛行",
+  "詛咒"
+ ],
+ "description": "一顆黑紫色的虛空球往右飛，球心是黑洞般的暗核、外圈一圈發亮的紫邊，幾條暗影觸鬚繞著球轉，後面拖著一條紫黑色的煙尾和小光點，可循環當飛行中的暗系投射物。",
+ "frameWidth": 384,
+ "frameHeight": 192,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/void_orb.webp",
+ "imagePng": "sheets/void_orb.png",
+ "imageHalf": "sheets/half/void_orb.webp",
+ "seed": 2902,
+ "bytes": 366452
+}

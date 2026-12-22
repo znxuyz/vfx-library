@@ -1,0 +1,30 @@
+{
+ "id": "whirlpool",
+ "name": "漩渦水流",
+ "category": "water",
+ "tags": [
+  "水",
+  "漩渦",
+  "控制",
+  "持續",
+  "循環"
+ ],
+ "description": "地上一個藍色大漩渦一直往中心捲，水流一圈圈帶著白色浪花和高光旋轉，中心是深藍的洞，外圈有水珠被甩出來，可循環當吸怪的水系控場或水域地形。",
+ "frameWidth": 352,
+ "frameHeight": 288,
+ "frames": 40,
+ "cols": 7,
+ "rows": 6,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.55
+ ],
+ "blend": "normal",
+ "image": "sheets/whirlpool.webp",
+ "imagePng": "sheets/whirlpool.png",
+ "imageHalf": "sheets/half/whirlpool.webp",
+ "seed": 2901,
+ "bytes": 1239036
+}

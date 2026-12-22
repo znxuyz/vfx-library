@@ -1,0 +1,29 @@
+{
+ "id": "mana_burst",
+ "name": "法力迸裂",
+ "category": "arcane",
+ "tags": [
+  "奧術",
+  "魔法",
+  "爆發",
+  "命中"
+ ],
+ "description": "一個紫色的魔法符印先在中心亮起、轉一圈縮緊，接著碎成一片片發光的符文碎片往外飛射，兩圈紫色光環擴散，中間閃出星芒，適合奧術系命中或法力爆發。",
+ "frameWidth": 352,
+ "frameHeight": 352,
+ "frames": 32,
+ "cols": 7,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/mana_burst.webp",
+ "imagePng": "sheets/mana_burst.png",
+ "imageHalf": "sheets/half/mana_burst.webp",
+ "seed": 2903,
+ "bytes": 822654
+}

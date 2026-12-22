@@ -1,0 +1,29 @@
+{
+ "id": "heavy_smash",
+ "name": "重擊落地",
+ "category": "impact",
+ "tags": [
+  "打擊",
+  "地面",
+  "重擊",
+  "暈眩"
+ ],
+ "description": "重武器砸到地上的瞬間：白色衝擊星芒一閃，地面炸出一圈衝擊環和放射狀裂痕，碎石和塵土往兩邊噴，塵土慢慢落下散開，適合巨人、錘子、大劍的重擊。",
+ "frameWidth": 448,
+ "frameHeight": 320,
+ "frames": 32,
+ "cols": 5,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.62
+ ],
+ "blend": "normal",
+ "image": "sheets/heavy_smash.webp",
+ "imagePng": "sheets/heavy_smash.png",
+ "imageHalf": "sheets/half/heavy_smash.webp",
+ "seed": 2904,
+ "bytes": 563316
+}

@@ -1,0 +1,30 @@
+{
+ "id": "wind_barrier",
+ "name": "旋風護壁",
+ "category": "wind",
+ "tags": [
+  "風",
+  "護盾",
+  "持續",
+  "反彈",
+  "循環"
+ ],
+ "description": "角色周圍捲起一圈半透明的青色旋風牆，好幾條發亮的風帶一前一後繞著身體往上轉，夾著葉片和光點，腳下有風環，可循環當擋飛行道具的風盾或閃避提升。",
+ "frameWidth": 320,
+ "frameHeight": 352,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.82
+ ],
+ "blend": "normal",
+ "image": "sheets/wind_barrier.webp",
+ "imagePng": "sheets/wind_barrier.png",
+ "imageHalf": "sheets/half/wind_barrier.webp",
+ "seed": 2905,
+ "bytes": 575552
+}
