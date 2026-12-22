@@ -1,0 +1,29 @@
+{
+ "id": "slash_ice",
+ "name": "寒冰斬",
+ "category": "impact",
+ "tags": [
+  "斬擊",
+  "冰",
+  "命中",
+  "減速"
+ ],
+ "description": "一道冷白帶藍的冰晶月牙斬劃過去，刀光銳利、邊緣透著冷光，冰屑沿著刀路往下灑，適合冰屬性的劍技或減速攻擊。",
+ "frameWidth": 384,
+ "frameHeight": 352,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/slash_ice.webp",
+ "imagePng": "sheets/slash_ice.png",
+ "imageHalf": "sheets/half/slash_ice.webp",
+ "seed": 3102,
+ "bytes": 191360
+}

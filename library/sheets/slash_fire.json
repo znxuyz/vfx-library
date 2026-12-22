@@ -1,0 +1,29 @@
+{
+ "id": "slash_fire",
+ "name": "烈焰斬",
+ "category": "impact",
+ "tags": [
+  "斬擊",
+  "火",
+  "命中",
+  "近戰"
+ ],
+ "description": "一道寬寬的橘紅色火焰月牙斬從左上劈到右下，刀光中心白熱、外圈燒著火光，刀尖閃一下，火星沿著刀路往外噴，適合火屬性的劍技或普攻。",
+ "frameWidth": 384,
+ "frameHeight": 352,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/slash_fire.webp",
+ "imagePng": "sheets/slash_fire.png",
+ "imageHalf": "sheets/half/slash_fire.webp",
+ "seed": 3101,
+ "bytes": 221756
+}

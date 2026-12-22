@@ -1,0 +1,29 @@
+{
+ "id": "slash_dark",
+ "name": "暗影雙斬",
+ "category": "impact",
+ "tags": [
+  "斬擊",
+  "暗影",
+  "命中",
+  "連擊"
+ ],
+ "description": "一道黑紫色的月牙斬劈過去，緊接著一道細一點的殘影斬再補一刀，紫色光點沿著刀路往外飄散，適合暗屬性的刺客技、雙刀或背刺。",
+ "frameWidth": 384,
+ "frameHeight": 352,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/slash_dark.webp",
+ "imagePng": "sheets/slash_dark.png",
+ "imageHalf": "sheets/half/slash_dark.webp",
+ "seed": 3104,
+ "bytes": 219490
+}

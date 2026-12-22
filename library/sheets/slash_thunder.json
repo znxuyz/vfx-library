@@ -1,0 +1,29 @@
+{
+ "id": "slash_thunder",
+ "name": "雷光斬",
+ "category": "impact",
+ "tags": [
+  "斬擊",
+  "雷",
+  "命中",
+  "麻痺"
+ ],
+ "description": "一道藍白色的雷光月牙斬劈過去，刀光上不停爆出分岔的小電弧，刀尖閃出亮光，適合雷屬性的劍技、居合或麻痺攻擊。",
+ "frameWidth": 384,
+ "frameHeight": 352,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/slash_thunder.webp",
+ "imagePng": "sheets/slash_thunder.png",
+ "imageHalf": "sheets/half/slash_thunder.webp",
+ "seed": 3103,
+ "bytes": 220820
+}

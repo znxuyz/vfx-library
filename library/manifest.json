@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
  "version": "0.28.0",
- "count": 205,
+ "count": 209,
  "categories": {
   "fire": [
    "fire_burst",
@@ -81,7 +81,11 @@
    "muzzle_flash",
    "roar_wave",
    "monster_bite",
-   "heavy_smash"
+   "heavy_smash",
+   "slash_fire",
+   "slash_ice",
+   "slash_thunder",
+   "slash_dark"
   ],
   "smoke": [
    "smoke_puff",
@@ -7295,6 +7299,122 @@
    "imageHalf": "sheets/half/fireworks.webp",
    "seed": 3004,
    "bytes": 837216
+  },
+  {
+   "id": "slash_fire",
+   "name": "烈焰斬",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "火",
+    "命中",
+    "近戰"
+   ],
+   "description": "一道寬寬的橘紅色火焰月牙斬從左上劈到右下，刀光中心白熱、外圈燒著火光，刀尖閃一下，火星沿著刀路往外噴，適合火屬性的劍技或普攻。",
+   "frameWidth": 384,
+   "frameHeight": 352,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/slash_fire.webp",
+   "imagePng": "sheets/slash_fire.png",
+   "imageHalf": "sheets/half/slash_fire.webp",
+   "seed": 3101,
+   "bytes": 221756
+  },
+  {
+   "id": "slash_ice",
+   "name": "寒冰斬",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "冰",
+    "命中",
+    "減速"
+   ],
+   "description": "一道冷白帶藍的冰晶月牙斬劃過去，刀光銳利、邊緣透著冷光，冰屑沿著刀路往下灑，適合冰屬性的劍技或減速攻擊。",
+   "frameWidth": 384,
+   "frameHeight": 352,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/slash_ice.webp",
+   "imagePng": "sheets/slash_ice.png",
+   "imageHalf": "sheets/half/slash_ice.webp",
+   "seed": 3102,
+   "bytes": 191360
+  },
+  {
+   "id": "slash_thunder",
+   "name": "雷光斬",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "雷",
+    "命中",
+    "麻痺"
+   ],
+   "description": "一道藍白色的雷光月牙斬劈過去，刀光上不停爆出分岔的小電弧，刀尖閃出亮光，適合雷屬性的劍技、居合或麻痺攻擊。",
+   "frameWidth": 384,
+   "frameHeight": 352,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/slash_thunder.webp",
+   "imagePng": "sheets/slash_thunder.png",
+   "imageHalf": "sheets/half/slash_thunder.webp",
+   "seed": 3103,
+   "bytes": 220820
+  },
+  {
+   "id": "slash_dark",
+   "name": "暗影雙斬",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "暗影",
+    "命中",
+    "連擊"
+   ],
+   "description": "一道黑紫色的月牙斬劈過去，緊接著一道細一點的殘影斬再補一刀，紫色光點沿著刀路往外飄散，適合暗屬性的刺客技、雙刀或背刺。",
+   "frameWidth": 384,
+   "frameHeight": 352,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/slash_dark.webp",
+   "imagePng": "sheets/slash_dark.png",
+   "imageHalf": "sheets/half/slash_dark.webp",
+   "seed": 3104,
+   "bytes": 219490
   }
  ]
 }
