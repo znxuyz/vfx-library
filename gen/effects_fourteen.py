@@ -39,10 +39,10 @@ def egg_hatch(c, t, st):
     cv = Canvas(c)
     cv.ellipse(0, gy + 0.03, 0.3, fill="#000000", alpha=0.18, sy=0.18)
     if pop < 0:
-        cv.sprite(EGG, ex, ey, es, ang=shake, fill="#fff4dc", line="#8a5a2a", hi="#ffffff", lw=0.06)
+        cv.sprite(EGG, ex, ey, es, ang=shake, fill="#f4d8a8", line="#8a5a2a", hi="#fff4dc", lw=0.06)
         for dx, dy, r in ((-0.12, 0.05, 0.07), (0.14, -0.12, 0.06), (0.02, 0.22, 0.05)):
             cs, sn = math.cos(shake), math.sin(shake)
-            cv.ellipse(ex + dx * cs - dy * sn, ey + dx * sn + dy * cs, r, fill="#7ad0ff", alpha=0.9)
+            cv.ellipse(ex + dx * cs - dy * sn, ey + dx * sn + dy * cs, r, fill="#4aa8e8", alpha=1.0)
         img = over(img, cv.layer())
         if crack > 0:
             n = max(2, int(8 * crack))
@@ -64,9 +64,9 @@ def egg_hatch(c, t, st):
         img = over(img, layer(hexc("#ffe08a"), smooth(0.9 * fl, 0, np.hypot(c.X - ex, c.Y - ey)) * 0.5 * fade))
         img = over(img, layer(hexc("#fff2c0"), radial_rays(c, 9, 8, seed=c.seed) *
                               smooth(0.8 * fl, 0.1, np.hypot(c.X - ex, c.Y - ey - 0.1)) * 0.8 * fade))
-        cv.sprite(bot, ex, ey, es, fill="#fff4dc", line="#8a5a2a", lw=0.06, alpha=fade ** 0.3)
+        cv.sprite(bot, ex, ey, es, fill="#f4d8a8", line="#8a5a2a", lw=0.06, alpha=fade ** 0.3)
         cv.sprite(topp, ex + 0.3 * fl, ey + 0.55 * fl - 0.4 * fl * fl, es, ang=-2.0 * fl,
-                  fill="#fff4dc", line="#8a5a2a", lw=0.06, alpha=fade)
+                  fill="#f4d8a8", line="#8a5a2a", lw=0.06, alpha=fade)
         rng = np.random.default_rng(c.seed)
         for i in range(9):
             a = math.pi * (0.15 + 0.7 * i / 8) + rng.uniform(-0.1, 0.1)

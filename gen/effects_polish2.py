@@ -268,7 +268,7 @@ def revive_feathers(c, t, st, old):
     return img
 
 
-@upgrade("egg_hatch", glam=1.1,
+@upgrade("egg_hatch", glam=0.5,
          desc="一顆蛋左右搖晃、裂縫透出金光，最後蛋殼一炸開，金色光芒和星星往外射，地上一圈光環，蛋殼碎片飛出去，適合寵物孵化、抽到新夥伴或開禮物。")
 def egg_hatch(c, t, st, old):
     img = old(c, t, st)
