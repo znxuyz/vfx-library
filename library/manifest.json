@@ -4429,7 +4429,7 @@
     "範圍",
     "衝撞"
    ],
-   "description": "一道捲著白色浪花的大浪從左邊往右推過去，浪頭有水花和泡沫，衝到最右邊時碎成一片水花。",
+   "description": "一道高高捲起的大浪從左邊往右推過去，浪身是深藍到淺藍的漸層、帶著一條條水紋，浪頭捲出發亮的白色浪花和泡沫，水花一路往上噴，衝到右邊時碎成一大片水霧和水珠，適合水系直線衝撞或範圍推擊。",
    "frameWidth": 512,
    "frameHeight": 256,
    "frames": 36,
@@ -4446,7 +4446,7 @@
    "imagePng": "sheets/tidal_wave.png",
    "imageHalf": "sheets/half/tidal_wave.webp",
    "seed": 1305,
-   "bytes": 494416
+   "bytes": 582950
   },
   {
    "id": "sandstorm",

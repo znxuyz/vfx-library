@@ -550,3 +550,46 @@ def dragon_spirit(c, t, st, old):
         pts.append((0.5 * math.sin(i * 2.4 + u * 3), gy + 0.1 + u * (c.ar * 1.6), 0.007 * math.sin(math.pi * u) + 0.002))
     light_dots(img, c, pts, "#ffd870", "#ffffff", a=0.8 * fade)
     return img
+
+
+# ================================================================== round 35: tidal wave rewrite
+WAVE = ("#ffffff", "#d8f6ff", "#4fb8f0", "#0d3a6e")
+
+
+@upgrade("tidal_wave", glam=1.0,
+         desc="一道高高捲起的大浪從左邊往右推過去，浪身是深藍到淺藍的漸層、帶著一條條水紋，浪頭捲出發亮的白色浪花和泡沫，水花一路往上噴，衝到右邊時碎成一大片水霧和水珠，適合水系直線衝撞或範圍推擊。")
+def tidal_wave(c, t, st, old):
+    img = c.blank()
+    gy = -c.ar * 0.72
+    push = ease_out(np.clip(t / 0.7, 0, 1), 1.4)
+    front = -0.95 + 1.85 * push
+    crash = smooth(0.62, 0.92, t)
+    Hmax = 0.62 * (1 - 0.6 * crash)
+    behind = front - c.X
+    # wave height profile: rises steeply to the crest just behind the front, then tapers back
+    prof = np.where(behind >= 0, np.exp(-np.maximum(behind - 0.12, 0) / 0.55) * smooth(0.0, 0.14, behind) ** 0.7 + 0.12 * smooth(1.6, 0.2, behind), 0)
+    n = c.noise(6, -t * 3, 0, 41, X=c.X * 3 - t * 4, Y=c.Y * 2)
+    top = gy + Hmax * prof * (0.9 + 0.2 * n)
+    body = smooth(0.0, 0.015, top - c.Y) * (c.Y > gy - 0.02) * smooth(0.005, 0.03, top - gy)
+    depth = np.clip((top - c.Y) / np.maximum(top - gy, 0.02), 0, 1)
+    col = (hexc("#1f7fd0")[None, None, :] * (1 - depth[..., None]) + hexc("#0d3a6e")[None, None, :] * depth[..., None])
+    stripes = 0.5 + 0.5 * np.sin((c.Y - gy) * 40 + c.X * 6 - t * 30)
+    col = col + (hexc("#58c4f5") - col) * (stripes[..., None] * 0.25 * (1 - depth[..., None]))
+    a = body * (1 - smooth(0.75, 1.0, t))
+    img[..., :3] = col * a[..., None]
+    img[..., 3] = a
+    foam = smooth(0.035, 0.0, np.abs(c.Y - top)) * (prof > 0.05) * (c.Y > gy)
+    img = add(img, hot(c, foam * (1 - smooth(0.8, 1.0, t)), WAVE, sig=4, a=0.9), 1.0)
+    pts = []
+    rng = np.random.default_rng(c.seed)
+    for i in range(30):
+        ph = rng.random()
+        u = (t * 2.5 + ph) % 1
+        x = front - 0.05 - rng.uniform(0, 0.3) + 0.25 * u
+        y = gy + Hmax * 0.9 + 0.35 * u - 0.5 * u * u
+        pts.append((x, y, (0.012 * (1 - u) + 0.003) * (1 - crash * 0.5)))
+    light_dots(img, c, pts, "#bfeaff", "#ffffff", a=0.85 * (1 - smooth(0.85, 1.0, t)))
+    if crash > 0:
+        mist = smooth(0.6, 0.0, np.hypot((c.X - 0.75) / 1.2, (c.Y - gy - 0.25) / 0.7)) * math.sin(math.pi * crash)
+        img = add(img, layer(hexc("#c9f3ff"), mist * 0.45), 1.0)
+    return img
