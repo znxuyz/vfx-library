@@ -195,7 +195,8 @@ def haste_wind(c, t, st):
     sw = 0.5 + 0.5 * np.sin(A * 2 - t * TAU * 2)
     img = over(img, layer(hexc("#6affc0"), smooth(0.04, 0.0, np.abs(R - 0.45)) * smooth(0.5, 0.9, sw) * 0.85))
     img = over(img, layer(hexc("#c8fff0"), smooth(0.03, 0.0, np.abs(R - 0.32)) * smooth(0.5, 0.9, 1 - sw) * 0.7))
-    trail = smooth(0.0, 0.6, c.X) * smooth(1.0, 0.6, c.X) * smooth(0.6, 0.2, np.abs(c.Y - gy - 0.55)) * 0.18
+    # soft afterimage glow behind the body (was a hard-edged box)
+    trail = smooth(0.55, 0.0, np.hypot((c.X - 0.25) / 1.6, (c.Y - gy - 0.5) / 0.9)) * 0.14
     img = over(img, layer(hexc("#9affd8"), trail))
     return bloom(img, (2, 6), 0.25, 0.85)
 

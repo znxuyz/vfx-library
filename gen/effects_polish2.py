@@ -978,3 +978,4 @@ for _eid, _s in (("bat_swarm", 0.8), ("magma_eruption", 0.78), ("ink_slash", 0.7
 for _eid, _col, _k, _s, _f in (("holo_scan", "#3affc0", 0.5, 5, 0.0), ("flying_swords", "#8ad0ff", 0.6, 5, 0.0),
                                ("bubble_pop", "#7ad8ff", 0.5, 4, 0.0)):
     _halo(_eid, _col, _k, _s, _f)
+_soft_edges("haste_wind", right=0.7, left=0.7)
