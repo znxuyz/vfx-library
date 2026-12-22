@@ -116,8 +116,8 @@ def poison_cloud(c, t, st):
             di = 1 - np.hypot(X - px, (Y - yy) * 1.15) / rr + (n - 0.5) * 0.55
             d = di if d is None else np.maximum(d, di)
         d = d - smooth(-0.35, -0.6, Y) * 1.5  # flat-ish bottom
-        img = over(img, cel_volume(c, d * 0.55, cols, depth=0.09, soft=0.03, rim="#24122e",
-                                   lit_lo=0.0, lit_hi=0.05))
+        img = over(img, cel_volume(c, d * 0.55, cols, depth=0.045, soft=0.09, rim="#3a2048",
+                                   lit_lo=0.0, lit_hi=0.05, alpha=0.82))
     cv = Canvas(c)
     if "b" not in st:
         st["b"] = phases(c.seed + 1, 11, (1, 2))
