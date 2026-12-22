@@ -187,7 +187,7 @@ def wind_barrier(c, t, st):
                     if not front:
                         back_m += m
                 run = [p] if p is not None else []
-    shell = smooth(0.5, 0.2, np.abs(c.X)) * smooth(gy - 0.05, gy + 0.15, c.Y) * smooth(gy + H + 0.1, gy + H - 0.5, c.Y)
+    shell = smooth(0.5, 0.0, np.hypot(c.X / 0.9, (c.Y - gy - H * 0.45) / (H * 0.75)))
     img = add(img, layer(hexc("#7ae8c8"), shell * 0.1), 1.0)
     img = add(img, layer(hexc("#9ff0e0"), np.clip(back_m, 0, 1) * 0.3), 1.0)
     for m in fronts:
