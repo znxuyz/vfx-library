@@ -211,7 +211,7 @@ def energy(c, m, core, mid, outer, glow_sigma=8, glow_gain=1.2, a=1.0):
 
 
 def dust_ring_puffs(c, img, t, gy, seed, sc=1.0, n=9, cols=("#4e3e34", "#76604e", "#a08668", "#c8b090"),
-                    rim="#2a1c12", alpha=0.88, sy=0.3):
+                    rim="#2a1c12", alpha=0.88, sy=0.3, disk=False):
     """Ground-impact dust: separate cel puffs thrown outward in a ring and rising,
     drawn back to front, plus a short-lived central plume."""
     rng = np.random.default_rng(seed)
@@ -224,6 +224,8 @@ def dust_ring_puffs(c, img, t, gy, seed, sc=1.0, n=9, cols=("#4e3e34", "#76604e"
     for i in range(n):
         a = i / n * TAU + rng.uniform(-0.25, 0.25)
         R = (0.08 + 0.5 * g * rng.uniform(0.8, 1.1)) * sc
+        if disk:
+            R *= 0.25 + 0.85 * math.sqrt(rng.random())
         x = math.cos(a) * R
         y = gy + math.sin(a) * R * sy + (0.05 + 0.18 * g * rng.uniform(0.6, 1.2)) * sc
         r = (0.12 + 0.06 * rng.random()) * sc * (0.5 + 0.8 * g) * (1 - 0.55 * shrink)

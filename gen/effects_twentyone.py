@@ -71,9 +71,8 @@ def explosion_frost(c, t, st):
     q = (t - 0.15) / 0.85
     e = ease_out(q, 2.4)
     # cold fog
-    d = puff_field(c, 0, 0, 0.3 + 0.55 * e, q * 0.6, c.seed, 0.55, 1.4) - ease_in(q, 1.6) * 1.2
-    img = over(img, cel_volume(c, d * 0.7, ("#4a6a9a", "#8ab8e0", "#d8f0ff", "#ffffff"), depth=0.03, soft=0.012,
-                               alpha=0.8 * (1 - smooth(0.6, 1.0, q))))
+    img = dust_ring_puffs(c, img, q, -0.1, c.seed, sc=1.05, n=14, cols=("#4a6a9a", "#8ab8e0", "#d8f0ff", "#ffffff"),
+                          rim="#2a3a5a", alpha=0.8, sy=0.75, disk=True)
     # frost ring on the ground plane
     img = add(img, shock(c, 0, -0.05, 0.15 + 0.75 * e, 0.025, ICE, sy=0.4, a=(1 - q) ** 1.1, sig=6), 1.0)
     img = add(img, shock(c, 0, 0, 0.1 + 0.9 * e, 0.012, ICE, a=(1 - q) ** 1.6, sig=4), 1.0)
@@ -117,8 +116,9 @@ def explosion_toxic(c, t, st):
     pl = toon(pool - (1 - smooth(0.0, 0.1, q)) * 2, [(0.0, "#1a3a0a"), (0.2, "#3a8a1a"), (0.55, "#7ae03a")])
     img = over(img, pl * (1 - smooth(0.6, 1.0, q)))
     # fog
-    d = puff_field(c, 0, 0.05, 0.3 + 0.5 * e, q * 0.5, c.seed + 2, 0.6, 1.5) - ease_in(q, 1.5) * 1.3
-    img = over(img, cel_volume(c, d * 0.6, ("#1e3a10", "#3e7a22", "#7ac83a", "#c8ff8a"), depth=0.03, soft=0.012, alpha=0.88))
+    img = dust_ring_puffs(c, img, q, -0.12, c.seed + 2, sc=1.05, n=14, cols=("#1e3a10", "#3e7a22", "#7ac83a", "#c8ff8a"),
+                          rim="#0a2004", alpha=0.9, sy=0.75, disk=True)
+    img = add(img, layer(hexc("#7aff3a"), smooth(0.6, 0.0, c.R) * 0.12 * (1 - q)), 1.0)
     img = add(img, shock(c, 0, 0, 0.12 + 0.75 * e, 0.02, TOX, a=(1 - q) ** 1.3, sig=6), 1.0)
     if q < 0.3:
         k = q / 0.3

@@ -6727,7 +6727,7 @@
    "imagePng": "sheets/explosion_frost.png",
    "imageHalf": "sheets/half/explosion_frost.webp",
    "seed": 2302,
-   "bytes": 1193354
+   "bytes": 1263474
   },
   {
    "id": "explosion_toxic",
@@ -6756,7 +6756,7 @@
    "imagePng": "sheets/explosion_toxic.png",
    "imageHalf": "sheets/half/explosion_toxic.webp",
    "seed": 2303,
-   "bytes": 952392
+   "bytes": 1060892
   },
   {
    "id": "stone_pillar",
