@@ -614,3 +614,4 @@ def magma_eruption(c, t, st, old):
         pts.append((x, gy + 0.2 + u * 1.1 - 0.6 * u * u, 0.008 * (1 - u) + 0.002))
     light_dots(img, c, pts, "#ffa040", "#fff0c0", a=0.85 * act)
     return img
+_mk("freeze_encase", "#6ad0ff", 0.85)
