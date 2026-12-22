@@ -534,6 +534,9 @@
     R.state.unbindTexture();
     R.autoClear = true;
     const B = P.bright.uniforms, L = P.blur.uniforms;
+    /* 泛光門檻:華麗度高時放低(有顏色的光也發亮);淡色系的招放回高一點,免得整片白 */
+    if ((V.GLAM == null ? 2 : V.GLAM) > 1.5) { const q = U.pal ? col3(U.pal[0]) : null, lum = q ? 0.3 * q.r + 0.59 * q.g + 0.11 * q.b : 0;
+      B.uTh.value = lum > 0.55 ? Math.min(0.88, 0.66 + (lum - 0.55) * 1.1) : 0.66; }
     B.tS.value = P.tex; B.uTx.value.set(1 / P.w, 1 / P.h); pass(R, P.bright, P.a);
     L.tS.value = P.a.texture; L.uD.value.set(1 / P.a.width, 0); pass(R, P.blur, P.b);
     L.tS.value = P.b.texture; L.uD.value.set(0, 1 / P.a.height); pass(R, P.blur, P.a);
@@ -933,7 +936,9 @@
   /* 華麗度(vfx-library 3.19 起):1 = 舊版;1.6 = 光更亮、粒子更多、留更久。V.GLAM 可以整體調 */
   const GL = () => clamp(V.GLAM == null ? 2 : V.GLAM, 0.5, 2.5);
   const gn = (n) => Math.round(n * GL());
-  const skPulse = (pal, b) => { if (!(U.sk > 0) && U.act <= 0) { U.perf.t = 0; U.perf.n = 0; } U.sk = Math.max(U.sk || 0, 1.1 + 0.25 * (GL() - 1)); U.bloomK = Math.max(U.bloomK, Math.min(0.62, b * (0.6 + 0.4 * GL()) * 1.25)); if (U.act <= 0) U.pal = pal; };
+  /* 淡色系(銀、白、粉)疊太多光會變成一團白:越淡越收 */
+  const paleK = (pal) => { const c = col3(pal[0]), lum = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b; return lum > 0.55 ? clamp(1 - (lum - 0.55) * 2.2, 0.3, 1) : 1; };
+  const skPulse = (pal, b) => { if (!(U.sk > 0) && U.act <= 0) { U.perf.t = 0; U.perf.n = 0; } U.sk = Math.max(U.sk || 0, 1.1 + 0.25 * (GL() - 1)); U.bloomK = Math.max(U.bloomK, Math.min(0.62, b * (0.6 + 0.4 * GL()) * 1.25 * paleK(pal))); if (U.act <= 0) U.pal = pal; };
   const skImpact = (x, z, r, K, big) => {
     const pal = K.pal, Sx = SCH[K.sch], s = clamp(r / 1.4, 0.75, 1.3) * (big ? 1.15 : 1);
     /* 淡色系(塔羅的粉紫、白色系)的火球很容易變成一大片白霧,透明度跟著顏色亮度往下調 */
@@ -951,7 +956,7 @@
     const g = GL(), gs = 1 + 0.25 * (g - 1), gl = 1 + 0.3 * (g - 1);
     /* 命中第一格:一下白熱的芯 + 四芒星(很短,讓打擊有「啪」的感覺) */
     if (g > 1.5) {
-      if (V.flash) V.flash(x, 0.9, z, 0xffffff, 2.4 * s, 0.09);
+      if (V.flash && pale > 0.8) V.flash(x, 0.9, z, 0xffffff, 2.4 * s * pale, 0.09);
       rays(x, 1.0, z, 4.4 * s, [pal[2], pal[2], 0xffffff], { life: 0.16, n: 4, op: 0.9 * pale });
     }
     boom(x, 0.6 * s, z, 1.6 * s * gs, pal, { life: 0.55 * gl, op: 0.85 * pale });
@@ -969,7 +974,7 @@
     if (V.light && g > 1.2) V.light(x, z, pal[0], (big ? 3.2 : 2.2) * gs, 0.3 + 0.2 * (g - 1));
     if (g > 1.5) {
       /* 光污染等級:餘光留久一點 —— 一團慢慢散的光暈、地上一圈發亮的符文、往上飄很久的火星 */
-      boom(x, 0.7 * s, z, 2.4 * s, pal, { life: 1.0, op: 0.45 * pale, c2: 1 });
+      boom(x, 0.7 * s, z, 2.4 * s * (0.6 + 0.4 * pale), pal, { life: 1.0, op: 0.45 * pale * pale, c2: 1 });
       circle(x, z, (1.3 * s + rr * 0.4), pal, { motif: Sx.m, n: 8, g: 12, life: 1.3, tin: 0.1, spin: -1.2 });
       burst({ x, y: 0.3, z, n: gn(18 * s), mode: 'up', r: 1.1 * s, cone: 0.25, sp: [0.8, 2.2], life: [1.2, 2.0], size: [0.06, 0.14], c1: pal[2], c2: pal[0], drag: 0.6, grav: -0.15, kind: 2, spread: 0.6 });
       rays(x, 1.0, z, 3.6 * s, pal, { life: 0.5, n: 6, c: 1, op: 0.3 * pale });
@@ -1038,13 +1043,36 @@
     burst({ x: p.x, y: 0.8, z: p.z, n: gn(K.combo ? 60 : 35), mode: 'in', r: R * 1.4, h: 1.6, sp: [4, 7], life: [0.22, 0.32], size: [0.08, 0.18], c1: K.pal[0], c2: K.pal[2], drag: 0.01, kind: Sx.k[0], swirl: 2 });
     /* 華麗:出手時腳下往上噴一圈光點,組合技再多一道光柱與放射光 */
     if (g > 1.2) {
-      burst({ x: p.x, y: 0.1, z: p.z, n: gn(K.combo ? 40 : 22), mode: 'up', r: R * 0.9, cone: 0.15, sp: [3, 6], life: [0.35, 0.7], size: [0.05, 0.12], c1: K.pal[2], c2: K.pal[0], drag: 1.2, kind: 2 });
-      shockRing(p.x, p.z, R * 1.6, K.pal, { life: 0.4, op: 0.55 });
-      if (K.combo) { pillar(p.x, p.z, 0.55, 3.2, K.pal, { life: 0.55, tin: 0.08, op: 0.6 }); rays(p.x, 1.2, p.z, 3.2, K.pal, { life: 0.35, n: 10, op: 0.45 }); }
-      else if (g > 1.5) { pillar(p.x, p.z, 0.35, 2.4, K.pal, { life: 0.4, tin: 0.06, op: 0.5 }); rays(p.x, 1.1, p.z, 2.2, K.pal, { life: 0.25, n: 8, op: 0.35 }); }
+      const pk = paleK(K.pal);
+      burst({ x: p.x, y: 0.1, z: p.z, n: Math.round(gn(K.combo ? 40 : 22) * (0.4 + 0.6 * pk)), mode: 'up', r: R * 0.9, cone: 0.15, sp: [3, 6], life: [0.35, 0.7], size: [0.05, 0.12], c1: K.pal[2], c2: K.pal[0], drag: 1.2, kind: 2 });
+      shockRing(p.x, p.z, R * 1.6, K.pal, { life: 0.4, op: 0.55 * pk });
+      if (K.combo) { pillar(p.x, p.z, 0.55, 3.2, K.pal, { life: 0.55, tin: 0.08, op: 0.6 * pk }); rays(p.x, 1.2, p.z, 3.2, K.pal, { life: 0.35, n: 10, op: 0.45 * pk }); }
+      else if (g > 1.5) { pillar(p.x, p.z, 0.35, 2.4, K.pal, { life: 0.4, tin: 0.06, op: 0.5 * pk }); rays(p.x, 1.1, p.z, 2.2, K.pal, { life: 0.25, n: 8, op: 0.35 * pk }); }
     }
     skPulse(K.pal, K.combo ? 0.32 : 0.24);
+    /* 沒有打擊的牌(增益、護盾、補血、隱身…):0.3 秒內這一招沒有任何命中或爆開,就在主角身上放一個「加持」演出,
+       不然這類牌只有腳下一圈,看起來像沒放出來 */
+    if (g > 1.5 && !K.combo) {
+      const key = V.keyOf(def), t0 = G.time;
+      at(0.3, () => {
+        if (!V.G || V.G !== G || (skLast[key] != null && skLast[key] >= t0)) return;
+        if ([...skTrails.values()].some(T => T && T.K === K)) return;
+        skBuff(G.p.x, G.p.z, K);
+      });
+    }
   });
+  const skBuff = (x, z, K) => {
+    const pal = K.pal, Sx = SCH[K.sch], pk = paleK(pal);
+    circle(x, z, 1.5, pal, { motif: Sx.m, n: 8, g: 12, life: 1.5, tin: 0.12, spin: 1.6 });
+    pillar(x, z, 0.9, 3.8, pal, { life: 1.0, tin: 0.1, op: 0.6 * pk, grow: true });
+    shockRing(x, z, 2.4, pal, { life: 0.5, op: 0.8 * pk });
+    at(0.25, () => shockRing(x, z, 3.0, pal, { life: 0.55, c2: 1, op: 0.5 * pk }));
+    burst({ x, y: 0.1, z, n: gn(40), mode: 'up', r: 1.1, cone: 0.1, sp: [2, 4.5], life: [0.7, 1.3], size: [0.06, 0.14], c1: pal[2], c2: pal[0], drag: 0.6, kind: 2, swirl: 3, spread: 0.5 });
+    burst({ x, y: 1.0, z, n: gn(20), mode: 'sphere', sp: [1, 2.5], life: [0.5, 0.9], size: [0.12, 0.26], c1: pal[0], c2: pal[1], drag: 2, kind: Sx.k[0] });
+    rays(x, 1.3, z, 3.0, pal, { life: 0.45, n: 10, op: 0.5 * pk });
+    if (V.light) V.light(x, z, pal[0], 3 * pk, 0.6);
+    skPulse(pal, 0.3);
+  };
   skHook('trail', (b) => {
     if (!b || b.src !== 'card') return;
     let T = skTrails.get(b);
