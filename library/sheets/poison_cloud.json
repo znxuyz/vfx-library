@@ -8,7 +8,7 @@
   "持續",
   "範圍"
  ],
- "description": "貼地翻滾的紫綠色毒霧，冒出一顆顆泡泡再破掉，可循環當中毒或毒沼。",
+ "description": "貼地翻滾的紫綠色毒霧，外圈透著一層發亮的毒綠光，霧裡一顆顆發光的毒泡泡冒出來再啵地破掉，幾縷綠煙往上飄，可循環當中毒狀態或毒沼地形。",
  "frameWidth": 256,
  "frameHeight": 256,
  "frames": 40,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/poison_cloud.png",
  "imageHalf": "sheets/half/poison_cloud.webp",
  "seed": 303,
- "bytes": 462586
+ "bytes": 576082
 }

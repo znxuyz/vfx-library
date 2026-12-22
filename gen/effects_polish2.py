@@ -367,3 +367,71 @@ def earthquake_rift(c, t, st, old):
     img = over(img, cv.layer())
     draw_sparks(img, c, st["em"], t, hexc("#ff8a2a") * 1.3, "#fff0c0", tail=0.03)
     return img
+
+
+# ================================================================== round 26
+TOX = ("#ffffff", "#e8ffb0", "#8aff4a", "#3a1a5a")
+
+
+@upgrade("poison_cloud", glam=0.6,
+         desc="貼地翻滾的紫綠色毒霧，外圈透著一層發亮的毒綠光，霧裡一顆顆發光的毒泡泡冒出來再啵地破掉，幾縷綠煙往上飄，可循環當中毒狀態或毒沼地形。")
+def poison_cloud(c, t, st, old):
+    img = old(c, t, st)
+    img = aura(img, c, "#9aff4a", sig=8, k=0.7, a=0.35 + 0.08 * math.sin(TAU * t * 2))
+    gy = -0.35
+    for i in range(3):
+        q = (t + i / 3) % 1
+        x = -0.35 + 0.35 * i + 0.06 * math.sin(q * TAU + i)
+        img = add(img, comet(c, x, gy + 0.2 + q * 0.75, x - 0.02, gy + 0.05 + q * 0.6, 0.035, TOX, sig=5,
+                             a=0.35 * math.sin(math.pi * q)), 1.0)
+    for i in range(6):
+        q = (t * 2 + i / 6) % 1
+        x = -0.5 + 0.2 * i + 0.03 * math.sin(i * 3)
+        y = gy + 0.1 + 0.12 * (i % 2)
+        if q < 0.8:
+            r = 0.02 + 0.03 * (q / 0.8)
+            img = add(img, shock(c, x, y + q * 0.12, r, 0.006, TOX, a=0.8 * (q / 0.8) ** 0.5, sig=2), 1.0)
+        else:
+            k = (q - 0.8) / 0.2
+            img = add(img, shock(c, x, y + 0.1, 0.05 + 0.05 * k, 0.005, TOX, a=1 - k, sig=2), 1.0)
+    return img
+
+
+@upgrade("loot_beam", glam=1.1,
+         desc="掉寶時從地面往上衝的一道光柱，中間白熱、外圈帶寬寬的金色光暈，地上一圈光環慢慢呼吸、往外送出波紋，光點和小星星沿著光柱往上飄，頂端一閃一閃，可循環。金色是傳說級，換色就能做紫色史詩、藍色稀有。")
+def loot_beam(c, t, st, old):
+    gy = -c.ar * 0.84
+    img = old(c, t, st)
+    br = 0.5 + 0.5 * math.sin(TAU * t * 2)
+    col = smooth(0.06, 0.0, np.abs(c.X)) * smooth(gy - 0.02, gy + 0.1, c.Y) * smooth(c.ar * 0.95, c.ar * 0.3, c.Y)
+    img = add(img, hot(c, col, GOLD, sig=7, a=0.55 + 0.15 * br, hdr=1.1), 1.0)
+    img = add(img, shock(c, 0, gy, 0.3 + 0.03 * br, 0.014, GOLD, sy=0.25, a=0.8, sig=4), 1.0)
+    q = t * 2 % 1
+    img = add(img, shock(c, 0, gy, 0.12 + 0.5 * q, 0.01, GOLD, sy=0.25, a=0.7 * (1 - q), sig=3), 1.0)
+    pts = []
+    for i in range(12):
+        u = (t * (1 + i % 2) + i / 12) % 1
+        pts.append((0.08 * math.sin(i * 2.1 + u * TAU), gy + 0.1 + u * (c.ar * 1.6), 0.006 + 0.003 * (i % 3)))
+    light_dots(img, c, pts, "#ffd870", "#ffffff", a=0.85)
+    tw = 0.5 + 0.5 * math.sin(TAU * t * 4)
+    img = add(img, glint(c, 0, c.ar * 0.55, 0.18, "#fff4d0", a=0.5 + 0.4 * tw, rot=TAU * t / 4), 1.0)
+    return img
+
+
+@upgrade("level_up", glam=1.1,
+         desc="腳下金色光圈一亮，一道金白光柱往上衝，三圈光環一層層往上升，箭頭一層層往上飛，最後頂端炸出一大朵帶光芒的星星，適合升級、突破或成就達成。")
+def level_up(c, t, st, old):
+    gy = -c.ar * 0.8
+    img = old(c, t, st)
+    img = aura(img, c, "#ffd050", sig=7, k=0.8, a=0.5 * (1 - smooth(0.8, 1.0, t)))
+    for k in range(3):
+        q = (t - 0.12 - k * 0.1) / 0.45
+        if 0 < q < 1:
+            y = gy + 0.05 + ease_out(q, 1.6) * 1.2
+            img = add(img, shock(c, 0, y, 0.32 - 0.1 * q, 0.012, GOLD, sy=0.25, a=math.sin(math.pi * q), sig=4), 1.0)
+    q = (t - 0.62) / 0.3
+    if 0 < q < 1:
+        top = gy + 1.45
+        img = add(img, rays(c, 0, top, 10, 0.05, 0.4 + 0.25 * q, 12, c.seed, q, "#fff0c0", a=0.7 * (1 - q), hdr=1.2), 1.0)
+        img = add(img, glint(c, 0, top, 0.4, "#fffbe8", a=1 - q, rot=0.2), 1.0)
+    return img

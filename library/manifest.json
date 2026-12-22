@@ -2442,7 +2442,7 @@
     "持續",
     "範圍"
    ],
-   "description": "貼地翻滾的紫綠色毒霧，冒出一顆顆泡泡再破掉，可循環當中毒或毒沼。",
+   "description": "貼地翻滾的紫綠色毒霧，外圈透著一層發亮的毒綠光，霧裡一顆顆發光的毒泡泡冒出來再啵地破掉，幾縷綠煙往上飄，可循環當中毒狀態或毒沼地形。",
    "frameWidth": 256,
    "frameHeight": 256,
    "frames": 40,
@@ -2459,7 +2459,7 @@
    "imagePng": "sheets/poison_cloud.png",
    "imageHalf": "sheets/half/poison_cloud.webp",
    "seed": 303,
-   "bytes": 462586
+   "bytes": 576082
   },
   {
    "id": "stun_stars",
@@ -2500,7 +2500,7 @@
     "成就",
     "光柱"
    ],
-   "description": "腳下金色光圈一亮，光柱往上衝，箭頭一層層往上飛，最後炸出星星。",
+   "description": "腳下金色光圈一亮，一道金白光柱往上衝，三圈光環一層層往上升，箭頭一層層往上飛，最後頂端炸出一大朵帶光芒的星星，適合升級、突破或成就達成。",
    "frameWidth": 256,
    "frameHeight": 384,
    "frames": 40,
@@ -2517,7 +2517,7 @@
    "imagePng": "sheets/level_up.png",
    "imageHalf": "sheets/half/level_up.webp",
    "seed": 401,
-   "bytes": 565058
+   "bytes": 670806
   },
   {
    "id": "reward_star",
@@ -3843,7 +3843,7 @@
     "光柱",
     "持續"
    ],
-   "description": "掉寶時從地面往上的細長光柱，地上一圈光暈，光點沿著光柱往上飄，可循環。金色是傳說級，換色就能做紫色史詩、藍色稀有。",
+   "description": "掉寶時從地面往上衝的一道光柱，中間白熱、外圈帶寬寬的金色光暈，地上一圈光環慢慢呼吸、往外送出波紋，光點和小星星沿著光柱往上飄，頂端一閃一閃，可循環。金色是傳說級，換色就能做紫色史詩、藍色稀有。",
    "frameWidth": 192,
    "frameHeight": 512,
    "frames": 40,
@@ -3860,7 +3860,7 @@
    "imagePng": "sheets/loot_beam.png",
    "imageHalf": "sheets/half/loot_beam.webp",
    "seed": 1106,
-   "bytes": 599554
+   "bytes": 634014
   },
   {
    "id": "shield_break",

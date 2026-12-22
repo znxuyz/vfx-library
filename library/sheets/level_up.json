@@ -8,7 +8,7 @@
   "成就",
   "光柱"
  ],
- "description": "腳下金色光圈一亮，光柱往上衝，箭頭一層層往上飛，最後炸出星星。",
+ "description": "腳下金色光圈一亮，一道金白光柱往上衝，三圈光環一層層往上升，箭頭一層層往上飛，最後頂端炸出一大朵帶光芒的星星，適合升級、突破或成就達成。",
  "frameWidth": 256,
  "frameHeight": 384,
  "frames": 40,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/level_up.png",
  "imageHalf": "sheets/half/level_up.webp",
  "seed": 401,
- "bytes": 565058
+ "bytes": 670806
 }
