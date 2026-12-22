@@ -593,3 +593,24 @@ def tidal_wave(c, t, st, old):
         mist = smooth(0.6, 0.0, np.hypot((c.X - 0.75) / 1.2, (c.Y - gy - 0.25) / 0.7)) * math.sin(math.pi * crash)
         img = add(img, layer(hexc("#c9f3ff"), mist * 0.45), 1.0)
     return img
+
+
+@upgrade("magma_eruption", glam=1.0,
+         desc="地面先裂開冒出紅光，接著一道粗粗的岩漿柱往上噴發、外圈燒著橘紅光暈，噴出的瞬間地上震出一圈火環，岩漿塊和火星拋出去落下，最後留下一灘慢慢冷卻變暗的岩漿。")
+def magma_eruption(c, t, st, old):
+    gy = -c.ar * 0.76
+    img = old(c, t, st)
+    act = smooth(0.15, 0.3, t) * (1 - smooth(0.6, 0.85, t))
+    img = aura(img, c, "#ff6a1a", sig=9, k=1.0, a=0.35 + 0.45 * act)
+    col = smooth(0.2, 0.0, np.abs(c.X)) * smooth(gy - 0.02, gy + 0.1, c.Y) * smooth(gy + 1.3, gy + 0.4, c.Y)
+    img = add(img, hot(c, col * act, FIRE, sig=8, a=0.45), 1.0)
+    q = (t - 0.2) / 0.45
+    if 0 < q < 1:
+        img = add(img, shock(c, 0, gy, 0.1 + 0.65 * ease_out(q, 2), 0.016, FIRE, sy=0.28, a=(1 - q) ** 1.2, sig=5), 1.0)
+    pts = []
+    for i in range(18):
+        u = (t * 2 + i / 18) % 1
+        x = 0.35 * math.sin(i * 2.1) * u
+        pts.append((x, gy + 0.2 + u * 1.1 - 0.6 * u * u, 0.008 * (1 - u) + 0.002))
+    light_dots(img, c, pts, "#ffa040", "#fff0c0", a=0.85 * act)
+    return img

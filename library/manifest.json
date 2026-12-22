@@ -4399,7 +4399,7 @@
     "地面",
     "範圍"
    ],
-   "description": "地面先裂開冒出紅光，接著岩漿柱往上噴發，岩漿塊拋出去落下，最後留下一灘慢慢冷卻變暗的岩漿。",
+   "description": "地面先裂開冒出紅光，接著一道粗粗的岩漿柱往上噴發、外圈燒著橘紅光暈，噴出的瞬間地上震出一圈火環，岩漿塊和火星拋出去落下，最後留下一灘慢慢冷卻變暗的岩漿。",
    "frameWidth": 320,
    "frameHeight": 352,
    "frames": 40,
@@ -4416,7 +4416,7 @@
    "imagePng": "sheets/magma_eruption.png",
    "imageHalf": "sheets/half/magma_eruption.webp",
    "seed": 1304,
-   "bytes": 573352
+   "bytes": 600694
   },
   {
    "id": "tidal_wave",
