@@ -932,3 +932,7 @@ def lava_pool(c, t, st, old):
         pts.append((0.7 * math.sin(i * 2.9), -0.05 + kk * 0.5, 0.008 * (1 - kk) + 0.002))
     light_dots(img, c, pts, "#ff7a2a", "#fff0c0", a=0.8)
     return img
+_soft_edges("laser_grid", right=0.72, left=0.72)
+for _eid, _col, _k, _s, _f in (("dark_shield", "#a060ff", 0.6, 6, 0.1), ("boss_portal", "#ff3048", 0.6, 7, 0.12),
+                               ("portal_loop", "#b080ff", 0.55, 6, 0.0)):
+    _halo(_eid, _col, _k, _s, _f)

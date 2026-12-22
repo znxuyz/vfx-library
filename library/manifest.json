@@ -3128,7 +3128,7 @@
    "imagePng": "sheets/portal_loop.png",
    "imageHalf": "sheets/half/portal_loop.webp",
    "seed": 804,
-   "bytes": 854216
+   "bytes": 699658
   },
   {
    "id": "teleport_beam",
@@ -5016,7 +5016,7 @@
    "imagePng": "sheets/laser_grid.png",
    "imageHalf": "sheets/half/laser_grid.webp",
    "seed": 1508,
-   "bytes": 1454544
+   "bytes": 1390272
   },
   {
    "id": "egg_hatch",
@@ -6463,7 +6463,7 @@
    "imagePng": "sheets/boss_portal.png",
    "imageHalf": "sheets/half/boss_portal.webp",
    "seed": 2201,
-   "bytes": 905622
+   "bytes": 825898
   },
   {
    "id": "danger_marker",
@@ -6669,7 +6669,7 @@
    "imagePng": "sheets/dark_shield.png",
    "imageHalf": "sheets/half/dark_shield.webp",
    "seed": 2208,
-   "bytes": 1547432
+   "bytes": 1504912
   },
   {
    "id": "holy_cross",

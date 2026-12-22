@@ -128,6 +128,10 @@
   "frost_breath",
   "dragon_breath",
   "lava_pool",
-  "fire_burst"
+  "fire_burst",
+  "laser_grid",
+  "dark_shield",
+  "boss_portal",
+  "portal_loop"
  ]
 }
