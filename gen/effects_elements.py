@@ -38,9 +38,9 @@ def fire_burst(c, t, st):
     # smoke under the fire
     if t > 0.28:
         k = (t - 0.28) / 0.72
-        img = over(img, smoke_mass(c, t, 0, 0.0, 0.3 + 0.45 * ease_out(k, 2),
-                                   0.25 * k, 5, erode=ease_in(k, 1.5) * 1.1,
-                                   alpha=1 - k ** 3))
+        from fxkit import dust_ring_puffs
+        img = dust_ring_puffs(c, img, k, -0.1 + 0.2 * k, 5, sc=0.95, n=12, cols=SMOKE_WARM, rim="#1a0e16",
+                              alpha=0.9, sy=0.8, disk=True)
     grow = ease_out(t / 0.42, 3)
     rad = 0.14 + 0.46 * grow
     zoom = 1 - 0.45 * grow
