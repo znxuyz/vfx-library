@@ -114,8 +114,9 @@ def shadow_step(c, t, st):
         if not (0 < q < 1):
             return
         nonlocal img
-        d = puff_field(c, x, gy + 0.25 + q * 0.12, 0.12 + 0.18 * ease_out(q, 2), q * 0.6, seed, 0.5, 1.6) - ease_in(q, 1.5) * 1.2
-        img = over(img, cel_volume(c, d * 0.7, ("#1a0e2a", "#3a2258", "#6a4a98", "#a888d8"), depth=0.04, soft=0.015, rim="#0a0414"))
+        from fxkit import dust_ring_puffs
+        img = dust_ring_puffs(c, img, q, gy + 0.12, seed, sc=0.78, n=8, cols=("#1a0e2a", "#3a2258", "#6a4a98", "#a888d8"),
+                              rim="#0a0414", alpha=0.9, sy=0.8, disk=True, cx=x)
         img = add(img, shock(c, x, gy, 0.08 + 0.32 * ease_out(q, 2), 0.012, VOID, sy=0.3, a=(1 - q) * 0.9, sig=4), 1.0)
 
     poof(x0, t / 0.55, 31)
