@@ -4661,7 +4661,7 @@
    "imagePng": "sheets/flying_swords.png",
    "imageHalf": "sheets/half/flying_swords.webp",
    "seed": 1404,
-   "bytes": 692756
+   "bytes": 657130
   },
   {
    "id": "lotus_bloom",
@@ -4958,7 +4958,7 @@
    "imagePng": "sheets/holo_scan.png",
    "imageHalf": "sheets/half/holo_scan.webp",
    "seed": 1506,
-   "bytes": 428978
+   "bytes": 439392
   },
   {
    "id": "glitch_burst",
@@ -5136,7 +5136,7 @@
    "imagePng": "sheets/bubble_pop.png",
    "imageHalf": "sheets/half/bubble_pop.webp",
    "seed": 1604,
-   "bytes": 372758
+   "bytes": 382214
   },
   {
    "id": "music_notes",

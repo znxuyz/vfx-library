@@ -975,3 +975,6 @@ def _end_fade(eid, start):
 
 for _eid, _s in (("bat_swarm", 0.8), ("magma_eruption", 0.78), ("ink_slash", 0.75), ("paw_prints", 0.8)):
     _end_fade(_eid, _s)
+for _eid, _col, _k, _s, _f in (("holo_scan", "#3affc0", 0.5, 5, 0.0), ("flying_swords", "#8ad0ff", 0.6, 5, 0.0),
+                               ("bubble_pop", "#7ad8ff", 0.5, 4, 0.0)):
+    _halo(_eid, _col, _k, _s, _f)
