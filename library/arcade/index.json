@@ -15,7 +15,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/alchemy-sulfur.webp",
+   "tierW": 1920
   },
   {
    "school": "alchemy",
@@ -367,7 +369,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/alchemy-alPewter.webp",
+   "tierW": 1920
   },
   {
    "school": "alchemy",
@@ -543,7 +547,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/alchemy-alStone.webp",
+   "tierW": 1920
   },
   {
    "school": "alchemy",
@@ -655,7 +661,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/astro-aries.webp",
+   "tierW": 1920
   },
   {
    "school": "astro",
@@ -1007,7 +1015,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/astro-aResFire.webp",
+   "tierW": 1920
   },
   {
    "school": "astro",
@@ -1183,7 +1193,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/astro-aRealmFire.webp",
+   "tierW": 1920
   },
   {
    "school": "astro",
@@ -1295,7 +1307,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/ganzhi-jia.webp",
+   "tierW": 1920
   },
   {
    "school": "ganzhi",
@@ -1647,7 +1661,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/ganzhi-gzHeEarth.webp",
+   "tierW": 1920
   },
   {
    "school": "ganzhi",
@@ -1823,7 +1839,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/ganzhi-gzSanWater.webp",
+   "tierW": 1920
   },
   {
    "school": "ganzhi",
@@ -1935,7 +1953,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/iching-qian.webp",
+   "tierW": 1920
   },
   {
    "school": "iching",
@@ -2079,7 +2099,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/iching-iSplit.webp",
+   "tierW": 1920
   },
   {
    "school": "iching",
@@ -2255,7 +2277,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/iching-iShift.webp",
+   "tierW": 1920
   },
   {
    "school": "iching",
@@ -2367,7 +2391,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/rune-fehu.webp",
+   "tierW": 1920
   },
   {
    "school": "rune",
@@ -2719,7 +2745,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/rune-goldRain.webp",
+   "tierW": 1920
   },
   {
    "school": "rune",
@@ -2895,7 +2923,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/rune-earthDomain.webp",
+   "tierW": 1920
   },
   {
    "school": "rune",
@@ -3007,7 +3037,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/tarot-fool.webp",
+   "tierW": 1920
   },
   {
    "school": "tarot",
@@ -3359,7 +3391,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/tarot-tScepter.webp",
+   "tierW": 1920
   },
   {
    "school": "tarot",
@@ -3535,7 +3569,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "tiers": "library/arcade/tier/tarot-tGenesis.webp",
+   "tierW": 1920
   },
   {
    "school": "tarot",
