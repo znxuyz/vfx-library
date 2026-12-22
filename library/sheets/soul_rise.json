@@ -8,7 +8,7 @@
   "幽靈",
   "消失"
  ],
- "description": "地上冒出一團暗紫煙，一個半透明的小幽靈搖搖晃晃往上飄，越飄越淡，適合角色倒下或召喚幽靈。",
+ "description": "地上冒出一團暗紫煙和一圈淡藍光，一個發著冷光的半透明幽靈搖搖晃晃往上飄，身後拖著光尾和光點，越飄越淡，適合角色倒下或召喚幽靈。",
  "frameWidth": 256,
  "frameHeight": 320,
  "frames": 40,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/soul_rise.png",
  "imageHalf": "sheets/half/soul_rise.webp",
  "seed": 806,
- "bytes": 236634
+ "bytes": 440414
 }

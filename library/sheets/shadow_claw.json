@@ -8,7 +8,7 @@
   "命中",
   "斬擊"
  ],
- "description": "三道紫黑色的爪痕由右上往左下快速抓過，邊緣帶亮紫光，留下一點黑霧散開。",
+ "description": "三道帶紫色強光的爪痕由右上往左下快速抓過，爪尖拖著發亮的紫光，抓過的地方爆出紫色火花和光芒，留下一點黑霧散開。",
  "frameWidth": 256,
  "frameHeight": 256,
  "frames": 24,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/shadow_claw.png",
  "imageHalf": "sheets/half/shadow_claw.webp",
  "seed": 1001,
- "bytes": 137410
+ "bytes": 205356
 }

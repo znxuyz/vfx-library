@@ -9,12 +9,12 @@
   "大招",
   "落下"
  ],
- "description": "幾顆燃燒的小隕石從左上斜斜砸下，一顆接一顆在地面炸出火光和碎石，適合範圍型大招。",
+ "description": "五顆拖著長長火尾的燃燒隕石從左上斜斜砸下，一顆接一顆在地面炸出火球、衝擊環和火星，地面留下發紅的焦痕，適合範圍型大招。",
  "frameWidth": 320,
  "frameHeight": 384,
- "frames": 40,
+ "frames": 44,
  "cols": 8,
- "rows": 5,
+ "rows": 6,
  "fps": 30,
  "loop": false,
  "anchor": [
@@ -26,5 +26,5 @@
  "imagePng": "sheets/meteor_shower.png",
  "imageHalf": "sheets/half/meteor_shower.webp",
  "seed": 1004,
- "bytes": 408258
+ "bytes": 789314
 }

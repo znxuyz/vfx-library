@@ -1622,7 +1622,7 @@
     "命中",
     "荊棘"
    ],
-   "description": "黑紫色荊棘從地面向外刺出，伴隨暗煙，最後枯萎散去。",
+   "description": "黑紫色荊棘從地面向外刺出，中心先炸一團紫色強光和衝擊環，荊棘泛著紫光，暗煙裡飄出紫色火星，最後枯萎散去。",
    "frameWidth": 256,
    "frameHeight": 256,
    "frames": 30,
@@ -1639,7 +1639,7 @@
    "imagePng": "sheets/dark_burst.png",
    "imageHalf": "sheets/half/dark_burst.webp",
    "seed": 52,
-   "bytes": 334568
+   "bytes": 526842
   },
   {
    "id": "wind_slash",
@@ -1738,7 +1738,7 @@
     "範圍",
     "岩漿"
    ],
-   "description": "地面一路裂開，裂縫裡透出熔岩光，邊緣翹起碎石後慢慢冷卻。",
+   "description": "中心一震，地面一路裂開，裂縫裡透出發亮的熔岩光並噴出火星和塵土，邊緣翹起碎石後慢慢冷卻。",
    "frameWidth": 256,
    "frameHeight": 256,
    "frames": 32,
@@ -1755,7 +1755,7 @@
    "imagePng": "sheets/ground_crack.png",
    "imageHalf": "sheets/half/ground_crack.webp",
    "seed": 72,
-   "bytes": 406340
+   "bytes": 576834
   },
   {
    "id": "water_splash",
@@ -3130,7 +3130,7 @@
     "幽靈",
     "消失"
    ],
-   "description": "地上冒出一團暗紫煙，一個半透明的小幽靈搖搖晃晃往上飄，越飄越淡，適合角色倒下或召喚幽靈。",
+   "description": "地上冒出一團暗紫煙和一圈淡藍光，一個發著冷光的半透明幽靈搖搖晃晃往上飄，身後拖著光尾和光點，越飄越淡，適合角色倒下或召喚幽靈。",
    "frameWidth": 256,
    "frameHeight": 320,
    "frames": 40,
@@ -3147,7 +3147,7 @@
    "imagePng": "sheets/soul_rise.png",
    "imageHalf": "sheets/half/soul_rise.webp",
    "seed": 806,
-   "bytes": 236634
+   "bytes": 440414
   },
   {
    "id": "summon_flash",
@@ -3335,7 +3335,7 @@
     "命中",
     "斬擊"
    ],
-   "description": "三道紫黑色的爪痕由右上往左下快速抓過，邊緣帶亮紫光，留下一點黑霧散開。",
+   "description": "三道帶紫色強光的爪痕由右上往左下快速抓過，爪尖拖著發亮的紫光，抓過的地方爆出紫色火花和光芒，留下一點黑霧散開。",
    "frameWidth": 256,
    "frameHeight": 256,
    "frames": 24,
@@ -3352,7 +3352,7 @@
    "imagePng": "sheets/shadow_claw.png",
    "imageHalf": "sheets/half/shadow_claw.webp",
    "seed": 1001,
-   "bytes": 137410
+   "bytes": 205356
   },
   {
    "id": "coin_rain",
@@ -3424,12 +3424,12 @@
     "大招",
     "落下"
    ],
-   "description": "幾顆燃燒的小隕石從左上斜斜砸下，一顆接一顆在地面炸出火光和碎石，適合範圍型大招。",
+   "description": "五顆拖著長長火尾的燃燒隕石從左上斜斜砸下，一顆接一顆在地面炸出火球、衝擊環和火星，地面留下發紅的焦痕，適合範圍型大招。",
    "frameWidth": 320,
    "frameHeight": 384,
-   "frames": 40,
+   "frames": 44,
    "cols": 8,
-   "rows": 5,
+   "rows": 6,
    "fps": 30,
    "loop": false,
    "anchor": [
@@ -3441,7 +3441,7 @@
    "imagePng": "sheets/meteor_shower.png",
    "imageHalf": "sheets/half/meteor_shower.webp",
    "seed": 1004,
-   "bytes": 408258
+   "bytes": 789314
   },
   {
    "id": "time_stop",
@@ -4454,7 +4454,7 @@
     "鞭擊",
     "近戰"
    ],
-   "description": "一條帶刺的綠色藤蔓從左邊長出來，往右甩一鞭，末端打出一圈葉片和衝擊，然後縮回去，左邊對準手或地面。",
+   "description": "一條帶刺、泛著綠光的藤蔓從左邊長出來，往右甩一鞭，末端炸開亮綠色衝擊環、光芒和一圈葉片，然後縮回去，左邊對準手或地面。",
    "frameWidth": 448,
    "frameHeight": 256,
    "frames": 30,
@@ -4471,7 +4471,7 @@
    "imagePng": "sheets/vine_whip.png",
    "imageHalf": "sheets/half/vine_whip.webp",
    "seed": 1307,
-   "bytes": 208326
+   "bytes": 371448
   },
   {
    "id": "thunder_orb",
@@ -4633,7 +4633,7 @@
     "淨化",
     "地面"
    ],
-   "description": "地上一朵粉白色的蓮花從花苞一層層打開，中間升起柔和的金光和光點，最後花瓣慢慢合起淡掉，適合治療或淨化。",
+   "description": "地上一朵粉白色的蓮花從花苞一層層打開，腳下浮出金色光環，中間升起一道柔和金色光柱、放出光芒和光點，最後花瓣慢慢合起淡掉，適合治療或淨化。",
    "frameWidth": 320,
    "frameHeight": 288,
    "frames": 40,
@@ -4650,7 +4650,7 @@
    "imagePng": "sheets/lotus_bloom.png",
    "imageHalf": "sheets/half/lotus_bloom.webp",
    "seed": 1405,
-   "bytes": 334824
+   "bytes": 626498
   },
   {
    "id": "seal_stamp",
@@ -5078,7 +5078,7 @@
     "可愛",
     "治癒"
    ],
-   "description": "幾顆透明泡泡從下面冒出來搖搖晃晃往上飄，表面有彩虹反光，飄到上面一顆顆啵一聲破掉，噴出小水滴。",
+   "description": "幾顆發著淡光的透明泡泡從下面冒出來搖搖晃晃往上飄，表面有彩虹反光，飄到上面一顆顆啵一聲閃光破掉，噴出亮晶晶的小水滴。",
    "frameWidth": 256,
    "frameHeight": 320,
    "frames": 48,
@@ -5095,7 +5095,7 @@
    "imagePng": "sheets/bubble_pop.png",
    "imageHalf": "sheets/half/bubble_pop.webp",
    "seed": 1604,
-   "bytes": 293922
+   "bytes": 372758
   },
   {
    "id": "music_notes",
@@ -5316,7 +5316,7 @@
     "吸收",
     "光球"
    ],
-   "description": "打倒敵人後周圍噴出一把綠色經驗光球，停一下後全部繞著弧線被吸向中心，吸到時中心閃一圈綠光，適合拿經驗或吸收能量。",
+   "description": "打倒敵人後周圍噴出一把發亮的綠色經驗光球，停一下後全部拖著光尾、繞著弧線被吸向中心，吸到時中心爆出綠光、衝擊環和光芒，適合拿經驗或吸收能量。",
    "frameWidth": 320,
    "frameHeight": 320,
    "frames": 40,
@@ -5333,7 +5333,7 @@
    "imagePng": "sheets/xp_orbs.png",
    "imageHalf": "sheets/half/xp_orbs.webp",
    "seed": 1704,
-   "bytes": 368336
+   "bytes": 623200
   },
   {
    "id": "quest_check",
@@ -5643,7 +5643,7 @@
     "吹動",
     "線條"
    ],
-   "description": "幾條白色的風線從左邊颳過來，有的會捲成一個小圈再往前，夾著兩三片小葉子一起飛，最後從右邊散掉。",
+   "description": "幾道發亮的青白風帶從左邊颳過來，頭粗尾細，有的會捲成一個小圈再往前，後面拖著淡淡的氣流和細沙，夾著葉子一起飛，最後從右邊散掉。",
    "frameWidth": 448,
    "frameHeight": 224,
    "frames": 32,
@@ -5660,7 +5660,7 @@
    "imagePng": "sheets/wind_gust.png",
    "imageHalf": "sheets/half/wind_gust.webp",
    "seed": 1807,
-   "bytes": 98430
+   "bytes": 306150
   },
   {
    "id": "god_rays",
@@ -6203,7 +6203,7 @@
     "自然",
     "持續"
    ],
-   "description": "角色腳下一圈淡綠色光暈慢慢呼吸，小綠葉和綠色十字光點一顆顆從地上冒出來往上飄，可以一直循環當作持續回血的狀態。",
+   "description": "角色腳下一圈綠光環慢慢呼吸、往上透出柔和光柱，小綠葉、綠色十字和發亮的光點一顆顆從地上冒出來往上飄，可以一直循環當作持續回血的狀態。",
    "frameWidth": 256,
    "frameHeight": 320,
    "frames": 36,
@@ -6220,7 +6220,7 @@
    "imagePng": "sheets/regen_leaves.png",
    "imageHalf": "sheets/half/regen_leaves.webp",
    "seed": 2102,
-   "bytes": 319238
+   "bytes": 517000
   },
   {
    "id": "mana_restore",
@@ -6261,7 +6261,7 @@
     "解除狀態",
     "水"
    ],
-   "description": "角色身上黏著的紫黑色污漬被一道由下往上的清澈水光沖走，污漬碎成小點散掉，最後一圈水藍色光環往外擴散、閃出小亮星。",
+   "description": "角色身上黏著的紫黑色污漬被一道由下往上、發亮的清澈水光沖走，污漬碎成小點散掉，最後兩圈水藍色光環往外擴散、放出光芒和小亮星。",
    "frameWidth": 320,
    "frameHeight": 352,
    "frames": 32,
@@ -6278,7 +6278,7 @@
    "imagePng": "sheets/cleanse_wave.png",
    "imageHalf": "sheets/half/cleanse_wave.webp",
    "seed": 2104,
-   "bytes": 210114
+   "bytes": 592012
   },
   {
    "id": "haste_wind",
@@ -6290,7 +6290,7 @@
     "風",
     "速度"
    ],
-   "description": "角色身邊一條條青綠色的速度線一直往後掠過，腳邊捲起小小的風圈，背後拖出淡淡的殘影帶，一直循環表示移動速度提升。",
+   "description": "角色身邊一條條發亮的青綠色速度線一直往後掠過，腳邊兩圈風環捲著光點旋轉，背後拖出淡淡的殘影帶，一直循環表示移動速度提升。",
    "frameWidth": 320,
    "frameHeight": 288,
    "frames": 24,
@@ -6307,7 +6307,7 @@
    "imagePng": "sheets/haste_wind.png",
    "imageHalf": "sheets/half/haste_wind.webp",
    "seed": 2105,
-   "bytes": 243966
+   "bytes": 484174
   },
   {
    "id": "barrier_dome",

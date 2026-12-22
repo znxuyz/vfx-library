@@ -9,7 +9,7 @@
   "淨化",
   "地面"
  ],
- "description": "地上一朵粉白色的蓮花從花苞一層層打開，中間升起柔和的金光和光點，最後花瓣慢慢合起淡掉，適合治療或淨化。",
+ "description": "地上一朵粉白色的蓮花從花苞一層層打開，腳下浮出金色光環，中間升起一道柔和金色光柱、放出光芒和光點，最後花瓣慢慢合起淡掉，適合治療或淨化。",
  "frameWidth": 320,
  "frameHeight": 288,
  "frames": 40,
@@ -26,5 +26,5 @@
  "imagePng": "sheets/lotus_bloom.png",
  "imageHalf": "sheets/half/lotus_bloom.webp",
  "seed": 1405,
- "bytes": 334824
+ "bytes": 626498
 }

@@ -8,7 +8,7 @@
   "範圍",
   "岩漿"
  ],
- "description": "地面一路裂開，裂縫裡透出熔岩光，邊緣翹起碎石後慢慢冷卻。",
+ "description": "中心一震，地面一路裂開，裂縫裡透出發亮的熔岩光並噴出火星和塵土，邊緣翹起碎石後慢慢冷卻。",
  "frameWidth": 256,
  "frameHeight": 256,
  "frames": 32,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/ground_crack.png",
  "imageHalf": "sheets/half/ground_crack.webp",
  "seed": 72,
- "bytes": 406340
+ "bytes": 576834
 }

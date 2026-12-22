@@ -8,7 +8,7 @@
   "自然",
   "持續"
  ],
- "description": "角色腳下一圈淡綠色光暈慢慢呼吸，小綠葉和綠色十字光點一顆顆從地上冒出來往上飄，可以一直循環當作持續回血的狀態。",
+ "description": "角色腳下一圈綠光環慢慢呼吸、往上透出柔和光柱，小綠葉、綠色十字和發亮的光點一顆顆從地上冒出來往上飄，可以一直循環當作持續回血的狀態。",
  "frameWidth": 256,
  "frameHeight": 320,
  "frames": 36,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/regen_leaves.png",
  "imageHalf": "sheets/half/regen_leaves.webp",
  "seed": 2102,
- "bytes": 319238
+ "bytes": 517000
 }

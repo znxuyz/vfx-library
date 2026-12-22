@@ -2,7 +2,8 @@
 python3 assemble.py <before dir> <after dir> <library/arcade dir> [per-school cards combos ults]"""
 import sys, json, os, shutil, glob
 bef, aft, dst = sys.argv[1:4]
-nc, nb, nu = (int(x) for x in (sys.argv[4:7] if len(sys.argv) >= 7 else (3, 2, 1)))
+ALL = len(sys.argv) > 4 and sys.argv[4] == 'all'   # every baked skill, not a sample
+nc, nb, nu = (3, 2, 1) if ALL or len(sys.argv) < 7 else (int(x) for x in sys.argv[4:7])
 items = []
 for f in sorted(glob.glob(os.path.join(aft, 'index-*.json'))):
     idx = json.load(open(f))
@@ -11,18 +12,22 @@ for f in sorted(glob.glob(os.path.join(aft, 'index-*.json'))):
         by[it['kind']].append(it)
     C = by['card']
     cards = [C[int(i * len(C) / nc)] for i in range(nc)] if C else []
-    pick = cards + by['combo'][:nb] + by['ult'][:nu]
+    pick = C + by['combo'] + by['ult'] if ALL else cards + by['combo'][:nb] + by['ult'][:nu]
     for it in pick:
         key = f"{it['school']}-{it['id']}"
         ok = all(os.path.exists(os.path.join(d, 'sheets', key + '.webp')) for d in (bef, aft))
         if not ok: continue
-        for d, tag in ((bef, 'before'), (aft, 'after')):
-            os.makedirs(os.path.join(dst, tag), exist_ok=True)
-            shutil.copy(os.path.join(d, 'sheets', key + '.webp'), os.path.join(dst, tag, key + '.webp'))
+        # one picture per skill: before on the left half, after on the right half (same frame grid)
+        from PIL import Image
+        A = Image.open(os.path.join(bef, 'sheets', key + '.webp')); B = Image.open(os.path.join(aft, 'sheets', key + '.webp'))
+        P = Image.new('RGB', (A.width + B.width, max(A.height, B.height)), (16, 14, 27))
+        P.paste(A, (0, 0)); P.paste(B, (A.width, 0))
+        os.makedirs(os.path.join(dst, 'pair'), exist_ok=True)
+        P.save(os.path.join(dst, 'pair', key + '.webp'), quality=72, method=4)
         m = json.load(open(os.path.join(aft, 'sheets', key + '.json')))
         items.append({'school': it['school'], 'id': it['id'], 'name': it['zh'], 'kind': it['kind'],
-                      'before': f'library/arcade/before/{key}.webp', 'after': f'library/arcade/after/{key}.webp',
+                      'pair': f'library/arcade/pair/{key}.webp', 'half': A.width,
                       'meta': {k: m[k] for k in ('frameWidth', 'frameHeight', 'frames', 'cols', 'rows', 'fps')}})
-json.dump({'note': '秘儀地城的真招式,在雲端試招台錄的;before = 遊戲現在,after = live/arcade 升級後', 'items': items},
+json.dump({'note': '秘儀地城的真招式,在雲端試招台錄的;pair 圖左半 = 遊戲現在,右半 = live/arcade 升級後', 'items': items},
           open(os.path.join(dst, 'index.json'), 'w'), ensure_ascii=False, indent=1)
 print(len(items), 'skills')

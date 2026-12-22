@@ -8,7 +8,7 @@
   "解除狀態",
   "水"
  ],
- "description": "角色身上黏著的紫黑色污漬被一道由下往上的清澈水光沖走，污漬碎成小點散掉，最後一圈水藍色光環往外擴散、閃出小亮星。",
+ "description": "角色身上黏著的紫黑色污漬被一道由下往上、發亮的清澈水光沖走，污漬碎成小點散掉，最後兩圈水藍色光環往外擴散、放出光芒和小亮星。",
  "frameWidth": 320,
  "frameHeight": 352,
  "frames": 32,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/cleanse_wave.png",
  "imageHalf": "sheets/half/cleanse_wave.webp",
  "seed": 2104,
- "bytes": 210114
+ "bytes": 592012
 }

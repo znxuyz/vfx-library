@@ -40,6 +40,7 @@ import effects_seventeen  # noqa: F401,E402
 import effects_eighteen  # noqa: F401,E402
 import effects_nineteen  # noqa: F401,E402
 import effects_twenty  # noqa: F401,E402
+import effects_polish  # noqa: F401,E402  (polish rounds replace weak effects by id)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")

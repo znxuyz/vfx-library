@@ -42,7 +42,9 @@
   function Sheet(meta, img, half) {
     this.meta = meta;
     this.img = img;
-    this.k = half ? 0.5 : 1; // source pixels per frame pixel
+    // source pixels per frame pixel: read from the picture itself, so a half-size sheet works whatever it was loaded as
+    var full = meta.cols * meta.frameWidth, w = img && (img.naturalWidth || img.width);
+    this.k = w && full ? Math.round((w / full) * 100) / 100 : (half ? 0.5 : 1);
   }
 
   Sheet.prototype.drawFrame = function (ctx, i, x, y, o) {

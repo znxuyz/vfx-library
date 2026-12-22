@@ -8,7 +8,7 @@
   "吸收",
   "光球"
  ],
- "description": "打倒敵人後周圍噴出一把綠色經驗光球，停一下後全部繞著弧線被吸向中心，吸到時中心閃一圈綠光，適合拿經驗或吸收能量。",
+ "description": "打倒敵人後周圍噴出一把發亮的綠色經驗光球，停一下後全部拖著光尾、繞著弧線被吸向中心，吸到時中心爆出綠光、衝擊環和光芒，適合拿經驗或吸收能量。",
  "frameWidth": 320,
  "frameHeight": 320,
  "frames": 40,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/xp_orbs.png",
  "imageHalf": "sheets/half/xp_orbs.webp",
  "seed": 1704,
- "bytes": 368336
+ "bytes": 623200
 }

@@ -8,7 +8,7 @@
   "命中",
   "荊棘"
  ],
- "description": "黑紫色荊棘從地面向外刺出，伴隨暗煙，最後枯萎散去。",
+ "description": "黑紫色荊棘從地面向外刺出，中心先炸一團紫色強光和衝擊環，荊棘泛著紫光，暗煙裡飄出紫色火星，最後枯萎散去。",
  "frameWidth": 256,
  "frameHeight": 256,
  "frames": 30,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/dark_burst.png",
  "imageHalf": "sheets/half/dark_burst.webp",
  "seed": 52,
- "bytes": 334568
+ "bytes": 526842
 }

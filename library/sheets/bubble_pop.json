@@ -9,7 +9,7 @@
   "可愛",
   "治癒"
  ],
- "description": "幾顆透明泡泡從下面冒出來搖搖晃晃往上飄，表面有彩虹反光，飄到上面一顆顆啵一聲破掉，噴出小水滴。",
+ "description": "幾顆發著淡光的透明泡泡從下面冒出來搖搖晃晃往上飄，表面有彩虹反光，飄到上面一顆顆啵一聲閃光破掉，噴出亮晶晶的小水滴。",
  "frameWidth": 256,
  "frameHeight": 320,
  "frames": 48,
@@ -26,5 +26,5 @@
  "imagePng": "sheets/bubble_pop.png",
  "imageHalf": "sheets/half/bubble_pop.webp",
  "seed": 1604,
- "bytes": 293922
+ "bytes": 372758
 }

@@ -8,7 +8,7 @@
   "吹動",
   "線條"
  ],
- "description": "幾條白色的風線從左邊颳過來，有的會捲成一個小圈再往前，夾著兩三片小葉子一起飛，最後從右邊散掉。",
+ "description": "幾道發亮的青白風帶從左邊颳過來，頭粗尾細，有的會捲成一個小圈再往前，後面拖著淡淡的氣流和細沙，夾著葉子一起飛，最後從右邊散掉。",
  "frameWidth": 448,
  "frameHeight": 224,
  "frames": 32,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/wind_gust.png",
  "imageHalf": "sheets/half/wind_gust.webp",
  "seed": 1807,
- "bytes": 98430
+ "bytes": 306150
 }

@@ -8,7 +8,7 @@
   "風",
   "速度"
  ],
- "description": "角色身邊一條條青綠色的速度線一直往後掠過，腳邊捲起小小的風圈，背後拖出淡淡的殘影帶，一直循環表示移動速度提升。",
+ "description": "角色身邊一條條發亮的青綠色速度線一直往後掠過，腳邊兩圈風環捲著光點旋轉，背後拖出淡淡的殘影帶，一直循環表示移動速度提升。",
  "frameWidth": 320,
  "frameHeight": 288,
  "frames": 24,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/haste_wind.png",
  "imageHalf": "sheets/half/haste_wind.webp",
  "seed": 2105,
- "bytes": 243966
+ "bytes": 484174
 }

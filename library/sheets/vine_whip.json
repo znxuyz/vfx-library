@@ -8,7 +8,7 @@
   "鞭擊",
   "近戰"
  ],
- "description": "一條帶刺的綠色藤蔓從左邊長出來，往右甩一鞭，末端打出一圈葉片和衝擊，然後縮回去，左邊對準手或地面。",
+ "description": "一條帶刺、泛著綠光的藤蔓從左邊長出來，往右甩一鞭，末端炸開亮綠色衝擊環、光芒和一圈葉片，然後縮回去，左邊對準手或地面。",
  "frameWidth": 448,
  "frameHeight": 256,
  "frames": 30,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/vine_whip.png",
  "imageHalf": "sheets/half/vine_whip.webp",
  "seed": 1307,
- "bytes": 208326
+ "bytes": 371448
 }

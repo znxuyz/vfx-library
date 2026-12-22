@@ -1,13 +1,109 @@
 {
- "note": "秘儀地城的真招式,在雲端試招台錄的;before = 遊戲現在,after = live/arcade 升級後",
+ "note": "秘儀地城的真招式,在雲端試招台錄的;pair 圖左半 = 遊戲現在,右半 = live/arcade 升級後",
  "items": [
   {
    "school": "alchemy",
    "id": "sulfur",
    "name": "焚魂硫",
    "kind": "card",
-   "before": "library/arcade/before/alchemy-sulfur.webp",
-   "after": "library/arcade/after/alchemy-sulfur.webp",
+   "pair": "library/arcade/pair/alchemy-sulfur.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "azoth",
+   "name": "靈汞",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-azoth.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "salt",
+   "name": "結晶鹽",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-salt.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "lead",
+   "name": "沉鉛",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-lead.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "tin",
+   "name": "錫盾",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-tin.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "iron",
+   "name": "鐵屑",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-iron.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "copper",
+   "name": "赤銅",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-copper.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -22,8 +118,104 @@
    "id": "quick",
    "name": "流銀",
    "kind": "card",
-   "before": "library/arcade/before/alchemy-quick.webp",
-   "after": "library/arcade/after/alchemy-quick.webp",
+   "pair": "library/arcade/pair/alchemy-quick.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "silver",
+   "name": "月銀",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-silver.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "gold",
+   "name": "太陽金",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-gold.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "calcine",
+   "name": "煅燒",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-calcine.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "dissolve",
+   "name": "溶解",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-dissolve.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "putrefy",
+   "name": "腐化",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-putrefy.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "separate",
+   "name": "分離",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-separate.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -38,8 +230,120 @@
    "id": "distill",
    "name": "蒸餾",
    "kind": "card",
-   "before": "library/arcade/before/alchemy-distill.webp",
-   "after": "library/arcade/after/alchemy-distill.webp",
+   "pair": "library/arcade/pair/alchemy-distill.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "sublime",
+   "name": "昇華",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-sublime.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "conjoin",
+   "name": "結合",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-conjoin.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "ferment",
+   "name": "發酵",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-ferment.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "coagulate",
+   "name": "凝結",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-coagulate.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "fixate",
+   "name": "固定",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-fixate.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "multiply",
+   "name": "增殖",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-multiply.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "project",
+   "name": "投射",
+   "kind": "card",
+   "pair": "library/arcade/pair/alchemy-project.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -54,8 +358,8 @@
    "id": "alPewter",
    "name": "鉛錫嬗變 · 灰錫重錘",
    "kind": "combo",
-   "before": "library/arcade/before/alchemy-alPewter.webp",
-   "after": "library/arcade/after/alchemy-alPewter.webp",
+   "pair": "library/arcade/pair/alchemy-alPewter.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -70,8 +374,152 @@
    "id": "alSteel",
    "name": "錫鐵嬗變 · 百煉鋼",
    "kind": "combo",
-   "before": "library/arcade/before/alchemy-alSteel.webp",
-   "after": "library/arcade/after/alchemy-alSteel.webp",
+   "pair": "library/arcade/pair/alchemy-alSteel.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alBronze",
+   "name": "鐵銅嬗變 · 青銅巨人",
+   "kind": "combo",
+   "pair": "library/arcade/pair/alchemy-alBronze.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alAmalgam",
+   "name": "銅汞嬗變 · 汞齊",
+   "kind": "combo",
+   "pair": "library/arcade/pair/alchemy-alAmalgam.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alLunar",
+   "name": "汞銀嬗變 · 月華",
+   "kind": "combo",
+   "pair": "library/arcade/pair/alchemy-alLunar.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alElectrum",
+   "name": "銀金嬗變 · 琥珀金",
+   "kind": "combo",
+   "pair": "library/arcade/pair/alchemy-alElectrum.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alMidas",
+   "name": "點石成金",
+   "kind": "combo",
+   "pair": "library/arcade/pair/alchemy-alMidas.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alNigredo2",
+   "name": "黑化反應 · 腐土",
+   "kind": "combo",
+   "pair": "library/arcade/pair/alchemy-alNigredo2.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alAlbedo2",
+   "name": "白化反應 · 淨化",
+   "kind": "combo",
+   "pair": "library/arcade/pair/alchemy-alAlbedo2.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alCitrin2",
+   "name": "黃化反應 · 黃金比例",
+   "kind": "combo",
+   "pair": "library/arcade/pair/alchemy-alCitrin2.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alRubedo2",
+   "name": "紅化反應 · 硃砂",
+   "kind": "combo",
+   "pair": "library/arcade/pair/alchemy-alRubedo2.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -86,8 +534,104 @@
    "id": "alStone",
    "name": "賢者之石",
    "kind": "ult",
-   "before": "library/arcade/before/alchemy-alStone.webp",
-   "after": "library/arcade/after/alchemy-alStone.webp",
+   "pair": "library/arcade/pair/alchemy-alStone.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alNigredo3",
+   "name": "黑化大成 · 渡鴉之夜",
+   "kind": "ult",
+   "pair": "library/arcade/pair/alchemy-alNigredo3.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alAlbedo3",
+   "name": "白化大成 · 白鴿聖光",
+   "kind": "ult",
+   "pair": "library/arcade/pair/alchemy-alAlbedo3.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alCitrin3",
+   "name": "黃化大成 · 黃金日輪",
+   "kind": "ult",
+   "pair": "library/arcade/pair/alchemy-alCitrin3.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alRubedo3",
+   "name": "紅化大成 · 不死鳥",
+   "kind": "ult",
+   "pair": "library/arcade/pair/alchemy-alRubedo3.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alOpus",
+   "name": "大業 · 鉛化黃金",
+   "kind": "ult",
+   "pair": "library/arcade/pair/alchemy-alOpus.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alWedding",
+   "name": "化學婚禮 · 雌雄同體",
+   "kind": "ult",
+   "pair": "library/arcade/pair/alchemy-alWedding.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -102,8 +646,104 @@
    "id": "aries",
    "name": "牡羊",
    "kind": "card",
-   "before": "library/arcade/before/astro-aries.webp",
-   "after": "library/arcade/after/astro-aries.webp",
+   "pair": "library/arcade/pair/astro-aries.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "leo",
+   "name": "獅子",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-leo.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "sagittarius",
+   "name": "射手",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-sagittarius.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "cancer",
+   "name": "巨蟹",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-cancer.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "scorpio",
+   "name": "天蠍",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-scorpio.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pisces",
+   "name": "雙魚",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-pisces.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "gemini",
+   "name": "雙子",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-gemini.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -118,8 +758,104 @@
    "id": "libra",
    "name": "天秤",
    "kind": "card",
-   "before": "library/arcade/before/astro-libra.webp",
-   "after": "library/arcade/after/astro-libra.webp",
+   "pair": "library/arcade/pair/astro-libra.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aquarius",
+   "name": "水瓶",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-aquarius.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "taurus",
+   "name": "金牛",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-taurus.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "virgo",
+   "name": "處女",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-virgo.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "capricorn",
+   "name": "摩羯",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-capricorn.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pSun",
+   "name": "太陽",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-pSun.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pMoon",
+   "name": "月亮",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-pMoon.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -134,8 +870,120 @@
    "id": "pMercury",
    "name": "水星",
    "kind": "card",
-   "before": "library/arcade/before/astro-pMercury.webp",
-   "after": "library/arcade/after/astro-pMercury.webp",
+   "pair": "library/arcade/pair/astro-pMercury.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pVenus",
+   "name": "金星",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-pVenus.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pMars",
+   "name": "火星",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-pMars.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pJupiter",
+   "name": "木星",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-pJupiter.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pSaturn",
+   "name": "土星",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-pSaturn.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pUranus",
+   "name": "天王星",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-pUranus.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pNeptune",
+   "name": "海王星",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-pNeptune.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pPluto",
+   "name": "冥王星",
+   "kind": "card",
+   "pair": "library/arcade/pair/astro-pPluto.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -150,8 +998,8 @@
    "id": "aResFire",
    "name": "星象共鳴・火",
    "kind": "combo",
-   "before": "library/arcade/before/astro-aResFire.webp",
-   "after": "library/arcade/after/astro-aResFire.webp",
+   "pair": "library/arcade/pair/astro-aResFire.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -166,8 +1014,152 @@
    "id": "aResWater",
    "name": "星象共鳴・水",
    "kind": "combo",
-   "before": "library/arcade/before/astro-aResWater.webp",
-   "after": "library/arcade/after/astro-aResWater.webp",
+   "pair": "library/arcade/pair/astro-aResWater.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aResAir",
+   "name": "星象共鳴・風",
+   "kind": "combo",
+   "pair": "library/arcade/pair/astro-aResAir.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aResEarth",
+   "name": "星象共鳴・土",
+   "kind": "combo",
+   "pair": "library/arcade/pair/astro-aResEarth.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aSunMoon",
+   "name": "日月同輝",
+   "kind": "combo",
+   "pair": "library/arcade/pair/astro-aSunMoon.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aNova",
+   "name": "重力超新星",
+   "kind": "combo",
+   "pair": "library/arcade/pair/astro-aNova.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aTide",
+   "name": "潮汐死光破",
+   "kind": "combo",
+   "pair": "library/arcade/pair/astro-aTide.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aVenusMars",
+   "name": "金火相會",
+   "kind": "combo",
+   "pair": "library/arcade/pair/astro-aVenusMars.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aGreatConj",
+   "name": "木土大合相",
+   "kind": "combo",
+   "pair": "library/arcade/pair/astro-aGreatConj.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aMercGemini",
+   "name": "水星入雙子",
+   "kind": "combo",
+   "pair": "library/arcade/pair/astro-aMercGemini.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aPlutoScorp",
+   "name": "冥王入天蠍",
+   "kind": "combo",
+   "pair": "library/arcade/pair/astro-aPlutoScorp.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -182,8 +1174,104 @@
    "id": "aRealmFire",
    "name": "星河結界・熔岩煉獄",
    "kind": "ult",
-   "before": "library/arcade/before/astro-aRealmFire.webp",
-   "after": "library/arcade/after/astro-aRealmFire.webp",
+   "pair": "library/arcade/pair/astro-aRealmFire.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aRealmWater",
+   "name": "星河結界・深海漩渦",
+   "kind": "ult",
+   "pair": "library/arcade/pair/astro-aRealmWater.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aRealmAir",
+   "name": "星河結界・天穹風暴",
+   "kind": "ult",
+   "pair": "library/arcade/pair/astro-aRealmAir.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aRealmEarth",
+   "name": "星河結界・大地震怒",
+   "kind": "ult",
+   "pair": "library/arcade/pair/astro-aRealmEarth.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aSunThrone",
+   "name": "烈日王座‧太陽歸位",
+   "kind": "ult",
+   "pair": "library/arcade/pair/astro-aSunThrone.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aMoonTide",
+   "name": "滿月潮汐‧月神降臨",
+   "kind": "ult",
+   "pair": "library/arcade/pair/astro-aMoonTide.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aNine",
+   "name": "九星連珠‧黃道天罰",
+   "kind": "ult",
+   "pair": "library/arcade/pair/astro-aNine.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -198,8 +1286,104 @@
    "id": "jia",
    "name": "建木",
    "kind": "card",
-   "before": "library/arcade/before/ganzhi-jia.webp",
-   "after": "library/arcade/after/ganzhi-jia.webp",
+   "pair": "library/arcade/pair/ganzhi-jia.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "yi",
+   "name": "纏龍藤",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-yi.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "bing",
+   "name": "金烏",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-bing.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "ding",
+   "name": "燭龍",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-ding.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "wu",
+   "name": "不周山",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-wu.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "ji",
+   "name": "息壤",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-ji.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "geng",
+   "name": "干將",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-geng.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -214,8 +1398,104 @@
    "id": "xin",
    "name": "莫邪",
    "kind": "card",
-   "before": "library/arcade/before/ganzhi-xin.webp",
-   "after": "library/arcade/after/ganzhi-xin.webp",
+   "pair": "library/arcade/pair/ganzhi-xin.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "ren",
+   "name": "北冥",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-ren.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gui",
+   "name": "甘霖",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-gui.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "rat",
+   "name": "靈鼠",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-rat.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "ox",
+   "name": "鐵牛",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-ox.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "tiger",
+   "name": "嘯虎",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-tiger.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "rabbit",
+   "name": "月兔",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-rabbit.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -230,8 +1510,120 @@
    "id": "dragon",
    "name": "蒼龍",
    "kind": "card",
-   "before": "library/arcade/before/ganzhi-dragon.webp",
-   "after": "library/arcade/after/ganzhi-dragon.webp",
+   "pair": "library/arcade/pair/ganzhi-dragon.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "snake",
+   "name": "騰蛇",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-snake.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "horse",
+   "name": "天馬",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-horse.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "goat",
+   "name": "祥羊",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-goat.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "monkey",
+   "name": "靈猴",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-monkey.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "rooster",
+   "name": "金雞",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-rooster.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "dog",
+   "name": "天狗",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-dog.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "pig",
+   "name": "福豬",
+   "kind": "card",
+   "pair": "library/arcade/pair/ganzhi-pig.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -246,8 +1638,8 @@
    "id": "gzHeEarth",
    "name": "甲己合・化土 · 天柱崩",
    "kind": "combo",
-   "before": "library/arcade/before/ganzhi-gzHeEarth.webp",
-   "after": "library/arcade/after/ganzhi-gzHeEarth.webp",
+   "pair": "library/arcade/pair/ganzhi-gzHeEarth.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -262,8 +1654,152 @@
    "id": "gzHeMetal",
    "name": "乙庚合・化金 · 萬劍歸宗",
    "kind": "combo",
-   "before": "library/arcade/before/ganzhi-gzHeMetal.webp",
-   "after": "library/arcade/after/ganzhi-gzHeMetal.webp",
+   "pair": "library/arcade/pair/ganzhi-gzHeMetal.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzHeWater",
+   "name": "丙辛合・化水 · 滄海橫流",
+   "kind": "combo",
+   "pair": "library/arcade/pair/ganzhi-gzHeWater.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzHeWood",
+   "name": "丁壬合・化木 · 萬木森羅",
+   "kind": "combo",
+   "pair": "library/arcade/pair/ganzhi-gzHeWood.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzHeFire",
+   "name": "戊癸合・化火 · 天火流星",
+   "kind": "combo",
+   "pair": "library/arcade/pair/ganzhi-gzHeFire.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzRatOx",
+   "name": "子丑合 · 鼠牛奔金",
+   "kind": "combo",
+   "pair": "library/arcade/pair/ganzhi-gzRatOx.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzTigerPig",
+   "name": "寅亥合 · 虎嘯山林",
+   "kind": "combo",
+   "pair": "library/arcade/pair/ganzhi-gzTigerPig.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzRabbitDog",
+   "name": "卯戌合 · 天狗逐月",
+   "kind": "combo",
+   "pair": "library/arcade/pair/ganzhi-gzRabbitDog.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzDragonRooster",
+   "name": "辰酉合 · 龍吟鳳鳴",
+   "kind": "combo",
+   "pair": "library/arcade/pair/ganzhi-gzDragonRooster.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzSnakeMonkey",
+   "name": "巳申合 · 毒瘴幻身",
+   "kind": "combo",
+   "pair": "library/arcade/pair/ganzhi-gzSnakeMonkey.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzHorseGoat",
+   "name": "午未合 · 日月交輝",
+   "kind": "combo",
+   "pair": "library/arcade/pair/ganzhi-gzHorseGoat.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -278,8 +1814,104 @@
    "id": "gzSanWater",
    "name": "申子辰・三合水局 · 北冥大潮",
    "kind": "ult",
-   "before": "library/arcade/before/ganzhi-gzSanWater.webp",
-   "after": "library/arcade/after/ganzhi-gzSanWater.webp",
+   "pair": "library/arcade/pair/ganzhi-gzSanWater.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzSanWood",
+   "name": "亥卯未・三合木局 · 建木森羅",
+   "kind": "ult",
+   "pair": "library/arcade/pair/ganzhi-gzSanWood.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzSanFire",
+   "name": "寅午戌・三合火局 · 金烏焚天",
+   "kind": "ult",
+   "pair": "library/arcade/pair/ganzhi-gzSanFire.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzSanMetal",
+   "name": "巳酉丑・三合金局 · 干將莫邪劍陣",
+   "kind": "ult",
+   "pair": "library/arcade/pair/ganzhi-gzSanMetal.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzQiHeaven",
+   "name": "甲戊庚・天上三奇 · 開天闢地",
+   "kind": "ult",
+   "pair": "library/arcade/pair/ganzhi-gzQiHeaven.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzQiEarth",
+   "name": "乙丙丁・地下三奇 · 燭照九幽",
+   "kind": "ult",
+   "pair": "library/arcade/pair/ganzhi-gzQiEarth.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzQiHuman",
+   "name": "壬癸辛・人中三奇 · 鯤鵬化劍",
+   "kind": "ult",
+   "pair": "library/arcade/pair/ganzhi-gzQiHuman.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -294,8 +1926,40 @@
    "id": "qian",
    "name": "陽爻",
    "kind": "card",
-   "before": "library/arcade/before/iching-qian.webp",
-   "after": "library/arcade/after/iching-qian.webp",
+   "pair": "library/arcade/pair/iching-qian.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "kun",
+   "name": "陰爻",
+   "kind": "card",
+   "pair": "library/arcade/pair/iching-kun.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "li",
+   "name": "陽爻",
+   "kind": "card",
+   "pair": "library/arcade/pair/iching-li.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -310,8 +1974,40 @@
    "id": "kan",
    "name": "陰爻",
    "kind": "card",
-   "before": "library/arcade/before/iching-kan.webp",
-   "after": "library/arcade/after/iching-kan.webp",
+   "pair": "library/arcade/pair/iching-kan.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "zhen",
+   "name": "陽爻",
+   "kind": "card",
+   "pair": "library/arcade/pair/iching-zhen.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "xun",
+   "name": "陰爻",
+   "kind": "card",
+   "pair": "library/arcade/pair/iching-xun.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -326,8 +2022,40 @@
    "id": "gen",
    "name": "陽爻",
    "kind": "card",
-   "before": "library/arcade/before/iching-gen.webp",
-   "after": "library/arcade/after/iching-gen.webp",
+   "pair": "library/arcade/pair/iching-gen.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "dui",
+   "name": "陰爻",
+   "kind": "card",
+   "pair": "library/arcade/pair/iching-dui.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "taiji",
+   "name": "陰陽",
+   "kind": "card",
+   "pair": "library/arcade/pair/iching-taiji.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -342,8 +2070,8 @@
    "id": "iSplit",
    "name": "天崩地裂",
    "kind": "combo",
-   "before": "library/arcade/before/iching-iSplit.webp",
-   "after": "library/arcade/after/iching-iSplit.webp",
+   "pair": "library/arcade/pair/iching-iSplit.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -358,8 +2086,152 @@
    "id": "iSteam",
    "name": "蒸汽大爆炸",
    "kind": "combo",
-   "before": "library/arcade/before/iching-iSteam.webp",
-   "after": "library/arcade/after/iching-iSteam.webp",
+   "pair": "library/arcade/pair/iching-iSteam.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iRush",
+   "name": "風馳電掣",
+   "kind": "combo",
+   "pair": "library/arcade/pair/iching-iRush.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iGravity",
+   "name": "重力毒殺",
+   "kind": "combo",
+   "pair": "library/arcade/pair/iching-iGravity.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iTwo",
+   "name": "兩儀",
+   "kind": "combo",
+   "pair": "library/arcade/pair/iching-iTwo.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iDayou",
+   "name": "火天大有",
+   "kind": "combo",
+   "pair": "library/arcade/pair/iching-iDayou.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iShi",
+   "name": "地水師",
+   "kind": "combo",
+   "pair": "library/arcade/pair/iching-iShi.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iFeng",
+   "name": "雷火豐",
+   "kind": "combo",
+   "pair": "library/arcade/pair/iching-iFeng.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iJing",
+   "name": "水風井",
+   "kind": "combo",
+   "pair": "library/arcade/pair/iching-iJing.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iDaxu",
+   "name": "山天大畜",
+   "kind": "combo",
+   "pair": "library/arcade/pair/iching-iDaxu.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iDaguo",
+   "name": "澤風大過",
+   "kind": "combo",
+   "pair": "library/arcade/pair/iching-iDaguo.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -374,8 +2246,104 @@
    "id": "iShift",
    "name": "宇宙混沌‧乾坤挪移",
    "kind": "ult",
-   "before": "library/arcade/before/iching-iShift.webp",
-   "after": "library/arcade/after/iching-iShift.webp",
+   "pair": "library/arcade/pair/iching-iShift.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iDual",
+   "name": "水火既濟‧冰火兩重天",
+   "kind": "ult",
+   "pair": "library/arcade/pair/iching-iDual.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iThunder",
+   "name": "九天玄雷巨捲風",
+   "kind": "ult",
+   "pair": "library/arcade/pair/iching-iThunder.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iSwamp",
+   "name": "澤山咸‧大地萬劫陣",
+   "kind": "ult",
+   "pair": "library/arcade/pair/iching-iSwamp.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iLiangyi",
+   "name": "無極生太極‧兩儀陣",
+   "kind": "ult",
+   "pair": "library/arcade/pair/iching-iLiangyi.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iTaishan",
+   "name": "重艮‧泰山壓頂",
+   "kind": "ult",
+   "pair": "library/arcade/pair/iching-iTaishan.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iFengyu",
+   "name": "重巽‧風雨大作",
+   "kind": "ult",
+   "pair": "library/arcade/pair/iching-iFengyu.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -390,8 +2358,104 @@
    "id": "fehu",
    "name": "財富",
    "kind": "card",
-   "before": "library/arcade/before/rune-fehu.webp",
-   "after": "library/arcade/after/rune-fehu.webp",
+   "pair": "library/arcade/pair/rune-fehu.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "jera",
+   "name": "收穫",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-jera.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "othala",
+   "name": "領土",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-othala.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "hagalaz",
+   "name": "冰雹",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-hagalaz.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "isa",
+   "name": "冰",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-isa.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "nauthiz",
+   "name": "匱乏",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-nauthiz.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "thurisaz",
+   "name": "巨人",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-thurisaz.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -406,8 +2470,104 @@
    "id": "perthro",
    "name": "命運之杯",
    "kind": "card",
-   "before": "library/arcade/before/rune-perthro.webp",
-   "after": "library/arcade/after/rune-perthro.webp",
+   "pair": "library/arcade/pair/rune-perthro.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "uruz",
+   "name": "野牛",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-uruz.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "kenaz",
+   "name": "火炬",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-kenaz.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "algiz",
+   "name": "保護",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-algiz.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "tiwaz",
+   "name": "戰神",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-tiwaz.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "sowilo",
+   "name": "太陽",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-sowilo.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "ansuz",
+   "name": "信使",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-ansuz.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -422,8 +2582,120 @@
    "id": "raidho",
    "name": "旅行",
    "kind": "card",
-   "before": "library/arcade/before/rune-raidho.webp",
-   "after": "library/arcade/after/rune-raidho.webp",
+   "pair": "library/arcade/pair/rune-raidho.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "gebo",
+   "name": "禮物",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-gebo.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "wunjo",
+   "name": "快樂",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-wunjo.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "mannaz",
+   "name": "人類",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-mannaz.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "eihwaz",
+   "name": "紅豆杉",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-eihwaz.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "ehwaz",
+   "name": "馬",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-ehwaz.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "berkano",
+   "name": "樺樹",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-berkano.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "dagaz",
+   "name": "黎明",
+   "kind": "card",
+   "pair": "library/arcade/pair/rune-dagaz.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -438,8 +2710,8 @@
    "id": "goldRain",
    "name": "金幣雨",
    "kind": "combo",
-   "before": "library/arcade/before/rune-goldRain.webp",
-   "after": "library/arcade/after/rune-goldRain.webp",
+   "pair": "library/arcade/pair/rune-goldRain.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -454,8 +2726,152 @@
    "id": "wealthField",
    "name": "財富領域",
    "kind": "combo",
-   "before": "library/arcade/before/rune-wealthField.webp",
-   "after": "library/arcade/after/rune-wealthField.webp",
+   "pair": "library/arcade/pair/rune-wealthField.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "absZero",
+   "name": "絕對零度",
+   "kind": "combo",
+   "pair": "library/arcade/pair/rune-absZero.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "frostSpike",
+   "name": "地刺冰霜",
+   "kind": "combo",
+   "pair": "library/arcade/pair/rune-frostSpike.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "fireChariot",
+   "name": "烈火戰車",
+   "kind": "combo",
+   "pair": "library/arcade/pair/rune-fireChariot.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "sunShield",
+   "name": "曜日護盾",
+   "kind": "combo",
+   "pair": "library/arcade/pair/rune-sunShield.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "windTrail",
+   "name": "風之軌跡",
+   "kind": "combo",
+   "pair": "library/arcade/pair/rune-windTrail.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "giantChain",
+   "name": "巨人的枷鎖",
+   "kind": "combo",
+   "pair": "library/arcade/pair/rune-giantChain.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "joyGift",
+   "name": "歡愉的饋贈",
+   "kind": "combo",
+   "pair": "library/arcade/pair/rune-joyGift.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "dawnCycle",
+   "name": "破曉輪迴",
+   "kind": "combo",
+   "pair": "library/arcade/pair/rune-dawnCycle.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "whiteHorse",
+   "name": "白馬躍遷",
+   "kind": "combo",
+   "pair": "library/arcade/pair/rune-whiteHorse.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -470,8 +2886,104 @@
    "id": "earthDomain",
    "name": "大地的絕對領地",
    "kind": "ult",
-   "before": "library/arcade/before/rune-earthDomain.webp",
-   "after": "library/arcade/after/rune-earthDomain.webp",
+   "pair": "library/arcade/pair/rune-earthDomain.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "blizzard",
+   "name": "末日寒冬暴風雪",
+   "kind": "ult",
+   "pair": "library/arcade/pair/rune-blizzard.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "fateSpikes",
+   "name": "命運突刺暴劫",
+   "kind": "ult",
+   "pair": "library/arcade/pair/rune-fateSpikes.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "ragnarok",
+   "name": "諸神黃昏‧曜日斬",
+   "kind": "ult",
+   "pair": "library/arcade/pair/rune-ragnarok.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "berserk",
+   "name": "戰神狂暴怒火",
+   "kind": "ult",
+   "pair": "library/arcade/pair/rune-berserk.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "stormSym",
+   "name": "連鎖風暴交響曲",
+   "kind": "ult",
+   "pair": "library/arcade/pair/rune-stormSym.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "nirvana",
+   "name": "世界樹之涅槃",
+   "kind": "ult",
+   "pair": "library/arcade/pair/rune-nirvana.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -486,8 +2998,104 @@
    "id": "fool",
    "name": "愚者",
    "kind": "card",
-   "before": "library/arcade/before/tarot-fool.webp",
-   "after": "library/arcade/after/tarot-fool.webp",
+   "pair": "library/arcade/pair/tarot-fool.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "magician",
+   "name": "魔術師",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-magician.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "priestess",
+   "name": "女祭司",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-priestess.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "empress",
+   "name": "皇后",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-empress.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "emperor",
+   "name": "皇帝",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-emperor.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "hierophant",
+   "name": "教皇",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-hierophant.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "lovers",
+   "name": "戀人",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-lovers.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -502,8 +3110,104 @@
    "id": "chariot",
    "name": "戰車",
    "kind": "card",
-   "before": "library/arcade/before/tarot-chariot.webp",
-   "after": "library/arcade/after/tarot-chariot.webp",
+   "pair": "library/arcade/pair/tarot-chariot.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "justice",
+   "name": "正義",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-justice.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "hermit",
+   "name": "隱士",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-hermit.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "wheel",
+   "name": "命運之輪",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-wheel.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "strength",
+   "name": "力量",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-strength.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "hanged",
+   "name": "倒吊人",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-hanged.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "death",
+   "name": "死神",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-death.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -518,8 +3222,120 @@
    "id": "temperance",
    "name": "節制",
    "kind": "card",
-   "before": "library/arcade/before/tarot-temperance.webp",
-   "after": "library/arcade/after/tarot-temperance.webp",
+   "pair": "library/arcade/pair/tarot-temperance.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "devil",
+   "name": "惡魔",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-devil.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tower",
+   "name": "塔",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-tower.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "star",
+   "name": "星星",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-star.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "moon",
+   "name": "月亮",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-moon.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "sun",
+   "name": "太陽",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-sun.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "judgement",
+   "name": "審判",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-judgement.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "world",
+   "name": "世界",
+   "kind": "card",
+   "pair": "library/arcade/pair/tarot-world.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -534,8 +3350,8 @@
    "id": "tScepter",
    "name": "帝國權杖",
    "kind": "combo",
-   "before": "library/arcade/before/tarot-tScepter.webp",
-   "after": "library/arcade/after/tarot-tScepter.webp",
+   "pair": "library/arcade/pair/tarot-tScepter.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -550,8 +3366,152 @@
    "id": "tGarden",
    "name": "皇家溫室",
    "kind": "combo",
-   "before": "library/arcade/before/tarot-tGarden.webp",
-   "after": "library/arcade/after/tarot-tGarden.webp",
+   "pair": "library/arcade/pair/tarot-tGarden.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tRevelation",
+   "name": "天真的啟示",
+   "kind": "combo",
+   "pair": "library/arcade/pair/tarot-tRevelation.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tIron",
+   "name": "鋼鐵戰車",
+   "kind": "combo",
+   "pair": "library/arcade/pair/tarot-tIron.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tHidden",
+   "name": "隱密之輪",
+   "kind": "combo",
+   "pair": "library/arcade/pair/tarot-tHidden.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tVow",
+   "name": "愛的誓約",
+   "kind": "combo",
+   "pair": "library/arcade/pair/tarot-tVow.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tReaper",
+   "name": "靈魂死神",
+   "kind": "combo",
+   "pair": "library/arcade/pair/tarot-tReaper.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tBalance",
+   "name": "節制天平之塔",
+   "kind": "combo",
+   "pair": "library/arcade/pair/tarot-tBalance.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tGallows",
+   "name": "倒懸之鐮",
+   "kind": "combo",
+   "pair": "library/arcade/pair/tarot-tGallows.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tEclipse",
+   "name": "日月交輝",
+   "kind": "combo",
+   "pair": "library/arcade/pair/tarot-tEclipse.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tStarJudge",
+   "name": "星光審判",
+   "kind": "combo",
+   "pair": "library/arcade/pair/tarot-tStarJudge.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,
@@ -566,8 +3526,104 @@
    "id": "tGenesis",
    "name": "愚者創世物語",
    "kind": "ult",
-   "before": "library/arcade/before/tarot-tGenesis.webp",
-   "after": "library/arcade/after/tarot-tGenesis.webp",
+   "pair": "library/arcade/pair/tarot-tGenesis.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tCrown",
+   "name": "三位一體‧聖王加冕",
+   "kind": "ult",
+   "pair": "library/arcade/pair/tarot-tCrown.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tReverse",
+   "name": "命運逆轉‧王者之輪",
+   "kind": "ult",
+   "pair": "library/arcade/pair/tarot-tReverse.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tKarma",
+   "name": "審判日的因果報應",
+   "kind": "ult",
+   "pair": "library/arcade/pair/tarot-tKarma.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tBabel",
+   "name": "巴別塔之大崩壞",
+   "kind": "ult",
+   "pair": "library/arcade/pair/tarot-tBabel.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tSupernova",
+   "name": "宇宙超新星大爆炸",
+   "kind": "ult",
+   "pair": "library/arcade/pair/tarot-tSupernova.webp",
+   "half": 1920,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tDoom",
+   "name": "末日審判‧月蝕",
+   "kind": "ult",
+   "pair": "library/arcade/pair/tarot-tDoom.webp",
+   "half": 1920,
    "meta": {
     "frameWidth": 320,
     "frameHeight": 240,

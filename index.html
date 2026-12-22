@@ -371,7 +371,9 @@ async function show(id) {
 async function bakeBig() {
   const m = cur; if (!m) return;
   bigErr = false;
-  let sh; try { sh = await (bigLook ? lib.sheetLook(m.id, bigLook) : lib.sheet(m.id)); } catch (e) { if (cur === m) bigErr = true; return; }
+  let sh;
+  try { sh = await (bigLook ? lib.sheetLook(m.id, bigLook) : lib.sheet(m.id)); }
+  catch (e) { try { sh = await half.sheet(m.id); } catch (e2) { if (cur === m) bigErr = true; return; } }
   if (cur === m) { bigSheet = sh; bigFx = new VFX.Effect(sh, { look: bigLook || {}, loop: true }); }
 }
 
@@ -1226,14 +1228,14 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
     for (const id of ["#arcA", "#arcB"]) { const c = $a(id), g = c.getContext("2d"); g.fillStyle = "#100e1b"; g.fillRect(0, 0, c.width, c.height);
       g.fillStyle = "rgba(255,255,255,.5)"; g.font = "18px sans-serif"; g.textAlign = "center"; g.fillText("載入中…", c.width / 2, c.height / 2); }
     $a("#arcnow").textContent = (SCH[x.school] || x.school) + "・" + x.name + "（" + (KIND[x.kind] || "") + "）";
-    const [a, b] = await Promise.all([load(x.before), load(x.after)]);
-    if (cur === x) { x.ia = a; x.ib = b; }
+    if (x.pair) { const p = await load(x.pair); if (cur === x) { x.ia = p; x.ib = p; x.ox = x.half; } }
+    else { const [a, b] = await Promise.all([load(x.before), load(x.after)]); if (cur === x) { x.ia = a; x.ib = b; x.ox = 0; } }
   }
-  function drawOne(cv, im, m, f) {
+  function drawOne(cv, im, m, f, ox) {
     const g = cv.getContext("2d"); g.fillStyle = "#100e1b"; g.fillRect(0, 0, cv.width, cv.height);
     if (!im) { g.fillStyle = "rgba(255,255,255,.5)"; g.font = "16px sans-serif"; g.textAlign = "center"; g.fillText("沒載到,再點一次這招", cv.width / 2, cv.height / 2); return; }
     if (f < 0) return;
-    const sx = (f % m.cols) * m.frameWidth, sy = Math.floor(f / m.cols) * m.frameHeight;
+    const sx = (ox || 0) + (f % m.cols) * m.frameWidth, sy = Math.floor(f / m.cols) * m.frameHeight;
     g.drawImage(im, sx, sy, m.frameWidth, m.frameHeight, 0, 0, cv.width, cv.height);
   }
   let last = performance.now();
@@ -1243,7 +1245,7 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
       t += dt * (slow ? 0.3 : 1);
       const m = cur.meta, n = m.frames, cyc = n / m.fps + 0.7, k = t % cyc, f = Math.floor(k * m.fps);
       const fr = f < n ? f : -1;
-      drawOne($a("#arcA"), cur.ia, m, fr); drawOne($a("#arcB"), cur.ib, m, fr);
+      drawOne($a("#arcA"), cur.ia, m, fr, 0); drawOne($a("#arcB"), cur.ib, m, fr, cur.ox);
     }
     requestAnimationFrame(loop);
   }
