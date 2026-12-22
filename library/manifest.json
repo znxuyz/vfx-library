@@ -4155,7 +4155,7 @@
     "睡眠",
     "範圍"
    ],
-   "description": "一團黃褐色的孢子煙噴開，煙裡和四周飄著發亮的小孢子點，慢慢散掉，適合蘑菇怪、植物系怪物的催眠或中毒技。",
+   "description": "一團黃綠色的孢子雲鼓起來，外圈透著一層發亮的毒綠光，雲裡一顆顆發光的孢子飄出來、慢慢往上散開閃爍，最後雲散掉，適合蘑菇怪、毒系或沉睡粉。",
    "frameWidth": 320,
    "frameHeight": 320,
    "frames": 36,
@@ -4172,7 +4172,7 @@
    "imagePng": "sheets/spore_cloud.png",
    "imageHalf": "sheets/half/spore_cloud.webp",
    "seed": 1204,
-   "bytes": 222776
+   "bytes": 465162
   },
   {
    "id": "slime_splat",

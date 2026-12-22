@@ -499,3 +499,22 @@ def sleep_zzz(c, t, st, old):
     moon = smooth(0.1, 0.085, D) * smooth(0.08, 0.095, D2)
     img = add(img, hot(c, moon, ("#ffffff", "#fff4d0", "#ffd870", "#5a4a1a"), sig=4, a=0.8 * tw), 1.0)
     return img
+
+
+@upgrade("spore_cloud", glam=0.9,
+         desc="一團黃綠色的孢子雲鼓起來，外圈透著一層發亮的毒綠光，雲裡一顆顆發光的孢子飄出來、慢慢往上散開閃爍，最後雲散掉，適合蘑菇怪、毒系或沉睡粉。")
+def spore_cloud(c, t, st, old):
+    img = old(c, t, st)
+    fade = 1 - smooth(0.7, 1.0, t)
+    img = aura(img, c, "#c8ff5a", sig=7, k=0.8, a=0.45 * fade)
+    if "sp" not in st:
+        r = np.random.default_rng(c.seed + 9)
+        st["sp"] = [(r.uniform(-0.45, 0.45), r.uniform(-0.25, 0.2), r.uniform(0.15, 0.5), r.uniform(0, TAU), r.uniform(0.006, 0.012))
+                    for _ in range(26)]
+    pts = []
+    for x0, y0, up, ph, s in st["sp"]:
+        k = smooth(0.08, 0.35, t)
+        tw = 0.6 + 0.4 * math.sin(t * 14 + ph)
+        pts.append((x0 * (0.6 + 0.6 * k) + 0.05 * math.sin(t * 5 + ph), y0 + up * t, s * k * tw))
+    light_dots(img, c, pts, "#d8ff7a", "#ffffe0", a=0.85 * fade)
+    return img
