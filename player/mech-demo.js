@@ -42,19 +42,28 @@
       now: "3 格內的怪定住 2 秒，期間持續傷害不倒數；自己 Armor +3。",
       next: "3 格內的怪封進結晶 2 秒；這 2 秒裡牠們身上的持續傷害照扣並記下來，封印碎掉時一次再打 50%。（試玩時沒中毒的怪會先上毒）",
       bal: "改前是把持續傷害拖長，提案是把一段持續傷害提前 +50% 打出來，總量接近。" },
+    { id: "death", school: "塔羅", name: "死神 Death → 殘影雙鐮", col: "#c8a0ff",
+      now: "鐮刀往前橫掃 40 點，斬殺生命低於 15% 的小怪。",
+      next: "鐮刀先橫掃 30 點；0.5 秒後留在原地的殘影再掃一次 15 點。兩下都會斬殺生命低於 15% 的小怪，所以第一下打殘、第二下收頭。",
+      bal: "總量 45 點，比改前多 5 點，但第二下要等 0.5 秒、而且只打原來的扇形。" },
+    { id: "gravity", school: "易經", name: "重力毒殺 → 引力毒井", col: "#9be060",
+      now: "一塊 4 秒的毒區：區內的怪移速 -80%，每 0.5 秒 8 點毒傷。",
+      next: "毒區改成引力井：把區內的怪慢慢吸到中心，毒傷照舊；4 秒到時井口塌陷，每隻還在裡面的怪再吃「6 點 × 被吸住的怪數」（最多 24 點）。",
+      bal: "毒傷不變（每隻 64 點）；塌陷是多吸幾隻才有的獎勵，1 隻只多 6 點、4 隻以上每隻多 24 點。" },
   ];
 
   let lib = null;
   VFX.load("library/manifest.json", { quality: "half" }).then(l => {
     lib = l;
     lib.preload(["hit_spark", "hit_slash_x", "wind_slash", "holy_pillar", "water_splash", "sword_slash_a", "sword_slash_b",
-      "sword_slash_c", "freeze_encase", "shield_break", "poison_bubbles", "defeat_poof", "summon_flash", "crit_flash"]).catch(() => {});
+      "sword_slash_c", "freeze_encase", "shield_break", "poison_bubbles", "defeat_poof", "summon_flash", "crit_flash",
+      "shadow_claw", "explosion_toxic"]).catch(() => {});
   }).catch(() => {});
   const fx = (id, x, y, s, o) => { if (lib) lib.spawn(id, Object.assign({ x, y, scale: s || 0.5 }, o || {})).catch(() => {}); };
 
   /* ---- 場上的東西 ---- */
   const P = { x: 170, y: H / 2, tx: 170, ty: H / 2, r: 16, dash: null, trail: [] };
-  let foes = [], pops = [], links = [], shots = [], later = [], twin = null, autoOn = true, autoT = 0, t = 0;
+  let foes = [], pops = [], links = [], shots = [], later = [], fans = [], wells = [], twin = null, autoOn = true, autoT = 0, t = 0;
   const spawnFoe = () => ({ hx: rand(420, W - 90), hy: rand(90, H - 80), x: 0, y: 0, vx: rand(-20, 20), vy: rand(-20, 20), r: 20,
     hp: 120, max: 120, hit: 0, yin: 0, mark: null, tether: 0, frozen: 0, dot: null, kb: null, dead: 0 });
   const place = e => { e.x = e.hx; e.y = e.hy; return e; };
@@ -182,6 +191,38 @@
     },
   };
 
+  CAST.death = (o) => {
+    const tgt = nearest(o, 1, null, 520)[0];
+    const a = tgt ? Math.atan2(tgt.y - o.y, tgt.x - o.x) : 0;
+    const R = 210, half = 1.1, sc = scaleNow;
+    let ox = o.x, oy = o.y, wait = 0;
+    if (o === P && tgt && dist(P, tgt) > R * 0.7) {          // 試玩場比較大:先往前衝到鐮刀搆得到的地方
+      ox = tgt.x - Math.cos(a) * R * 0.55; oy = tgt.y - Math.sin(a) * R * 0.55;
+      P.dash = { fx: P.x, fy: P.y, tx: ox, ty: oy, t: 0, d: 0.12 }; wait = 0.12;
+    }
+    const sweep = (n, ghost) => {
+      fans.push({ x: ox, y: oy, a, R, half, life: 0.3, ghost });
+      alive().forEach(e => {
+        const d = Math.hypot(e.x - ox, e.y - oy), da = Math.abs(((Math.atan2(e.y - oy, e.x - ox) - a + Math.PI * 3) % TAU) - Math.PI);
+        if (d > R + e.r || da > half) return;
+        const cut = () => { if (!e.dead && e.hp < e.max * 0.15) { damage(e, e.hp + 99, { col: "#ff6aff", big: true, noScale: true }); pop(e.x, e.y - 50, "斬殺", "#ff6aff", true); } };
+        cut(); if (e.dead) return;
+        damage(e, n, { col: ghost ? "#a890ff" : "#e0c8ff", big: !ghost });
+        fx("shadow_claw", e.x, e.y, ghost ? 0.3 : 0.38, { rotation: a });
+        cut();
+      });
+    };
+    after(wait, () => { const k = scaleNow; scaleNow = sc; try { sweep(30, false); } finally { scaleNow = k; } });
+    after(wait + 0.5, () => { const k = scaleNow; scaleNow = sc; try { sweep(15, true); } finally { scaleNow = k; } });
+  };
+  CAST.gravity = (o) => {
+    const tgt = nearest(o, 1, null, 520)[0];
+    let c = { x: o.x + 200, y: o.y };
+    if (tgt) { const g3 = [tgt, ...nearest(tgt, 2, [tgt], 300)]; c = { x: g3.reduce((s, e) => s + e.x, 0) / g3.length, y: g3.reduce((s, e) => s + e.y, 0) / g3.length }; }
+    wells.push({ x: c.x, y: c.y, r: 190, end: t + 4, acc: 0, caught: new Set() });
+    fx("summon_flash", c.x, c.y, 0.4);
+  };
+
   function cast(id, from) {
     from = from || P;
     CAST[id](from);
@@ -214,7 +255,7 @@
   show(SK[0]);
   $m("#mechcast").onclick = () => cast(cur.id);
   $m("#mechauto").onclick = e => { autoOn = !autoOn; e.currentTarget.setAttribute("aria-pressed", String(autoOn)); };
-  $m("#mechreset").onclick = () => { foes = []; for (let i = 0; i < 6; i++) foes.push(place(spawnFoe())); links = []; shots = []; later = []; twin = null; };
+  $m("#mechreset").onclick = () => { foes = []; for (let i = 0; i < 6; i++) foes.push(place(spawnFoe())); links = []; shots = []; later = []; fans = []; wells = []; twin = null; };
   const toArena = ev => { const r = cv.getBoundingClientRect(); return { x: (ev.clientX - r.left) * W / r.width, y: (ev.clientY - r.top) * H / r.height }; };
   cv.addEventListener("pointerdown", ev => { const p = toArena(ev); P.tx = p.x; P.ty = p.y; });
   document.addEventListener("keydown", ev => {
@@ -269,6 +310,26 @@
     });
     shots = shots.filter(s => !s.done && !(s.beam && s.life <= 0));
     links = links.filter(L => L.end > t); links.forEach(L => L.flash = Math.max(0, L.flash - dt));
+    fans.forEach(f => f.life -= dt); fans = fans.filter(f => f.life > 0);
+    wells.forEach(w => {
+      w.acc += dt;
+      const tick = w.acc >= 0.5; if (tick) w.acc -= 0.5;
+      alive().forEach(e => {
+        const d = Math.hypot(e.x - w.x, e.y - w.y);
+        if (d > w.r) return;
+        w.caught.add(e);
+        if (!e.kb) { e.x += (w.x - e.x) * dt * 1.6; e.y += (w.y - e.y) * dt * 1.6; }
+        if (tick) damage(e, 8, { col: "#9be060", dot: true, noScale: true });
+      });
+      if (w.end <= t && !w.done) {
+        w.done = 1;
+        const n = [...w.caught].filter(e => !e.dead).length, bonus = Math.min(24, 6 * n);
+        fx("explosion_toxic", w.x, w.y, 0.6);
+        pop(w.x, w.y - 70, "吸住 " + n + " 隻 → 每隻 +" + bonus, "#c8ff8a", true);
+        alive().filter(e => Math.hypot(e.x - w.x, e.y - w.y) <= w.r).forEach(e => damage(e, bonus, { col: "#c8ff8a", big: true, noScale: true }));
+      }
+    });
+    wells = wells.filter(w => !w.done);
     if (twin && twin.end < t) twin = null;
     pops.forEach(p => p.t += dt); pops = pops.filter(p => p.t < 0.9);
     if (lib) lib.update(dt);
@@ -296,6 +357,19 @@
         g.lineDashOffset = -t * 60; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke();
       }
       g.setLineDash([]);
+    });
+    // 毒井和鐮刀
+    wells.forEach(w => {
+      const k = Math.max(0, (w.end - t) / 4);
+      glowDot(w.x, w.y, w.r, "rgba(155,224,96,.35)", 0.7);
+      g.strokeStyle = "rgba(190,255,140,.8)"; g.lineWidth = 3;
+      for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(w.x, w.y, w.r * (0.35 + 0.3 * i) * (0.6 + 0.4 * k), t * (3 - i) + i * 2, t * (3 - i) + i * 2 + 4); g.stroke(); }
+    });
+    fans.forEach(f => {
+      g.globalAlpha = Math.min(1, f.life / 0.3); g.fillStyle = f.ghost ? "rgba(150,120,255,.35)" : "rgba(220,190,255,.45)";
+      g.beginPath(); g.moveTo(f.x, f.y); g.arc(f.x, f.y, f.R, f.a - f.half, f.a + f.half); g.closePath(); g.fill();
+      g.strokeStyle = f.ghost ? "#a890ff" : "#ffffff"; g.lineWidth = 4; g.beginPath(); g.arc(f.x, f.y, f.R, f.a - f.half, f.a + f.half); g.stroke();
+      g.globalAlpha = 1;
     });
     // 分身
     if (twin) { glowDot(twin.x, twin.y, 40, "rgba(200,168,255,.7)", 0.8); g.fillStyle = "rgba(200,168,255,.55)"; g.beginPath(); g.arc(twin.x, twin.y, P.r, 0, TAU); g.fill();
