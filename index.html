@@ -298,10 +298,28 @@ let picks = [];
 try { picks = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { picks = []; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} };
 
+let bigErr = false;
 let lib, half, cur = null, bigT = 0, speed = 1, bigSheet = null, curCat = "all", bigLook = null, bigFx = null;
 const tiles = [];
 const visible = new Set();
-const io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
+/* 小格子只在捲到附近時才下載,一次最多 4 張,載不到會自己再試 */
+const want = new Map(), loadQ = [];
+let loading = 0;
+function pump() {
+  while (loading < 4 && loadQ.length) {
+    const t = loadQ.shift();
+    if (t.sheet || t.busy) continue;
+    t.busy = true; loading++;
+    half.sheet(t.id).then(s => { t.sheet = s; }, () => { t.failed = (t.failed || 0) + 1; })
+      .finally(() => { t.busy = false; loading--; if (!t.sheet && t.failed < 3 && visible.has(t.cv)) loadQ.push(t); pump(); });
+  }
+}
+const io = new IntersectionObserver(es => {
+  for (const e of es) {
+    if (e.isIntersecting) { visible.add(e.target); const t = want.get(e.target); if (t && !t.sheet && !t.busy) { loadQ.push(t); pump(); } }
+    else visible.delete(e.target);
+  }
+}, { rootMargin: "600px 0px" });
 
 function el(tag, cls, txt) { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
 
@@ -352,7 +370,8 @@ async function show(id) {
 // load the big stage's sheet with the baked parts of bigLook
 async function bakeBig() {
   const m = cur; if (!m) return;
-  const sh = await (bigLook ? lib.sheetLook(m.id, bigLook) : lib.sheet(m.id));
+  bigErr = false;
+  let sh; try { sh = await (bigLook ? lib.sheetLook(m.id, bigLook) : lib.sheet(m.id)); } catch (e) { if (cur === m) bigErr = true; return; }
   if (cur === m) { bigSheet = sh; bigFx = new VFX.Effect(sh, { look: bigLook || {}, loop: true }); }
 }
 
@@ -403,8 +422,7 @@ function buildGrid() {
     const t = { id: m.id, meta: m, box, cv, ctx: cv.getContext("2d"), heart, sheet: null, off: Math.random() * 2 };
     cvb.onclick = () => { show(m.id); window.scrollTo({ top: 0, behavior: "smooth" }); };
     heart.onclick = () => toggle(m.id);
-    tiles.push(t); io.observe(cv);
-    half.sheet(m.id).then(s => { t.sheet = s; });
+    tiles.push(t); want.set(cv, t); io.observe(cv);
   }
 }
 
@@ -420,8 +438,12 @@ function frame(now) {
   bigT += dt * speed;
   const big = $("#big"), bctx = big.getContext("2d");
   if (cur && bigSheet) drawBig(bctx, big.width, big.height, bigT);
+  else if (cur) { bctx.clearRect(0, 0, big.width, big.height); bctx.fillStyle = "rgba(255,255,255,.5)"; bctx.font = "22px sans-serif";
+    bctx.textAlign = "center"; bctx.fillText(bigErr ? "這款沒載到,點一下格子再試" : "載入中…", big.width / 2, big.height / 2); }
   for (const t of tiles) {
-    if (!t.sheet || t.box.hidden || !visible.has(t.cv)) continue;
+    if (t.box.hidden || !visible.has(t.cv)) continue;
+    if (!t.sheet) { if (!t.drewWait) { t.drewWait = true; t.ctx.clearRect(0, 0, t.cv.width, t.cv.height); t.ctx.fillStyle = "rgba(255,255,255,.45)";
+      t.ctx.font = "15px sans-serif"; t.ctx.textAlign = "center"; t.ctx.fillText("載入中…", t.cv.width / 2, t.cv.height / 2); } continue; }
     drawFit(t.ctx, t.sheet, frameAt(t.meta, clock * speed + t.off, 0.8), t.cv.width, t.cv.height, 1);
   }
   requestAnimationFrame(frame);
@@ -1172,7 +1194,10 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
   const SCH = { rune: "盧恩", tarot: "塔羅", iching: "易經", astro: "占星", ganzhi: "干支", alchemy: "煉金" };
   const KIND = { card: "單牌", combo: "組合", ult: "大招" };
   let list = [], cur = null, t = 0, slow = false, imgs = {};
-  const load = src => imgs[src] || (imgs[src] = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; }));
+  /* 下載一張序列圖;失敗會再試兩次,還是不行就不記住,下次點再試 */
+  const get1 = (src, n) => new Promise(ok => { const im = new Image(); im.onload = () => ok(im);
+    im.onerror = () => n > 0 ? setTimeout(() => get1(src, n - 1).then(ok), 700) : ok(null); im.src = src; });
+  const load = src => imgs[src] || (imgs[src] = get1(src, 2).then(im => { if (!im) delete imgs[src]; return im; }));
   fetch("library/arcade/index.json").then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !j.items || !j.items.length) return;
     list = j.items; $a("#arcade").hidden = false;
@@ -1197,14 +1222,17 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
     });
   }
   async function pick(x) {
-    cur = x; t = 0;
+    cur = x; t = 0; x.ia = undefined;
+    for (const id of ["#arcA", "#arcB"]) { const c = $a(id), g = c.getContext("2d"); g.fillStyle = "#100e1b"; g.fillRect(0, 0, c.width, c.height);
+      g.fillStyle = "rgba(255,255,255,.5)"; g.font = "18px sans-serif"; g.textAlign = "center"; g.fillText("載入中…", c.width / 2, c.height / 2); }
     $a("#arcnow").textContent = (SCH[x.school] || x.school) + "・" + x.name + "（" + (KIND[x.kind] || "") + "）";
     const [a, b] = await Promise.all([load(x.before), load(x.after)]);
     if (cur === x) { x.ia = a; x.ib = b; }
   }
   function drawOne(cv, im, m, f) {
     const g = cv.getContext("2d"); g.fillStyle = "#100e1b"; g.fillRect(0, 0, cv.width, cv.height);
-    if (!im || f < 0) return;
+    if (!im) { g.fillStyle = "rgba(255,255,255,.5)"; g.font = "16px sans-serif"; g.textAlign = "center"; g.fillText("沒載到,再點一次這招", cv.width / 2, cv.height / 2); return; }
+    if (f < 0) return;
     const sx = (f % m.cols) * m.frameWidth, sy = Math.floor(f / m.cols) * m.frameHeight;
     g.drawImage(im, sx, sy, m.frameWidth, m.frameHeight, 0, 0, cv.width, cv.height);
   }

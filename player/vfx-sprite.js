@@ -24,12 +24,17 @@
 (function (root) {
   "use strict";
 
-  function loadImage(src) {
+  // one image; a failed load is tried again twice (slow or busy hosts drop some requests)
+  function loadImage(src, tries) {
+    tries = tries == null ? 2 : tries;
     return new Promise(function (ok, fail) {
       var im = new Image();
       im.decoding = "async";
       im.onload = function () { ok(im); };
-      im.onerror = function () { fail(new Error("vfx: cannot load " + src)); };
+      im.onerror = function () {
+        if (tries > 0) setTimeout(function () { loadImage(src, tries - 1).then(ok, fail); }, 700);
+        else fail(new Error("vfx: cannot load " + src));
+      };
       im.src = src;
     });
   }
@@ -304,7 +309,8 @@
     if (!m) return Promise.reject(new Error("vfx: unknown effect " + id));
     var half = this.quality === "half";
     var file = half ? m.imageHalf : this.quality === "png" ? m.imagePng : m.image;
-    this.sheets[id] = loadImage(this.base + file).then(function (img) { return (self.ready[id] = new Sheet(m, img, half)); });
+    this.sheets[id] = loadImage(this.base + file).then(function (img) { return (self.ready[id] = new Sheet(m, img, half)); },
+      function (e) { delete self.sheets[id]; throw e; });   // forget a failed load so the next ask tries again
     return this.sheets[id];
   };
 
