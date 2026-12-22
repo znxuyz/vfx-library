@@ -2628,7 +2628,7 @@
    "imagePng": "sheets/sparkle_twinkle.png",
    "imageHalf": "sheets/half/sparkle_twinkle.webp",
    "seed": 404,
-   "bytes": 194432
+   "bytes": 204270
   },
   {
    "id": "ink_slash",
@@ -5157,7 +5157,7 @@
    "imagePng": "sheets/music_notes.png",
    "imageHalf": "sheets/half/music_notes.webp",
    "seed": 1605,
-   "bytes": 467760
+   "bytes": 519464
   },
   {
    "id": "rainbow_arc",
@@ -5217,7 +5217,7 @@
    "imagePng": "sheets/love_hearts.png",
    "imageHalf": "sheets/half/love_hearts.webp",
    "seed": 1607,
-   "bytes": 305492
+   "bytes": 364110
   },
   {
    "id": "star_dash",
@@ -6778,7 +6778,7 @@
    "imagePng": "sheets/stone_pillar.png",
    "imageHalf": "sheets/half/stone_pillar.webp",
    "seed": 2304,
-   "bytes": 327446
+   "bytes": 347372
   },
   {
    "id": "thorn_burst",

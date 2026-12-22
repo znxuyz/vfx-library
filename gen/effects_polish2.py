@@ -518,3 +518,14 @@ def spore_cloud(c, t, st, old):
         pts.append((x0 * (0.6 + 0.6 * k) + 0.05 * math.sin(t * 5 + ph), y0 + up * t, s * k * tw))
     light_dots(img, c, pts, "#d8ff7a", "#ffffe0", a=0.85 * fade)
     return img
+
+
+# ================================================================== round 34: soft glow on small decorative loops
+for _eid, _col, _k in (("love_hearts", "#ff7ac8", 0.75), ("music_notes", "#c8a8ff", 0.7), ("sparkle_twinkle", "#ffe08a", 0.8),
+                       ("stone_pillar", "#ffc87a", 0.4)):
+    def _mk(eid, col, k):
+        @upgrade(eid)
+        def _fn(c, t, st, old):
+            return aura(old(c, t, st), c, col, sig=6, k=0.9, a=k)
+        return _fn
+    _mk(_eid, _col, _k)
