@@ -5,7 +5,7 @@ missile strike, holo scan, glitch burst, laser grid.
 """
 import math
 import numpy as np
-from core import TAU, hexc, smooth, layer, over, toon, bloom, ease_out, ease_in, splat, jagged_path, blur
+from core import TAU, hexc, smooth, layer, over, toon, bloom, ease_out, ease_in, splat, jagged_path, blur, add
 from fxkit import flash, Particles, draw_sparks, ring, puff_field, cel_volume, stroke_mask, energy
 from registry import fx
 from sprites import Canvas
@@ -203,9 +203,11 @@ def missile_strike(c, t, st):
         ey += 0.12
         rb = 0.32 * ease_out(min(et / 0.3, 1), 2)
         d = puff_field(c, ex, ey + et * 0.12, rb, t * 2, seed=c.seed, lumps=0.5) - smooth(0.4, 1.0, et) * 1.3
-        img = over(img, flash(c, 0.6 * (1 - et), "#ffd08a", a=(1 - et) * 0.7, cx=ex, cy=ey))
+        img = over(img, flash(c, 0.28 * (1 - et), "#ffd08a", a=(1 - et) * 0.7, cx=ex, cy=ey))
         img = over(img, toon(d, [(0.0, "#b02a1a"), (0.2, "#ff6a2a"), (0.45, "#ffb43a"), (0.75, "#fff2c0")]))
-        img = over(img, layer(hexc("#ffffff"), ring(c, 0.1 + 0.4 * ease_out(et, 2), 0.02, cx=ex, cy=ey) * (1 - et)))
+        from shine import shock
+        img = add(img, shock(c, ex, ey - 0.05, 0.08 + 0.3 * ease_out(et, 2), 0.012, ("#ffffff", "#ffe0b0", "#ff8a3a", "#5a1a0a"),
+                             sy=0.4, a=(1 - et), sig=4), 1.0)
     return bloom(img, (3, 9, 22), 0.4, 0.75)
 
 
