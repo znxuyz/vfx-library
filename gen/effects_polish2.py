@@ -529,3 +529,24 @@ for _eid, _col, _k in (("love_hearts", "#ff7ac8", 0.75), ("music_notes", "#c8a8f
             return aura(old(c, t, st), c, col, sig=6, k=0.9, a=k)
         return _fn
     _mk(_eid, _col, _k)
+
+
+@upgrade("dragon_spirit", glam=1.0,
+         desc="一條金色的東方神龍從地上盤旋往上竄，龍身一節節帶著鱗光、外圈罩著一層金色光暈，地上先震出金色光環，龍頭在頂端張口時射出光芒，四周飄著光點，最後化成金光散去。")
+def dragon_spirit(c, t, st, old):
+    img = old(c, t, st)
+    fade = 1 - smooth(0.8, 1.0, t)
+    img = aura(img, c, "#ffc840", sig=9, k=1.0, a=0.7 * fade)
+    gy = -c.ar * 0.8
+    q = t / 0.4
+    if 0 < q < 1:
+        img = add(img, shock(c, 0, gy, 0.15 + 0.6 * ease_out(q, 2), 0.014, GOLD, sy=0.28, a=(1 - q), sig=4), 1.0)
+    q = (t - 0.55) / 0.3
+    if 0 < q < 1:
+        img = add(img, rays(c, 0.1, c.ar * 0.45, 12, 0.05, 0.6, 12, c.seed, q, "#fff0c0", a=0.6 * math.sin(math.pi * q), hdr=1.1), 1.0)
+    pts = []
+    for i in range(16):
+        u = (t * 1.5 + i / 16) % 1
+        pts.append((0.5 * math.sin(i * 2.4 + u * 3), gy + 0.1 + u * (c.ar * 1.6), 0.007 * math.sin(math.pi * u) + 0.002))
+    light_dots(img, c, pts, "#ffd870", "#ffffff", a=0.8 * fade)
+    return img

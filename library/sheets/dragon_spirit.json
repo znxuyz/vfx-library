@@ -9,7 +9,7 @@
   "大招",
   "金"
  ],
- "description": "一條金色的東方神龍從地上盤旋往上竄，身體一節節帶著鱗光，龍頭在頂端張口，四周飄著祥雲光點，最後化成金光散去。",
+ "description": "一條金色的東方神龍從地上盤旋往上竄，龍身一節節帶著鱗光、外圈罩著一層金色光暈，地上先震出金色光環，龍頭在頂端張口時射出光芒，四周飄著光點，最後化成金光散去。",
  "frameWidth": 384,
  "frameHeight": 384,
  "frames": 44,
@@ -26,5 +26,5 @@
  "imagePng": "sheets/dragon_spirit.png",
  "imageHalf": "sheets/half/dragon_spirit.webp",
  "seed": 1408,
- "bytes": 783350
+ "bytes": 1131938
 }
