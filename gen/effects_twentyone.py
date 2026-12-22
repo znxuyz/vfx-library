@@ -191,3 +191,168 @@ def stone_pillar(c, t, st):
     img = over(img, cv.layer())
     draw_sparks(img, c, st["d"], t, hexc("#d8c0a0"), None, tail=0.03)
     return img
+
+
+ELEC = ("#ffffff", "#e0f4ff", "#7ab8ff", "#2a3a9a")
+EARTH = ("#fff0d0", "#d8b08a", "#8a6a4a", "#3a2a1a")
+
+
+# ======================================================================= thorn burst
+@fx("thorn_burst", "荊棘爆發", "nature", frames=36, fps=30, w=384, h=320, seed=2305, anchor=(0.5, 0.7),
+    tags=("草", "荊棘", "範圍", "纏繞"),
+    desc="地面先冒出一圈綠光，接著一根根帶刺的藤蔓從圈裡往外竄出、彎彎地刺向四周，尖端閃著光，葉片和綠色光點飛散，最後藤蔓枯萎縮回地裡。")
+def thorn_burst(c, t, st):
+    from fxkit import stroke_mask
+    img = c.blank()
+    gy = -c.ar * 0.35
+    grow = ease_out(smooth(0.08, 0.38, t), 2.5) * (1 - ease_in(smooth(0.7, 0.98, t), 2))
+    ring_a = smooth(0.0, 0.1, t) * (1 - smooth(0.6, 0.9, t))
+    img = add(img, shock(c, 0, gy, 0.55, 0.02, ("#f0ffd0", "#9aff6a", "#3ac83a", "#0a4a1a"), sy=0.32, a=ring_a, sig=6), 1.0)
+    img = add(img, layer(hexc("#5aff6a"), smooth(0.6, 0.0, np.hypot(c.X, (c.Y - gy) / 0.32)) * 0.2 * ring_a), 1.0)
+    if "v" not in st:
+        r = np.random.default_rng(c.seed)
+        st["v"] = [(i / 9 * TAU + r.uniform(-0.2, 0.2), r.uniform(0.6, 0.95), r.uniform(-1.2, 1.2), r.uniform(0.0, 0.08)) for i in range(9)]
+    paths, tips = [], []
+    for a0, L, bend, dl in st["v"]:
+        g = np.clip((grow - dl) / (1 - dl), 0, 1)
+        if g <= 0.02:
+            continue
+        pts = []
+        for j in range(18):
+            u = j / 17 * g
+            a = a0 + bend * u * 0.8
+            rr = 0.08 + L * u
+            pts.append((math.cos(a) * rr, gy + math.sin(a) * rr * 0.45 + 0.35 * math.sin(u * math.pi) * L * 0.6))
+        paths.append(pts)
+        tips.append(pts[-1])
+    if paths:
+        segs = []
+        for pts in paths:
+            for j in range(len(pts) - 1):
+                segs.append((pts[j:j + 2], 1.0 - 0.75 * j / len(pts)))
+        m = stroke_mask(c, segs, 0.05)
+        img = add(img, layer(hexc("#6aff5a"), np.clip(blur(m, 5) * 0.8, 0, 1) * 0.45), 1.0)
+        img = over(img, cel_volume(c, m - 0.5, ("#1e5a1e", "#3a9a3a", "#8ae06a"), depth=0.015, rim="#0a2a0a"))
+        cv = Canvas(c)
+        for pts in paths:
+            for j in range(3, len(pts) - 1, 4):
+                p, q2 = pts[j], pts[j + 1]
+                a = math.atan2(q2[1] - p[1], q2[0] - p[0])
+                cv.sprite([(0, 0), (0.5, 1.4), (1, 0)], p[0], p[1], 0.025, ang=a, fill="#d8e070", line="#3a4a14", lw=0.15)
+        img = over(img, cv.layer())
+        for x, y in tips:
+            img = add(img, glint(c, x, y, 0.07, "#f0ffd8", a=0.8 * grow, rot=0.4), 1.0)
+    if "p" not in st:
+        st["p"] = Particles(np.random.default_rng(c.seed + 1), 26, origin=(0, gy), speed=(0.5, 1.3), size=(0.006, 0.012),
+                            life=(0.5, 0.9), delay=(0.1, 0.4), drag=1.6, grav=(0, 0.4), spread_r=0.4)
+    draw_sparks(img, c, st["p"], t, hexc("#9aff6a") * 1.2, "#f0ffd8", tail=0.03)
+    return img
+
+
+# =================================================================== electric explosion
+@fx("explosion_electric", "雷電爆裂", "explosion", frames=32, fps=30, w=384, seed=2306,
+    tags=("雷", "爆炸", "範圍", "麻痺"),
+    desc="中心一顆藍白電球劈啪閃爍、越縮越亮，然後炸開成一團電漿：十幾道分岔閃電往四周劈出去，兩圈電光環擴散，殘留的電火花在空中跳動後熄滅。")
+def explosion_electric(c, t, st):
+    from fxkit import lightning_tree, stroke_mask
+    img = c.blank()
+    rng = np.random.default_rng(c.seed + int(t * 32))
+    if t < 0.2:
+        k = t / 0.2
+        img = add(img, hot(c, smooth(0.12 * (1 - 0.5 * k) + 0.02, 0.0, c.R), ELEC, sig=7, a=0.6 + 0.4 * k), 1.0)
+        for j in range(3):
+            a = rng.uniform(0, TAU)
+            segs = lightning_tree(rng, (0, 0), (math.cos(a) * 0.2, math.sin(a) * 0.2), 4, 0.35, 1)
+            img = add(img, hot(c, stroke_mask(c, segs, 0.006), ELEC, sig=3, a=0.8), 1.0)
+        return img
+    q = (t - 0.2) / 0.8
+    e = ease_out(q, 2.5)
+    if q < 0.45:
+        paths = []
+        for j in range(12):
+            a = j / 12 * TAU + rng.uniform(-0.2, 0.2)
+            L = (0.45 + rng.uniform(0, 0.4)) * (0.6 + 0.4 * e)
+            paths += lightning_tree(rng, (0, 0), (math.cos(a) * L, math.sin(a) * L), 5, 0.32, 2, 0.4)
+        m = stroke_mask(c, paths, 0.008)
+        img = add(img, hot(c, m, ELEC, sig=5, a=1 - q / 0.45), 1.0)
+    img = add(img, hot(c, smooth(0.3 * (1 - e) + 0.03, 0.0, c.R), ELEC, sig=12, a=(1 - q) ** 2), 1.0)
+    for k, d0 in enumerate((0.0, 0.12)):
+        qq = q - d0
+        if 0 < qq < 1:
+            img = add(img, shock(c, 0, 0, 0.1 + 0.85 * ease_out(qq, 2), 0.016, ELEC, a=(1 - qq) ** 1.3, sig=5), 1.0)
+    if q < 0.25:
+        img = add(img, glint(c, 0, 0, 0.7, "#f0f8ff", a=1 - q / 0.25, rot=0.2), 1.0)
+        img = add(img, rays(c, 0, 0, 14, 0.05, 0.7, 14, c.seed, q, "#e0f0ff", a=0.8 * (1 - q / 0.25)), 1.0)
+    if "p" not in st:
+        st["p"] = Particles(np.random.default_rng(c.seed), 40, speed=(0.8, 2.2), size=(0.004, 0.009), life=(0.3, 0.8), drag=2.5)
+    draw_sparks(img, c, st["p"], q, hexc("#9ad0ff") * 1.4, "#ffffff", tail=0.05)
+    return img
+
+
+# ======================================================================== quake stomp
+@fx("quake_stomp", "震地踐踏", "earth", frames=32, fps=30, w=448, h=320, seed=2307, anchor=(0.5, 0.62),
+    tags=("土", "地面", "震波", "暈眩"),
+    desc="重重一腳踩下：地面炸起一圈塵土和碎石，三道土黃色的震波一圈圈往外推，地面裂紋發著光閃一下，碎石落地彈跳後塵土慢慢散開。")
+def quake_stomp(c, t, st):
+    img = c.blank()
+    gy = -c.ar * 0.25
+    for k, d0 in enumerate((0.0, 0.1, 0.2)):
+        q = (t - d0) / 0.6
+        if 0 < q < 1:
+            img = add(img, shock(c, 0, gy, 0.08 + 0.95 * ease_out(q, 2), 0.025 * (1 - q) + 0.006, EARTH, sy=0.32, a=(1 - q) ** 1.2, sig=6), 1.0)
+    if t < 0.4:
+        a = 1 - t / 0.4
+        A = np.arctan2((c.Y - gy) / 0.32, c.X)
+        D = np.hypot(c.X, (c.Y - gy) / 0.32)
+        crack = (0.5 + 0.5 * np.cos(A * 9 + (c.noise(6, 0, 0, c.seed) - 0.5) * 5)) ** 22 * smooth(0.6, 0.1, D)
+        img = add(img, hot(c, crack, ("#fff0c0", "#ffb04a", "#c8501a", "#4a1a0a"), sig=4, a=a), 1.0)
+        img = add(img, hot(c, smooth(0.14 * a + 0.02, 0.0, np.hypot(c.X, (c.Y - gy) / 0.5)), EARTH, sig=8, a=a), 1.0)
+    q = t
+    d = puff_field(c, 0, gy + 0.05, 0.25 + 0.6 * ease_out(q, 2), q * 0.5, c.seed, 0.6, 1.6, Y=(c.Y - gy) / 0.45 + gy) - ease_in(q, 1.4) * 1.3
+    img = over(img, cel_volume(c, d * 0.7, ("#5a4a3a", "#8a7058", "#bca07e", "#e8d4b4"), depth=0.03, soft=0.01, alpha=0.85))
+    if "r" not in st:
+        r = np.random.default_rng(c.seed)
+        st["r"] = Particles(r, 16, origin=(0, gy), speed=(0.8, 1.8), angle=(0.4, math.pi - 0.4), size=(0.02, 0.04),
+                            life=(0.5, 0.8), drag=0.8, grav=(0, -4.5))
+        st["polys"] = [rock_poly(r, 6, 0.35) for _ in range(16)]
+    cv = Canvas(c)
+    xs, ys, _, _, age, alive = st["r"].at(t)
+    for i in np.nonzero(alive)[0]:
+        y = max(float(ys[i]), gy - 0.02)
+        cv.sprite(st["polys"][i], float(xs[i]), y, float(st["r"].size[i]), ang=float(t * 8 + i), fill="#7a5a44", line="#1a0e08",
+                  hi="#c8a880", alpha=float(1 - age[i] ** 3), lw=0.14)
+    return over(img, cv.layer())
+
+
+# ======================================================================== sunbeam strike
+@fx("sunbeam_strike", "天光直擊", "holy", frames=36, fps=30, w=320, h=448, seed=2308, anchor=(0.5, 0.86),
+    tags=("聖光", "光柱", "從天而降", "命中"),
+    desc="天上先落下一道細細的瞄準光，接著一束金白色的粗光柱直直轟到地面，地面炸開光環和十字光芒，光柱裡有光點往上飄，最後光柱變細消失。")
+def sunbeam_strike(c, t, st):
+    img = c.blank()
+    gy = -c.ar * 0.8
+    if t < 0.22:
+        k = t / 0.22
+        thin = smooth(0.012, 0.0, np.abs(c.X)) * smooth(gy - 0.02, gy + 0.05, c.Y)
+        img = add(img, hot(c, thin, HOLY, sig=3, a=0.5 + 0.5 * k), 1.0)
+        img = add(img, shock(c, 0, gy, 0.25 * (1 - k) + 0.08, 0.008, HOLY, sy=0.3, a=k, sig=3), 1.0)
+        return img
+    q = (t - 0.22) / 0.78
+    w = 0.16 * (1 - smooth(0.4, 1.0, q)) * min(1, q / 0.06) + 0.005
+    beam = smooth(w, w * 0.2, np.abs(c.X)) * smooth(gy - 0.03, gy + 0.03, c.Y)
+    img = add(img, hot(c, beam, HOLY, sig=10, a=1 - smooth(0.7, 1.0, q)), 1.0)
+    for k, d0 in enumerate((0.0, 0.12)):
+        qq = q - d0
+        if 0 < qq < 1:
+            img = add(img, shock(c, 0, gy, 0.1 + 0.75 * ease_out(qq, 2), 0.02, HOLY, sy=0.3, a=(1 - qq) ** 1.2, sig=6), 1.0)
+    if q < 0.3:
+        k = q / 0.3
+        img = add(img, glint(c, 0, gy + 0.03, 0.6, "#fffbe8", a=1 - k, rot=0.0), 1.0)
+        img = add(img, rays(c, 0, gy + 0.03, 12, 0.06, 0.6, 12, c.seed, k, "#fff4d0", a=0.8 * (1 - k)), 1.0)
+    rng = np.random.default_rng(c.seed)
+    pts = []
+    for j in range(20):
+        u = (q * 1.4 + j / 20) % 1
+        pts.append((rng.uniform(-0.1, 0.1) * (1 - u * 0.5), gy + u * 1.4, 0.006 * (1 - u)))
+    light_dots(img, c, pts, "#ffe08a", "#ffffff", a=0.9 * (1 - smooth(0.6, 1.0, q)))
+    return img

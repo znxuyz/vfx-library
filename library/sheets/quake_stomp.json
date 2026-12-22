@@ -1,0 +1,29 @@
+{
+ "id": "quake_stomp",
+ "name": "震地踐踏",
+ "category": "earth",
+ "tags": [
+  "土",
+  "地面",
+  "震波",
+  "暈眩"
+ ],
+ "description": "重重一腳踩下：地面炸起一圈塵土和碎石，三道土黃色的震波一圈圈往外推，地面裂紋發著光閃一下，碎石落地彈跳後塵土慢慢散開。",
+ "frameWidth": 448,
+ "frameHeight": 320,
+ "frames": 32,
+ "cols": 5,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.62
+ ],
+ "blend": "normal",
+ "image": "sheets/quake_stomp.webp",
+ "imagePng": "sheets/quake_stomp.png",
+ "imageHalf": "sheets/half/quake_stomp.webp",
+ "seed": 2307,
+ "bytes": 555280
+}

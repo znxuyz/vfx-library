@@ -1,0 +1,29 @@
+{
+ "id": "thorn_burst",
+ "name": "荊棘爆發",
+ "category": "nature",
+ "tags": [
+  "草",
+  "荊棘",
+  "範圍",
+  "纏繞"
+ ],
+ "description": "地面先冒出一圈綠光，接著一根根帶刺的藤蔓從圈裡往外竄出、彎彎地刺向四周，尖端閃著光，葉片和綠色光點飛散，最後藤蔓枯萎縮回地裡。",
+ "frameWidth": 384,
+ "frameHeight": 320,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.7
+ ],
+ "blend": "normal",
+ "image": "sheets/thorn_burst.webp",
+ "imagePng": "sheets/thorn_burst.png",
+ "imageHalf": "sheets/half/thorn_burst.webp",
+ "seed": 2305,
+ "bytes": 654574
+}

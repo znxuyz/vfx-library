@@ -1,0 +1,29 @@
+{
+ "id": "explosion_electric",
+ "name": "雷電爆裂",
+ "category": "explosion",
+ "tags": [
+  "雷",
+  "爆炸",
+  "範圍",
+  "麻痺"
+ ],
+ "description": "中心一顆藍白電球劈啪閃爍、越縮越亮，然後炸開成一團電漿：十幾道分岔閃電往四周劈出去，兩圈電光環擴散，殘留的電火花在空中跳動後熄滅。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 32,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/explosion_electric.webp",
+ "imagePng": "sheets/explosion_electric.png",
+ "imageHalf": "sheets/half/explosion_electric.webp",
+ "seed": 2306,
+ "bytes": 887900
+}

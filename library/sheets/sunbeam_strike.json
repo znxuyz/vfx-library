@@ -1,0 +1,29 @@
+{
+ "id": "sunbeam_strike",
+ "name": "天光直擊",
+ "category": "holy",
+ "tags": [
+  "聖光",
+  "光柱",
+  "從天而降",
+  "命中"
+ ],
+ "description": "天上先落下一道細細的瞄準光，接著一束金白色的粗光柱直直轟到地面，地面炸開光環和十字光芒，光柱裡有光點往上飄，最後光柱變細消失。",
+ "frameWidth": 320,
+ "frameHeight": 448,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.86
+ ],
+ "blend": "normal",
+ "image": "sheets/sunbeam_strike.webp",
+ "imagePng": "sheets/sunbeam_strike.png",
+ "imageHalf": "sheets/half/sunbeam_strike.webp",
+ "seed": 2308,
+ "bytes": 474676
+}

@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
  "version": "0.27.0",
- "count": 187,
+ "count": 191,
  "categories": {
   "fire": [
    "fire_burst",
@@ -33,7 +33,8 @@
   "holy": [
    "holy_pillar",
    "holy_burst",
-   "holy_cross"
+   "holy_cross",
+   "sunbeam_strike"
   ],
   "dark": [
    "void_vortex",
@@ -54,7 +55,8 @@
    "rock_burst",
    "ground_crack",
    "spike_trap",
-   "stone_pillar"
+   "stone_pillar",
+   "quake_stomp"
   ],
   "water": [
    "water_splash",
@@ -81,7 +83,8 @@
    "explosion_big",
    "explosion_arcane",
    "explosion_frost",
-   "explosion_toxic"
+   "explosion_toxic",
+   "explosion_electric"
   ],
   "circle": [
    "circle_rune",
@@ -190,7 +193,8 @@
   ],
   "nature": [
    "vine_whip",
-   "falling_leaves"
+   "falling_leaves",
+   "thorn_burst"
   ],
   "scifi": [
    "plasma_bolt",
@@ -6751,6 +6755,122 @@
    "imageHalf": "sheets/half/stone_pillar.webp",
    "seed": 2304,
    "bytes": 327446
+  },
+  {
+   "id": "thorn_burst",
+   "name": "荊棘爆發",
+   "category": "nature",
+   "tags": [
+    "草",
+    "荊棘",
+    "範圍",
+    "纏繞"
+   ],
+   "description": "地面先冒出一圈綠光，接著一根根帶刺的藤蔓從圈裡往外竄出、彎彎地刺向四周，尖端閃著光，葉片和綠色光點飛散，最後藤蔓枯萎縮回地裡。",
+   "frameWidth": 384,
+   "frameHeight": 320,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.7
+   ],
+   "blend": "normal",
+   "image": "sheets/thorn_burst.webp",
+   "imagePng": "sheets/thorn_burst.png",
+   "imageHalf": "sheets/half/thorn_burst.webp",
+   "seed": 2305,
+   "bytes": 654574
+  },
+  {
+   "id": "explosion_electric",
+   "name": "雷電爆裂",
+   "category": "explosion",
+   "tags": [
+    "雷",
+    "爆炸",
+    "範圍",
+    "麻痺"
+   ],
+   "description": "中心一顆藍白電球劈啪閃爍、越縮越亮，然後炸開成一團電漿：十幾道分岔閃電往四周劈出去，兩圈電光環擴散，殘留的電火花在空中跳動後熄滅。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 32,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/explosion_electric.webp",
+   "imagePng": "sheets/explosion_electric.png",
+   "imageHalf": "sheets/half/explosion_electric.webp",
+   "seed": 2306,
+   "bytes": 887900
+  },
+  {
+   "id": "quake_stomp",
+   "name": "震地踐踏",
+   "category": "earth",
+   "tags": [
+    "土",
+    "地面",
+    "震波",
+    "暈眩"
+   ],
+   "description": "重重一腳踩下：地面炸起一圈塵土和碎石，三道土黃色的震波一圈圈往外推，地面裂紋發著光閃一下，碎石落地彈跳後塵土慢慢散開。",
+   "frameWidth": 448,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 5,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.62
+   ],
+   "blend": "normal",
+   "image": "sheets/quake_stomp.webp",
+   "imagePng": "sheets/quake_stomp.png",
+   "imageHalf": "sheets/half/quake_stomp.webp",
+   "seed": 2307,
+   "bytes": 555280
+  },
+  {
+   "id": "sunbeam_strike",
+   "name": "天光直擊",
+   "category": "holy",
+   "tags": [
+    "聖光",
+    "光柱",
+    "從天而降",
+    "命中"
+   ],
+   "description": "天上先落下一道細細的瞄準光，接著一束金白色的粗光柱直直轟到地面，地面炸開光環和十字光芒，光柱裡有光點往上飄，最後光柱變細消失。",
+   "frameWidth": 320,
+   "frameHeight": 448,
+   "frames": 36,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "blend": "normal",
+   "image": "sheets/sunbeam_strike.webp",
+   "imagePng": "sheets/sunbeam_strike.png",
+   "imageHalf": "sheets/half/sunbeam_strike.webp",
+   "seed": 2308,
+   "bytes": 474676
   }
  ]
 }
