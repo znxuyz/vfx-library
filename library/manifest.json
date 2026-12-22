@@ -3070,7 +3070,7 @@
    "imagePng": "sheets/dragon_breath.png",
    "imageHalf": "sheets/half/dragon_breath.webp",
    "seed": 802,
-   "bytes": 809910
+   "bytes": 726320
   },
   {
    "id": "bamboo_slash",
@@ -4303,7 +4303,7 @@
    "imagePng": "sheets/frost_breath.png",
    "imageHalf": "sheets/half/frost_breath.webp",
    "seed": 1208,
-   "bytes": 669676
+   "bytes": 673678
   },
   {
    "id": "fire_tornado",
@@ -6111,7 +6111,7 @@
    "imagePng": "sheets/blizzard_storm.png",
    "imageHalf": "sheets/half/blizzard_storm.webp",
    "seed": 2005,
-   "bytes": 3281250
+   "bytes": 2856318
   },
   {
    "id": "earthquake_rift",

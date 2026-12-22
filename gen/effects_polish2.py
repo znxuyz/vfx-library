@@ -842,3 +842,36 @@ def phoenix_rise(c, t, st, old):
                       line="#d0601a", lw=0.12, alpha=1 - smooth(0.6, 1.0, q))
         img = add(img, aura(cv.layer(), c, "#ffb040", sig=4, k=1.0, a=0.8), 1.0)
     return img
+
+
+# ================================================================== round 43: blizzard_storm with a soft oval footprint
+@upgrade("blizzard_storm")
+def blizzard_storm(c, t, st, old):
+    img = old(c, t, st)
+    cy = -c.ar * 0.2
+    R = np.hypot(c.X / 1.02, (c.Y - cy) / (c.ar * 1.05))
+    fade = smooth(1.0, 0.62, R)
+    img = img * fade[..., None]
+    return aura(img, c, "#6ac8ff", sig=7, k=0.7, a=0.35)
+
+
+# ================================================================== round 44: breaths that ran into the frame edge now thin out
+def _soft_edges(eid, right=None, bottom=None, top=None, left=None):
+    @upgrade(eid)
+    def _fn(c, t, st, old):
+        img = old(c, t, st)
+        f = np.ones_like(c.X)
+        if right is not None:
+            f = f * smooth(1.0, right, c.X)
+        if left is not None:
+            f = f * smooth(-1.0, -left, c.X)
+        if bottom is not None:
+            f = f * smooth(-c.ar, -c.ar * bottom, c.Y)
+        if top is not None:
+            f = f * smooth(c.ar, c.ar * top, c.Y)
+        return img * f[..., None]
+    return _fn
+
+
+_soft_edges("frost_breath", right=0.7, top=0.55, bottom=0.55)
+_soft_edges("dragon_breath", right=0.7, top=0.55, bottom=0.55)

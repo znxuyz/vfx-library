@@ -69,7 +69,7 @@ def dragon_breath(c, t, st):
     n = c.warp_noise(2.2, -t * 3, 0.0, 0.7, 5)
     body = 1 - np.abs(Y + 0.04 * np.sin(u * 6 - t * 20)) / w
     v = body * 0.8 + (n - 0.5) * 1.1
-    v = v - smooth(reach - 0.05, reach + 0.08, u) * 3 - smooth(stop + 0.1, stop - 0.1, u) * 3
+    v = v - smooth(reach - 0.12, reach + 0.06, u + (n - 0.5) * 0.3) * 3 - smooth(stop + 0.1, stop - 0.1, u) * 3
     v = v * (u > -0.02) - (u <= -0.02) * 3 - smooth(0.6, 1.0, u) * 0.5
     v = v - smooth(0.8, 1.0, t) * 0.8
     img = c.blank()

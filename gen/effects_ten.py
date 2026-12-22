@@ -316,10 +316,10 @@ def frost_breath(c, t, st):
     n = c.warp_noise(2.5, -t * 3, 0, 0.6, 7, X=X, Y=Y)
     v = 1 - np.abs(Y) / width - smooth(reach - 0.4, reach, X) * 2 + (n - 0.5) * 0.9 - smooth(tailcut, tailcut - 0.3, X) * 2
     v = v - (1 - fade) * (1.0 + n * 1.5)
-    v = v - smooth(0.72, 0.98, c.X) * 3 - smooth(0.36, 0.49, np.abs(Y)) * 3
+    v = v - smooth(0.6, 0.95, c.X + (n - 0.5) * 0.4) * 3 - smooth(0.36, 0.49, np.abs(Y)) * 3
     v = np.where(X > -0.02, v, -3)
     img = over(img, layer(hexc("#8fd8ff"), smooth(-0.8, 0.2, v) * 0.3 * fade))
-    img = over(img, toon(v, [(0.0, "#2f7fd0"), (0.35, "#7fd0ff"), (0.7, "#d8f6ff"), (0.92, "#ffffff")]))
+    img = over(img, toon(v, [(0.0, "#2f7fd0"), (0.4, "#6ac4ff"), (0.85, "#c8f0ff"), (1.2, "#ffffff")]))
     cv = Canvas(c)
     if "f" not in st:
         r = np.random.default_rng(c.seed)
