@@ -267,15 +267,30 @@ def explosion_electric(c, t, st):
         return img
     q = (t - 0.2) / 0.8
     e = ease_out(q, 2.5)
-    if q < 0.45:
+    if q < 0.6:
         paths = []
         for j in range(12):
             a = j / 12 * TAU + rng.uniform(-0.2, 0.2)
             L = (0.45 + rng.uniform(0, 0.4)) * (0.6 + 0.4 * e)
             paths += lightning_tree(rng, (0, 0), (math.cos(a) * L, math.sin(a) * L), 5, 0.32, 2, 0.4)
-        m = stroke_mask(c, paths, 0.008)
-        img = add(img, hot(c, m, ELEC, sig=5, a=1 - q / 0.45), 1.0)
-    img = add(img, hot(c, smooth(0.3 * (1 - e) + 0.03, 0.0, c.R), ELEC, sig=12, a=(1 - q) ** 2), 1.0)
+        m = stroke_mask(c, paths, 0.012)
+        flick = 0.75 + 0.25 * math.sin(t * 97)
+        img = add(img, hot(c, m, ELEC, sig=6, a=(1 - q / 0.6) ** 0.8 * flick), 1.0)
+    # plasma core lingers and crackles
+    img = add(img, hot(c, smooth(0.3 * (1 - e) + 0.06, 0.0, c.R), ELEC, sig=12, a=(1 - q) ** 1.4), 1.0)
+    # leftover arcs jumping along the expanding ring
+    if 0.2 < q < 0.9:
+        R = 0.1 + 0.85 * ease_out(q, 2)
+        fade = (1 - smooth(0.6, 0.9, q)) * smooth(0.2, 0.3, q)
+        paths = []
+        for j in range(5):
+            a0 = rng.uniform(0, TAU)
+            pts = [(math.cos(a0 + u * 0.5) * R * (1 + rng.uniform(-0.05, 0.05)),
+                    math.sin(a0 + u * 0.5) * R * (1 + rng.uniform(-0.05, 0.05))) for u in np.linspace(0, 1, 7)]
+            paths.append((pts, 1.0))
+            ai = a0 + 0.25
+            paths += lightning_tree(rng, (math.cos(ai) * R, math.sin(ai) * R), (math.cos(ai) * R * 0.55, math.sin(ai) * R * 0.55), 4, 0.35, 1)
+        img = add(img, hot(c, stroke_mask(c, paths, 0.007), ELEC, sig=4, a=fade * 0.9), 1.0)
     for k, d0 in enumerate((0.0, 0.12)):
         qq = q - d0
         if 0 < qq < 1:
