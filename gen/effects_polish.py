@@ -384,7 +384,7 @@ def shadow_claw(c, t, st, old):
     return img
 
 
-@upgrade("lotus_bloom", glam=1.1,
+@upgrade("lotus_bloom", glam=0.9,
          desc="地上一朵粉白色的蓮花從花苞一層層打開，腳下浮出金色光環，中間升起一道柔和金色光柱、放出光芒和光點，最後花瓣慢慢合起淡掉，適合治療或淨化。")
 def lotus_bloom(c, t, st, old):
     gy = -c.ar * 0.56
@@ -392,14 +392,14 @@ def lotus_bloom(c, t, st, old):
     img = c.blank()
     img = add(img, shock(c, 0, gy, 0.15 + 0.4 * op, 0.016, ("#ffffff", "#fff0b0", "#ffb84a", "#8a5a1a"), sy=0.25, a=op, sig=5), 1.0)
     img = add(img, shock(c, 0, gy, 0.35 + 0.4 * op, 0.01, ("#fff8e0", "#ffd8a0", "#ff9ac0"), sy=0.25, a=op * 0.6, sig=4), 1.0)
-    img = over(img, aura(old(c, t, st), c, "#ffb0d0", sig=6, k=1.0, a=0.6 * op))
+    img = over(img, aura(old(c, t, st), c, "#ffb0d0", sig=6, k=0.6, a=0.4 * op))
     rise = np.clip((t - 0.3) / 0.6, 0, 1)
     if rise > 0:
         s = math.sin(math.pi * rise)
         beam = smooth(0.12, 0.0, np.abs(c.X)) * smooth(gy, gy + 0.1, c.Y) * smooth(gy + 1.3, gy + 0.2, c.Y)
-        img = add(img, hot(c, beam, ("#ffffff", "#fff4c8", "#ffc84a", "#8a5a1a"), sig=8, a=0.8 * s), 1.0)
-        img = add(img, rays(c, 0, gy + 0.15, 10, 0.08, 0.5 + 0.2 * rise, 10, c.seed, rise, "#fff0c0", a=0.45 * s), 1.0)
-        img = add(img, glint(c, 0, gy + 0.15, 0.35 * s + 0.01, "#fff8e8", a=0.8 * s, rot=0.4 + rise), 1.0)
+        img = add(img, hot(c, beam * 0.7, ("#fff8e0", "#ffe8a0", "#ffc84a", "#8a5a1a"), sig=6, a=0.5 * s, hdr=1.0), 1.0)
+        img = add(img, rays(c, 0, gy + 0.15, 10, 0.12, 0.5 + 0.2 * rise, 10, c.seed, rise, "#fff0c0", a=0.3 * s, hdr=1.0), 1.0)
+        img = add(img, glint(c, 0, gy + 0.3, 0.22 * s + 0.01, "#fff8e8", a=0.6 * s, rot=0.4 + rise, hdr=1.1), 1.0)
     return img
 
 
@@ -502,3 +502,53 @@ def spirit_wisps(c, t, st, old):
     img = old(c, t, st)
     img = glow_up(c, img, ("#ffffff", "#d8f4ff", "#5ab8ff", "#1a3a8a"), sig=6, a=0.4, lo=0.6, hi=0.95)
     return aura(img, c, "#6ac8ff", sig=9, k=0.7, a=0.5)
+
+
+@upgrade("water_ripple", glam=1.0,
+         desc="一圈圈往外擴散、波峰發亮的水波，水面有流動的光紋和一閃一閃的反光點，中心偶爾滴下一滴水；地面積水或治療泉水可用，無縫循環。")
+def water_ripple(c, t, st, old):
+    img = old(c, t, st)
+    for i in range(3):
+        q = (t + i / 3) % 1
+        img = add(img, shock(c, 0, 0, 0.1 + 0.68 * q, 0.012 * (1 - q) + 0.004, ("#ffffff", "#c8f4ff", "#3aa8ff", "#0a3a7a"),
+                             a=math.sin(math.pi * q) * 0.75, sig=4), 1.0)
+    rng = np.random.default_rng(c.seed * 31 + int(round(t * 32)) % 32)
+    for k in range(4):
+        a0, r0 = rng.uniform(0, TAU), rng.uniform(0.1, 0.7)
+        img = add(img, glint(c, math.cos(a0) * r0, math.sin(a0) * r0, 0.05 + 0.04 * rng.random(), "#e8fbff", a=0.7, rot=0.4), 1.0)
+    d = (t * 3) % 1
+    if d < 0.25:
+        img = add(img, hot(c, smooth(0.05 * (1 - d / 0.25) + 0.01, 0.0, c.R), ("#ffffff", "#d8f8ff", "#5ac8ff"), sig=5, a=1 - d / 0.25), 1.0)
+    return img
+
+
+# ================================================================== round 10: light pass on effects that only lacked glow
+# (id, aura colour, glow_up colours or None, aura strength, extra desc tail or None)
+_LIGHT = [
+    ("shadow_tendrils", "#a040ff", ("#ffffff", "#f0c0ff", "#a033ff", "#2a0a4a"), 0.7),
+    ("poison_bubbles", "#7aff3a", None, 0.5),
+    ("bamboo_slash", "#5aff8a", ("#ffffff", "#e0ffe0", "#4ae06a", "#0a4a1a"), 0.6),
+    ("flying_swords", "#8ad0ff", ("#ffffff", "#e0f4ff", "#6ab8ff", "#1a3a7a"), 0.6),
+    ("sword_qi", "#7ad8ff", None, 0.6),
+    ("bat_swarm", "#b06aff", None, 0.45),
+    ("confusion_swirl", "#ffd06a", None, 0.5),
+    ("star_dash", "#ffe08a", None, 0.5),
+    ("stun_stars", "#ffe08a", None, 0.55),
+    ("leaf_whirl", "#9aff7a", None, 0.45),
+    ("coin_rain", "#ffd04a", None, 0.5),
+    ("confetti_burst", "#ffffff", None, 0.35),
+]
+
+
+def _light_pass(eid, col, cols, k):
+    @upgrade(eid)
+    def _fn(c, t, st, old):
+        img = old(c, t, st)
+        if cols:
+            img = glow_up(c, img, cols, sig=4, a=0.45, lo=0.55, hi=0.95)
+        return aura(img, c, col, sig=6, k=0.8, a=k)
+    return _fn
+
+
+for _e in _LIGHT:
+    _light_pass(*_e)

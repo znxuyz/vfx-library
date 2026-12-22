@@ -1796,7 +1796,7 @@
     "地面",
     "治療"
    ],
-   "description": "一圈圈往外擴散的水波，地面積水或治療泉水可用，無縫循環。",
+   "description": "一圈圈往外擴散、波峰發亮的水波，水面有流動的光紋和一閃一閃的反光點，中心偶爾滴下一滴水；地面積水或治療泉水可用，無縫循環。",
    "frameWidth": 256,
    "frameHeight": 256,
    "frames": 32,
@@ -1813,7 +1813,7 @@
    "imagePng": "sheets/water_ripple.png",
    "imageHalf": "sheets/half/water_ripple.webp",
    "seed": 82,
-   "bytes": 770182
+   "bytes": 962910
   },
   {
    "id": "hit_spark",
@@ -2480,7 +2480,7 @@
    "imagePng": "sheets/stun_stars.png",
    "imageHalf": "sheets/half/stun_stars.webp",
    "seed": 304,
-   "bytes": 307490
+   "bytes": 347170
   },
   {
    "id": "level_up",
@@ -2567,7 +2567,7 @@
    "imagePng": "sheets/confetti_burst.png",
    "imageHalf": "sheets/half/confetti_burst.webp",
    "seed": 403,
-   "bytes": 905458
+   "bytes": 1053724
   },
   {
    "id": "sparkle_twinkle",
@@ -3060,7 +3060,7 @@
    "imagePng": "sheets/bamboo_slash.png",
    "imageHalf": "sheets/half/bamboo_slash.webp",
    "seed": 803,
-   "bytes": 193720
+   "bytes": 245090
   },
   {
    "id": "portal_loop",
@@ -3382,7 +3382,7 @@
    "imagePng": "sheets/coin_rain.png",
    "imageHalf": "sheets/half/coin_rain.webp",
    "seed": 1002,
-   "bytes": 753708
+   "bytes": 809908
   },
   {
    "id": "leaf_whirl",
@@ -3411,7 +3411,7 @@
    "imagePng": "sheets/leaf_whirl.png",
    "imageHalf": "sheets/half/leaf_whirl.webp",
    "seed": 1003,
-   "bytes": 613196
+   "bytes": 772686
   },
   {
    "id": "meteor_shower",
@@ -4116,7 +4116,7 @@
    "imagePng": "sheets/poison_bubbles.png",
    "imageHalf": "sheets/half/poison_bubbles.webp",
    "seed": 1203,
-   "bytes": 405842
+   "bytes": 477486
   },
   {
    "id": "spore_cloud",
@@ -4205,7 +4205,7 @@
    "imagePng": "sheets/shadow_tendrils.png",
    "imageHalf": "sheets/half/shadow_tendrils.webp",
    "seed": 1206,
-   "bytes": 484584
+   "bytes": 601814
   },
   {
    "id": "bat_swarm",
@@ -4234,7 +4234,7 @@
    "imagePng": "sheets/bat_swarm.png",
    "imageHalf": "sheets/half/bat_swarm.webp",
    "seed": 1207,
-   "bytes": 525272
+   "bytes": 606992
   },
   {
    "id": "frost_breath",
@@ -4531,7 +4531,7 @@
    "imagePng": "sheets/sword_qi.png",
    "imageHalf": "sheets/half/sword_qi.webp",
    "seed": 1401,
-   "bytes": 375930
+   "bytes": 438542
   },
   {
    "id": "palm_wave",
@@ -4620,7 +4620,7 @@
    "imagePng": "sheets/flying_swords.png",
    "imageHalf": "sheets/half/flying_swords.webp",
    "seed": 1404,
-   "bytes": 675346
+   "bytes": 692756
   },
   {
    "id": "lotus_bloom",
@@ -4650,7 +4650,7 @@
    "imagePng": "sheets/lotus_bloom.png",
    "imageHalf": "sheets/half/lotus_bloom.webp",
    "seed": 1405,
-   "bytes": 626498
+   "bytes": 588750
   },
   {
    "id": "seal_stamp",
@@ -5215,7 +5215,7 @@
    "imagePng": "sheets/star_dash.png",
    "imageHalf": "sheets/half/star_dash.webp",
    "seed": 1608,
-   "bytes": 206104
+   "bytes": 218932
   },
   {
    "id": "crit_flash",
@@ -5835,7 +5835,7 @@
    "imagePng": "sheets/confusion_swirl.png",
    "imageHalf": "sheets/half/confusion_swirl.webp",
    "seed": 1905,
-   "bytes": 340060
+   "bytes": 372774
   },
   {
    "id": "silence_seal",

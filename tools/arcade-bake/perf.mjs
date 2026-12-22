@@ -48,7 +48,7 @@ const rows = [];
 const N = Math.round(secs * 60);
 let k = 0;
 for (let f = 0; f < N; f++) {
-  if (f % 24 === 0) castNext(items[k++ % items.length]);
+  if (f % 24 === 0 && !process.argv.includes('--nocast')) castNext(items[k++ % items.length]);
   const t0 = process.hrtime.bigint();
   run(`(() => { const G = __G; __now += 1000 / 60; try { G.update(1 / 60); } catch (e) {}
     const due = __timers.filter(x => x.t <= __now); __timers = __timers.filter(x => x.t > __now); due.forEach(x => { try { x.fn(); } catch (e) {} }); })()`);

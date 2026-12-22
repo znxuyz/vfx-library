@@ -8,7 +8,7 @@
   "地面",
   "治療"
  ],
- "description": "一圈圈往外擴散的水波，地面積水或治療泉水可用，無縫循環。",
+ "description": "一圈圈往外擴散、波峰發亮的水波，水面有流動的光紋和一閃一閃的反光點，中心偶爾滴下一滴水；地面積水或治療泉水可用，無縫循環。",
  "frameWidth": 256,
  "frameHeight": 256,
  "frames": 32,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/water_ripple.png",
  "imageHalf": "sheets/half/water_ripple.webp",
  "seed": 82,
- "bytes": 770182
+ "bytes": 962910
 }
