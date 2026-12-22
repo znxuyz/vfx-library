@@ -75,6 +75,8 @@
   /* ═════════ 物件生命週期 ═════════ */
   const add = (obj, life, upd, end) => {
     const it = { obj, life, el: 0, upd, end };
+    /* 同 04e:物件太多時(依畫質檔),一秒內就消失的裝飾先不加 */
+    if (life < 1 && V.itemCap && U.items.length >= V.itemCap * 0.6) { it.skipped = true; return it; }
     obj.frustumCulled = false;
     obj._tamed = true;
     U.scene.add(obj);

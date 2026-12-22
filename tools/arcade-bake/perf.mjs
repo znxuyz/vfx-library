@@ -60,6 +60,11 @@ for (let f = 0; f < N; f++) {
     gl: !!(ArcVfx.ultGL && !ArcVfx.ultGL.dead), t: ArcVfx.tier || '-' })`));
   rows.push({ u: Number(t1 - t0) / 1e6, d: Number(t2 - t1) / 1e6, ...st });
 }
+if (process.argv.includes('--census')) {
+  console.log(run(`(() => { const C = {}; let n = 0; __G.scene.traverseVisible(o => { if (!o.isMesh && !o.isSprite && !o.isPoints && !o.isLine) return; n++;
+    const k = (o.isSprite ? 'Sprite' : o.isPoints ? 'Points' : o.isLine ? 'Line' : 'Mesh') + ':' + (o.geometry && o.geometry.type) + ':' + (o.material && o.material.type) + ':' + (o.userData && o.userData.vfx || o.name || '');
+    C[k] = (C[k] || 0) + 1; }); return JSON.stringify(Object.entries(C).sort((a, b) => b[1] - a[1]).slice(0, 25)) + ' total ' + n; })()`));
+}
 const q = (a, p) => { const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
 const U = rows.map(r => r.u), D = rows.map(r => r.d), C = rows.map(r => r.c), P = rows.map(r => r.n), T = rows.map(r => r.tri);
 const out = { school, tier, frames: rows.length, endTier: rows[rows.length - 1].t,

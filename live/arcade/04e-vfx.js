@@ -49,15 +49,15 @@ const ArcVfx = {
   GLAM: 2,          // 華麗度(3.19 起):1 = 舊版,越大光越亮、粒子越多、留越久(04n、04q 讀這個)
   tier: 'high',       // 畫質檔:'high' 高、'mid' 中、'low' 低(setTier 換;太慢時會自己往下降一檔)
   TIERS: {            // 每一檔的設定:GLAM 華麗度、q 粒子留下的比例、MAX 粒子上限、gpu 後製光暈層(04q)、light 動態燈
-    high: { GLAM: 2,   q: 1,    MAX: 3000, gpu: true,  light: true },
-    mid:  { GLAM: 1.4, q: 1,    MAX: 2000, gpu: true,  light: false },
-    low:  { GLAM: 1,   q: 0.5,  MAX: 1200, gpu: false, light: false }
+    high: { GLAM: 2,   q: 1,    MAX: 3000, gpu: true,  light: true,  items: 240 },
+    mid:  { GLAM: 1.4, q: 1,    MAX: 2000, gpu: true,  light: false, items: 160 },
+    low:  { GLAM: 1,   q: 0.5,  MAX: 1200, gpu: false, light: false, items: 100 }
   },
   /* 換畫質檔(之後設定頁的「畫質 低 / 中 / 高」就呼叫這個);auto = 由效能自動降檔時傳 true */
   setTier(t, auto) {
     const T = this.TIERS[t] || this.TIERS.high;
     this.tier = this.TIERS[t] ? t : 'high';
-    this.GLAM = T.GLAM; this.q = T.q; this.MAX = Math.min(T.MAX, this.POOL); this.gpuOn = T.gpu; this.lightOn = T.light;
+    this.GLAM = T.GLAM; this.q = T.q; this.MAX = Math.min(T.MAX, this.POOL); this.gpuOn = T.gpu; this.lightOn = T.light; this.itemCap = T.items;
     if (!T.light && this.lights) this.lights.forEach(L => { L.t = 0; L.l.intensity = 0; });
     if (!auto) this._autoDrops = 0;
   },
@@ -722,6 +722,9 @@ const ArcVfx = {
   /* ═════════ 有形的東西(法陣、斬擊、光柱…) ═════════ */
   add(mesh, life, update, o) {
     const it = Object.assign({ mesh, life, max: life, update }, o || {});
+    /* 畫面上的特效物件太多時(依畫質檔),一秒內就會消失的裝飾先不加,每多一個就多一次繪圖;
+       留比較久的(地形、陷阱圈這類跟玩法有關的)一律照加 */
+    if (life < 1 && this.itemCap && this.items.length >= this.itemCap) { it.skipped = true; return it; }
     (it.parent || this.scene).add(mesh);
     this.items.push(it);
     return it;

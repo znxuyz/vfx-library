@@ -89,6 +89,7 @@ main{max-width:1240px;margin:auto;padding:16px}
 .mechst{aspect-ratio:16/9;touch-action:none}
 .mechinfo{font-size:15px;line-height:1.55}.mechinfo p{margin:0 0 8px}
 #mechlist button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.arctier{display:inline-flex;gap:6px;margin-left:8px}.arctier button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .arcbox .btn{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .arcbox .btn[aria-pressed=true],#arcschools button[aria-pressed=true],#arcskills button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #arcskills button small{opacity:.7;margin-left:4px;font-size:12px}
@@ -208,6 +209,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
     <div class="row">
       <button class="btn" id="arcrep">重播</button>
       <button class="btn" id="arcslow" aria-pressed="false">慢動作</button>
+      <span class="arctier" id="arctier" hidden role="group" aria-label="改後的畫質"><button class="btn" data-t="0" aria-pressed="true">高畫質</button><button class="btn" data-t="1" aria-pressed="false">中畫質</button><button class="btn" data-t="2" aria-pressed="false">低畫質</button></span>
       <span class="ednote" id="arcnow"></span>
     </div>
   </section>
@@ -1214,7 +1216,7 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
   const $a = s => document.querySelector(s);
   const SCH = { rune: "盧恩", tarot: "塔羅", iching: "易經", astro: "占星", ganzhi: "干支", alchemy: "煉金" };
   const KIND = { card: "單牌", combo: "組合", ult: "大招" };
-  let list = [], cur = null, t = 0, slow = false, imgs = {};
+  let list = [], cur = null, t = 0, slow = false, imgs = {}, tierIx = 0;
   /* 下載一張序列圖;失敗會再試兩次,還是不行就不記住,下次點再試 */
   const get1 = (src, n) => new Promise(ok => { const im = new Image(); im.onload = () => ok(im);
     im.onerror = () => n > 0 ? setTimeout(() => get1(src, n - 1).then(ok), 700) : ok(null); im.src = src; });
@@ -1247,7 +1249,9 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
     for (const id of ["#arcA", "#arcB"]) { const c = $a(id), g = c.getContext("2d"); g.fillStyle = "#100e1b"; g.fillRect(0, 0, c.width, c.height);
       g.fillStyle = "rgba(255,255,255,.5)"; g.font = "18px sans-serif"; g.textAlign = "center"; g.fillText("載入中…", c.width / 2, c.height / 2); }
     $a("#arcnow").textContent = (SCH[x.school] || x.school) + "・" + x.name + "（" + (KIND[x.kind] || "") + "）";
-    if (x.pair) { const p = await load(x.pair); if (cur === x) { x.ia = p; x.ib = p; x.ox = x.half; } }
+    $a("#arctier").hidden = !x.tiers;
+    if (x.tiers && tierIx > 0) { const [p, q] = await Promise.all([load(x.pair), load(x.tiers)]); if (cur === x) { x.ia = p; x.ib = q; x.ox = x.tierW * tierIx; } }
+    else if (x.pair) { const p = await load(x.pair); if (cur === x) { x.ia = p; x.ib = p; x.ox = x.half; } }
     else { const [a, b] = await Promise.all([load(x.before), load(x.after)]); if (cur === x) { x.ia = a; x.ib = b; x.ox = 0; } }
   }
   function drawOne(cv, im, m, f, ox) {
@@ -1270,6 +1274,12 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
   }
   requestAnimationFrame(loop);
   $a("#arcrep").onclick = () => { t = 0; };
+  /* 有錄三種畫質的招式:改後那一格可以切高 / 中 / 低 */
+  for (const b of $a("#arctier").children) b.onclick = () => {
+    tierIx = +b.dataset.t;
+    for (const y of $a("#arctier").children) y.setAttribute("aria-pressed", String(y === b));
+    if (cur) pick(cur);
+  };
   $a("#arcslow").onclick = e => { slow = !slow; e.currentTarget.setAttribute("aria-pressed", String(slow)); };
 })();
 </script>
