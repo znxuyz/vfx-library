@@ -112,15 +112,18 @@ def crystal_seal(c, t, st):
             img = add(img, rays(c, 0, gy + 0.45, 12, 0.05, 0.7, 12, c.seed, q, "#ffd8f0", a=0.7 * (1 - q / 0.3)), 1.0)
         if "sh" not in st:
             r = np.random.default_rng(c.seed + 1)
-            st["sh"] = Particles(r, 18, origin=(0, gy + 0.45), speed=(1.0, 2.2), size=(0.02, 0.035), life=(0.5, 0.9),
-                                 drag=1.5, grav=(0, -2.5), spread_r=0.2)
-            st["poly"] = [rock_poly(r, 4, 0.5) for _ in range(18)]
+            st["sh"] = Particles(r, 22, origin=(0, gy + 0.45), speed=(0.5, 1.3), size=(0.06, 0.1), life=(0.6, 1.0),
+                                 drag=1.2, grav=(0, -1.6), spread_r=0.2)
+            st["poly"] = [rock_poly(r, 4, 0.5) for _ in range(22)]
         cv = Canvas(c)
         xs, ys, _, _, age, alive = st["sh"].at(q)
         for i in np.nonzero(alive)[0]:
             cv.sprite(st["poly"][i], float(xs[i]), float(ys[i]), float(st["sh"].size[i]), ang=float(q * 10 + i), fill="#f0b8e8",
                       line="#7a2a6a", hi="#ffffff", alpha=float(1 - age[i] ** 2), lw=0.15)
-        img = over(img, cv.layer())
+        sh = cv.layer()
+        g = np.clip(blur(sh[..., 3], 6) * 1.2, 0, 1) * 0.7
+        img = add(img, layer(hexc("#ff9ad8"), g), 1.0)
+        img = over(img, sh)
     return img
 
 
