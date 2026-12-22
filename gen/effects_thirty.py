@@ -150,9 +150,9 @@ def shadow_step(c, t, st):
 def fireworks(c, t, st):
     img = c.blank()
     gy = -c.ar * 0.92
-    shells = [(-0.4, 0.55, 0.0, ("#ffffff", "#fff0b0", "#ffc040", "#6a4a0a")),
-              (0.45, 0.7, 0.14, ("#ffffff", "#ffd8f0", "#ff6ac8", "#5a0a3a")),
-              (0.0, 0.95, 0.28, ("#ffffff", "#d8fff8", "#4ae8d8", "#0a4a4a"))]
+    shells = [(-0.4, 0.3, 0.0, ("#ffffff", "#fff0b0", "#ffc040", "#6a4a0a")),
+              (0.42, 0.45, 0.14, ("#ffffff", "#ffd8f0", "#ff6ac8", "#5a0a3a")),
+              (0.0, 0.62, 0.28, ("#ffffff", "#d8fff8", "#4ae8d8", "#0a4a4a"))]
     if "s" not in st:
         r = np.random.default_rng(c.seed)
         st["s"] = [[(i / 32 * TAU + r.uniform(-0.06, 0.06), r.uniform(0.7, 1.0)) for i in range(32)] for _ in shells]
