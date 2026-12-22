@@ -1,0 +1,29 @@
+{
+ "id": "explosion_frost",
+ "name": "寒冰爆裂",
+ "category": "explosion",
+ "tags": [
+  "冰",
+  "爆炸",
+  "範圍",
+  "冰凍"
+ ],
+ "description": "中心一顆冰藍色光核往內收再猛然炸開：冰晶碎片向外噴射、白色冷霧翻滾擴散、地面結出一圈霜環，最後冰屑閃著光慢慢落下。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/explosion_frost.webp",
+ "imagePng": "sheets/explosion_frost.png",
+ "imageHalf": "sheets/half/explosion_frost.webp",
+ "seed": 2302,
+ "bytes": 1193354
+}

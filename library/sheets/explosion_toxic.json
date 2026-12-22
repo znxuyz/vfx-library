@@ -1,0 +1,29 @@
+{
+ "id": "explosion_toxic",
+ "name": "劇毒爆裂",
+ "category": "explosion",
+ "tags": [
+  "毒",
+  "爆炸",
+  "範圍",
+  "持續"
+ ],
+ "description": "一顆冒泡的綠色毒囊膨脹到破掉：螢光綠的毒液濺向四周、翻滾的毒霧往外推開，霧裡冒出一顆顆發光毒泡，最後沉成一攤冒泡的毒沼慢慢淡掉。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/explosion_toxic.webp",
+ "imagePng": "sheets/explosion_toxic.png",
+ "imageHalf": "sheets/half/explosion_toxic.webp",
+ "seed": 2303,
+ "bytes": 952392
+}

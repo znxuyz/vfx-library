@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.26.0",
- "count": 183,
+ "version": "0.27.0",
+ "count": 187,
  "categories": {
   "fire": [
    "fire_burst",
@@ -32,7 +32,8 @@
   ],
   "holy": [
    "holy_pillar",
-   "holy_burst"
+   "holy_burst",
+   "holy_cross"
   ],
   "dark": [
    "void_vortex",
@@ -52,7 +53,8 @@
   "earth": [
    "rock_burst",
    "ground_crack",
-   "spike_trap"
+   "spike_trap",
+   "stone_pillar"
   ],
   "water": [
    "water_splash",
@@ -77,7 +79,9 @@
   ],
   "explosion": [
    "explosion_big",
-   "explosion_arcane"
+   "explosion_arcane",
+   "explosion_frost",
+   "explosion_toxic"
   ],
   "circle": [
    "circle_rune",
@@ -6631,6 +6635,122 @@
    "imageHalf": "sheets/half/dark_shield.webp",
    "seed": 2208,
    "bytes": 1547432
+  },
+  {
+   "id": "holy_cross",
+   "name": "聖十字審判",
+   "category": "holy",
+   "tags": [
+    "聖光",
+    "十字",
+    "命中",
+    "淨化"
+   ],
+   "description": "目標身上先亮起一個小光點，接著一道金白色的大十字光柱從中心往四方展開，十字中心炸出光芒和兩圈聖光環，羽毛般的光點往上飄散，最後十字慢慢淡掉。",
+   "frameWidth": 384,
+   "frameHeight": 416,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.62
+   ],
+   "blend": "normal",
+   "image": "sheets/holy_cross.webp",
+   "imagePng": "sheets/holy_cross.png",
+   "imageHalf": "sheets/half/holy_cross.webp",
+   "seed": 2301,
+   "bytes": 904140
+  },
+  {
+   "id": "explosion_frost",
+   "name": "寒冰爆裂",
+   "category": "explosion",
+   "tags": [
+    "冰",
+    "爆炸",
+    "範圍",
+    "冰凍"
+   ],
+   "description": "中心一顆冰藍色光核往內收再猛然炸開：冰晶碎片向外噴射、白色冷霧翻滾擴散、地面結出一圈霜環，最後冰屑閃著光慢慢落下。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/explosion_frost.webp",
+   "imagePng": "sheets/explosion_frost.png",
+   "imageHalf": "sheets/half/explosion_frost.webp",
+   "seed": 2302,
+   "bytes": 1193354
+  },
+  {
+   "id": "explosion_toxic",
+   "name": "劇毒爆裂",
+   "category": "explosion",
+   "tags": [
+    "毒",
+    "爆炸",
+    "範圍",
+    "持續"
+   ],
+   "description": "一顆冒泡的綠色毒囊膨脹到破掉：螢光綠的毒液濺向四周、翻滾的毒霧往外推開，霧裡冒出一顆顆發光毒泡，最後沉成一攤冒泡的毒沼慢慢淡掉。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/explosion_toxic.webp",
+   "imagePng": "sheets/explosion_toxic.png",
+   "imageHalf": "sheets/half/explosion_toxic.webp",
+   "seed": 2303,
+   "bytes": 952392
+  },
+  {
+   "id": "stone_pillar",
+   "name": "破土石柱",
+   "category": "earth",
+   "tags": [
+    "土",
+    "地面",
+    "擊飛",
+    "石頭"
+   ],
+   "description": "地面先裂出一圈發亮的裂縫，接著一根尖尖的岩柱猛然破土衝上來，碎石和塵土往四周噴，柱頂閃一下，停一會兒再崩成碎塊沉回地面。",
+   "frameWidth": 320,
+   "frameHeight": 416,
+   "frames": 36,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "blend": "normal",
+   "image": "sheets/stone_pillar.webp",
+   "imagePng": "sheets/stone_pillar.png",
+   "imageHalf": "sheets/half/stone_pillar.webp",
+   "seed": 2304,
+   "bytes": 327446
   }
  ]
 }

@@ -1,0 +1,29 @@
+{
+ "id": "stone_pillar",
+ "name": "破土石柱",
+ "category": "earth",
+ "tags": [
+  "土",
+  "地面",
+  "擊飛",
+  "石頭"
+ ],
+ "description": "地面先裂出一圈發亮的裂縫，接著一根尖尖的岩柱猛然破土衝上來，碎石和塵土往四周噴，柱頂閃一下，停一會兒再崩成碎塊沉回地面。",
+ "frameWidth": 320,
+ "frameHeight": 416,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.82
+ ],
+ "blend": "normal",
+ "image": "sheets/stone_pillar.webp",
+ "imagePng": "sheets/stone_pillar.png",
+ "imageHalf": "sheets/half/stone_pillar.webp",
+ "seed": 2304,
+ "bytes": 327446
+}
