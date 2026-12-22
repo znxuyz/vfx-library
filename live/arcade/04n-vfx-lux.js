@@ -366,6 +366,8 @@
     V.halo({ track: () => (S.done ? null : { x: G.p.x, y: 1, z: G.p.z }), color: E.c, hot: E.h, size: big ? 3.4 : 2.4, layers: [[1, 0.2], [0.4, 0.4]], life, fade: 0.3 });
     V.mark(G.p.x, G.p.z, { map: 'rays', r: big ? 2.8 : 1.9, color: E.c, alpha: 0.55, life: life + 0.2, grow: 0.15, spin: 1.2, track: () => (S.done ? null : { x: G.p.x, z: G.p.z }) });
     rings(G.p.x, G.p.z, big ? 2.6 : 1.8, E.c, E.h, { y: 0.2 });
+    V.add(new THREE.Object3D(), life * 0.45, null, { end: () => { if (!S.done) rings(G.p.x, G.p.z, big ? 3.2 : 2.3, E.c, E.h, { y: 0.25 }); } });
+    V.halo({ track: () => (S.done ? null : { x: G.p.x, y: 0.15, z: G.p.z }), color: E.c, hot: E.h, size: big ? 5 : 3.8, layers: [[1, 0.16], [0.5, 0.3]], life: life + 0.15, fade: 0.35 });
     V.beam(G.p.x, 0, G.p.z, G.p.x, big ? 5 : 3.4, G.p.z, { w: big ? 0.7 : 0.45, color: E.c, hot: E.h, life: 0.4, grow: 0.06, noise: 0.2, scroll: 5, fade: 0.5 });
     V.rain(G.p.x, G.p.z, { n: big ? 26 : 14, r: big ? 3 : 2, dur: 0.6, cell: E.rain || E.cell, color: E.h, color1: E.c, size: 0.32 });
     if (def && def.glyph) V.glyph(G.p.x, 2.6, G.p.z, def.glyph, E.h, { size: big ? 1.5 : 1.1, life: life, rise: 0.8, track: () => ({ x: G.p.x, z: G.p.z }) });
