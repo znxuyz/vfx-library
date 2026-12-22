@@ -8,7 +8,7 @@
   "介面",
   "鎖定"
  ],
- "description": "目標四周出現綠色的鎖定框角，一片半透明掃描光幕由上往下再往上掃過，帶著網格線和小數字條，最後框角收合閃一下。",
+ "description": "一個發亮的綠色全息掃描框鎖住目標，掃描光帶上下來回掃，邊角閃著光點和讀取數字，最後閃一下確認，適合科幻偵測、鎖定或分析。",
  "frameWidth": 256,
  "frameHeight": 352,
  "frames": 40,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/holo_scan.png",
  "imageHalf": "sheets/half/holo_scan.webp",
  "seed": 1506,
- "bytes": 322868
+ "bytes": 428978
 }

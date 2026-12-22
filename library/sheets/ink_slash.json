@@ -8,7 +8,7 @@
   "東方",
   "武俠"
  ],
- "description": "一筆黑色毛筆弧線劃過，邊緣有飛白和墨點，夾幾滴朱紅，最後像墨被吸乾一樣散掉。",
+ "description": "一筆黑色水墨刀痕劃過，墨跡邊緣透出朱紅和金色的光，濺出墨點和火星，最後墨色化開淡掉；深色背景上也看得清楚。",
  "frameWidth": 320,
  "frameHeight": 320,
  "frames": 28,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/ink_slash.png",
  "imageHalf": "sheets/half/ink_slash.webp",
  "seed": 501,
- "bytes": 289680
+ "bytes": 420538
 }

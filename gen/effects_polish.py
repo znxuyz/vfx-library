@@ -446,3 +446,59 @@ def soul_rise(c, t, st):
     if t < 0.12:
         img = add(img, glint(c, 0, gy + 0.1, 0.35, "#e8f4ff", a=1 - t / 0.12), 1.0)
     return img
+
+
+# ================================================================== round 9
+def glow_up(c, img, cols, sig=5, a=1.0, lo=0.35, hi=0.8):
+    """Make the bright strokes of a layer read as light: hot core + coloured halo on its brightest parts."""
+    m = smooth(lo, hi, img[..., :3].max(axis=2) / np.maximum(img[..., 3], 1e-3)) * img[..., 3]
+    return add(img, hot(c, m, cols, sig=sig, a=a), 1.0)
+
+
+@upgrade("web_shot", glam=1.0,
+         desc="一團發著紫光的蛛絲射出去攤開成一張大網，絲線帶著冷光、交叉點閃著小亮點，最後慢慢淡掉，適合定身、減速或纏住目標。")
+def web_shot(c, t, st, old):
+    img = old(c, t, st)
+    fade = 1 - smooth(0.7, 1.0, t)
+    img = glow_up(c, img, ("#ffffff", "#ecdcff", "#a070ff", "#3a1a6a"), sig=4, a=0.8 * fade)
+    img = aura(img, c, "#b48aff", sig=6, k=0.7, a=0.6 * fade)
+    if 0.25 < t < 0.75:
+        rng = np.random.default_rng(c.seed + int(t * 40))
+        for k in range(5):
+            a0, r0 = rng.uniform(0, TAU), rng.uniform(0.1, 0.55)
+            img = add(img, glint(c, math.cos(a0) * r0, math.sin(a0) * r0, 0.07, "#f4ecff", a=0.8, rot=a0), 1.0)
+    if t < 0.12:
+        img = add(img, glint(c, 0, 0, 0.35, "#f4ecff", a=1 - t / 0.12), 1.0)
+    return img
+
+
+@upgrade("holo_scan", glam=1.1,
+         desc="一個發亮的綠色全息掃描框鎖住目標，掃描光帶上下來回掃，邊角閃著光點和讀取數字，最後閃一下確認，適合科幻偵測、鎖定或分析。")
+def holo_scan(c, t, st, old):
+    img = old(c, t, st)
+    img = glow_up(c, img, ("#e8fff4", "#9affd8", "#2ae8a0", "#0a5a3a"), sig=4, a=0.35, lo=0.55, hi=0.95)
+    img = aura(img, c, "#3affb0", sig=6, k=0.7, a=0.45)
+    return img
+
+
+@upgrade("ink_slash", glam=0.9,
+         desc="一筆黑色水墨刀痕劃過，墨跡邊緣透出朱紅和金色的光，濺出墨點和火星，最後墨色化開淡掉；深色背景上也看得清楚。")
+def ink_slash(c, t, st, old):
+    img = old(c, t, st)
+    fade = 1 - smooth(0.55, 0.95, t)
+    edge = np.clip(blur(img[..., 3], 3) - img[..., 3] * 0.6, 0, 1)
+    img = over(layer(hexc("#ff4a2a"), np.clip(edge * 1.8, 0, 1) * 0.8 * fade), img)
+    img = aura(img, c, "#ffb04a", sig=8, k=0.5, a=0.5 * fade)
+    if "em" not in st:
+        st["em"] = Particles(np.random.default_rng(c.seed + 3), 22, speed=(0.5, 1.4), size=(0.005, 0.011), life=(0.3, 0.7),
+                             delay=(0.05, 0.3), drag=2.0, spread_r=0.45)
+    draw_sparks(img, c, st["em"], t, hexc("#ff8a3a") * 1.3, "#fff0c0", tail=0.04)
+    return img
+
+
+@upgrade("spirit_wisps", glam=1.1,
+         desc="幾團藍白色的鬼火在空中飄來飄去，發著冷光、拖出淡淡光尾，偶爾閃一下，可以一直循環，適合墓地、靈體或東方氣氛。")
+def spirit_wisps(c, t, st, old):
+    img = old(c, t, st)
+    img = glow_up(c, img, ("#ffffff", "#d8f4ff", "#5ab8ff", "#1a3a8a"), sig=6, a=0.4, lo=0.6, hi=0.95)
+    return aura(img, c, "#6ac8ff", sig=9, k=0.7, a=0.5)

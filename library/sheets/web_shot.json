@@ -8,7 +8,7 @@
   "定身",
   "狀態"
  ],
- "description": "白色蛛絲從中心射出八條，再一圈圈繞成蜘蛛網，最後淡掉，適合蜘蛛怪的定身技或陷阱。",
+ "description": "一團發著紫光的蛛絲射出去攤開成一張大網，絲線帶著冷光、交叉點閃著小亮點，最後慢慢淡掉，適合定身、減速或纏住目標。",
  "frameWidth": 320,
  "frameHeight": 320,
  "frames": 36,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/web_shot.png",
  "imageHalf": "sheets/half/web_shot.webp",
  "seed": 1202,
- "bytes": 904582
+ "bytes": 1107832
 }

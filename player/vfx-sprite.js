@@ -8,6 +8,9 @@
  *
  * quality: "full" (sheets/*.webp), "half" (sheets/half/*.webp, for slow
  * tablets and Chromebooks) or "png" (lossless).
+ * tier: "high" | "mid" | "low" picks the quality (unless you give one), how many
+ * effects may play at once, and how much of the live look extras (trail, sparks,
+ * mirror) to draw; lib.setTier(t) changes it later.
  *
  * spawn options: x, y, scale, scaleY, flipX, rotation, alpha, blend, speed,
  * loop, onEnd, and look, which changes how the effect itself looks:
@@ -140,26 +143,37 @@
   function rnd(seed) { var x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
 
   /** Extra glowing particles around the anchor (look.sparks). */
+  // one soft round spark per colour, drawn once and reused (a gradient per spark per frame was the slow part)
+  var sparkCache = {};
+  function sparkImg(col) {
+    if (sparkCache[col]) return sparkCache[col];
+    if (typeof document === "undefined" || !document.createElement) return null;
+    try {
+      var c = document.createElement("canvas"); c.width = c.height = 64;
+      var g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.25, hexA(col, 1)); gr.addColorStop(1, hexA(col, 0));
+      g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+      return (sparkCache[col] = c);
+    } catch (e) { return null; }
+  }
+
   function drawSparks(ctx, x, y, o, t, life) {
     var S = o.look.sparks, n = Math.min(80, S.n || 12), sc = Math.abs(o.scale == null ? 1 : o.scale);
     var col = S.color || "#ffe08a", size = (S.size || 4) * sc, speed = (S.speed || 160) * sc, spread = (S.spread || 360) * Math.PI / 180;
-    var span = life || 1, base = (o.rotation || 0) - Math.PI / 2;
+    var span = life || 1, base = (o.rotation || 0) - Math.PI / 2, img = sparkImg(col), a0 = ctx.globalAlpha * (o.alpha == null ? 1 : o.alpha);
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha *= o.alpha == null ? 1 : o.alpha;
+    ctx.strokeStyle = col;
     for (var i = 0; i < n; i++) {
       var born = rnd(i + 1) * span * 0.7, lt = 0.35 + rnd(i + 7) * 0.5, age = (t - born) / lt;
       if (age < 0 || age > 1) continue;
       var a = base + (rnd(i + 3) - 0.5) * spread, v = speed * (0.5 + rnd(i + 5));
       var d = v * lt * (1 - Math.pow(1 - age, 2)), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d;
       var r = size * (0.6 + rnd(i + 9) * 0.8) * (1 - age * 0.7), al = 1 - age;
-      var g = ctx.createRadialGradient(px, py, 0, px, py, r * 3);
-      g.addColorStop(0, "rgba(255,255,255," + al + ")");
-      g.addColorStop(0.25, hexA(col, al));
-      g.addColorStop(1, hexA(col, 0));
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(px, py, r * 3, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = hexA(col, al * 0.8); ctx.lineWidth = r * 0.8;
+      ctx.globalAlpha = a0 * al;
+      if (img) ctx.drawImage(img, px - r * 3, py - r * 3, r * 6, r * 6);
+      else { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); }
+      ctx.globalAlpha = a0 * al * 0.8; ctx.lineWidth = r * 0.8;
       ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(a) * r * 4, py - Math.sin(a) * r * 4); ctx.stroke();
     }
     ctx.restore();
@@ -170,9 +184,19 @@
     return "rgba(" + (v >> 16 & 255) + "," + (v >> 8 & 255) + "," + (v & 255) + "," + Math.max(0, a).toFixed(3) + ")";
   }
 
+  /* Quality tiers (low / mid / high). Each says which sheets to load, how many effects may play at once,
+     and how much of the drawn-live look extras to keep: trail copies, spark count (share) and mirror copies.
+     Measured with tools/perf-2d.mjs; see README. */
+  var TIERS = {
+    high: { quality: "full", maxLive: 96, trail: 8, sparks: 1, mirror: true, maxSheets: 48 },
+    mid:  { quality: "half", maxLive: 48, trail: 3, sparks: 0.5, mirror: true, maxSheets: 64 },
+    low:  { quality: "half", maxLive: 24, trail: 0, sparks: 0, mirror: false, maxSheets: 32 }
+  };
+
   /** Draw an effect's current frame with look.trail, look.mirror and look.sparks. */
   function drawLooked(ctx, sheet, e, x, y, o) {
-    var L = o.look || {}, list = mirrors(o), tr = Math.min(8, L.trail | 0), gap = Math.max(1, L.trailGap || 2);
+    var T = (e && e.tier) || TIERS.high, L = o.look || {};
+    var list = T.mirror ? mirrors(o) : [o], tr = Math.min(T.trail, L.trail | 0), gap = Math.max(1, L.trailGap || 2);
     for (var k = tr; k >= 1; k--) {
       var fb = e.frame(k * gap);
       if (fb < 0) continue;
@@ -184,7 +208,12 @@
     }
     var f = e.frame();
     for (var i = 0; i < list.length; i++) sheet.drawFrame(ctx, f, x, y, list[i]);
-    if (L.sparks && L.sparks.n) drawSparks(ctx, x, y, o, e.t, e.loop ? (e.opts.life || 1) : (e.f1 - e.f0) / sheet.meta.fps);
+    if (L.sparks && L.sparks.n && T.sparks > 0) {
+      var so = o;
+      if (T.sparks < 1) { so = {}; for (var sk in o) so[sk] = o[sk]; so.look = {}; for (var lk in L) so.look[lk] = L[lk];
+        so.look.sparks = {}; for (var pk in L.sparks) so.look.sparks[pk] = L.sparks[pk]; so.look.sparks.n = Math.max(1, Math.round(L.sparks.n * T.sparks)); }
+      drawSparks(ctx, x, y, so, e.t, e.loop ? (e.opts.life || 1) : (e.f1 - e.f0) / sheet.meta.fps);
+    }
   }
 
   Effect.prototype.stop = function () { this.done = true; };
@@ -288,16 +317,53 @@
     return h + "/" + s.toFixed(2) + "/" + l.toFixed(2) + (c !== 1 || g || t ? "/" + c.toFixed(2) + "/" + g.toFixed(2) + "/" + t : "");
   }
 
-  function Library(manifest, base, quality) {
+  function Library(manifest, base, quality, tier) {
     this.manifest = manifest;
     this.base = base;
     this.quality = quality;
+    this.tierName = TIERS[tier] ? tier : "high";
+    this.tier = TIERS[this.tierName];
     this.byId = {};
     for (var i = 0; i < manifest.effects.length; i++) this.byId[manifest.effects[i].id] = manifest.effects[i];
     this.sheets = {};
     this.ready = {}; // sheets already decoded, by id or id@look: lets spawnSync start an effect this frame
     this.live = [];
   }
+
+  /** Change the quality tier ("low" | "mid" | "high"). Sheets already loaded are kept; new ones load at the tier's quality
+      unless the library was opened with an explicit quality. */
+  Library.prototype.setTier = function (t) {
+    if (!TIERS[t]) return;
+    this.tierName = t; this.tier = TIERS[t];
+    if (!this.fixedQuality && this.quality !== TIERS[t].quality) { this.quality = TIERS[t].quality; this.sheets = {}; this.ready = {}; }
+    for (var i = 0; i < this.live.length; i++) this.live[i].tier = this.tier;
+    this._cap();
+  };
+
+  // decoded sheets take a lot of memory (a full one is about 8 MB): keep the most recently loaded tier.maxSheets,
+  // never one that is playing right now; a dropped sheet just loads again when it is next asked for
+  Library.prototype._keep = function (id) {
+    var u = this._used || (this._used = []), i = u.indexOf(id);
+    if (i >= 0) u.splice(i, 1);
+    u.push(id);
+    var max = (this.tier && this.tier.maxSheets) || 48, self = this;
+    for (var k = 0; u.length > max && k < u.length; ) {
+      var old = u[k], busy = this.live.some(function (e) { return e.sheet === self.ready[old]; });
+      if (busy) { k++; continue; }
+      u.splice(k, 1); delete this.sheets[old]; delete this.ready[old];
+    }
+  };
+
+  // keep at most tier.maxLive effects playing: the oldest one-shot effects go first, loops stay
+  Library.prototype._cap = function () {
+    var max = this.tier.maxLive;
+    while (this.live.length > max) {
+      var k = -1;
+      for (var i = 0; i < this.live.length; i++) if (!this.live[i].loop) { k = i; break; }
+      if (k < 0) k = 0;
+      this.live.splice(k, 1);
+    }
+  };
 
   Library.prototype.preload = function (ids) {
     var self = this;
@@ -311,7 +377,8 @@
     if (!m) return Promise.reject(new Error("vfx: unknown effect " + id));
     var half = this.quality === "half";
     var file = half ? m.imageHalf : this.quality === "png" ? m.imagePng : m.image;
-    this.sheets[id] = loadImage(this.base + file).then(function (img) { return (self.ready[id] = new Sheet(m, img, half)); },
+    this._used = this._used || [];
+    this.sheets[id] = loadImage(this.base + file).then(function (img) { self._keep(id); return (self.ready[id] = new Sheet(m, img, half)); },
       function (e) { delete self.sheets[id]; throw e; });   // forget a failed load so the next ask tries again
     return this.sheets[id];
   };
@@ -345,7 +412,9 @@
     var k = lookKey(o.look), sh = this.ready[k ? id + "@" + k : id];
     if (!sh) return null;
     var e = new Effect(sh, o);
+    e.tier = this.tier;
     this.live.push(e);
+    this._cap();
     return e;
   };
 
@@ -361,7 +430,9 @@
     o = o || {};
     return this.sheetLook(id, o.look).then(function (sh) {
       var e = new Effect(sh, o);
+      e.tier = self.tier;
       self.live.push(e);
+      self._cap();
       return e;
     });
   };
@@ -379,15 +450,22 @@
     o = o || {};
     var base = manifestUrl.replace(/[^/]*$/, "");
     return fetch(manifestUrl).then(function (r) { return r.json(); }).then(function (m) {
-      return new Library(m, base, o.quality || "full");
+      return mk(m, base, o);
     });
+  }
+
+  // quality: an explicit o.quality wins; otherwise the tier's (default tier "high" = full sheets)
+  function mk(m, base, o) {
+    var t = TIERS[o.tier] ? o.tier : "high", lib = new Library(m, base, o.quality || TIERS[t].quality, t);
+    lib.fixedQuality = !!o.quality;
+    return lib;
   }
 
   /** Build a library from a manifest object you already have (no fetch). */
   function fromManifest(manifest, base, o) {
-    return new Library(manifest, base || "", (o && o.quality) || "full");
+    return mk(manifest, base || "", o || {});
   }
 
   root.VFX = { load: load, fromManifest: fromManifest, recolor: recolor, lookKey: lookKey, drawLooked: drawLooked,
-    Sheet: Sheet, Effect: Effect, Library: Library };
+    Sheet: Sheet, Effect: Effect, Library: Library, TIERS: TIERS };
 })(typeof window !== "undefined" ? window : globalThis);
