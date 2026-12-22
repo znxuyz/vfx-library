@@ -132,6 +132,11 @@
   "laser_grid",
   "dark_shield",
   "boss_portal",
-  "portal_loop"
+  "portal_loop",
+  "sakura_storm",
+  "holy_pillar",
+  "frost_nova",
+  "ice_wall",
+  "wind_slash"
  ]
 }

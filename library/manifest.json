@@ -1473,7 +1473,7 @@
    "imagePng": "sheets/frost_nova.png",
    "imageHalf": "sheets/half/frost_nova.webp",
    "seed": 22,
-   "bytes": 879160
+   "bytes": 837082
   },
   {
    "id": "lightning_strike",
@@ -1590,7 +1590,7 @@
    "imagePng": "sheets/holy_pillar.png",
    "imageHalf": "sheets/half/holy_pillar.webp",
    "seed": 41,
-   "bytes": 748462
+   "bytes": 751870
   },
   {
    "id": "holy_burst",
@@ -1707,7 +1707,7 @@
    "imagePng": "sheets/wind_slash.png",
    "imageHalf": "sheets/half/wind_slash.webp",
    "seed": 61,
-   "bytes": 234180
+   "bytes": 264380
   },
   {
    "id": "tornado",
@@ -2751,7 +2751,7 @@
    "imagePng": "sheets/sakura_storm.png",
    "imageHalf": "sheets/half/sakura_storm.webp",
    "seed": 504,
-   "bytes": 1234768
+   "bytes": 1344478
   },
   {
    "id": "magic_missile",
@@ -3362,7 +3362,7 @@
    "imagePng": "sheets/ice_wall.png",
    "imageHalf": "sheets/half/ice_wall.webp",
    "seed": 906,
-   "bytes": 683516
+   "bytes": 702084
   },
   {
    "id": "shadow_claw",

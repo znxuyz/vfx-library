@@ -936,3 +936,10 @@ _soft_edges("laser_grid", right=0.72, left=0.72)
 for _eid, _col, _k, _s, _f in (("dark_shield", "#a060ff", 0.6, 6, 0.1), ("boss_portal", "#ff3048", 0.6, 7, 0.12),
                                ("portal_loop", "#b080ff", 0.55, 6, 0.0)):
     _halo(_eid, _col, _k, _s, _f)
+
+
+# ================================================================== round 47: halos
+for _eid, _col, _k, _s, _f in (("sakura_storm", "#ff8ac8", 0.6, 5, 0.0), ("holy_pillar", "#ffd04a", 0.55, 7, 0.1),
+                               ("frost_nova", "#7ad8ff", 0.55, 6, 0.0), ("ice_wall", "#7ad8ff", 0.5, 6, 0.0),
+                               ("wind_slash", "#5affd0", 0.55, 5, 0.0)):
+    _halo(_eid, _col, _k, _s, _f)
