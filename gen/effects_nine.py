@@ -62,9 +62,10 @@ def muzzle_flash(c, t, st):
         m = star_burst(c, 6, 0.05, 0.45 * k + 0.05, 0.05, rot=0.0, seed=2)
         m = np.roll(m, int(-0.72 / c.px), axis=1)
         img = add(img, layer(hexc("#fff6c8"), m * fade), 1)
-    sm = puff_field(c, -0.4 + 0.5 * t, 0.06 + 0.25 * t, 0.12 + 0.3 * ease_out(t, 2), t * 0.4, 7, 0.5, 2.5) \
-        - smooth(0.3, 1.0, t) * 1.1
-    img = over(cel_volume(c, sm * 0.6, ("#5d6684", "#8c97b3", "#c4cce0"), depth=0.07, soft=0.02, alpha=0.85), img)
+    from fxkit import dust_ring_puffs
+    smoke = dust_ring_puffs(c, c.blank(), t, 0.04 + 0.12 * t, 7, sc=0.65, n=7, cols=("#5d6684", "#8c97b3", "#c4cce0", "#eef2fa"),
+                            rim="#3a4058", alpha=0.85, sy=0.7, disk=True, cx=-0.4 + 0.5 * t)
+    img = over(smoke, img)
     return bloom(img, (3, 8, 16), 0.45, 0.75)
 
 
