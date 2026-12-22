@@ -1688,7 +1688,7 @@
     "龍捲",
     "控制"
    ],
-   "description": "可循環的龍捲風，上寬下窄，帶旋轉的氣流層與繞圈的碎屑。",
+   "description": "一道上寬下窄的青白龍捲風一直旋轉，外圈有幾條發亮的氣流帶螺旋往上捲，碎石和光點繞著風柱打轉，腳下捲起一圈塵土和風環，可無縫循環，適合控場或持續傷害。",
    "frameWidth": 256,
    "frameHeight": 384,
    "frames": 32,
@@ -1705,7 +1705,7 @@
    "imagePng": "sheets/tornado.png",
    "imageHalf": "sheets/half/tornado.webp",
    "seed": 62,
-   "bytes": 487186
+   "bytes": 808310
   },
   {
    "id": "rock_burst",
@@ -1775,7 +1775,7 @@
     "命中",
     "俯視"
    ],
-   "description": "水團炸開成一圈浪花，水珠帶高光向外甩出，最後留下漣漪。",
+   "description": "水團一砸下去先亮白一下，炸開成一圈帶泡沫的浪花，外圈一道發亮的水環往外推，水珠帶高光甩出去、落地再濺小水花，最後留下兩圈漣漪，適合水系命中或落水。",
    "frameWidth": 256,
    "frameHeight": 256,
    "frames": 26,
@@ -1792,7 +1792,7 @@
    "imagePng": "sheets/water_splash.png",
    "imageHalf": "sheets/half/water_splash.webp",
    "seed": 81,
-   "bytes": 448698
+   "bytes": 511024
   },
   {
    "id": "water_ripple",
@@ -3931,7 +3931,7 @@
     "大地",
     "地面"
    ],
-   "description": "地面先出現裂縫和塵土，一排尖石刺猛地從地裡竄出，停一下再縮回去，適合陷阱機關或土系怪物的範圍攻擊。",
+   "description": "地面先亮起一道發紅的裂縫當作預警，接著一排尖石刺猛地從地裡竄出，衝出瞬間地面震出一圈衝擊環和碎石塵土，石刺尖端閃一下，停一下再縮回去，適合陷阱機關或土系怪物的範圍攻擊。",
    "frameWidth": 320,
    "frameHeight": 256,
    "frames": 30,
@@ -3948,7 +3948,7 @@
    "imagePng": "sheets/spike_trap.png",
    "imageHalf": "sheets/half/spike_trap.webp",
    "seed": 1109,
-   "bytes": 247556
+   "bytes": 354158
   },
   {
    "id": "chest_burst",
@@ -4048,7 +4048,7 @@
     "恐懼",
     "範圍"
    ],
-   "description": "淡紫色的音波圈一圈圈擴散，幾隻小幽靈一邊打轉一邊往外飄走，適合幽靈、亡靈系怪物的恐懼技能。",
+   "description": "中間一團暗紫色的怨氣炸開，一圈圈發亮的扭曲音波往外擴散，幾隻小幽靈拖著淡紫色的尾巴一邊打轉一邊往外飄走，適合幽靈、亡靈系怪物的恐懼或沉默技能。",
    "frameWidth": 320,
    "frameHeight": 320,
    "frames": 36,
@@ -4065,7 +4065,7 @@
    "imagePng": "sheets/ghost_wail.png",
    "imageHalf": "sheets/half/ghost_wail.webp",
    "seed": 1201,
-   "bytes": 725390
+   "bytes": 1252194
   },
   {
    "id": "web_shot",
@@ -4702,7 +4702,7 @@
     "循環",
     "自身"
    ],
-   "description": "角色身上冒出白藍色的真氣，像火焰一樣往上竄，周圍有氣流繞圈和往上飄的光點，可循環，適合運功或開大前的蓄氣。",
+   "description": "角色全身冒出白藍色的真氣，像火焰一樣一舌一舌往上竄，外緣發亮，兩道氣流光帶繞著身體螺旋往上，腳下一圈氣環跟著呼吸，光點一路往上飄，可循環，適合運功、蓄氣或開大前。",
    "frameWidth": 256,
    "frameHeight": 320,
    "frames": 40,
@@ -4719,7 +4719,7 @@
    "imagePng": "sheets/qi_aura.png",
    "imageHalf": "sheets/half/qi_aura.webp",
    "seed": 1407,
-   "bytes": 676038
+   "bytes": 683004
   },
   {
    "id": "dragon_spirit",
@@ -5472,7 +5472,7 @@
     "溫暖",
     "循環"
    ],
-   "description": "交叉堆疊的木柴上燒著一團營火，火舌忽高忽低，火星往上飄，地上有一圈暖光，原地循環，適合營地或休息點。",
+   "description": "交叉堆疊的木柴上燒著一團發亮的營火，火舌忽高忽低、外圈有暖橘色光暈，火星一顆顆往上飄、偶爾閃一下，地上一圈暖光跟著呼吸，頂上飄著淡淡的煙，原地循環，適合營地或休息點。",
    "frameWidth": 256,
    "frameHeight": 320,
    "frames": 32,
@@ -5489,7 +5489,7 @@
    "imagePng": "sheets/campfire.png",
    "imageHalf": "sheets/half/campfire.webp",
    "seed": 1801,
-   "bytes": 317064
+   "bytes": 417714
   },
   {
    "id": "wall_torch",

@@ -9,7 +9,7 @@
   "溫暖",
   "循環"
  ],
- "description": "交叉堆疊的木柴上燒著一團營火，火舌忽高忽低，火星往上飄，地上有一圈暖光，原地循環，適合營地或休息點。",
+ "description": "交叉堆疊的木柴上燒著一團發亮的營火，火舌忽高忽低、外圈有暖橘色光暈，火星一顆顆往上飄、偶爾閃一下，地上一圈暖光跟著呼吸，頂上飄著淡淡的煙，原地循環，適合營地或休息點。",
  "frameWidth": 256,
  "frameHeight": 320,
  "frames": 32,
@@ -26,5 +26,5 @@
  "imagePng": "sheets/campfire.png",
  "imageHalf": "sheets/half/campfire.webp",
  "seed": 1801,
- "bytes": 317064
+ "bytes": 417714
 }

@@ -8,7 +8,7 @@
   "龍捲",
   "控制"
  ],
- "description": "可循環的龍捲風，上寬下窄，帶旋轉的氣流層與繞圈的碎屑。",
+ "description": "一道上寬下窄的青白龍捲風一直旋轉，外圈有幾條發亮的氣流帶螺旋往上捲，碎石和光點繞著風柱打轉，腳下捲起一圈塵土和風環，可無縫循環，適合控場或持續傷害。",
  "frameWidth": 256,
  "frameHeight": 384,
  "frames": 32,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/tornado.png",
  "imageHalf": "sheets/half/tornado.webp",
  "seed": 62,
- "bytes": 487186
+ "bytes": 808310
 }

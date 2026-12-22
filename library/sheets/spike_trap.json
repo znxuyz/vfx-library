@@ -8,7 +8,7 @@
   "大地",
   "地面"
  ],
- "description": "地面先出現裂縫和塵土，一排尖石刺猛地從地裡竄出，停一下再縮回去，適合陷阱機關或土系怪物的範圍攻擊。",
+ "description": "地面先亮起一道發紅的裂縫當作預警，接著一排尖石刺猛地從地裡竄出，衝出瞬間地面震出一圈衝擊環和碎石塵土，石刺尖端閃一下，停一下再縮回去，適合陷阱機關或土系怪物的範圍攻擊。",
  "frameWidth": 320,
  "frameHeight": 256,
  "frames": 30,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/spike_trap.png",
  "imageHalf": "sheets/half/spike_trap.webp",
  "seed": 1109,
- "bytes": 247556
+ "bytes": 354158
 }

@@ -8,7 +8,7 @@
   "命中",
   "俯視"
  ],
- "description": "水團炸開成一圈浪花，水珠帶高光向外甩出，最後留下漣漪。",
+ "description": "水團一砸下去先亮白一下，炸開成一圈帶泡沫的浪花，外圈一道發亮的水環往外推，水珠帶高光甩出去、落地再濺小水花，最後留下兩圈漣漪，適合水系命中或落水。",
  "frameWidth": 256,
  "frameHeight": 256,
  "frames": 26,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/water_splash.png",
  "imageHalf": "sheets/half/water_splash.webp",
  "seed": 81,
- "bytes": 448698
+ "bytes": 511024
 }

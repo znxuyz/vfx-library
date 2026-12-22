@@ -8,7 +8,7 @@
   "恐懼",
   "範圍"
  ],
- "description": "淡紫色的音波圈一圈圈擴散，幾隻小幽靈一邊打轉一邊往外飄走，適合幽靈、亡靈系怪物的恐懼技能。",
+ "description": "中間一團暗紫色的怨氣炸開，一圈圈發亮的扭曲音波往外擴散，幾隻小幽靈拖著淡紫色的尾巴一邊打轉一邊往外飄走，適合幽靈、亡靈系怪物的恐懼或沉默技能。",
  "frameWidth": 320,
  "frameHeight": 320,
  "frames": 36,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/ghost_wail.png",
  "imageHalf": "sheets/half/ghost_wail.webp",
  "seed": 1201,
- "bytes": 725390
+ "bytes": 1252194
 }

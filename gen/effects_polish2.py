@@ -1,0 +1,225 @@
+"""Polish round 23 (2026-12-23 night): older effects that still read flat next to
+the rest of the library get light, glow and motion layered on top."""
+import math
+import numpy as np
+from core import smooth, ease_out, hexc, layer, over, add, blur, splat
+from fxkit import Particles, draw_sparks, ring, stroke_mask
+from shine import hot, shock, rays, glint, comet, light_dots
+from effects_polish import upgrade, aura, glow_up, _ribbon
+
+TAU = math.tau
+CYAN = ("#ffffff", "#d8fff4", "#6fe0d0", "#1f6a70")
+FIRE = ("#ffffff", "#ffe08a", "#ff7a1a", "#8a1a0a")
+WATER = ("#ffffff", "#c9f3ff", "#4fb8f0", "#0d3a6e")
+GHOST = ("#ffffff", "#e8dcff", "#a88aff", "#3a1a6a")
+QI = ("#ffffff", "#e0f4ff", "#6ab8ff", "#1a3a8a")
+
+
+# ===================================================================== tornado
+@upgrade("tornado", glam=1.0,
+         desc="一道上寬下窄的青白龍捲風一直旋轉，外圈有幾條發亮的氣流帶螺旋往上捲，碎石和光點繞著風柱打轉，腳下捲起一圈塵土和風環，可無縫循環，適合控場或持續傷害。")
+def tornado(c, t, st, old):
+    bot, top = -1.35, 1.3
+    img = old(c, t, st)
+    img = aura(img, c, "#7fe8d8", sig=7, k=0.9, a=0.55)
+    back = np.zeros_like(c.X)
+    front = []
+    for k in range(4):
+        pts_f, pts_b = [], []
+        for j in range(48):
+            h = j / 47
+            y = bot + 0.05 + h * (top - bot - 0.15)
+            w = 0.12 + 0.55 * h ** 1.4 + 0.06
+            ph = TAU * (t * 2 + k / 4) + h * 7
+            x = 0.08 * math.sin(h * 4 + TAU * t) + math.sin(ph) * w
+            (pts_f if math.cos(ph) > 0 else pts_b).append((x, y + math.cos(ph) * 0.04))
+        for pts, front_side in ((pts_f, True), (pts_b, False)):
+            # split into contiguous runs so the ribbon never jumps across the funnel
+            run = []
+            for p in pts + [None]:
+                if p is not None and (not run or abs(p[1] - run[-1][1]) < 0.12):
+                    run.append(p)
+                    continue
+                if len(run) > 3:
+                    m = _ribbon(c, run, 0.022, seg=6)
+                    if front_side:
+                        front.append(m)
+                    else:
+                        back += m
+                run = [p] if p is not None else []
+    img = add(img, layer(hexc("#9ff0e0"), np.clip(back, 0, 1) * 0.25), 1.0)
+    for m in front:
+        img = add(img, hot(c, m, CYAN, sig=4, a=0.85, hdr=1.15), 1.0)
+    img = add(img, shock(c, 0, bot + 0.02, 0.32 + 0.03 * math.sin(TAU * t * 2), 0.016, CYAN, sy=0.25, a=0.7, sig=4), 1.0)
+    img = add(img, shock(c, 0, bot + 0.02, 0.2 + 0.35 * (t * 2 % 1), 0.012, CYAN, sy=0.25, a=0.6 * (1 - t * 2 % 1), sig=3), 1.0)
+    pts = []
+    for i in range(14):
+        a = TAU * (t * 3 + i / 14)
+        hh = (i * 0.37) % 1
+        if math.cos(a) <= 0:
+            continue
+        w = 0.12 + 0.55 * hh ** 1.4 + 0.12
+        pts.append((math.sin(a) * w, bot + hh * (top - bot) * 0.9 + 0.1, 0.008 + 0.004 * (i % 3)))
+    light_dots(img, c, pts, "#9ff0e0", "#ffffff", a=0.9)
+    return img
+
+
+# ==================================================================== campfire
+@upgrade("campfire", glam=0.8,
+         desc="交叉堆疊的木柴上燒著一團發亮的營火，火舌忽高忽低、外圈有暖橘色光暈，火星一顆顆往上飄、偶爾閃一下，地上一圈暖光跟著呼吸，頂上飄著淡淡的煙，原地循環，適合營地或休息點。")
+def campfire(c, t, st, old):
+    gy = -c.ar * 0.76
+    img = c.blank()
+    breath = 0.5 + 0.5 * math.sin(t * TAU * 3) * math.cos(t * TAU * 2)
+    # soft smoke above the flame
+    for i in range(4):
+        q = (t + i / 4) % 1
+        x = 0.05 * math.sin(q * TAU + i) + 0.06 * q
+        y = gy + 0.95 + q * 0.85
+        splat(img, c, x, y, 0.07 + 0.09 * q, hexc("#6a5a66"), 0.22 * math.sin(math.pi * q), soft=1.0)
+    base = old(c, t, st)
+    img = over(img, base)
+    img = aura(img, c, "#ff8a2a", sig=9, k=0.7, a=0.45 + 0.15 * breath)
+    img = add(img, shock(c, 0, gy, 0.5 + 0.04 * breath, 0.05, ("#ffd08a", "#ffb05a", "#ff7a2a", "#5a1a0a"),
+                         sy=0.3, a=0.2, sig=8), 1.0)
+    pts = []
+    for i in range(10):
+        u = (t * 2 + i / 10) % 1
+        x = 0.18 * math.sin(i * 2.3) + 0.06 * math.sin(u * TAU * 2 + i)
+        pts.append((x, gy + 0.45 + u * 1.2, 0.006 * (1 - u) + 0.003))
+        if (i + int(t * 16)) % 7 == 0:
+            img = add(img, glint(c, x, gy + 0.45 + u * 1.2, 0.06, "#fff0c0", a=0.7 * (1 - u)), 1.0)
+    light_dots(img, c, pts, "#ffa03a", "#fff6c8", a=0.85)
+    return img
+
+
+# ===================================================================== qi aura
+@upgrade("qi_aura", glam=1.1,
+         desc="角色全身冒出白藍色的真氣，像火焰一樣一舌一舌往上竄，外緣發亮，兩道氣流光帶繞著身體螺旋往上，腳下一圈氣環跟著呼吸，光點一路往上飄，可循環，適合運功、蓄氣或開大前。")
+def qi_aura(c, t, st, old):
+    gy = -c.ar * 0.8
+    img = c.blank()
+    h = c.Y - gy
+    w = 0.34 * (1 - 0.35 * np.clip(h / 1.3, 0, 1))
+    tongues = 0.5 + 0.5 * np.sin(c.X * 14 + TAU * t * 2 + np.sin(h * 5 - TAU * t) * 1.5)
+    n = c.noise(1, 0, -t * 2, 3, X=c.X * 3, Y=c.Y * 1.4)
+    u = np.abs(c.X) / np.maximum(w, 1e-3)
+    v = 1 - u - (n - 0.5) * 0.9 - smooth(0.05, 1.25, h) * (0.7 + 1.0 * tongues)
+    v = np.where(h > 0, v, -1) - smooth(0.12, 0.0, h) * 0.6 - smooth(0.75, 1.0, h) * 2
+    img = add(img, layer(hexc("#6ab8ff"), smooth(-0.1, 0.5, v) * 0.1), 1.0)
+    rim = smooth(-0.02, 0.04, v) * smooth(0.18, 0.05, v)
+    img = add(img, hot(c, rim, QI, sig=5, a=0.75, hdr=1.1), 1.0)
+    inner = smooth(0.2, 0.6, v) * (0.4 + 0.6 * n)
+    img = add(img, hot(c, inner * 0.6, QI, sig=6, a=0.35), 1.0)
+    for k in range(2):
+        pts = []
+        for j in range(36):
+            q = j / 35
+            ph = TAU * (t * 2 + k / 2) - q * 6
+            rr = 0.44 - 0.12 * q
+            pts.append((math.sin(ph) * rr, gy + 0.08 + q * 1.15 + math.cos(ph) * 0.05))
+        front = [p for p, j in zip(pts, range(36)) if math.cos(TAU * (t * 2 + k / 2) - j / 35 * 6) > -0.2]
+        if len(front) > 3:
+            img = add(img, hot(c, _ribbon(c, front, 0.016, seg=6), QI, sig=4, a=0.7), 1.0)
+    br = 0.5 + 0.5 * math.sin(TAU * t * 2)
+    img = add(img, shock(c, 0, gy + 0.02, 0.46 + 0.03 * br, 0.014, QI, sy=0.24, a=0.8, sig=4), 1.0)
+    img = add(img, shock(c, 0, gy + 0.02, 0.25 + 0.3 * (t * 2 % 1), 0.01, QI, sy=0.24, a=0.6 * (1 - t * 2 % 1), sig=3), 1.0)
+    pts = []
+    for i in range(16):
+        q = (t * (1 + i % 2) + i / 16) % 1
+        x0 = 0.34 * math.sin(i * 2.7)
+        pts.append((x0 * (1 - q * 0.3), gy + 0.1 + q * 1.2, 0.006 + 0.003 * (i % 3)))
+    light_dots(img, c, pts, "#9fd8ff", "#ffffff", a=0.85)
+    return img
+
+
+# ================================================================ water splash
+@upgrade("water_splash", glam=1.0,
+         desc="水團一砸下去先亮白一下，炸開成一圈帶泡沫的浪花，外圈一道發亮的水環往外推，水珠帶高光甩出去、落地再濺小水花，最後留下兩圈漣漪，適合水系命中或落水。")
+def water_splash(c, t, st, old):
+    img = old(c, t, st)
+    img = aura(img, c, "#5ac8ff", sig=6, k=0.9, a=0.6 * (1 - smooth(0.5, 1.0, t)))
+    img = glow_up(c, img, WATER, sig=4, a=0.45, lo=0.7, hi=0.98)
+    if t < 0.22:
+        k = t / 0.22
+        img = add(img, hot(c, smooth(0.22 * (1 - k) + 0.04, 0.0, c.R), WATER, sig=8, a=1 - k), 1.0)
+        img = add(img, glint(c, 0, 0, 0.45, "#e8fbff", a=1 - k, rot=0.3), 1.0)
+    q = t / 0.55
+    if q < 1:
+        img = add(img, shock(c, 0, 0, 0.15 + 0.75 * ease_out(q, 2), 0.02, WATER, a=(1 - q) ** 1.3, sig=5), 1.0)
+    for i in range(7):
+        a = TAU * i / 7 + 0.4
+        q = (t - 0.3 - 0.03 * i) / 0.4
+        if 0 < q < 1:
+            rr = 0.72 + 0.06 * (i % 3)
+            img = add(img, shock(c, math.cos(a) * rr, math.sin(a) * rr, 0.02 + 0.08 * ease_out(q, 2), 0.008, WATER,
+                                 a=0.7 * (1 - q), sig=2), 1.0)
+    return img
+
+
+# ================================================================== ghost wail
+def _ghost_pos(i, t):
+    a0 = TAU * i / 5 + 0.4
+    q = float(np.clip((t - 0.06 * i) / 0.8, 0, 1))
+    rr = 0.08 + 0.62 * ease_out(q, 1.6)
+    ang = a0 + 1.6 * q
+    return q, math.cos(ang) * rr, math.sin(ang) * rr * 0.8 + 0.1 * q
+
+
+@upgrade("ghost_wail", glam=1.1,
+         desc="中間一團暗紫色的怨氣炸開，一圈圈發亮的扭曲音波往外擴散，幾隻小幽靈拖著淡紫色的尾巴一邊打轉一邊往外飄走，適合幽靈、亡靈系怪物的恐懼或沉默技能。")
+def ghost_wail(c, t, st, old):
+    img = c.blank()
+    fade = math.sin(math.pi * t)
+    core = smooth(0.45, 0.0, c.R) * (0.5 + 0.5 * c.noise(4, t, 0, 3))
+    img = over(img, layer(hexc("#2a1440"), core * 0.55 * fade))
+    for i in range(4):
+        q = (t - i * 0.12) / 0.6
+        if 0 < q < 1:
+            r = 0.12 + 0.8 * ease_out(q, 2)
+            D = c.R + 0.025 * np.sin(c.A * 9 + q * 8 + i)
+            m = smooth(0.016, 0.0, np.abs(D - r))
+            img = add(img, hot(c, m, GHOST, sig=4, a=(1 - q) ** 1.1 * 0.9), 1.0)
+    for i in range(5):
+        q, x, y = _ghost_pos(i, t)
+        if 0.02 < q < 0.98:
+            q2, x2, y2 = _ghost_pos(i, t - 0.09)
+            img = add(img, comet(c, x, y, x2 - (x - x2) * 0.6, y2 - (y - y2) * 0.6, 0.045, GHOST, sig=5,
+                                 a=0.55 * math.sin(math.pi * q) ** 0.6), 1.0)
+    base = old(c, t, st)
+    img = over(img, aura(base, c, "#b89aff", sig=5, k=0.9, a=0.6 * fade))
+    q = t / 0.3
+    if q < 1:
+        img = add(img, hot(c, smooth(0.2 * (1 - q) + 0.03, 0.0, c.R), GHOST, sig=7, a=(1 - q) * 0.8), 1.0)
+    return img
+
+
+# ================================================================== spike trap
+@upgrade("spike_trap", glam=1.0,
+         desc="地面先亮起一道發紅的裂縫當作預警，接著一排尖石刺猛地從地裡竄出，衝出瞬間地面震出一圈衝擊環和碎石塵土，石刺尖端閃一下，停一下再縮回去，適合陷阱機關或土系怪物的範圍攻擊。")
+def spike_trap(c, t, st, old):
+    gy = -c.ar * 0.6
+    img = c.blank()
+    # warning crack glows before the spikes come up
+    warn = smooth(0.0, 0.12, t) * (1 - smooth(0.2, 0.35, t))
+    if warn > 0.01:
+        if "cr" not in st:
+            r = np.random.default_rng(c.seed + 7)
+            pts = [(-0.75, gy)]
+            for j in range(1, 13):
+                pts.append((-0.75 + 1.5 * j / 12, gy + r.uniform(-0.018, 0.018)))
+            st["cr"] = stroke_mask(c, [(pts, 1.0)], 0.008)
+        img = add(img, hot(c, st["cr"], ("#ffffff", "#ffd08a", "#ff6a1a", "#5a1a0a"), sig=4, a=warn), 1.0)
+    base = old(c, t, st)
+    up = smooth(0.15, 0.27, t) * (1 - smooth(0.7, 0.95, t))
+    base = aura(base, c, "#ffcf8a", sig=4, k=0.8, a=0.35 * up)
+    img = over(img, base)
+    q = (t - 0.16) / 0.4
+    if 0 < q < 1:
+        img = add(img, shock(c, 0, gy, 0.15 + 0.7 * ease_out(q, 2), 0.016, ("#ffffff", "#ffe8c0", "#d8a060", "#4a2a10"),
+                             sy=0.2, a=(1 - q) ** 1.3 * 0.85, sig=4), 1.0)
+    q = (t - 0.25) / 0.2
+    if 0 < q < 1:
+        for x, hh in ((-0.1, 0.95), (0.12, 0.85), (-0.32, 0.75)):
+            img = add(img, glint(c, x, gy + hh, 0.12, "#fff4e0", a=math.sin(math.pi * q), rot=0.4 + x), 1.0)
+    return img
