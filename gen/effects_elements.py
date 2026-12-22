@@ -74,13 +74,14 @@ def fire_loop(c, t, st):
     if "emb" not in st:
         r = c.rng
         st["emb"] = [(r.uniform(-0.35, 0.35), r.random(), r.uniform(0.006, 0.016),
-                      r.uniform(0.6, 1.2)) for _ in range(22)]
+                      float(r.integers(1, 3))) for _ in range(22)]
     X, Y = c.X, c.Y
     img = c.blank()
     h = (Y + 0.78) / 1.55
     width = 0.5 * np.clip(1 - h, 0, 1) ** 0.75 + 0.02
     base = 1 - np.abs(X) / width - h * 0.55
-    n1 = c.warp_noise(3.0, 0.11, -t * 1.0, 0.9, 3, X=X, Y=Y)
+    # warp fields drift at 0.6x so they do not tile over one loop: cross-fade two samples one loop apart
+    n1 = c.warp_noise(3.0, 0.11, -t * 1.0, 0.9, 3, X=X, Y=Y) * (1 - t) + c.warp_noise(3.0, 0.11, -(t - 1) * 1.0, 0.9, 3, X=X, Y=Y) * t
     n2 = c.noise(6.5, 0.4, -t * 2.0, 5)
     d = base + (n1 - 0.5) * 1.1 + (n2 - 0.5) * 0.45 - 0.08
     d = np.where(h < 0, base + (n1 - 0.5) * 0.6, d)
@@ -460,7 +461,8 @@ def void_vortex(c, t, st):
     # sample noise in spiral-aligned coordinates so it swirls and loops
     u = np.cos(tw) * (0.3 + R)
     v = np.sin(tw) * (0.3 + R)
-    n = c.noise(2.4, 0, 0, 7, X=u, Y=v)
+    tw2 = tw + TAU / arms  # the same spiral one loop earlier; cross-fade so the noise also loops
+    n = c.noise(2.4, 0, 0, 7, X=u, Y=v) * (1 - t) + c.noise(2.4, 0, 0, 7, X=np.cos(tw2) * (0.3 + R), Y=np.sin(tw2) * (0.3 + R)) * t
     band = 0.5 + 0.5 * np.cos(arms * tw)
     d = (band * 0.8 + (n - 0.5) * 0.9) * smooth(0.95, 0.35, R) * smooth(0.06, 0.22, R)
     img = over(img, toon(d * 1.25 - 0.05, DARK, jitter=n))
