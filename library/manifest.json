@@ -1,6 +1,6 @@
 {
  "name": "vfx-library",
- "version": "0.27.0",
+ "version": "0.28.0",
  "count": 196,
  "categories": {
   "fire": [
@@ -2650,7 +2650,7 @@
     "法術",
     "燃燒"
    ],
-   "description": "黃色符紙浮起，紅字發光，火從下往上把符燒掉，留下火星，最後化成一道藍光。",
+   "description": "黃色符紙浮起，紅字發光，火從下往上把符燒掉、燒焦的邊緣發著橘光、火星一路往上飄，燒完的瞬間化成一圈藍色光環和一道往上竄的藍光，適合道士施法、貼符或解除封印。",
    "frameWidth": 256,
    "frameHeight": 320,
    "frames": 40,
@@ -2667,7 +2667,7 @@
    "imagePng": "sheets/talisman_burn.png",
    "imageHalf": "sheets/half/talisman_burn.webp",
    "seed": 502,
-   "bytes": 398782
+   "bytes": 437758
   },
   {
    "id": "spirit_wisps",
@@ -4455,7 +4455,7 @@
    "imagePng": "sheets/sandstorm.png",
    "imageHalf": "sheets/half/sandstorm.webp",
    "seed": 1306,
-   "bytes": 2125464
+   "bytes": 1854500
   },
   {
    "id": "vine_whip",
@@ -5584,7 +5584,7 @@
    "imagePng": "sheets/aurora.png",
    "imageHalf": "sheets/half/aurora.webp",
    "seed": 1804,
-   "bytes": 1212400
+   "bytes": 1243336
   },
   {
    "id": "dust_motes",

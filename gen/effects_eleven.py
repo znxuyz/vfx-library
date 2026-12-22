@@ -242,7 +242,8 @@ def sandstorm(c, t, st):
         lo, hi = np.percentile(n, (78 - i * 4, 96))
         streak = smooth(lo, hi, n)
         swirl = 0.5 + 0.5 * np.sin(c.X * 5 - TAU * t * sp + c.Y * 9 + i)
-        img = over(img, layer(hexc(col), streak * (0.4 + 0.6 * swirl) * a0 * 1.3 * c.edge_fade))
+        box = smooth(1.0, 0.7, np.abs(c.X)) * smooth(c.ar, c.ar * 0.55, np.abs(c.Y))
+        img = over(img, layer(hexc(col), streak * (0.4 + 0.6 * swirl) * a0 * 1.3 * c.edge_fade * box))
     if "g" not in st:
         r = np.random.default_rng(c.seed)
         st["g"] = [(r.uniform(-1, 1), r.uniform(-0.45, 0.45), r.uniform(0.008, 0.02), int(r.integers(1, 4)),
@@ -251,7 +252,7 @@ def sandstorm(c, t, st):
     for x0, y0, s, k, ph in st["g"]:
         x = ((x0 + 1 + t * k * 2) % 2) - 1
         y = y0 + 0.04 * math.sin(TAU * (t * k + ph))
-        cv.sprite("diamond", x, y, s, ang=TAU * t * k + ph * 6, fill="#8a6a3a", line="#4a3418", alpha=0.9, lw=0.2)
+        cv.sprite("diamond", x, y, s, ang=TAU * t * k + ph * 6, fill="#8a6a3a", line="#4a3418", alpha=0.9 * smooth(1.0, 0.75, abs(x)), lw=0.2)
     img = over(img, cv.layer())
     return img
 

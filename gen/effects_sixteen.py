@@ -114,7 +114,7 @@ def aurora(c, t, st):
     curtain = smooth(-0.05, 0.02, dy) * np.exp(-np.clip(dy, 0, None) / 0.35)
     stripes = 0.6 + 0.4 * np.sin(c.X * 40 + 2 * np.sin(c.X * 7 + ph)) ** 2
     hz = smooth(1.0, 0.6, np.abs(c.X))
-    a = curtain * stripes * hz
+    a = curtain * stripes * hz * smooth(c.ar, c.ar * 0.55, c.Y)
     green = layer(hexc("#5affa0"), np.clip(a * 1.1, 0, 1) * smooth(0.45, 0.0, dy))
     purple = layer(hexc("#b07aff"), np.clip(a * 0.9, 0, 1) * smooth(0.1, 0.5, dy))
     img = over(img, purple)

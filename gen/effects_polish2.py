@@ -435,3 +435,29 @@ def level_up(c, t, st, old):
         img = add(img, rays(c, 0, top, 10, 0.05, 0.4 + 0.25 * q, 12, c.seed, q, "#fff0c0", a=0.7 * (1 - q), hdr=1.2), 1.0)
         img = add(img, glint(c, 0, top, 0.4, "#fffbe8", a=1 - q, rot=0.2), 1.0)
     return img
+
+
+# ================================================================== round 28
+BLUE = ("#ffffff", "#e0f4ff", "#5ab0ff", "#1a3a8a")
+
+
+@upgrade("talisman_burn", glam=1.0,
+         desc="黃色符紙浮起，紅字發光，火從下往上把符燒掉、燒焦的邊緣發著橘光、火星一路往上飄，燒完的瞬間化成一圈藍色光環和一道往上竄的藍光，適合道士施法、貼符或解除封印。")
+def talisman_burn(c, t, st, old):
+    img = old(c, t, st)
+    burning = smooth(0.22, 0.3, t) * (1 - smooth(0.8, 0.88, t))
+    if burning > 0.01:
+        img = aura(img, c, "#ff8a2a", sig=7, k=0.8, a=0.45 * burning)
+    pts = []
+    for i in range(12):
+        q = (t * 2.2 + i / 12) % 1
+        x = 0.25 * math.sin(i * 2.7) + 0.05 * math.sin(q * 7 + i)
+        pts.append((x, -0.2 + q * 1.0, 0.006 * (1 - q) + 0.002))
+    light_dots(img, c, pts, "#ffa040", "#fff0c0", a=0.85 * burning)
+    q = (t - 0.8) / 0.2
+    if 0 < q < 1:
+        img = add(img, shock(c, 0, -0.05, 0.08 + 0.55 * ease_out(q, 2), 0.014, BLUE, sy=0.4, a=(1 - q) ** 1.1, sig=4), 1.0)
+        img = add(img, comet(c, 0, -0.05 + 1.0 * ease_out(q, 1.6), 0, -0.1, 0.04, BLUE, sig=6, a=(1 - q) ** 0.8), 1.0)
+        if q < 0.4:
+            img = add(img, glint(c, 0, -0.05, 0.4, "#e8f6ff", a=1 - q / 0.4, rot=0.3), 1.0)
+    return img

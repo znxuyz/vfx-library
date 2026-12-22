@@ -8,7 +8,7 @@
   "法術",
   "燃燒"
  ],
- "description": "黃色符紙浮起，紅字發光，火從下往上把符燒掉，留下火星，最後化成一道藍光。",
+ "description": "黃色符紙浮起，紅字發光，火從下往上把符燒掉、燒焦的邊緣發著橘光、火星一路往上飄，燒完的瞬間化成一圈藍色光環和一道往上竄的藍光，適合道士施法、貼符或解除封印。",
  "frameWidth": 256,
  "frameHeight": 320,
  "frames": 40,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/talisman_burn.png",
  "imageHalf": "sheets/half/talisman_burn.webp",
  "seed": 502,
- "bytes": 398782
+ "bytes": 437758
 }
