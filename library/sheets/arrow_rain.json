@@ -1,0 +1,29 @@
+{
+ "id": "arrow_rain",
+ "name": "箭雨",
+ "category": "projectile",
+ "tags": [
+  "弓箭",
+  "範圍",
+  "落下",
+  "物理"
+ ],
+ "description": "天上一陣箭雨斜斜落下來，每支箭拖著淡淡的白色光尾，扎進地上時閃一下、濺起一點塵土，箭一支支插滿範圍，最後連同地上的瞄準圈一起淡掉，適合弓手的範圍技或箭塔。",
+ "frameWidth": 448,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 5,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/arrow_rain.webp",
+ "imagePng": "sheets/arrow_rain.png",
+ "imageHalf": "sheets/half/arrow_rain.webp",
+ "seed": 3402,
+ "bytes": 905454
+}

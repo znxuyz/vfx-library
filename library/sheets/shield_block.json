@@ -1,0 +1,29 @@
+{
+ "id": "shield_block",
+ "name": "盾牌格擋",
+ "category": "impact",
+ "tags": [
+  "防禦",
+  "格擋",
+  "命中",
+  "盾"
+ ],
+ "description": "角色前面瞬間撐起一面發亮的六角形能量盾，攻擊打上來的那一點炸出白色火花和一圈波紋，盾面一格格亮起再淡掉，適合格擋成功、完美防禦或護盾吸收傷害。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 24,
+ "cols": 8,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/shield_block.webp",
+ "imagePng": "sheets/shield_block.png",
+ "imageHalf": "sheets/half/shield_block.webp",
+ "seed": 3401,
+ "bytes": 353776
+}

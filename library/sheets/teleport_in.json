@@ -1,0 +1,29 @@
+{
+ "id": "teleport_in",
+ "name": "傳送現身",
+ "category": "arcane",
+ "tags": [
+  "傳送",
+  "登場",
+  "魔法",
+  "位移"
+ ],
+ "description": "地上先亮起一個紫色的傳送圈，一道細細的光柱從天上落下、越變越粗，光點從四周往中間吸，光柱最亮時閃一下，再收細消失，留下一圈慢慢散開的光環，適合角色或怪物傳送登場。",
+ "frameWidth": 288,
+ "frameHeight": 384,
+ "frames": 32,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/teleport_in.webp",
+ "imagePng": "sheets/teleport_in.png",
+ "imageHalf": "sheets/half/teleport_in.webp",
+ "seed": 3403,
+ "bytes": 363518
+}
