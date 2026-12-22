@@ -514,6 +514,8 @@ const ArcVfx = {
   init(G) {
     const T = THREE;
     this.G = G;
+    /* 畫質檔跟場地外觀用同一個選擇(ArcRoomDecor.tier:學生自己選的 arc-gfx,沒選就省電低、觸控中、電腦高) */
+    try { this.setTier(typeof ArcRoomDecor !== 'undefined' && ArcRoomDecor.tier ? ArcRoomDecor.tier(G) : (G && G.low ? 'low' : 'high')); } catch (e) { this.setTier('high'); }
     this.scene = G.scene;
     this.items = [];
     this.n = 0;
