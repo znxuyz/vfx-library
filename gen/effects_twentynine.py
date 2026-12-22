@@ -3,7 +3,7 @@ import math
 import numpy as np
 from registry import fx
 from core import smooth, ease_out, ease_in, hexc, layer, over, add, blur, splat
-from fxkit import Particles, draw_sparks, cel_volume, puff_field, stroke_mask, rock_poly
+from fxkit import dust_ring_puffs, Particles, draw_sparks, cel_volume, puff_field, stroke_mask, rock_poly
 from sprites import Canvas
 from shine import hot, shock, rays, glint, comet, light_dots
 
@@ -140,11 +140,10 @@ def heavy_smash(c, t, st):
         D = np.hypot(c.X, (c.Y - gy) / 0.3)
         crack = (0.5 + 0.5 * np.cos(A * 8 + (c.noise(6, 0, 0, c.seed) - 0.5) * 4)) ** 26 * smooth(0.7, 0.08, D) * smooth(0.0, 0.06, D)
         img = add(img, hot(c, crack, ("#fff4d8", "#ffd08a", "#c87a3a", "#3a1a0a"), sig=3, a=a), 1.0)
-    d = puff_field(c, 0, gy + 0.08, 0.3 + 0.55 * ease_out(t, 2), t * 0.5, c.seed, 0.6, 1.6, Y=(c.Y - gy) / 0.5 + gy) - ease_in(t, 1.5) * 1.3
-    img = over(img, cel_volume(c, d * 0.7, ("#5a4a3a", "#8a7058", "#bca07e", "#e8d4b4"), depth=0.03, soft=0.01, alpha=0.8))
+    img = dust_ring_puffs(c, img, t, gy, c.seed, sc=1.0)
     if "r" not in st:
         r = np.random.default_rng(c.seed)
-        st["r"] = Particles(r, 18, origin=(0, gy), speed=(1.0, 2.2), angle=(0.3, math.pi - 0.3), size=(0.02, 0.04),
+        st["r"] = Particles(r, 18, origin=(0, gy), speed=(1.0, 2.2), angle=(0.3, math.pi - 0.3), size=(0.03, 0.06),
                             life=(0.5, 0.85), drag=0.8, grav=(0, -4.5))
         st["polys"] = [rock_poly(r, 6, 0.35) for _ in range(18)]
     cv = Canvas(c)

@@ -4,7 +4,7 @@ import math
 import numpy as np
 from registry import fx
 from core import smooth, ease_out, ease_in, hexc, layer, over, add, blur, splat, toon
-from fxkit import Particles, draw_sparks, flash, cel_volume, puff_field, rock_poly
+from fxkit import dust_ring_puffs, Particles, draw_sparks, flash, cel_volume, puff_field, rock_poly
 from sprites import Canvas
 from shine import hot, shock, rays, glint, comet, light_dots
 
@@ -307,12 +307,10 @@ def quake_stomp(c, t, st):
         crack = (0.5 + 0.5 * np.cos(A * 9 + (c.noise(6, 0, 0, c.seed) - 0.5) * 5)) ** 22 * smooth(0.6, 0.1, D)
         img = add(img, hot(c, crack, ("#fff0c0", "#ffb04a", "#c8501a", "#4a1a0a"), sig=4, a=a), 1.0)
         img = add(img, hot(c, smooth(0.14 * a + 0.02, 0.0, np.hypot(c.X, (c.Y - gy) / 0.5)), EARTH, sig=8, a=a), 1.0)
-    q = t
-    d = puff_field(c, 0, gy + 0.05, 0.25 + 0.6 * ease_out(q, 2), q * 0.5, c.seed, 0.6, 1.6, Y=(c.Y - gy) / 0.45 + gy) - ease_in(q, 1.4) * 1.3
-    img = over(img, cel_volume(c, d * 0.7, ("#5a4a3a", "#8a7058", "#bca07e", "#e8d4b4"), depth=0.03, soft=0.01, alpha=0.85))
+    img = dust_ring_puffs(c, img, t, gy, c.seed, sc=0.95)
     if "r" not in st:
         r = np.random.default_rng(c.seed)
-        st["r"] = Particles(r, 16, origin=(0, gy), speed=(0.8, 1.8), angle=(0.4, math.pi - 0.4), size=(0.02, 0.04),
+        st["r"] = Particles(r, 16, origin=(0, gy), speed=(0.8, 1.8), angle=(0.4, math.pi - 0.4), size=(0.03, 0.055),
                             life=(0.5, 0.8), drag=0.8, grav=(0, -4.5))
         st["polys"] = [rock_poly(r, 6, 0.35) for _ in range(16)]
     cv = Canvas(c)

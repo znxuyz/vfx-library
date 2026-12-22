@@ -6872,7 +6872,7 @@
    "imagePng": "sheets/quake_stomp.png",
    "imageHalf": "sheets/half/quake_stomp.webp",
    "seed": 2307,
-   "bytes": 555280
+   "bytes": 691522
   },
   {
    "id": "sunbeam_strike",
@@ -7164,7 +7164,7 @@
    "imagePng": "sheets/heavy_smash.png",
    "imageHalf": "sheets/half/heavy_smash.webp",
    "seed": 2904,
-   "bytes": 563316
+   "bytes": 679358
   },
   {
    "id": "wind_barrier",

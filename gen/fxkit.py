@@ -208,3 +208,30 @@ def energy(c, m, core, mid, outer, glow_sigma=8, glow_gain=1.2, a=1.0):
     mid_l = layer(hexc(mid), smooth(0.08, 0.35, body) * a)
     core_l = layer(hexc(core), smooth(0.62, 0.92, body) * a)
     return over(over(over(g, fringe), mid_l), core_l)
+
+
+def dust_ring_puffs(c, img, t, gy, seed, sc=1.0, n=9, cols=("#4e3e34", "#76604e", "#a08668", "#c8b090"),
+                    rim="#2a1c12", alpha=0.88, sy=0.3):
+    """Ground-impact dust: separate cel puffs thrown outward in a ring and rising,
+    drawn back to front, plus a short-lived central plume."""
+    rng = np.random.default_rng(seed)
+    g = 1 - (1 - min(max(t, 0.0), 1.0)) ** 2
+    shrink = smooth(0.45, 1.0, t)
+    fade = (1 - smooth(0.42, 0.92, t)) * alpha
+    if fade <= 0.01:
+        return img
+    pf = []
+    for i in range(n):
+        a = i / n * TAU + rng.uniform(-0.25, 0.25)
+        R = (0.08 + 0.5 * g * rng.uniform(0.8, 1.1)) * sc
+        x = math.cos(a) * R
+        y = gy + math.sin(a) * R * sy + (0.05 + 0.18 * g * rng.uniform(0.6, 1.2)) * sc
+        r = (0.12 + 0.06 * rng.random()) * sc * (0.5 + 0.8 * g) * (1 - 0.55 * shrink)
+        pf.append((y, x, r, i))
+    if t < 0.5:
+        k = t / 0.5
+        pf.append((gy + (0.12 + 0.3 * k) * sc, 0.0, 0.16 * sc * (0.6 + 0.6 * k) * (1 - k * 0.5), n))
+    for y, x, r, i in sorted(pf, key=lambda e: -e[0]):
+        d = puff_field(c, x, y, r, t * 0.5 + i, seed + i, 0.5, 2.0) - shrink * 0.5
+        img = over(img, cel_volume(c, d * 0.6, cols, depth=0.05, soft=0.06, rim=rim, alpha=fade))
+    return img
