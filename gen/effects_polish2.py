@@ -461,3 +461,41 @@ def talisman_burn(c, t, st, old):
         if q < 0.4:
             img = add(img, glint(c, 0, -0.05, 0.4, "#e8f6ff", a=1 - q / 0.4, rot=0.3), 1.0)
     return img
+
+
+# ================================================================== round 32
+HEAL = ("#ffffff", "#d8ffe0", "#4adf6a", "#0a5a2a")
+
+
+@upgrade("heal_aura", glam=1.0,
+         desc="腳下一圈綠色光環慢慢呼吸、往上透出柔和的光柱，十字光點和葉片一顆顆往上飄、外圈帶著淡綠光暈，可循環當回血、治療區或祝福狀態。")
+def heal_aura(c, t, st, old):
+    gy = -c.ar * 0.72
+    br = 0.5 + 0.5 * math.sin(TAU * t * 2)
+    img = c.blank()
+    col = smooth(0.4, 0.05, np.abs(c.X)) * smooth(gy - 0.05, gy + 0.1, c.Y) * smooth(gy + 1.4, gy + 0.3, c.Y)
+    img = add(img, layer(hexc("#6aff8a"), col * (0.14 + 0.08 * br)), 1.0)
+    img = add(img, shock(c, 0, gy, 0.5 + 0.03 * br, 0.016, HEAL, sy=0.22, a=0.85, sig=5), 1.0)
+    q = t * 2 % 1
+    img = add(img, shock(c, 0, gy, 0.15 + 0.4 * q, 0.01, HEAL, sy=0.22, a=0.6 * (1 - q), sig=3), 1.0)
+    img = over(img, aura(old(c, t, st), c, "#6aff8a", sig=5, k=0.9, a=0.6))
+    pts = []
+    for i in range(14):
+        p = (t * (1 + i % 2) + i / 14) % 1
+        pts.append((0.32 * math.sin(i * 2.3) + 0.04 * math.sin(p * TAU + i), gy + 0.05 + p * 1.3,
+                    (0.006 + 0.004 * (i % 3)) * math.sin(math.pi * p)))
+    light_dots(img, c, pts, "#8aff9a", "#ffffff", a=0.9)
+    return img
+
+
+@upgrade("sleep_zzz", glam=1.0,
+         desc="頭頂冒出一個個發著淡紫光的 Z 字，從小變大一邊左右搖擺一邊往右上飄走，旁邊還有小泡泡和一彎淡淡的月牙，一直循環表示睡著了。")
+def sleep_zzz(c, t, st, old):
+    img = old(c, t, st)
+    img = aura(img, c, "#a88aff", sig=5, k=1.0, a=0.6)
+    tw = 0.6 + 0.4 * math.sin(TAU * t)
+    D = np.hypot(c.X + 0.35, c.Y - c.ar * 0.55)
+    D2 = np.hypot(c.X + 0.31, c.Y - c.ar * 0.58)
+    moon = smooth(0.1, 0.085, D) * smooth(0.08, 0.095, D2)
+    img = add(img, hot(c, moon, ("#ffffff", "#fff4d0", "#ffd870", "#5a4a1a"), sig=4, a=0.8 * tw), 1.0)
+    return img

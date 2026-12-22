@@ -2402,7 +2402,7 @@
     "增益",
     "持續"
    ],
-   "description": "腳下亮起綠色光環，十字光點和葉片慢慢往上飄，可循環當回血狀態。",
+   "description": "腳下一圈綠色光環慢慢呼吸、往上透出柔和的光柱，十字光點和葉片一顆顆往上飄、外圈帶著淡綠光暈，可循環當回血、治療區或祝福狀態。",
    "frameWidth": 256,
    "frameHeight": 320,
    "frames": 40,
@@ -2419,7 +2419,7 @@
    "imagePng": "sheets/heal_aura.png",
    "imageHalf": "sheets/half/heal_aura.webp",
    "seed": 301,
-   "bytes": 926514
+   "bytes": 1082118
   },
   {
    "id": "shield_bubble",
@@ -5786,7 +5786,7 @@
     "催眠",
     "Zzz"
    ],
-   "description": "頭頂冒出一個個藍紫色的 Z 字，從小變大一邊左右搖擺一邊往右上飄走，旁邊還有小泡泡，一直循環表示睡著了。",
+   "description": "頭頂冒出一個個發著淡紫光的 Z 字，從小變大一邊左右搖擺一邊往右上飄走，旁邊還有小泡泡和一彎淡淡的月牙，一直循環表示睡著了。",
    "frameWidth": 224,
    "frameHeight": 256,
    "frames": 36,
@@ -5803,7 +5803,7 @@
    "imagePng": "sheets/sleep_zzz.png",
    "imageHalf": "sheets/half/sleep_zzz.webp",
    "seed": 1903,
-   "bytes": 185852
+   "bytes": 330178
   },
   {
    "id": "charm_hearts",
