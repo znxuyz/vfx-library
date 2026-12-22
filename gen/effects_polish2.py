@@ -567,8 +567,9 @@ def tidal_wave(c, t, st, old):
     Hmax = 0.62 * (1 - 0.6 * crash)
     behind = front - c.X
     # wave height profile: rises steeply to the crest just behind the front, then tapers back
-    prof = np.where(behind >= 0, np.exp(-np.maximum(behind - 0.12, 0) / 0.55) * smooth(0.0, 0.14, behind) ** 0.7 + 0.12 * smooth(1.6, 0.2, behind), 0)
     n = c.noise(6, -t * 3, 0, 41, X=c.X * 3 - t * 4, Y=c.Y * 2)
+    bh = behind + 0.05 * (c.noise(9, 0, -t * 6, 43) - 0.5)
+    prof = np.where(bh >= -0.03, np.exp(-np.maximum(bh - 0.16, 0) / 0.55) * smooth(-0.03, 0.26, bh) ** 1.1 + 0.12 * smooth(1.6, 0.2, bh), 0)
     top = gy + Hmax * prof * (0.9 + 0.2 * n)
     body = smooth(0.0, 0.015, top - c.Y) * (c.Y > gy - 0.02) * smooth(0.005, 0.03, top - gy)
     depth = np.clip((top - c.Y) / np.maximum(top - gy, 0.02), 0, 1)
@@ -579,6 +580,9 @@ def tidal_wave(c, t, st, old):
     img[..., :3] = col * a[..., None]
     img[..., 3] = a
     foam = smooth(0.035, 0.0, np.abs(c.Y - top)) * (prof > 0.05) * (c.Y > gy)
+    # white water churning down the front face
+    face = smooth(0.12, 0.0, bh) * smooth(-0.04, 0.02, bh) * body * smooth(0.35, 0.7, n + 0.3 * depth)
+    foam = np.maximum(foam, face * 0.8)
     img = add(img, hot(c, foam * (1 - smooth(0.8, 1.0, t)), WAVE, sig=4, a=0.9), 1.0)
     pts = []
     rng = np.random.default_rng(c.seed)
@@ -592,7 +596,7 @@ def tidal_wave(c, t, st, old):
     if crash > 0:
         mist = smooth(0.6, 0.0, np.hypot((c.X - 0.75) / 1.2, (c.Y - gy - 0.25) / 0.7)) * math.sin(math.pi * crash)
         img = add(img, layer(hexc("#c9f3ff"), mist * 0.45), 1.0)
-    return img
+    return img * smooth(-1.0, -0.88, c.X)[..., None]
 
 
 @upgrade("magma_eruption", glam=1.0,
