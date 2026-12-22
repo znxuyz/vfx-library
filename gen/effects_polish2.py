@@ -943,3 +943,22 @@ for _eid, _col, _k, _s, _f in (("sakura_storm", "#ff8ac8", 0.6, 5, 0.0), ("holy_
                                ("frost_nova", "#7ad8ff", 0.55, 6, 0.0), ("ice_wall", "#7ad8ff", 0.5, 6, 0.0),
                                ("wind_slash", "#5affd0", 0.55, 5, 0.0)):
     _halo(_eid, _col, _k, _s, _f)
+
+
+# ================================================================== round 50: stone pillar bursts out through a dust ring
+@upgrade("stone_pillar")
+def stone_pillar(c, t, st, old):
+    from fxkit import dust_ring_puffs
+    img = c.blank()
+    gy = -c.ar * 0.62
+    q = (t - 0.12) / 0.6
+    if 0 < q < 1:
+        img = dust_ring_puffs(c, img, q, gy - 0.02, c.seed + 9, sc=1.05, n=9)
+    img = over(img, old(c, t, st))
+    if 0 < q < 1:
+        front = dust_ring_puffs(c, c.blank(), q, gy - 0.1, c.seed + 19, sc=0.85, n=5, alpha=0.8)
+        img = over(img, front)
+    return img
+
+
+_halo("water_ripple", "#4ab8ff", 0.6, 6, 0.0)
