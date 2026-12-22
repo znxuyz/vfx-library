@@ -6093,7 +6093,7 @@
     "岩石",
     "終極"
    ],
-   "description": "一道發著岩漿紅光的裂縫從左到右撕開地面，沿著裂縫一根根尖岩柱接連衝出來，碎石往上噴、灰塵翻滾，最後岩柱碎掉沉回地下。",
+   "description": "一道噴著岩漿紅光的裂縫從左到右撕開地面，沿著裂縫一根根有立體光影的尖岩柱接連破土衝出、每一根都震出一圈衝擊環，碎石往上噴、塵土翻滾，裂縫裡的熔岩光一路亮到最後，岩柱再崩碎沉回地下。",
    "frameWidth": 480,
    "frameHeight": 320,
    "frames": 44,
@@ -6110,7 +6110,7 @@
    "imagePng": "sheets/earthquake_rift.png",
    "imageHalf": "sheets/half/earthquake_rift.webp",
    "seed": 2006,
-   "bytes": 1504834
+   "bytes": 1889996
   },
   {
    "id": "thunder_god",
@@ -6550,7 +6550,7 @@
    "imagePng": "sheets/fire_rain.png",
    "imageHalf": "sheets/half/fire_rain.webp",
    "seed": 2205,
-   "bytes": 2108210
+   "bytes": 1985392
   },
   {
    "id": "soul_harvest",

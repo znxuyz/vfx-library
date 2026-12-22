@@ -181,8 +181,9 @@ def fire_rain(c, t, st):
                                        for _ in range(22)], key=lambda d: d[1]))
     env = smooth(0.0, 0.1, t) * (1 - smooth(0.85, 1.0, t))
     # sky burns red from the top while the rain lasts
-    sky = smooth(-0.1, c.ar, c.Y) * (0.25 + 0.08 * math.sin(t * TAU * 5))
-    img = add(img, layer(hexc("#ff3a1a") * 0.6, sky * env), 0.5)
+    sky = smooth(-0.1, c.ar * 0.8, c.Y) * smooth(c.ar * 0.98, c.ar * 0.7, c.Y) * smooth(1.0, 0.55, np.abs(c.X)) \
+        * (0.25 + 0.08 * math.sin(t * TAU * 5))
+    img = add(img, layer(hexc("#ff3a1a") * 0.6, sky * env * 0.0), 0.5)
     # ground heat glow builds as more fire lands
     heat = sum(1 for _, t0, _ in drops if t > t0 + 0.18) / len(drops)
     gnd = smooth(0.35, 0.0, np.abs(c.Y - gy)) * smooth(1.0, 0.5, np.abs(c.X))

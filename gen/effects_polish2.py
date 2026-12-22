@@ -291,3 +291,79 @@ def muzzle_flash(c, t, st, old):
     if a > 0.01:
         img = aura(img, c, "#ff8a2a", sig=6, k=0.9, a=0.6 * a)
     return img
+
+
+# ================================================================== round 25
+from fxkit import cel_volume, puff_field, rock_poly  # noqa: E402
+from core import jagged_path, ease_in  # noqa: E402
+from sprites import Canvas  # noqa: E402
+
+LAVA = ("#ffffff", "#ffe0a0", "#ff6a1a", "#6a1a0a")
+
+
+@upgrade("earthquake_rift", glam=0.75,
+         desc="一道噴著岩漿紅光的裂縫從左到右撕開地面，沿著裂縫一根根有立體光影的尖岩柱接連破土衝出、每一根都震出一圈衝擊環，碎石往上噴、塵土翻滾，裂縫裡的熔岩光一路亮到最後，岩柱再崩碎沉回地下。")
+def earthquake_rift(c, t, st, old):
+    img = c.blank()
+    gy = -c.ar * 0.45
+    if "path" not in st:
+        rng = np.random.default_rng(c.seed)
+        st["path"] = jagged_path(rng, (-0.95, gy), (0.95, gy), 6, 0.05)
+        st["sp"] = [(x + rng.uniform(-0.05, 0.05), rng.uniform(0.4, 0.8) * (1.15 - 0.4 * abs(x)), rng.uniform(-0.3, 0.3),
+                     rng.uniform(0.07, 0.11)) for x in np.linspace(-0.8, 0.8, 9)]
+        st["rk"] = Particles(rng, 26, origin=(0, gy + 0.05), speed=(1.0, 2.2), angle=(0.35, math.pi - 0.35),
+                             size=(0.02, 0.045), life=(0.5, 0.9), delay=(0.1, 0.4), drag=1.0, grav=(0, -4.0), spread_r=0.9)
+        st["polys"] = [rock_poly(rng, 6, 0.35) for _ in range(26)]
+        st["em"] = Particles(rng, 40, origin=(0, gy), speed=(0.6, 1.5), angle=(0.4, math.pi - 0.4), size=(0.006, 0.012),
+                             life=(0.4, 0.8), delay=(0.05, 0.5), drag=2.0, grav=(0, 0.6), spread_r=0.9)
+    fade = 1 - smooth(0.8, 1.0, t)
+    reach = -0.95 + 1.9 * ease_out(smooth(0.0, 0.3, t), 2)
+    vis = [p for p in st["path"] if p[0] <= reach]
+    # scorched ground glow under the rift
+    glow = smooth(0.3, 0.0, np.abs(c.Y - gy) / 0.45) * smooth(reach + 0.1, reach - 0.1, c.X) * smooth(1.0, 0.8, np.abs(c.X))
+    img = add(img, layer(hexc("#ff4a1a") * 0.8, glow * 0.35 * fade), 1.0)
+    lava = stroke_mask(c, [(vis, 1.0)], 0.03) if len(vis) > 1 else None
+    # rock pillars as one shaded field
+    D = np.full_like(c.X, -1.0)
+    for k, (x, h, a, w) in enumerate(st["sp"]):
+        t0 = 0.08 + (x + 0.8) / 1.6 * 0.25
+        up = ease_out(smooth(t0, t0 + 0.07, t), 3) * (1 - ease_in(smooth(0.78, 0.95, t), 2))
+        if up < 0.02:
+            continue
+        H = h * up
+        dx, dy = c.X - x, c.Y - gy + 0.03
+        ca, sa = math.cos(a), math.sin(a)
+        along = dy * ca + dx * sa
+        across = dx * ca - dy * sa
+        u = np.clip(along / H, 0, 1)
+        half = w * (1 - u) ** 0.8 + 0.008
+        jag = (c.noise(16, 0, 0, c.seed + k) - 0.5) * 0.03
+        d = (half - np.abs(across + jag)) / w
+        d = np.where((along >= 0) & (along <= H), d, -1)
+        D = np.maximum(D, d)
+        q = (t - t0) / 0.35
+        if 0 < q < 1:
+            img = add(img, shock(c, x, gy, 0.05 + 0.3 * ease_out(q, 2), 0.012, LAVA, sy=0.3, a=(1 - q) * 0.7, sig=4), 1.0)
+        q = (t - t0 - 0.05) / 0.15
+        if 0 < q < 1:
+            tx, ty = x + sa * H, gy + ca * H
+            img = add(img, glint(c, tx, ty, 0.12, "#fff0d0", a=1 - q, rot=0.3 + k), 1.0)
+    if D.max() > -1:
+        img = over(img, cel_volume(c, D, ("#22160f", "#4a3528", "#7a5e46", "#b0926c"), depth=0.02, rim="#120a06"))
+        lit = smooth(0.08, 0.0, c.Y - gy) * (c.Y > gy - 0.04) * smooth(-0.05, 0.1, D)
+        img = add(img, layer(hexc("#ff7a2a"), lit * 0.45 * fade), 1.0)
+    if lava is not None:
+        img = add(img, hot(c, lava * (D < 0.0), LAVA, sig=6, a=fade, hdr=1.2), 1.0)
+    dust = smooth(0.08, 0.3, t) * (1 - smooth(0.7, 1.0, t))
+    d = puff_field(c, 0, gy - 0.06, 0.95, t * 2, c.seed, lumps=1.2, Y=(c.Y - gy) * 3.2 + gy)
+    img = over(img, cel_volume(c, d - 0.4, ("#6a5a4e", "#988878", "#c8baa8"), depth=0.04, alpha=dust * 0.7))
+    cv = Canvas(c)
+    xs, ys, _, _, age, alive = st["rk"].at(t)
+    for i in np.nonzero(alive)[0]:
+        if ys[i] < gy - 0.1:
+            continue
+        cv.sprite(st["polys"][i], float(xs[i]), float(ys[i]), float(st["rk"].size[i]), ang=float(t * 9 + i), fill="#6a4e3c",
+                  line="#120a06", hi="#c8a880", alpha=float(1 - age[i] ** 3), lw=0.14)
+    img = over(img, cv.layer())
+    draw_sparks(img, c, st["em"], t, hexc("#ff8a2a") * 1.3, "#fff0c0", tail=0.03)
+    return img
