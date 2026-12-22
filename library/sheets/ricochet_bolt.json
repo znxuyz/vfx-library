@@ -1,0 +1,30 @@
+{
+ "id": "ricochet_bolt",
+ "name": "彈射光彈",
+ "category": "projectile",
+ "tags": [
+  "投射",
+  "彈射",
+  "電",
+  "多目標",
+  "連鎖"
+ ],
+ "description": "一顆藍白色的電光彈從左邊射出，打中第一個敵人時炸出一圈電光和火花，接著折向下一個敵人、再下一個，一共彈三次，路徑留下漸漸淡掉的光痕，最後一下炸得最大。適合「在數個敵人之間彈射 X 次」的技能。",
+ "frameWidth": 512,
+ "frameHeight": 320,
+ "frames": 44,
+ "cols": 5,
+ "rows": 9,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.06,
+  0.6
+ ],
+ "blend": "normal",
+ "image": "sheets/ricochet_bolt.webp",
+ "imagePng": "sheets/ricochet_bolt.png",
+ "imageHalf": "sheets/half/ricochet_bolt.webp",
+ "seed": 3601,
+ "bytes": 700454
+}

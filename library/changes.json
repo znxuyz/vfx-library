@@ -39,7 +39,9 @@
   "target_mark",
   "chain_tether",
   "crystal_seal",
-  "orbit_rocks"
+  "orbit_rocks",
+  "ricochet_bolt",
+  "rush_slashes"
  ],
  "remade": [
   "aurora",

@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
  "version": "0.28.0",
- "count": 222,
+ "count": 224,
  "categories": {
   "fire": [
    "fire_burst",
@@ -87,7 +87,8 @@
    "slash_ice",
    "slash_thunder",
    "slash_dark",
-   "shield_block"
+   "shield_block",
+   "rush_slashes"
   ],
   "smoke": [
    "smoke_puff",
@@ -184,7 +185,8 @@
    "acid_spit",
    "bat_swarm",
    "thunder_orb",
-   "arrow_rain"
+   "arrow_rain",
+   "ricochet_bolt"
   ],
   "ui": [
    "coin_pop",
@@ -7808,6 +7810,66 @@
    "imageHalf": "sheets/half/orbit_rocks.webp",
    "seed": 3504,
    "bytes": 548624
+  },
+  {
+   "id": "ricochet_bolt",
+   "name": "彈射光彈",
+   "category": "projectile",
+   "tags": [
+    "投射",
+    "彈射",
+    "電",
+    "多目標",
+    "連鎖"
+   ],
+   "description": "一顆藍白色的電光彈從左邊射出，打中第一個敵人時炸出一圈電光和火花，接著折向下一個敵人、再下一個，一共彈三次，路徑留下漸漸淡掉的光痕，最後一下炸得最大。適合「在數個敵人之間彈射 X 次」的技能。",
+   "frameWidth": 512,
+   "frameHeight": 320,
+   "frames": 44,
+   "cols": 5,
+   "rows": 9,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.06,
+    0.6
+   ],
+   "blend": "normal",
+   "image": "sheets/ricochet_bolt.webp",
+   "imagePng": "sheets/ricochet_bolt.png",
+   "imageHalf": "sheets/half/ricochet_bolt.webp",
+   "seed": 3601,
+   "bytes": 700454
+  },
+  {
+   "id": "rush_slashes",
+   "name": "連段突進斬",
+   "category": "impact",
+   "tags": [
+    "近戰",
+    "突進",
+    "多段",
+    "斬擊",
+    "連擊"
+   ],
+   "description": "角色化成一道銀藍色殘影，連續三次鋸齒狀突進，每次停下都留下一道交叉的斬痕和火花，殘影線一條條拖在後面，第三次突進最遠、最後在終點炸出一個金色的大十字斬。適合「連續多段突進斬擊」的技能。",
+   "frameWidth": 512,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 5,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.06,
+    0.55
+   ],
+   "blend": "normal",
+   "image": "sheets/rush_slashes.webp",
+   "imagePng": "sheets/rush_slashes.png",
+   "imageHalf": "sheets/half/rush_slashes.webp",
+   "seed": 3602,
+   "bytes": 795128
   }
  ]
 }

@@ -1,0 +1,30 @@
+{
+ "id": "rush_slashes",
+ "name": "連段突進斬",
+ "category": "impact",
+ "tags": [
+  "近戰",
+  "突進",
+  "多段",
+  "斬擊",
+  "連擊"
+ ],
+ "description": "角色化成一道銀藍色殘影，連續三次鋸齒狀突進，每次停下都留下一道交叉的斬痕和火花，殘影線一條條拖在後面，第三次突進最遠、最後在終點炸出一個金色的大十字斬。適合「連續多段突進斬擊」的技能。",
+ "frameWidth": 512,
+ "frameHeight": 320,
+ "frames": 40,
+ "cols": 5,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.06,
+  0.55
+ ],
+ "blend": "normal",
+ "image": "sheets/rush_slashes.webp",
+ "imagePng": "sheets/rush_slashes.png",
+ "imageHalf": "sheets/half/rush_slashes.webp",
+ "seed": 3602,
+ "bytes": 795128
+}
