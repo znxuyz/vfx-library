@@ -45,6 +45,7 @@ await run(`(async () => {
 })()`);
 
 /* 60 fps steps: the game drops to half quality when frames average over 28 ms */
+if (arg('pre')) run(arg('pre'));   // e.g. --pre "ArcVfx.SIZE = 2.4" to try a setting
 const step = n => run(`(() => { const G = __G; for (let i = 0; i < ${n}; i++) { __now += 1000 / 60; try { G.update(1 / 60); } catch (e) { (globalThis.__e = globalThis.__e || []).push(e.message); }
   const due = __timers.filter(x => x.t <= __now); __timers = __timers.filter(x => x.t > __now); due.forEach(x => { try { x.fn(); } catch (e) {} }); } })()`);
 const draw = () => { run(`__G.draw()`); return grab(); };
@@ -55,6 +56,15 @@ const list = JSON.parse(run(`JSON.stringify(ARC_SCHOOLS.map(s => { const D = arc
     .concat(D.combos.map(c => ({ id: c.id, zh: c.name, fx: c.fx, kind: c.ult ? 'ult' : 'combo',
       ids: c.cards || D.cards.filter(r => r.cat === c.need.cat).slice(0, c.need.n).map(r => r.id) }))) }; }))`));
 const schools = arg('schools', list.map(x => x.s).join(',')).split(',');
+/* --relics: one entry per relic (max level), cast that school's first card with it on */
+if (has('relics')) {
+  const R = JSON.parse(run(`JSON.stringify(ARC_RELICS.map(d => ({ id: d.id, zh: d.name, pool: d.pool })))`));
+  const want = arg('relics') && arg('relics') !== 'all' ? arg('relics').split(',') : null;
+  for (const S of list) {
+    S.items = R.filter(r => (r.pool === S.s || (r.pool === 'gen' && S.s === 'rune')) && (!want || want.includes(r.id)))
+      .map(r => ({ id: 'relic-' + r.id, zh: r.zh, fx: '', kind: 'relic', relic: r.id, ids: S.items[0].ids }));
+  }
+}
 const only = arg('only', '') ? arg('only').split(',') : null;
 const index = [];
 for (const S of list.filter(x => schools.includes(x.s))) {
@@ -62,17 +72,19 @@ for (const S of list.filter(x => schools.includes(x.s))) {
   mkdirSync(`${out}/${S.s}`, { recursive: true });
   for (const it of S.items) {
     if (only && !only.includes(it.id)) continue;
-    const secs = it.kind === 'ult' ? 3.2 : it.kind === 'combo' ? 2.2 : 1.6;
+    const secs = it.kind === 'ult' ? 3.2 : it.kind === 'combo' ? 2.2 : it.kind === 'relic' ? 2.0 : 1.6;
     const ok = run(`(() => { const G = __G; __seed(7);
       if (ArcUI.modalOpen()) ArcUI.closeModal();
       G.enemies.forEach(e => { try { G.removeMesh(e.mesh); G.removeMesh(e.tele); } catch (er) {} }); G.enemies.length = 0; G.boss = null;
       G.p.x = 0; G.p.z = 0; G.p.face = Math.PI; G.p.hp = 9999; G.p.energy = 999; G.phase = 'fight';
-      const spots = [[-2.5, -4], [0, -5], [2.5, -4], [0, -2.6]];
-      spots.forEach(([x, z], i) => { const e = G.spawnAt({ x, z }, ['brute', 'caster', 'archer', 'shade'][i], { delay: 0.01 }); e.hp = e.maxHp = 1e6; e.speed = 0; e.cd = 999; });
+      /* a cluster right in the aim line (so single-target shots hit) plus two at the sides (for area moves) */
+      const spots = [[0, -3], [-0.9, -4.1], [0.9, -4.1], [0, -5.2], [-2.3, -2.4], [2.3, -2.4]];
+      spots.forEach(([x, z], i) => { const e = G.spawnAt({ x, z }, ['brute', 'caster', 'archer', 'shade', 'wisp', 'bomber'][i], { delay: 0.01 }); e.hp = e.maxHp = 1e6; e.speed = 0; e.cd = 999; });
       for (let i = 0; i < 150; i++) { __now += 1000 / 60; G.update(1 / 60); G.p.x = 0; G.p.z = 0; G.enemies.forEach(e => { e.speed = 0; e.cd = 999; e.hp = e.maxHp; });
         const due = __timers.filter(x => x.t <= __now); __timers = __timers.filter(x => x.t > __now); due.forEach(x => { try { x.fn(); } catch (e) {} }); }
       __seed(7);
       G.p.face = Math.PI; G.p.hp = 9999; G.p.energy = 999; G.phase = 'fight';
+      G.relics = []; ${it.relic ? `try { G.addRelic('${it.relic}'); G.addRelic('${it.relic}'); G.addRelic('${it.relic}'); } catch (e) {}` : ''}
       const ids = ${JSON.stringify(it.ids)};
       while (G.hand.length < ids.length) G.hand.push({ id: null, t: 9 });
       ids.forEach((id, i) => { G.hand[i] = { id, t: 0 }; });
@@ -82,7 +94,11 @@ for (const S of list.filter(x => schools.includes(x.s))) {
     if (!ok.startsWith('ok')) { console.log(S.s, it.id, ok); continue; }
     if (ok !== 'ok:1:true') console.log('\n  quality', it.id, ok);
     const nT = Math.round(secs * 60), every = 4, frames = [];
-    for (let f = 0; f < nT; f += every) { step(every); frames.push(draw()); }
+    if (it.relic) run(`__G.enemies.forEach((e, i) => { if (i < 3) e.hp = e.maxHp = 25; })`);   // let the card kill a few so on-kill relics fire
+    for (let f = 0; f < nT; f += every) {
+      if (it.relic && f === 40) run(`(() => { const G = __G; try { G.p.hp = 60; G.hurt(12, { elem: 'fire' }); } catch (e) {} try { G.dash && G.dash(0, 2, 10); } catch (e) {} })()`);
+      step(every); frames.push(draw());
+    }
     /* contact strip: NSHOW evenly spaced frames, centre crop */
     const tw = FW, th = FH;
     const strip = createCanvas(tw * NSHOW, th), sg = strip.getContext('2d');
@@ -106,6 +122,7 @@ for (const S of list.filter(x => schools.includes(x.s))) {
     process.stdout.write(`${S.s}/${it.id} `);
   }
 }
+if (arg('dump')) console.log('DUMP', run(arg('dump')));
 writeFileSync(`${out}/index.json`, JSON.stringify(index, null, 1));
 const e = run('globalThis.__e || []');
 console.log('\ndone', index.length, 'errors', e.length, e.slice(0, 5), B.errs.slice(0, 5));

@@ -804,3 +804,46 @@ const ArcVfxSig = {};
     };
   });
 })();
+
+/* ═════════ 遺物發動(3.18.3,使用者 12/22:「遺物效果觸發畫面上不太明顯」) ═════════
+   以前只有右上角那一小格圖示閃一下、頭上 13px 的小字,戰鬥中幾乎看不到。
+   現在在主角腳下做一次「遺物光環」:稀有度顏色的光環往外擴、一圈光點往上竄、頭上亮一顆 ✦、
+   一下放射光;幻彩多一圈別的顏色。只在 ArcUI.relicPing 飄名字的那一次做(同一件 3 秒一次、
+   全部合計 0.6 秒一個),所以不會洗版。只改長相,不碰判定。
+   V.relicSpark:同一件 0.5 秒內第二次以後(只閃圖示那幾次)在主角身上冒幾顆小光點。 */
+const ARC_RELIC_FX_COLOR = { 1: 0xe6a464, 2: 0xd6e6ff, 3: 0xffd060, 4: 0xd7a2ff };
+(() => {
+  const V = ArcVfx;
+  V.relicBurst = function (tier) {
+    const G = this.G;
+    if (!G || !G.p || !this.P) return;
+    const c = ARC_RELIC_FX_COLOR[tier] || ARC_RELIC_FX_COLOR[3];
+    const x = G.p.x, z = G.p.z, big = tier >= 3;
+    const follow = () => G.p;
+    /* 腳下:亮環往外擴 + 淡淡的底盤 */
+    this.decal(x, z, { tex: 'ring', r: big ? 2.2 : 1.8, r0: 0.3, color: c, life: 0.6, alpha: 1, track: follow });
+    this.decal(x, z, { tex: 'disc', r: 1.2, r0: 0.4, color: c, life: 0.45, alpha: 0.35, track: follow });
+    if (tier === 4) this.decal(x, z, { tex: 'ring', r: 2.8, r0: 0.6, color: 0x7fe0f0, life: 0.75, alpha: 0.8, track: follow });
+    /* 一圈光點往上竄 */
+    const n = this.N ? this.N(big ? 18 : 12) : 12;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2, r = 0.55;
+      this.emit({ x: x + Math.sin(a) * r, y: 0.15, z: z + Math.cos(a) * r,
+        vx: Math.sin(a) * 0.6, vy: 3 + Math.random() * 1.6, vz: Math.cos(a) * 0.6,
+        cell: 'spark', stretch: true, color: 0xffffff, color1: tier === 4 && i % 2 ? 0x7fe0f0 : c,
+        size: 0.42, size1: 0.12, life: 0.55, drag: 1.5 });
+    }
+    /* 頭上一顆 ✦ 跟著主角往上飄,再一下放射光 */
+    this.glyph(x, 1.7, z, '✦', c, { size: big ? 1.5 : 1.2, life: 0.9, rise: 0.9, track: follow });
+    if (this.rays) this.rays(x, 1.2, z, { color: c, size: big ? 3.6 : 2.8, life: 0.4, op: 0.8 });
+    this.flash(x, 1.0, z, c, big ? 2.6 : 2, 0.3);
+    if (this.light) this.light(x, z, c, big ? 2.6 : 1.8, 0.35);
+  };
+  V.relicSpark = function (tier) {
+    const G = this.G;
+    if (!G || !G.p || !this.P) return;
+    const c = ARC_RELIC_FX_COLOR[tier] || ARC_RELIC_FX_COLOR[3];
+    this.burst(G.p.x, 1.1, G.p.z, { n: this.N ? this.N(6) : 6, cell: 'twinkle', color: 0xffffff, color1: c,
+      size: 0.35, size1: 0.1, speed: 1.6, up: 1, life: 0.45 });
+  };
+})();

@@ -442,6 +442,7 @@
       else if (m === 'ring') { vx = Math.cos(th) * s; vz = Math.sin(th) * s; vy = rand(0, 0.6) * s * (o.upK || 0.3); px += Math.cos(th) * R; pz += Math.sin(th) * R; }
       else if (m === 'in') { const rr = R * rand(0.7, 1.15); px += Math.cos(th) * rr; pz += Math.sin(th) * rr; py += rand(0, o.h || 1.5); vx = -Math.cos(th) * s; vz = -Math.sin(th) * s; vy = (o.y == null ? 0.5 : o.y) - py; }
       else if (m === 'disc') { const rr = R * Math.sqrt(Math.random()); px += Math.cos(th) * rr; pz += Math.sin(th) * rr; vy = s; vx = rand(-0.3, 0.3); vz = rand(-0.3, 0.3); }
+      else if (m === 'dir') { const th2 = (o.ang || 0) + rand(-1, 1) * (o.cone || 0.5); vx = Math.cos(th2) * s; vz = Math.sin(th2) * s; vy = rand(0.1, 0.7) * s * (o.upK || 0.5); }
       else if (m === 'down') { const rr = R * Math.sqrt(Math.random()); px += Math.cos(th) * rr; pz += Math.sin(th) * rr; py = rand(5, 9); vy = -s; vx = (o.wind || 0) * s; vz = rand(-0.2, 0.2); }
       A.position.array.set([px, py, pz], i * 3);
       A.aV.array.set([vx, vy, vz], i * 3);
@@ -470,7 +471,7 @@
         void main(){ vec3 c = (texture2D(tS, vUv + uTx * vec2(-1., -1.)).rgb + texture2D(tS, vUv + uTx * vec2(1., -1.)).rgb
             + texture2D(tS, vUv + uTx * vec2(-1., 1.)).rgb + texture2D(tS, vUv + uTx * vec2(1., 1.)).rgb) * .25;
           float m = max(c.r, max(c.g, c.b)); float w = max(m - uTh, 0.) / max(m, 1e-3) / (1. - uTh);
-          gl_FragColor = vec4(c * w, 1.); }`, { tS: { value: null }, uTx: { value: new T.Vector2() }, uTh: { value: 0.88 } });
+          gl_FragColor = vec4(c * w, 1.); }`, { tS: { value: null }, uTx: { value: new T.Vector2() }, uTh: { value: (V.GLAM == null ? 2 : V.GLAM) > 1.5 ? 0.66 : 0.88 } });   // 華麗度高時門檻放低:有顏色的光也會泛光
       const blur = mk(`uniform sampler2D tS; uniform vec2 uD; varying vec2 vUv;
         void main(){ vec3 c = texture2D(tS, vUv).rgb * .227;
           c += (texture2D(tS, vUv + uD * 1.385).rgb + texture2D(tS, vUv - uD * 1.385).rgb) * .316;
@@ -621,9 +622,16 @@
     boom(x + rand(-0.4, 0.4) * s, 0.7 * s, z + rand(-0.3, 0.3) * s, 1.8 * s, pal, { life: 0.8, c2: 1, op: 0.8 });
     shockRing(x, z, 3.6 * s, pal, { life: 0.6 });
     if (s > 0.8) shockRing(x, z, 5.4 * s, pal, { life: 0.85, c2: 1, op: 0.6 });
-    burst({ x, y: 0.6, z, n: 260 * s, mode: 'sphere', sp: [3, 11 * s], life: [0.4, 1.1], size: [0.1, 0.26], c1: pal[2], c2: pal[0], drag: 2.2, grav: 4, kind: 1 });
-    burst({ x, y: 0.4, z, n: 120 * s, mode: 'ring', sp: [5, 9 * s], life: [0.35, 0.7], size: [0.25, 0.5], c1: pal[0], c2: pal[1], drag: 3.5, kind: 0 });
-    burst({ x, y: 0.3, z, n: 80 * s, mode: 'up', r: 1.2 * s, sp: [2, 6], life: [0.8, 1.6], size: [0.06, 0.14], c1: pal[2], c2: pal[1], drag: 0.6, grav: -0.5, kind: 2 });
+    const G2 = V.GLAM == null ? 2 : V.GLAM, gk = 1 + 0.35 * (G2 - 1);
+    burst({ x, y: 0.6, z, n: 260 * s * gk, mode: 'sphere', sp: [3, 11 * s], life: [0.4, 1.1], size: [0.1, 0.26], c1: pal[2], c2: pal[0], drag: 2.2, grav: 4, kind: 1 });
+    burst({ x, y: 0.4, z, n: 120 * s * gk, mode: 'ring', sp: [5, 9 * s], life: [0.35, 0.7], size: [0.25, 0.5], c1: pal[0], c2: pal[1], drag: 3.5, kind: 0 });
+    burst({ x, y: 0.3, z, n: 80 * s * gk, mode: 'up', r: 1.2 * s, sp: [2, 6], life: [0.8, 1.6 * gk], size: [0.06, 0.14], c1: pal[2], c2: pal[1], drag: 0.6, grav: -0.5, kind: 2 });
+    if (G2 > 1.5) {   // 大招的一爆:白熱芯、大四芒星、一圈慢慢升起的餘燼、地上一道細光柱
+      rays(x, 1.2, z, 7 * s, [pal[2], pal[2], 0xffffff], { life: 0.22, n: 4, op: 0.9 });
+      rays(x, 1.0, z, 5 * s, pal, { life: 0.6, n: 12, op: 0.5 });
+      pillar(x, z, 0.7 * s, 5 * s, pal, { life: 0.7, tin: 0.06, op: 0.8 });
+      burst({ x, y: 0.3, z, n: 60 * s, mode: 'disc', r: 2.6 * s, sp: [0.4, 1.4], life: [1.4, 2.4], size: [0.06, 0.14], c1: pal[2], c2: pal[0], drag: 0.4, grav: -0.2, kind: 2, spread: 0.8 });
+    }
     wave(x, z, o.str || 1, 0.32 + 0.2 * s, 0.75);
     flash(pal[2], (o.fl == null ? 0.45 : o.fl) * 0.35);
     U.bloomK = Math.max(U.bloomK, U.weak ? 0.4 : 0.52);
@@ -941,6 +949,11 @@
       return;
     }
     const g = GL(), gs = 1 + 0.25 * (g - 1), gl = 1 + 0.3 * (g - 1);
+    /* 命中第一格:一下白熱的芯 + 四芒星(很短,讓打擊有「啪」的感覺) */
+    if (g > 1.5) {
+      if (V.flash) V.flash(x, 0.9, z, 0xffffff, 2.4 * s, 0.09);
+      rays(x, 1.0, z, 4.4 * s, [pal[2], pal[2], 0xffffff], { life: 0.16, n: 4, op: 0.9 * pale });
+    }
     boom(x, 0.6 * s, z, 1.6 * s * gs, pal, { life: 0.55 * gl, op: 0.85 * pale });
     boom(x + rand(-0.3, 0.3), 0.45 * s, z + rand(-0.3, 0.3), 1.1 * s * gs, pal, { life: 0.45 * gl, c2: 1, op: 0.7 * pale });
     shockRing(x, z, (2.2 * s + rr * 0.4) * gs, pal, { life: 0.45 * gl, op: pale });
@@ -1040,6 +1053,13 @@
       T = K && skTrails.size < 40 ? { K, acc: 0 } : null;
       skTrails.set(b, T);
       if (T) skReady(V.G);
+      /* 上市遊戲的拖尾:子彈後面拉一條會漸細的光帶(04e 的 ribbon) */
+      if (T && GL() > 1.5 && b.mesh && !b.relicTier) {   // 子彈本體外面多一層有顏色的光暈與白芯
+        const bs = b.size || 0.8, sp = (map, c, k) => { const q = new THREE.Sprite(new THREE.SpriteMaterial({ map: V.tex(map), color: c, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 })); q.scale.setScalar(bs * k); b.mesh.add(q); };
+        try { sp('glow', T.K.pal[0], 2.9); sp('glow', 0xffffff, 0.9); } catch (e) { }
+      }
+      if (T && GL() > 1.5 && V.ribbon) V.ribbon({ track: () => (b.dead || !b.mesh || !b.mesh.parent ? null : { x: b.x, y: 0.8, z: b.z }),
+        color: T.K.pal[0], hot: T.K.pal[2], w: Math.min(0.7, 0.35 + (b.size || 0.8) * 0.25), n: 16, life: 0.3 });
     }
     if (!T) return;
     T.acc += 1;
@@ -1082,7 +1102,12 @@
       const K0 = skOn(key), t = V.G.time;
       if (K0 && !(t - (flareT.get(e) || -9) < 0.25)) {
         flareT.set(e, t); skReady(V.G);
-        rays(e.x, 1.0, e.z, info.crit ? 2.6 : 1.7, K0.pal, { life: 0.22, n: 8, op: 0.55 });
+        const P0 = V.G.p, ang = Math.atan2(e.z - P0.z, e.x - P0.x);
+        rays(e.x, 1.0, e.z, info.crit ? 3.4 : 2.4, K0.pal, { life: 0.24, n: 8, op: 0.6 });
+        rays(e.x, 1.05, e.z, info.crit ? 4.2 : 3.0, [K0.pal[2], K0.pal[2], 0xffffff], { life: 0.1, n: 4, op: 0.85 });
+        if (V.flash) V.flash(e.x, 0.95, e.z, K0.pal[2], info.crit ? 2.2 : 1.6, 0.1);
+        /* 打中的火花往「被打飛的方向」噴,有方向感 */
+        burst({ x: e.x, y: 0.9, z: e.z, n: info.crit ? 34 : 20, mode: 'dir', ang, cone: 0.55, sp: [4, 9], life: [0.15, 0.35], size: [0.04, 0.09], c1: K0.pal[2], c2: K0.pal[0], drag: 3, grav: 6, kind: 2 });
         burst({ x: e.x, y: 0.9, z: e.z, n: info.crit ? 18 : 10, mode: 'sphere', sp: [2, 5], life: [0.18, 0.4], size: [0.05, 0.1], c1: K0.pal[2], c2: K0.pal[0], drag: 2.5, kind: 2 });
       }
     }
