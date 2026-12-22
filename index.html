@@ -441,6 +441,24 @@ function buildCats() {
     };
     box.append(b);
   }
+  /* 這一輪新做和重做的特效:多一顆分類鈕,格子上標「新」「重做」 */
+  fetch("library/changes.json").then(r => r.ok ? r.json() : null).then(ch => {
+    if (!ch) return;
+    const fresh = new Map(ch.new.map(id => [id, "新"]).concat(ch.remade.map(id => [id, "重做"])));
+    const b = el("button", null, "這輪新做／重做");
+    b.append(el("span", "n", String(fresh.size)));
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      curCat = "fresh";
+      for (const x of box.children) x.setAttribute("aria-pressed", x === b);
+      for (const t of tiles) t.box.hidden = !fresh.has(t.id);
+    };
+    box.insertBefore(b, box.children[1] || null);
+    for (const t of tiles) if (fresh.has(t.id)) {
+      const sm = t.box.querySelector(".nm small");
+      if (sm) sm.textContent += " · " + fresh.get(t.id);
+    }
+  }).catch(() => {});
 }
 
 function buildGrid() {
