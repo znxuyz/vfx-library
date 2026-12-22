@@ -552,3 +552,22 @@ def _light_pass(eid, col, cols, k):
 
 for _e in _LIGHT:
     _light_pass(*_e)
+
+
+# ================================================================== round 11
+@upgrade("golden_bell", glam=1.1,
+         desc="一口半透明的金色大鐘罩從天而降罩住角色，鐘身發著金光、刻紋閃亮，落地時噹一聲震出金色光環和光芒，最後慢慢淡掉；適合金鐘罩、護體或無敵。")
+def golden_bell(c, t, st, old):
+    img = old(c, t, st)
+    fade = 1 - smooth(0.8, 1.0, t)
+    img = glow_up(c, img, ("#ffffff", "#fff0b0", "#ffc030", "#6a4a0a"), sig=5, a=0.6 * fade, lo=0.45)
+    img = aura(img, c, "#ffd050", sig=8, k=0.8, a=0.55 * fade)
+    for k, t0 in enumerate((0.22, 0.42)):
+        q = (t - t0) / 0.45
+        if 0 < q < 1:
+            img = add(img, shock(c, 0, -c.ar * 0.55, 0.2 + 0.75 * ease_out(q, 2), 0.016, ("#ffffff", "#fff0b0", "#ffb020", "#6a4a0a"),
+                                 sy=0.32, a=(1 - q) ** 1.2, sig=5), 1.0)
+    q = (t - 0.22) / 0.35
+    if 0 < q < 1:
+        img = add(img, rays(c, 0, 0.0, 12, 0.3, 0.75 + 0.2 * q, 12, c.seed, q, "#fff0c0", a=0.4 * (1 - q), hdr=1.1), 1.0)
+    return img

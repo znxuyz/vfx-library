@@ -9,7 +9,7 @@
   "金",
   "自身"
  ],
- "description": "一口半透明的金色大鐘從上方罩下來把角色蓋住，落地時噹一聲震出波紋，鐘面有一圈圈花紋，最後慢慢淡掉。",
+ "description": "一口半透明的金色大鐘罩從天而降罩住角色，鐘身發著金光、刻紋閃亮，落地時噹一聲震出金色光環和光芒，最後慢慢淡掉；適合金鐘罩、護體或無敵。",
  "frameWidth": 320,
  "frameHeight": 352,
  "frames": 40,
@@ -26,5 +26,5 @@
  "imagePng": "sheets/golden_bell.png",
  "imageHalf": "sheets/half/golden_bell.webp",
  "seed": 1403,
- "bytes": 519732
+ "bytes": 847908
 }
