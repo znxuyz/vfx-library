@@ -1,0 +1,29 @@
+{
+ "id": "sigil_rune",
+ "name": "盧恩符印擊",
+ "category": "circle",
+ "tags": [
+  "流派",
+  "盧恩",
+  "命中",
+  "符印"
+ ],
+ "description": "盧恩流派的招牌命中：目標身上先浮出一個發光的盧恩符印、亮到最亮時炸開，兩圈盧恩色的光環擴散，中間射出光芒，符印碎成光點往外飄散。顏色跟盧恩法陣同一套。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 32,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sigil_rune.webp",
+ "imagePng": "sheets/sigil_rune.png",
+ "imageHalf": "sheets/half/sigil_rune.webp",
+ "seed": 3304,
+ "bytes": 623214
+}

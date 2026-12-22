@@ -1,0 +1,29 @@
+{
+ "id": "sigil_iching",
+ "name": "太極陰陽擊",
+ "category": "circle",
+ "tags": [
+  "流派",
+  "易經",
+  "命中",
+  "符印"
+ ],
+ "description": "易經流派的招牌命中：目標身上先浮出一個發光的易經符印、亮到最亮時炸開，兩圈易經色的光環擴散，中間射出光芒，符印碎成光點往外飄散。顏色跟易經法陣同一套。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 32,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sigil_iching.webp",
+ "imagePng": "sheets/sigil_iching.png",
+ "imageHalf": "sheets/half/sigil_iching.webp",
+ "seed": 3306,
+ "bytes": 572316
+}

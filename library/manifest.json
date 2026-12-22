@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
  "version": "0.28.0",
- "count": 209,
+ "count": 215,
  "categories": {
   "fire": [
    "fire_burst",
@@ -113,7 +113,13 @@
    "circle_ganzhi",
    "circle_ganzhi_loop",
    "circle_alchemy",
-   "circle_alchemy_loop"
+   "circle_alchemy_loop",
+   "sigil_rune",
+   "sigil_tarot",
+   "sigil_iching",
+   "sigil_astro",
+   "sigil_ganzhi",
+   "sigil_alchemy"
   ],
   "status": [
    "heal_aura",
@@ -7415,6 +7421,180 @@
    "imageHalf": "sheets/half/slash_dark.webp",
    "seed": 3104,
    "bytes": 219490
+  },
+  {
+   "id": "sigil_rune",
+   "name": "盧恩符印擊",
+   "category": "circle",
+   "tags": [
+    "流派",
+    "盧恩",
+    "命中",
+    "符印"
+   ],
+   "description": "盧恩流派的招牌命中：目標身上先浮出一個發光的盧恩符印、亮到最亮時炸開，兩圈盧恩色的光環擴散，中間射出光芒，符印碎成光點往外飄散。顏色跟盧恩法陣同一套。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sigil_rune.webp",
+   "imagePng": "sheets/sigil_rune.png",
+   "imageHalf": "sheets/half/sigil_rune.webp",
+   "seed": 3304,
+   "bytes": 623214
+  },
+  {
+   "id": "sigil_tarot",
+   "name": "塔羅命運擊",
+   "category": "circle",
+   "tags": [
+    "流派",
+    "塔羅",
+    "命中",
+    "符印"
+   ],
+   "description": "塔羅流派的招牌命中：目標身上先浮出一個發光的塔羅符印、亮到最亮時炸開，兩圈塔羅色的光環擴散，中間射出光芒，符印碎成光點往外飄散。顏色跟塔羅法陣同一套。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sigil_tarot.webp",
+   "imagePng": "sheets/sigil_tarot.png",
+   "imageHalf": "sheets/half/sigil_tarot.webp",
+   "seed": 3305,
+   "bytes": 630034
+  },
+  {
+   "id": "sigil_iching",
+   "name": "太極陰陽擊",
+   "category": "circle",
+   "tags": [
+    "流派",
+    "易經",
+    "命中",
+    "符印"
+   ],
+   "description": "易經流派的招牌命中：目標身上先浮出一個發光的易經符印、亮到最亮時炸開，兩圈易經色的光環擴散，中間射出光芒，符印碎成光點往外飄散。顏色跟易經法陣同一套。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sigil_iching.webp",
+   "imagePng": "sheets/sigil_iching.png",
+   "imageHalf": "sheets/half/sigil_iching.webp",
+   "seed": 3306,
+   "bytes": 572316
+  },
+  {
+   "id": "sigil_astro",
+   "name": "星辰印記擊",
+   "category": "circle",
+   "tags": [
+    "流派",
+    "占星",
+    "命中",
+    "符印"
+   ],
+   "description": "占星流派的招牌命中：目標身上先浮出一個發光的占星符印、亮到最亮時炸開，兩圈占星色的光環擴散，中間射出光芒，符印碎成光點往外飄散。顏色跟占星法陣同一套。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sigil_astro.webp",
+   "imagePng": "sheets/sigil_astro.png",
+   "imageHalf": "sheets/half/sigil_astro.webp",
+   "seed": 3305,
+   "bytes": 594358
+  },
+  {
+   "id": "sigil_ganzhi",
+   "name": "龍印朱砂擊",
+   "category": "circle",
+   "tags": [
+    "流派",
+    "干支",
+    "命中",
+    "符印"
+   ],
+   "description": "干支流派的招牌命中：目標身上先浮出一個發光的干支符印、亮到最亮時炸開，兩圈干支色的光環擴散，中間射出光芒，符印碎成光點往外飄散。顏色跟干支法陣同一套。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sigil_ganzhi.webp",
+   "imagePng": "sheets/sigil_ganzhi.png",
+   "imageHalf": "sheets/half/sigil_ganzhi.webp",
+   "seed": 3306,
+   "bytes": 614358
+  },
+  {
+   "id": "sigil_alchemy",
+   "name": "鍊金元素擊",
+   "category": "circle",
+   "tags": [
+    "流派",
+    "鍊金",
+    "命中",
+    "符印"
+   ],
+   "description": "鍊金流派的招牌命中：目標身上先浮出一個發光的鍊金符印、亮到最亮時炸開，兩圈鍊金色的光環擴散，中間射出光芒，符印碎成光點往外飄散。顏色跟鍊金法陣同一套。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sigil_alchemy.webp",
+   "imagePng": "sheets/sigil_alchemy.png",
+   "imageHalf": "sheets/half/sigil_alchemy.webp",
+   "seed": 3307,
+   "bytes": 574910
   }
  ]
 }
