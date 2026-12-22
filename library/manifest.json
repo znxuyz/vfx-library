@@ -5991,7 +5991,7 @@
    "imagePng": "sheets/meteor_impact.png",
    "imageHalf": "sheets/half/meteor_impact.webp",
    "seed": 2001,
-   "bytes": 1800816
+   "bytes": 1897972
   },
   {
    "id": "judgment_sword",
@@ -6640,7 +6640,7 @@
    "imagePng": "sheets/final_explosion.png",
    "imageHalf": "sheets/half/final_explosion.webp",
    "seed": 2207,
-   "bytes": 2575790
+   "bytes": 2627078
   },
   {
    "id": "dark_shield",

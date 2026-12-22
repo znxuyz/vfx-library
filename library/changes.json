@@ -121,6 +121,8 @@
   "lightning_strike",
   "water_geyser",
   "fire_tornado",
-  "phoenix_rise"
+  "phoenix_rise",
+  "meteor_impact",
+  "final_explosion"
  ]
 }

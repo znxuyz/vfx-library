@@ -36,7 +36,7 @@ def hot(c, m, cols, sig=6.0, gain=1.0, a=1.0, hdr=1.3, core_m=None):
     far = cols[3] if len(cols) > 3 else outer
     out = np.zeros((c.H, c.W, 4), F32)
     m = np.clip(m, 0, 1)
-    bb = _bbox(m, int(sig * 2.2 * 3) + 4, c.H, c.W)
+    bb = _bbox(m, int(sig * 2.2 * 4) + 4, c.H, c.W)
     if bb is None:
         return out
     i0, i1, j0, j1 = bb

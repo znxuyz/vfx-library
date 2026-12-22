@@ -28,7 +28,19 @@ def _blast(c, t0, t, cx, cy, r, seed, cols=FIRE, smoke=SMOKE):
     d = blur(puff_field(s, cx, cy + rr * 0.35 * q, rr, q * 1.5, seed, lumps=0.45, s=2.6), 3)
     fade = smooth(0.3, 0.75, q)
     d = d - smooth(0.7, 1.0, q) * 1.2
-    o = cel_volume(s, blur(d, 4), smoke, depth=0.05, alpha=(1 - smooth(0.55, 1.0, q)) * 0.9)
+    # smoke: a cluster of soft cel puffs drawn back to front (one big noisy blob read as blocky)
+    o = s.blank()
+    sa = (1 - smooth(0.6, 1.0, q)) * 0.92
+    puffs = [(0.0, 0.18, 0.36), (-0.36, 0.05, 0.26), (0.38, 0.08, 0.27), (-0.18, 0.4, 0.25), (0.22, 0.42, 0.24),
+             (-0.5, 0.3, 0.18), (0.52, 0.32, 0.18), (0.02, 0.6, 0.2)]
+    if sa > 0.01:
+        for i, (px, py, pr) in sorted(enumerate(puffs), key=lambda e: -e[1][1]):
+            x = cx + px * rr * 1.4 * (0.5 + 0.5 * g)
+            y = cy + py * rr * 1.0 + rr * 0.3 * q
+            pr2 = pr * rr * 1.6 * (0.6 + 0.4 * g) * (1 - 0.35 * smooth(0.7, 1.0, q))
+            dd = puff_field(s, x, y, pr2, q * 0.8 + i, seed + i, 0.4, 1.6) - smooth(0.75, 1.0, q) * 0.8
+            o = over(o, cel_volume(s, dd * 0.6, ("#2e2428", "#54444a", "#86726e", "#c4ae9e"), depth=0.08, soft=0.03,
+                                   rim="#1e1418", alpha=sa))
     fire = cel_volume(s, d - fade * 0.6, cols, depth=0.05)
     o = over(o, fire)
     # white-hot heart glowing out through the fire
