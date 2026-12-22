@@ -76,6 +76,17 @@ main{max-width:1240px;margin:auto;padding:16px}
 .lookwb .lcols{color:#b9b2d6}
 .lcols input[type=color]{width:44px;height:36px;border:0;background:none;padding:0}
 .f input[type=color]{width:56px;height:36px;border:0;background:none;padding:0}
+.arcbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 18px}
+.arcbox h2{margin:0 0 6px;font-size:22px}
+.arcpair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 10px}
+@media(max-width:620px){.arcpair{grid-template-columns:1fr}}
+.arcpair figure{margin:0}
+.arcpair figcaption{font-weight:700;font-size:14.5px;margin:0 0 4px}
+.arcst{background:#100e1b;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.arcst canvas{width:100%;height:100%;display:block}
+.arcbox .btn{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.arcbox .btn[aria-pressed=true],#arcschools button[aria-pressed=true],#arcskills button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#arcskills button small{opacity:.7;margin-left:4px;font-size:12px}
 .foot{color:var(--mute);font-size:13.5px;margin-top:24px;max-width:70ch}
 .skbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 18px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:760px){.skbox{grid-template-columns:minmax(0,1fr)}}
@@ -180,6 +191,21 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
 </header>
 <nav class="cats" aria-label="分類"><div class="in" id="cats"></div></nav>
 <main>
+  <section class="arcbox" id="arcade" aria-labelledby="arch" hidden>
+    <h2 id="arch">地下城招式・改前和改後</h2>
+    <p class="edtip">這些是秘儀地城裡真的招式，在雲端開遊戲、對四隻木頭怪放招錄下來的畫面（遊戲鏡頭的距離）。左邊是現在遊戲裡的樣子，右邊是升級後的樣子。</p>
+    <div class="ctabs" id="arcschools" role="group" aria-label="流派"></div>
+    <div class="sbtns" id="arcskills" role="group" aria-label="招式"></div>
+    <div class="arcpair">
+      <figure><figcaption>改前（遊戲現在）</figcaption><div class="arcst"><canvas id="arcA" width="640" height="480" aria-label="改前"></canvas></div></figure>
+      <figure><figcaption>改後</figcaption><div class="arcst"><canvas id="arcB" width="640" height="480" aria-label="改後"></canvas></div></figure>
+    </div>
+    <div class="row">
+      <button class="btn" id="arcrep">重播</button>
+      <button class="btn" id="arcslow" aria-pressed="false">慢動作</button>
+      <span class="ednote" id="arcnow"></span>
+    </div>
+  </section>
   <section class="skbox" id="skills" aria-labelledby="skh">
     <div class="skstage">
       <div class="stage" id="skst" data-bg="lav"><canvas id="skcv" width="960" height="540" aria-label="角色施放技能"></canvas></div>
@@ -1138,6 +1164,65 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
   requestAnimationFrame(loop);
 }).catch(() => { $("#sknow").textContent = "角色技能載入失敗"; });
 }
+</script>
+<script>
+/* 地下城招式改前改後:library/arcade/index.json 列出錄好的招式,兩張序列圖並排同步播放 */
+(() => {
+  const $a = s => document.querySelector(s);
+  const SCH = { rune: "盧恩", tarot: "塔羅", iching: "易經", astro: "占星", ganzhi: "干支", alchemy: "煉金" };
+  const KIND = { card: "單牌", combo: "組合", ult: "大招" };
+  let list = [], cur = null, t = 0, slow = false, imgs = {};
+  const load = src => imgs[src] || (imgs[src] = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; }));
+  fetch("library/arcade/index.json").then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.items || !j.items.length) return;
+    list = j.items; $a("#arcade").hidden = false;
+    const schools = [...new Set(list.map(x => x.school))];
+    const tabs = $a("#arcschools");
+    schools.forEach((s, i) => {
+      const b = document.createElement("button"); b.textContent = SCH[s] || s; b.setAttribute("aria-pressed", i === 0);
+      b.onclick = () => { for (const x of tabs.children) x.setAttribute("aria-pressed", x === b); skills(s); };
+      tabs.append(b);
+    });
+    skills(schools[0]);
+  }).catch(() => {});
+  function skills(s) {
+    const box = $a("#arcskills"); box.textContent = "";
+    list.filter(x => x.school === s).forEach((x, i) => {
+      const b = document.createElement("button"); b.textContent = x.name;
+      const k = document.createElement("small"); k.textContent = KIND[x.kind] || ""; b.append(k);
+      b.setAttribute("aria-pressed", i === 0);
+      b.onclick = () => { for (const y of box.children) y.setAttribute("aria-pressed", y === b); pick(x); };
+      box.append(b);
+      if (i === 0) pick(x);
+    });
+  }
+  async function pick(x) {
+    cur = x; t = 0;
+    $a("#arcnow").textContent = (SCH[x.school] || x.school) + "・" + x.name + "（" + (KIND[x.kind] || "") + "）";
+    const [a, b] = await Promise.all([load(x.before), load(x.after)]);
+    if (cur === x) { x.ia = a; x.ib = b; }
+  }
+  function drawOne(cv, im, m, f) {
+    const g = cv.getContext("2d"); g.fillStyle = "#100e1b"; g.fillRect(0, 0, cv.width, cv.height);
+    if (!im || f < 0) return;
+    const sx = (f % m.cols) * m.frameWidth, sy = Math.floor(f / m.cols) * m.frameHeight;
+    g.drawImage(im, sx, sy, m.frameWidth, m.frameHeight, 0, 0, cv.width, cv.height);
+  }
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (cur && cur.ia !== undefined) {
+      t += dt * (slow ? 0.3 : 1);
+      const m = cur.meta, n = m.frames, cyc = n / m.fps + 0.7, k = t % cyc, f = Math.floor(k * m.fps);
+      const fr = f < n ? f : -1;
+      drawOne($a("#arcA"), cur.ia, m, fr); drawOne($a("#arcB"), cur.ib, m, fr);
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  $a("#arcrep").onclick = () => { t = 0; };
+  $a("#arcslow").onclick = e => { slow = !slow; e.currentTarget.setAttribute("aria-pressed", String(slow)); };
+})();
 </script>
 </body>
 </html>

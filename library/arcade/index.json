@@ -1,0 +1,581 @@
+{
+ "note": "秘儀地城的真招式,在雲端試招台錄的;before = 遊戲現在,after = live/arcade 升級後",
+ "items": [
+  {
+   "school": "alchemy",
+   "id": "sulfur",
+   "name": "焚魂硫",
+   "kind": "card",
+   "before": "library/arcade/before/alchemy-sulfur.webp",
+   "after": "library/arcade/after/alchemy-sulfur.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "quick",
+   "name": "流銀",
+   "kind": "card",
+   "before": "library/arcade/before/alchemy-quick.webp",
+   "after": "library/arcade/after/alchemy-quick.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "distill",
+   "name": "蒸餾",
+   "kind": "card",
+   "before": "library/arcade/before/alchemy-distill.webp",
+   "after": "library/arcade/after/alchemy-distill.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alPewter",
+   "name": "鉛錫嬗變 · 灰錫重錘",
+   "kind": "combo",
+   "before": "library/arcade/before/alchemy-alPewter.webp",
+   "after": "library/arcade/after/alchemy-alPewter.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alSteel",
+   "name": "錫鐵嬗變 · 百煉鋼",
+   "kind": "combo",
+   "before": "library/arcade/before/alchemy-alSteel.webp",
+   "after": "library/arcade/after/alchemy-alSteel.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "alchemy",
+   "id": "alStone",
+   "name": "賢者之石",
+   "kind": "ult",
+   "before": "library/arcade/before/alchemy-alStone.webp",
+   "after": "library/arcade/after/alchemy-alStone.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aries",
+   "name": "牡羊",
+   "kind": "card",
+   "before": "library/arcade/before/astro-aries.webp",
+   "after": "library/arcade/after/astro-aries.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "libra",
+   "name": "天秤",
+   "kind": "card",
+   "before": "library/arcade/before/astro-libra.webp",
+   "after": "library/arcade/after/astro-libra.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "pMercury",
+   "name": "水星",
+   "kind": "card",
+   "before": "library/arcade/before/astro-pMercury.webp",
+   "after": "library/arcade/after/astro-pMercury.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aResFire",
+   "name": "星象共鳴・火",
+   "kind": "combo",
+   "before": "library/arcade/before/astro-aResFire.webp",
+   "after": "library/arcade/after/astro-aResFire.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aResWater",
+   "name": "星象共鳴・水",
+   "kind": "combo",
+   "before": "library/arcade/before/astro-aResWater.webp",
+   "after": "library/arcade/after/astro-aResWater.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "astro",
+   "id": "aRealmFire",
+   "name": "星河結界・熔岩煉獄",
+   "kind": "ult",
+   "before": "library/arcade/before/astro-aRealmFire.webp",
+   "after": "library/arcade/after/astro-aRealmFire.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "jia",
+   "name": "建木",
+   "kind": "card",
+   "before": "library/arcade/before/ganzhi-jia.webp",
+   "after": "library/arcade/after/ganzhi-jia.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "xin",
+   "name": "莫邪",
+   "kind": "card",
+   "before": "library/arcade/before/ganzhi-xin.webp",
+   "after": "library/arcade/after/ganzhi-xin.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "dragon",
+   "name": "蒼龍",
+   "kind": "card",
+   "before": "library/arcade/before/ganzhi-dragon.webp",
+   "after": "library/arcade/after/ganzhi-dragon.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzHeEarth",
+   "name": "甲己合・化土 · 天柱崩",
+   "kind": "combo",
+   "before": "library/arcade/before/ganzhi-gzHeEarth.webp",
+   "after": "library/arcade/after/ganzhi-gzHeEarth.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzHeMetal",
+   "name": "乙庚合・化金 · 萬劍歸宗",
+   "kind": "combo",
+   "before": "library/arcade/before/ganzhi-gzHeMetal.webp",
+   "after": "library/arcade/after/ganzhi-gzHeMetal.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "ganzhi",
+   "id": "gzSanWater",
+   "name": "申子辰・三合水局 · 北冥大潮",
+   "kind": "ult",
+   "before": "library/arcade/before/ganzhi-gzSanWater.webp",
+   "after": "library/arcade/after/ganzhi-gzSanWater.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "qian",
+   "name": "陽爻",
+   "kind": "card",
+   "before": "library/arcade/before/iching-qian.webp",
+   "after": "library/arcade/after/iching-qian.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "kan",
+   "name": "陰爻",
+   "kind": "card",
+   "before": "library/arcade/before/iching-kan.webp",
+   "after": "library/arcade/after/iching-kan.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "gen",
+   "name": "陽爻",
+   "kind": "card",
+   "before": "library/arcade/before/iching-gen.webp",
+   "after": "library/arcade/after/iching-gen.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iSplit",
+   "name": "天崩地裂",
+   "kind": "combo",
+   "before": "library/arcade/before/iching-iSplit.webp",
+   "after": "library/arcade/after/iching-iSplit.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iSteam",
+   "name": "蒸汽大爆炸",
+   "kind": "combo",
+   "before": "library/arcade/before/iching-iSteam.webp",
+   "after": "library/arcade/after/iching-iSteam.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "iching",
+   "id": "iShift",
+   "name": "宇宙混沌‧乾坤挪移",
+   "kind": "ult",
+   "before": "library/arcade/before/iching-iShift.webp",
+   "after": "library/arcade/after/iching-iShift.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "fehu",
+   "name": "財富",
+   "kind": "card",
+   "before": "library/arcade/before/rune-fehu.webp",
+   "after": "library/arcade/after/rune-fehu.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "perthro",
+   "name": "命運之杯",
+   "kind": "card",
+   "before": "library/arcade/before/rune-perthro.webp",
+   "after": "library/arcade/after/rune-perthro.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "raidho",
+   "name": "旅行",
+   "kind": "card",
+   "before": "library/arcade/before/rune-raidho.webp",
+   "after": "library/arcade/after/rune-raidho.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "goldRain",
+   "name": "金幣雨",
+   "kind": "combo",
+   "before": "library/arcade/before/rune-goldRain.webp",
+   "after": "library/arcade/after/rune-goldRain.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "wealthField",
+   "name": "財富領域",
+   "kind": "combo",
+   "before": "library/arcade/before/rune-wealthField.webp",
+   "after": "library/arcade/after/rune-wealthField.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "rune",
+   "id": "earthDomain",
+   "name": "大地的絕對領地",
+   "kind": "ult",
+   "before": "library/arcade/before/rune-earthDomain.webp",
+   "after": "library/arcade/after/rune-earthDomain.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "fool",
+   "name": "愚者",
+   "kind": "card",
+   "before": "library/arcade/before/tarot-fool.webp",
+   "after": "library/arcade/after/tarot-fool.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "chariot",
+   "name": "戰車",
+   "kind": "card",
+   "before": "library/arcade/before/tarot-chariot.webp",
+   "after": "library/arcade/after/tarot-chariot.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "temperance",
+   "name": "節制",
+   "kind": "card",
+   "before": "library/arcade/before/tarot-temperance.webp",
+   "after": "library/arcade/after/tarot-temperance.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 24,
+    "cols": 6,
+    "rows": 4,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tScepter",
+   "name": "帝國權杖",
+   "kind": "combo",
+   "before": "library/arcade/before/tarot-tScepter.webp",
+   "after": "library/arcade/after/tarot-tScepter.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tGarden",
+   "name": "皇家溫室",
+   "kind": "combo",
+   "before": "library/arcade/before/tarot-tGarden.webp",
+   "after": "library/arcade/after/tarot-tGarden.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 33,
+    "cols": 6,
+    "rows": 6,
+    "fps": 15
+   }
+  },
+  {
+   "school": "tarot",
+   "id": "tGenesis",
+   "name": "愚者創世物語",
+   "kind": "ult",
+   "before": "library/arcade/before/tarot-tGenesis.webp",
+   "after": "library/arcade/after/tarot-tGenesis.webp",
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 48,
+    "cols": 6,
+    "rows": 8,
+    "fps": 15
+   }
+  }
+ ]
+}

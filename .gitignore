@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 # lossless PNG atlases are large; run gen/build.py to make them locally
 library/sheets/*.png
+node_modules/
