@@ -2666,7 +2666,7 @@
    "imagePng": "sheets/ink_slash.png",
    "imageHalf": "sheets/half/ink_slash.webp",
    "seed": 501,
-   "bytes": 420538
+   "bytes": 408494
   },
   {
    "id": "talisman_burn",
@@ -4275,7 +4275,7 @@
    "imagePng": "sheets/bat_swarm.png",
    "imageHalf": "sheets/half/bat_swarm.webp",
    "seed": 1207,
-   "bytes": 606992
+   "bytes": 567570
   },
   {
    "id": "frost_breath",
@@ -4422,7 +4422,7 @@
    "imagePng": "sheets/magma_eruption.png",
    "imageHalf": "sheets/half/magma_eruption.webp",
    "seed": 1304,
-   "bytes": 600694
+   "bytes": 563362
   },
   {
    "id": "tidal_wave",
@@ -5076,7 +5076,7 @@
    "imagePng": "sheets/paw_prints.png",
    "imageHalf": "sheets/half/paw_prints.webp",
    "seed": 1602,
-   "bytes": 591912
+   "bytes": 566364
   },
   {
    "id": "evolve_glow",

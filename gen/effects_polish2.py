@@ -963,3 +963,15 @@ def stone_pillar(c, t, st, old):
 
 _halo("water_ripple", "#4ab8ff", 0.6, 6, 0.0)
 _halo("fire_loop", "#ff6a1a", 0.6, 7, 0.15)
+
+
+# ================================================================== round 52: one-shots that ended with a pop now fade out
+def _end_fade(eid, start):
+    @upgrade(eid)
+    def _fn(c, t, st, old):
+        return old(c, t, st) * (1 - smooth(start, 1.0, t))
+    return _fn
+
+
+for _eid, _s in (("bat_swarm", 0.8), ("magma_eruption", 0.78), ("ink_slash", 0.75), ("paw_prints", 0.8)):
+    _end_fade(_eid, _s)
