@@ -41,6 +41,7 @@
   const slowCount = () => { try { return +(localStorage.getItem(OFF_KEY) || 0); } catch (e) { return 0; } };
   const markSlow = () => { try { localStorage.setItem(OFF_KEY, String(slowCount() + 1)); } catch (e) { } };
   const allowed = (G) => !U.dead && G && G.renderer && G.scene && G.camera && !G.low && V.q === 1 && V.gpuOn !== false && slowCount() < 2
+    && !!(G.renderer.properties && typeof G.renderer.properties.get === 'function')   // 真的 WebGL 才做(測試用的假畫面沒有)
     && typeof THREE !== 'undefined';
 
   /* ═════════ 共用 GLSL ═════════ */

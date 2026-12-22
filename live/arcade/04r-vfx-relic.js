@@ -61,12 +61,12 @@
     const c = COL(b.relicTier), s = b.size || 0.85;
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex('glow'), color: c, transparent: true,
       depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9 }));
-    halo.scale.setScalar(s * (V.GLAM > 1.5 ? 3.4 : 2.8));
+    halo.scale.setScalar(s * (V.GLAM > 1.5 ? 4.2 : 2.8));
     b.mesh.add(halo);
     if (this.G && this.G.glyphTex) {
       const st = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.G.glyphTex('✦'), color: c, transparent: true,
         depthWrite: false, blending: THREE.AdditiveBlending }));
-      st.scale.setScalar(s * 1.6);
+      st.scale.setScalar(s * (V.GLAM > 1.5 ? 2.2 : 1.6));
       b.mesh.add(st);
       b._relicStar = st;
     }
@@ -130,5 +130,10 @@
     const t = tierNow() || 3, c = COL(t);
     this.burst(e.x, 0.9, e.z, { n: this.N(5), cell: 'twinkle', color: 0xffffff, color1: c, size: 0.5, size1: 0.08, speed: 2.4, up: 1, life: 0.4 });
     this.flash(e.x, 0.9, e.z, c, 1.6, 0.16);
+    /* 華麗度高時(高畫質檔):多一圈稀有度色的環和放射光,遺物打中的跟卡牌打中的分得出來 */
+    if (this.GLAM > 1.5) {
+      this.decal(e.x, e.z, { tex: 'ring', r: 1.1, r0: 0.3, color: c, life: 0.35, alpha: 0.9 });
+      if (this.rays) this.rays(e.x, 0.9, e.z, { color: c, size: 1.8, life: 0.22, op: 0.6 });
+    }
   });
 })();
