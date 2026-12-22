@@ -8,7 +8,7 @@
   "火光",
   "命中"
  ],
- "description": "砲口一瞬間噴出的星形火光和一小團煙，往右開，左邊對準砲口，適合砲台、槍械或大砲。",
+ "description": "砲口一下子噴出星形白光和一道火舌，外圈帶橘紅光暈，接著留下一小團慢慢散開的灰煙和幾顆火星，適合槍、砲、炮台開火。",
  "frameWidth": 256,
  "frameHeight": 192,
  "frames": 12,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/muzzle_flash.png",
  "imageHalf": "sheets/half/muzzle_flash.webp",
  "seed": 1102,
- "bytes": 69742
+ "bytes": 71180
 }

@@ -8,7 +8,7 @@
   "出場",
   "驚喜"
  ],
- "description": "一顆帶花紋的蛋左右搖晃，表面裂出鋸齒裂痕，上半殼彈飛，中間爆出一圈暖光和星星，適合寵物孵化或開箱。",
+ "description": "一顆蛋左右搖晃、裂縫透出金光，最後蛋殼一炸開，金色光芒和星星往外射，地上一圈光環，蛋殼碎片飛出去，適合寵物孵化、抽到新夥伴或開禮物。",
  "frameWidth": 256,
  "frameHeight": 320,
  "frames": 48,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/egg_hatch.png",
  "imageHalf": "sheets/half/egg_hatch.webp",
  "seed": 1601,
- "bytes": 473270
+ "bytes": 627912
 }

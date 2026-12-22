@@ -3725,7 +3725,7 @@
     "火光",
     "命中"
    ],
-   "description": "砲口一瞬間噴出的星形火光和一小團煙，往右開，左邊對準砲口，適合砲台、槍械或大砲。",
+   "description": "砲口一下子噴出星形白光和一道火舌，外圈帶橘紅光暈，接著留下一小團慢慢散開的灰煙和幾顆火星，適合槍、砲、炮台開火。",
    "frameWidth": 256,
    "frameHeight": 192,
    "frames": 12,
@@ -3742,7 +3742,7 @@
    "imagePng": "sheets/muzzle_flash.png",
    "imageHalf": "sheets/half/muzzle_flash.webp",
    "seed": 1102,
-   "bytes": 69742
+   "bytes": 71180
   },
   {
    "id": "energy_charge",
@@ -4791,7 +4791,7 @@
     "爆發",
     "癱瘓"
    ],
-   "description": "中心一閃，藍色電磁波環一圈圈往外擴，環上爬著細電弧，最後留下一圈淡淡的六角格紋後消失。",
+   "description": "中心先閃一道白藍電光，三圈帶六角格紋的電磁波一圈圈往外推，最外圈發亮還爬著細細的電弧，掃過的地方留下淡淡的格線再暗掉，適合科幻系的範圍麻痺或破盾。",
    "frameWidth": 352,
    "frameHeight": 352,
    "frames": 32,
@@ -4808,7 +4808,7 @@
    "imagePng": "sheets/emp_pulse.png",
    "imageHalf": "sheets/half/emp_pulse.webp",
    "seed": 1502,
-   "bytes": 1189626
+   "bytes": 1287716
   },
   {
    "id": "hex_shield",
@@ -4997,7 +4997,7 @@
     "出場",
     "驚喜"
    ],
-   "description": "一顆帶花紋的蛋左右搖晃，表面裂出鋸齒裂痕，上半殼彈飛，中間爆出一圈暖光和星星，適合寵物孵化或開箱。",
+   "description": "一顆蛋左右搖晃、裂縫透出金光，最後蛋殼一炸開，金色光芒和星星往外射，地上一圈光環，蛋殼碎片飛出去，適合寵物孵化、抽到新夥伴或開禮物。",
    "frameWidth": 256,
    "frameHeight": 320,
    "frames": 48,
@@ -5014,7 +5014,7 @@
    "imagePng": "sheets/egg_hatch.png",
    "imageHalf": "sheets/half/egg_hatch.webp",
    "seed": 1601,
-   "bytes": 473270
+   "bytes": 627912
   },
   {
    "id": "paw_prints",
@@ -6182,7 +6182,7 @@
     "神聖",
     "羽毛"
    ],
-   "description": "天上灑下一道溫暖的金光，白色羽毛一片片旋轉飄落，地上展開一個光圈，接著一股光往上捲起，角色被白光包住後閃一下站起來。",
+   "description": "天上一根根發亮的白金色羽毛旋轉著飄下來，地上兩圈金色光環亮起，一道金白色光柱從地面往上沖、四周射出光芒，最後頂端白光一閃，適合復活、大補或救援。",
    "frameWidth": 288,
    "frameHeight": 416,
    "frames": 48,
@@ -6199,7 +6199,7 @@
    "imagePng": "sheets/revive_feathers.png",
    "imageHalf": "sheets/half/revive_feathers.webp",
    "seed": 2101,
-   "bytes": 578308
+   "bytes": 864970
   },
   {
    "id": "regen_leaves",

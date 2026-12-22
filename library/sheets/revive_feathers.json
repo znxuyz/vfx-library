@@ -8,7 +8,7 @@
   "神聖",
   "羽毛"
  ],
- "description": "天上灑下一道溫暖的金光，白色羽毛一片片旋轉飄落，地上展開一個光圈，接著一股光往上捲起，角色被白光包住後閃一下站起來。",
+ "description": "天上一根根發亮的白金色羽毛旋轉著飄下來，地上兩圈金色光環亮起，一道金白色光柱從地面往上沖、四周射出光芒，最後頂端白光一閃，適合復活、大補或救援。",
  "frameWidth": 288,
  "frameHeight": 416,
  "frames": 48,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/revive_feathers.png",
  "imageHalf": "sheets/half/revive_feathers.webp",
  "seed": 2101,
- "bytes": 578308
+ "bytes": 864970
 }

@@ -9,7 +9,7 @@
   "爆發",
   "癱瘓"
  ],
- "description": "中心一閃，藍色電磁波環一圈圈往外擴，環上爬著細電弧，最後留下一圈淡淡的六角格紋後消失。",
+ "description": "中心先閃一道白藍電光，三圈帶六角格紋的電磁波一圈圈往外推，最外圈發亮還爬著細細的電弧，掃過的地方留下淡淡的格線再暗掉，適合科幻系的範圍麻痺或破盾。",
  "frameWidth": 352,
  "frameHeight": 352,
  "frames": 32,
@@ -26,5 +26,5 @@
  "imagePng": "sheets/emp_pulse.png",
  "imageHalf": "sheets/half/emp_pulse.webp",
  "seed": 1502,
- "bytes": 1189626
+ "bytes": 1287716
 }

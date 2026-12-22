@@ -223,3 +223,71 @@ def spike_trap(c, t, st, old):
         for x, hh in ((-0.1, 0.95), (0.12, 0.85), (-0.32, 0.75)):
             img = add(img, glint(c, x, gy + hh, 0.12, "#fff4e0", a=math.sin(math.pi * q), rot=0.4 + x), 1.0)
     return img
+
+
+# ================================================================== round 24
+SCI = ("#ffffff", "#dff4ff", "#4aa8ff", "#10306a")
+GOLD = ("#ffffff", "#fff0b0", "#ffc040", "#6a4a0a")
+
+
+@upgrade("emp_pulse", glam=1.1,
+         desc="中心先閃一道白藍電光，三圈帶六角格紋的電磁波一圈圈往外推，最外圈發亮還爬著細細的電弧，掃過的地方留下淡淡的格線再暗掉，適合科幻系的範圍麻痺或破盾。")
+def emp_pulse(c, t, st, old):
+    img = old(c, t, st)
+    img = aura(img, c, "#4aa8ff", sig=7, k=0.9, a=0.6 * (1 - smooth(0.6, 1.0, t)))
+    for i in range(3):
+        tt = (t - i * 0.12) / 0.6
+        if 0 < tt < 1:
+            r = 0.05 + 0.9 * ease_out(tt, 2.2)
+            img = add(img, shock(c, 0, 0, r, 0.014, SCI, a=(1 - tt) ** 0.9 * (1.0 if i == 0 else 0.6), sig=5), 1.0)
+    if t < 0.2:
+        k = t / 0.2
+        img = add(img, glint(c, 0, 0, 0.5, "#e8f6ff", a=1 - k, rot=0.2), 1.0)
+        img = add(img, rays(c, 0, 0, 10, 0.05, 0.6 * (0.4 + k), 14, c.seed, k, "#cfeaff", a=0.7 * (1 - k)), 1.0)
+    return img
+
+
+@upgrade("revive_feathers", glam=1.1,
+         desc="天上一根根發亮的白金色羽毛旋轉著飄下來，地上兩圈金色光環亮起，一道金白色光柱從地面往上沖、四周射出光芒，最後頂端白光一閃，適合復活、大補或救援。")
+def revive_feathers(c, t, st, old):
+    gy = -c.ar * 0.8
+    img = old(c, t, st)
+    img = aura(img, c, "#ffd870", sig=7, k=0.6, a=0.35)
+    cf = smooth(0.1, 0.3, t) * (1 - smooth(0.8, 1.0, t))
+    img = add(img, shock(c, 0, gy, 0.55, 0.014, GOLD, sy=0.22, a=0.8 * cf, sig=4), 1.0)
+    for k, t0 in enumerate((0.45, 0.6)):
+        q = (t - t0) / 0.35
+        if 0 < q < 1:
+            img = add(img, shock(c, 0, gy, 0.25 + 0.6 * ease_out(q, 2), 0.014, GOLD, sy=0.22, a=(1 - q) ** 1.2, sig=4), 1.0)
+    q = (t - 0.55) / 0.35
+    if 0 < q < 1:
+        img = add(img, rays(c, 0, gy + 0.6, 12, 0.15, 0.9, 12, c.seed, q, "#fff0c0", a=0.5 * math.sin(math.pi * q), hdr=1.1), 1.0)
+    q = (t - 0.62) / 0.2
+    if 0 < q < 1:
+        img = add(img, glint(c, 0, gy + 0.6, 0.6, "#fffbe8", a=1 - q, rot=0.1), 1.0)
+    return img
+
+
+@upgrade("egg_hatch", glam=1.1,
+         desc="一顆蛋左右搖晃、裂縫透出金光，最後蛋殼一炸開，金色光芒和星星往外射，地上一圈光環，蛋殼碎片飛出去，適合寵物孵化、抽到新夥伴或開禮物。")
+def egg_hatch(c, t, st, old):
+    img = old(c, t, st)
+    img = aura(img, c, "#ffe08a", sig=6, k=0.8, a=0.25 + 0.45 * smooth(0.3, 0.6, t) * (1 - smooth(0.85, 1.0, t)))
+    q = (t - 0.5) / 0.45
+    if 0 < q < 1:
+        gy = -c.ar * 0.45
+        img = add(img, shock(c, 0, gy, 0.15 + 0.6 * ease_out(q, 2), 0.014, GOLD, sy=0.3, a=(1 - q) ** 1.2, sig=4), 1.0)
+        img = add(img, rays(c, 0, 0.0, 9, 0.1, 0.8, 12, c.seed, q, "#fff0c0", a=0.55 * (1 - q), hdr=1.1), 1.0)
+        if q < 0.4:
+            img = add(img, glint(c, 0, 0.0, 0.55, "#fffbe8", a=1 - q / 0.4, rot=0.3), 1.0)
+    return img
+
+
+@upgrade("muzzle_flash", glam=1.0,
+         desc="砲口一下子噴出星形白光和一道火舌，外圈帶橘紅光暈，接著留下一小團慢慢散開的灰煙和幾顆火星，適合槍、砲、炮台開火。")
+def muzzle_flash(c, t, st, old):
+    img = old(c, t, st)
+    a = 1 - smooth(0.15, 0.45, t)
+    if a > 0.01:
+        img = aura(img, c, "#ff8a2a", sig=6, k=0.9, a=0.6 * a)
+    return img
