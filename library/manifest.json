@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
  "version": "0.27.0",
- "count": 191,
+ "count": 196,
  "categories": {
   "fire": [
    "fire_burst",
@@ -21,20 +21,23 @@
    "frost_nova",
    "ice_wall",
    "frost_breath",
-   "ice_spikes"
+   "ice_spikes",
+   "ice_lance"
   ],
   "lightning": [
    "lightning_strike",
    "lightning_burst",
    "lightning_arc",
    "thunder_cloud",
-   "chain_lightning"
+   "chain_lightning",
+   "static_field"
   ],
   "holy": [
    "holy_pillar",
    "holy_burst",
    "holy_cross",
-   "sunbeam_strike"
+   "sunbeam_strike",
+   "holy_nova"
   ],
   "dark": [
    "void_vortex",
@@ -77,7 +80,8 @@
    "smoke_puff",
    "dust_ring",
    "defeat_poof",
-   "spore_cloud"
+   "spore_cloud",
+   "smoke_bomb"
   ],
   "explosion": [
    "explosion_big",
@@ -194,7 +198,8 @@
   "nature": [
    "vine_whip",
    "falling_leaves",
-   "thorn_burst"
+   "thorn_burst",
+   "root_snare"
   ],
   "scifi": [
    "plasma_bolt",
@@ -6871,6 +6876,152 @@
    "imageHalf": "sheets/half/sunbeam_strike.webp",
    "seed": 2308,
    "bytes": 474676
+  },
+  {
+   "id": "smoke_bomb",
+   "name": "煙霧彈",
+   "category": "smoke",
+   "tags": [
+    "煙",
+    "忍者",
+    "隱身",
+    "逃脫"
+   ],
+   "description": "一顆小彈丸落地先白光一閃，接著炸出一大團翻滾的灰紫色煙霧往外鼓開、把中間整個蓋住，煙裡夾著幾顆火星，最後煙慢慢往上散開變淡，適合忍者隱身、逃脫或換位。",
+   "frameWidth": 384,
+   "frameHeight": 320,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.65
+   ],
+   "blend": "normal",
+   "image": "sheets/smoke_bomb.webp",
+   "imagePng": "sheets/smoke_bomb.png",
+   "imageHalf": "sheets/half/smoke_bomb.webp",
+   "seed": 2701,
+   "bytes": 374848
+  },
+  {
+   "id": "root_snare",
+   "name": "樹根纏縛",
+   "category": "nature",
+   "tags": [
+    "草",
+    "樹根",
+    "定身",
+    "纏繞"
+   ],
+   "description": "地面先亮起一圈綠色符紋，幾根粗樹根從地裡鑽出來，一邊往上長一邊螺旋纏住中間，纏緊的瞬間閃一下綠光，葉片和光點往上飄，最後樹根枯萎沉回地裡，適合定身或束縛。",
+   "frameWidth": 320,
+   "frameHeight": 352,
+   "frames": 40,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "blend": "normal",
+   "image": "sheets/root_snare.webp",
+   "imagePng": "sheets/root_snare.png",
+   "imageHalf": "sheets/half/root_snare.webp",
+   "seed": 2702,
+   "bytes": 598854
+  },
+  {
+   "id": "ice_lance",
+   "name": "冰晶長槍",
+   "category": "ice",
+   "tags": [
+    "冰",
+    "投射物",
+    "穿透",
+    "飛行"
+   ],
+   "description": "一根尖銳的冰晶長槍往右飛，槍身半透明帶稜角和高光，尖端發著冷白光，後面拖著一條冰霧尾巴和一路掉落的冰屑雪花，可循環當飛行中的投射物。",
+   "frameWidth": 448,
+   "frameHeight": 160,
+   "frames": 24,
+   "cols": 5,
+   "rows": 5,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/ice_lance.webp",
+   "imagePng": "sheets/ice_lance.png",
+   "imageHalf": "sheets/half/ice_lance.webp",
+   "seed": 2703,
+   "bytes": 303810
+  },
+  {
+   "id": "static_field",
+   "name": "靜電力場",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "持續",
+    "範圍",
+    "麻痺",
+    "循環"
+   ],
+   "description": "地上一圈藍白色的電場一直劈啪作響，邊緣的電環發亮跳動，圈裡不斷冒出細小的分岔電弧在地面亂竄，偶爾閃一下，可循環當麻痺區、電網陷阱或雷系持續技。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/static_field.webp",
+   "imagePng": "sheets/static_field.png",
+   "imageHalf": "sheets/half/static_field.webp",
+   "seed": 2704,
+   "bytes": 840050
+  },
+  {
+   "id": "holy_nova",
+   "name": "聖光新星",
+   "category": "holy",
+   "tags": [
+    "聖光",
+    "範圍",
+    "治療",
+    "爆發"
+   ],
+   "description": "角色身上先聚起一團金白光，接著往四面八方炸開成一圈聖光環，光環上帶著羽毛般的光刃往外飛，中間射出光芒，整片範圍閃一下暖光，適合範圍治療、驅散或聖光爆發。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/holy_nova.webp",
+   "imagePng": "sheets/holy_nova.png",
+   "imageHalf": "sheets/half/holy_nova.webp",
+   "seed": 2705,
+   "bytes": 1018370
   }
  ]
 }

@@ -1,0 +1,29 @@
+{
+ "id": "smoke_bomb",
+ "name": "煙霧彈",
+ "category": "smoke",
+ "tags": [
+  "煙",
+  "忍者",
+  "隱身",
+  "逃脫"
+ ],
+ "description": "一顆小彈丸落地先白光一閃，接著炸出一大團翻滾的灰紫色煙霧往外鼓開、把中間整個蓋住，煙裡夾著幾顆火星，最後煙慢慢往上散開變淡，適合忍者隱身、逃脫或換位。",
+ "frameWidth": 384,
+ "frameHeight": 320,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.65
+ ],
+ "blend": "normal",
+ "image": "sheets/smoke_bomb.webp",
+ "imagePng": "sheets/smoke_bomb.png",
+ "imageHalf": "sheets/half/smoke_bomb.webp",
+ "seed": 2701,
+ "bytes": 374848
+}

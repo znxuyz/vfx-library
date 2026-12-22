@@ -1,0 +1,29 @@
+{
+ "id": "ice_lance",
+ "name": "冰晶長槍",
+ "category": "ice",
+ "tags": [
+  "冰",
+  "投射物",
+  "穿透",
+  "飛行"
+ ],
+ "description": "一根尖銳的冰晶長槍往右飛，槍身半透明帶稜角和高光，尖端發著冷白光，後面拖著一條冰霧尾巴和一路掉落的冰屑雪花，可循環當飛行中的投射物。",
+ "frameWidth": 448,
+ "frameHeight": 160,
+ "frames": 24,
+ "cols": 5,
+ "rows": 5,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/ice_lance.webp",
+ "imagePng": "sheets/ice_lance.png",
+ "imageHalf": "sheets/half/ice_lance.webp",
+ "seed": 2703,
+ "bytes": 303810
+}

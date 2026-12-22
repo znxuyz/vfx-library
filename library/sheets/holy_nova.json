@@ -1,0 +1,29 @@
+{
+ "id": "holy_nova",
+ "name": "聖光新星",
+ "category": "holy",
+ "tags": [
+  "聖光",
+  "範圍",
+  "治療",
+  "爆發"
+ ],
+ "description": "角色身上先聚起一團金白光，接著往四面八方炸開成一圈聖光環，光環上帶著羽毛般的光刃往外飛，中間射出光芒，整片範圍閃一下暖光，適合範圍治療、驅散或聖光爆發。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/holy_nova.webp",
+ "imagePng": "sheets/holy_nova.png",
+ "imageHalf": "sheets/half/holy_nova.webp",
+ "seed": 2705,
+ "bytes": 1018370
+}

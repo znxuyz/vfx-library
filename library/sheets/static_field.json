@@ -1,0 +1,30 @@
+{
+ "id": "static_field",
+ "name": "靜電力場",
+ "category": "lightning",
+ "tags": [
+  "雷",
+  "持續",
+  "範圍",
+  "麻痺",
+  "循環"
+ ],
+ "description": "地上一圈藍白色的電場一直劈啪作響，邊緣的電環發亮跳動，圈裡不斷冒出細小的分岔電弧在地面亂竄，偶爾閃一下，可循環當麻痺區、電網陷阱或雷系持續技。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 32,
+ "cols": 8,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/static_field.webp",
+ "imagePng": "sheets/static_field.png",
+ "imageHalf": "sheets/half/static_field.webp",
+ "seed": 2704,
+ "bytes": 840050
+}

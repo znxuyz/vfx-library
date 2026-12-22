@@ -1,0 +1,29 @@
+{
+ "id": "root_snare",
+ "name": "樹根纏縛",
+ "category": "nature",
+ "tags": [
+  "草",
+  "樹根",
+  "定身",
+  "纏繞"
+ ],
+ "description": "地面先亮起一圈綠色符紋，幾根粗樹根從地裡鑽出來，一邊往上長一邊螺旋纏住中間，纏緊的瞬間閃一下綠光，葉片和光點往上飄，最後樹根枯萎沉回地裡，適合定身或束縛。",
+ "frameWidth": 320,
+ "frameHeight": 352,
+ "frames": 40,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.8
+ ],
+ "blend": "normal",
+ "image": "sheets/root_snare.webp",
+ "imagePng": "sheets/root_snare.png",
+ "imageHalf": "sheets/half/root_snare.webp",
+ "seed": 2702,
+ "bytes": 598854
+}
