@@ -1,0 +1,30 @@
+{
+ "id": "orbit_rocks",
+ "name": "隕石星環",
+ "category": "earth",
+ "tags": [
+  "土",
+  "環繞",
+  "護身",
+  "持續",
+  "循環"
+ ],
+ "description": "四顆燒著淡金光的小隕石繞著角色轉圈，後面拖著發亮的光尾，轉到後面時變暗變小、轉到前面時變亮變大，地上有一圈淡淡的星環，可循環當環繞護身、星環或衛星攻擊。",
+ "frameWidth": 384,
+ "frameHeight": 320,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.6
+ ],
+ "blend": "normal",
+ "image": "sheets/orbit_rocks.webp",
+ "imagePng": "sheets/orbit_rocks.png",
+ "imageHalf": "sheets/half/orbit_rocks.webp",
+ "seed": 3504,
+ "bytes": 548624
+}

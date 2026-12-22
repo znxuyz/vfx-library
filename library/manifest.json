@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
  "version": "0.28.0",
- "count": 218,
+ "count": 222,
  "categories": {
   "fire": [
    "fire_burst",
@@ -64,7 +64,8 @@
    "ground_crack",
    "spike_trap",
    "stone_pillar",
-   "quake_stomp"
+   "quake_stomp",
+   "orbit_rocks"
   ],
   "water": [
    "water_splash",
@@ -140,7 +141,10 @@
    "confusion_swirl",
    "silence_seal",
    "slow_clock",
-   "curse_mark"
+   "curse_mark",
+   "target_mark",
+   "chain_tether",
+   "crystal_seal"
   ],
   "reward": [
    "level_up",
@@ -7685,6 +7689,125 @@
    "imageHalf": "sheets/half/teleport_in.webp",
    "seed": 3403,
    "bytes": 363518
+  },
+  {
+   "id": "target_mark",
+   "name": "鎖定印記",
+   "category": "status",
+   "tags": [
+    "狀態",
+    "鎖定",
+    "標記",
+    "記帳",
+    "循環"
+   ],
+   "description": "目標身上套著一個金色的鎖定準星：外圈四個角括號慢慢往內收、內圈刻度環反向轉，中心一個發亮的菱形一閃一閃，可循環當被鎖定、記帳、懸賞或易傷的標記。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/target_mark.webp",
+   "imagePng": "sheets/target_mark.png",
+   "imageHalf": "sheets/half/target_mark.webp",
+   "seed": 3501,
+   "bytes": 456986
+  },
+  {
+   "id": "chain_tether",
+   "name": "羈絆鎖鏈",
+   "category": "status",
+   "tags": [
+    "鎖鏈",
+    "連結",
+    "分傷",
+    "控制",
+    "循環"
+   ],
+   "description": "一條發著冰藍光的鎖鏈從左拉到右，一節一節的鏈環輕輕晃動，鏈身上有光一段段流過去，兩端各有一個扣環光點，可循環；在遊戲裡把左右兩端對準兩個目標拉長就是連結、分攤傷害或束縛。",
+   "frameWidth": 512,
+   "frameHeight": 160,
+   "frames": 24,
+   "cols": 5,
+   "rows": 5,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.05,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/chain_tether.webp",
+   "imagePng": "sheets/chain_tether.png",
+   "imageHalf": "sheets/half/chain_tether.webp",
+   "seed": 3502,
+   "bytes": 339290
+  },
+  {
+   "id": "crystal_seal",
+   "name": "結晶封存",
+   "category": "status",
+   "tags": [
+    "封印",
+    "定身",
+    "結晶",
+    "爆發"
+   ],
+   "description": "粉紫色的結晶一片片從地上長出來把目標封住，結晶裡有光一閃一閃地累積，最後結晶整個碎開，碎片和粉色光芒往外炸，地上一圈光環，適合封印、定身後再一次結算傷害。",
+   "frameWidth": 288,
+   "frameHeight": 352,
+   "frames": 40,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.85
+   ],
+   "blend": "normal",
+   "image": "sheets/crystal_seal.webp",
+   "imagePng": "sheets/crystal_seal.png",
+   "imageHalf": "sheets/half/crystal_seal.webp",
+   "seed": 3503,
+   "bytes": 486040
+  },
+  {
+   "id": "orbit_rocks",
+   "name": "隕石星環",
+   "category": "earth",
+   "tags": [
+    "土",
+    "環繞",
+    "護身",
+    "持續",
+    "循環"
+   ],
+   "description": "四顆燒著淡金光的小隕石繞著角色轉圈，後面拖著發亮的光尾，轉到後面時變暗變小、轉到前面時變亮變大，地上有一圈淡淡的星環，可循環當環繞護身、星環或衛星攻擊。",
+   "frameWidth": 384,
+   "frameHeight": 320,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.6
+   ],
+   "blend": "normal",
+   "image": "sheets/orbit_rocks.webp",
+   "imagePng": "sheets/orbit_rocks.png",
+   "imageHalf": "sheets/half/orbit_rocks.webp",
+   "seed": 3504,
+   "bytes": 548624
   }
  ]
 }

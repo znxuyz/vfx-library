@@ -35,7 +35,11 @@
   "sigil_iching",
   "sigil_astro",
   "sigil_ganzhi",
-  "sigil_alchemy"
+  "sigil_alchemy",
+  "target_mark",
+  "chain_tether",
+  "crystal_seal",
+  "orbit_rocks"
  ],
  "remade": [
   "aurora",

@@ -47,6 +47,7 @@ import effects_thirty  # noqa: F401,E402
 import effects_thirtyone  # noqa: F401,E402
 import effects_thirtythree  # noqa: F401,E402
 import effects_thirtyfour  # noqa: F401,E402
+import effects_thirtyfive  # noqa: F401,E402
 import effects_polish  # noqa: F401,E402  (polish rounds replace weak effects by id)
 import effects_polish2  # noqa: F401,E402
 

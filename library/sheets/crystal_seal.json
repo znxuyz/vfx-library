@@ -1,0 +1,29 @@
+{
+ "id": "crystal_seal",
+ "name": "結晶封存",
+ "category": "status",
+ "tags": [
+  "封印",
+  "定身",
+  "結晶",
+  "爆發"
+ ],
+ "description": "粉紫色的結晶一片片從地上長出來把目標封住，結晶裡有光一閃一閃地累積，最後結晶整個碎開，碎片和粉色光芒往外炸，地上一圈光環，適合封印、定身後再一次結算傷害。",
+ "frameWidth": 288,
+ "frameHeight": 352,
+ "frames": 40,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/crystal_seal.webp",
+ "imagePng": "sheets/crystal_seal.png",
+ "imageHalf": "sheets/half/crystal_seal.webp",
+ "seed": 3503,
+ "bytes": 486040
+}

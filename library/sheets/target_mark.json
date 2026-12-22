@@ -1,0 +1,30 @@
+{
+ "id": "target_mark",
+ "name": "鎖定印記",
+ "category": "status",
+ "tags": [
+  "狀態",
+  "鎖定",
+  "標記",
+  "記帳",
+  "循環"
+ ],
+ "description": "目標身上套著一個金色的鎖定準星：外圈四個角括號慢慢往內收、內圈刻度環反向轉，中心一個發亮的菱形一閃一閃，可循環當被鎖定、記帳、懸賞或易傷的標記。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/target_mark.webp",
+ "imagePng": "sheets/target_mark.png",
+ "imageHalf": "sheets/half/target_mark.webp",
+ "seed": 3501,
+ "bytes": 456986
+}
