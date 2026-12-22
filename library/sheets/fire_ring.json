@@ -1,0 +1,29 @@
+{
+ "id": "fire_ring",
+ "name": "烈焰火環",
+ "category": "fire",
+ "tags": [
+  "火",
+  "範圍",
+  "圍困",
+  "地面"
+ ],
+ "description": "地上先畫出一圈橘紅色的火線，接著一圈火牆從火線上竄起來把中間圍住，火舌一高一低地跳動、火星往上飄，最後火牆往下縮成一圈焦痕，適合火系圍困或範圍持續傷害。",
+ "frameWidth": 384,
+ "frameHeight": 320,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.62
+ ],
+ "blend": "normal",
+ "image": "sheets/fire_ring.webp",
+ "imagePng": "sheets/fire_ring.png",
+ "imageHalf": "sheets/half/fire_ring.webp",
+ "seed": 3001,
+ "bytes": 834184
+}

@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
  "version": "0.28.0",
- "count": 201,
+ "count": 205,
  "categories": {
   "fire": [
    "fire_burst",
@@ -14,7 +14,8 @@
    "fire_tornado",
    "magma_eruption",
    "campfire",
-   "wall_torch"
+   "wall_torch",
+   "fire_ring"
   ],
   "ice": [
    "ice_shatter",
@@ -30,7 +31,8 @@
    "lightning_arc",
    "thunder_cloud",
    "chain_lightning",
-   "static_field"
+   "static_field",
+   "lightning_shield"
   ],
   "holy": [
    "holy_pillar",
@@ -46,7 +48,8 @@
    "shadow_claw",
    "ghost_wail",
    "shadow_tendrils",
-   "void_orb"
+   "void_orb",
+   "shadow_step"
   ],
   "wind": [
    "wind_slash",
@@ -139,7 +142,8 @@
    "gacha_glow",
    "gem_sparkle",
    "xp_orbs",
-   "medal_drop"
+   "medal_drop",
+   "fireworks"
   ],
   "oriental": [
    "ink_slash",
@@ -7174,6 +7178,123 @@
    "imageHalf": "sheets/half/wind_barrier.webp",
    "seed": 2905,
    "bytes": 575552
+  },
+  {
+   "id": "fire_ring",
+   "name": "烈焰火環",
+   "category": "fire",
+   "tags": [
+    "火",
+    "範圍",
+    "圍困",
+    "地面"
+   ],
+   "description": "地上先畫出一圈橘紅色的火線，接著一圈火牆從火線上竄起來把中間圍住，火舌一高一低地跳動、火星往上飄，最後火牆往下縮成一圈焦痕，適合火系圍困或範圍持續傷害。",
+   "frameWidth": 384,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.62
+   ],
+   "blend": "normal",
+   "image": "sheets/fire_ring.webp",
+   "imagePng": "sheets/fire_ring.png",
+   "imageHalf": "sheets/half/fire_ring.webp",
+   "seed": 3001,
+   "bytes": 834184
+  },
+  {
+   "id": "lightning_shield",
+   "name": "雷光護身",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "護盾",
+    "持續",
+    "反擊",
+    "循環"
+   ],
+   "description": "角色身邊三顆藍白色的電球繞著身體轉圈，電球之間不停拉出劈啪作響的電弧，外面罩著一層淡淡的藍色光殼，腳下一圈電環，可循環當雷系護盾或碰到就電人的反擊狀態。",
+   "frameWidth": 288,
+   "frameHeight": 352,
+   "frames": 32,
+   "cols": 8,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.82
+   ],
+   "blend": "normal",
+   "image": "sheets/lightning_shield.webp",
+   "imagePng": "sheets/lightning_shield.png",
+   "imageHalf": "sheets/half/lightning_shield.webp",
+   "seed": 3002,
+   "bytes": 506112
+  },
+  {
+   "id": "shadow_step",
+   "name": "暗影瞬步",
+   "category": "dark",
+   "tags": [
+    "暗影",
+    "位移",
+    "瞬移",
+    "刺客"
+   ],
+   "description": "左邊的角色位置炸開一團黑紫色的煙，一道暗紫色的殘影拖著尾巴瞬間閃到右邊，右邊再冒出一團煙和一圈紫光，中間留下幾片慢慢散掉的暗影碎片，適合刺客瞬移、閃現或背刺。",
+   "frameWidth": 480,
+   "frameHeight": 288,
+   "frames": 32,
+   "cols": 5,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.2,
+    0.75
+   ],
+   "blend": "normal",
+   "image": "sheets/shadow_step.webp",
+   "imagePng": "sheets/shadow_step.png",
+   "imageHalf": "sheets/half/shadow_step.webp",
+   "seed": 3003,
+   "bytes": 387398
+  },
+  {
+   "id": "fireworks",
+   "name": "煙火慶祝",
+   "category": "reward",
+   "tags": [
+    "慶祝",
+    "煙火",
+    "獎勵",
+    "過關"
+   ],
+   "description": "三發煙火拖著火光從下面往上衝，到頂一顆接一顆炸開成金色、粉紅、青色的大花，花瓣光點往外散開再慢慢往下飄、閃閃熄滅，適合過關、破紀錄或節慶活動。",
+   "frameWidth": 384,
+   "frameHeight": 448,
+   "frames": 48,
+   "cols": 6,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.95
+   ],
+   "blend": "normal",
+   "image": "sheets/fireworks.webp",
+   "imagePng": "sheets/fireworks.png",
+   "imageHalf": "sheets/half/fireworks.webp",
+   "seed": 3004,
+   "bytes": 837216
   }
  ]
 }

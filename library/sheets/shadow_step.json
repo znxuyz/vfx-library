@@ -1,0 +1,29 @@
+{
+ "id": "shadow_step",
+ "name": "暗影瞬步",
+ "category": "dark",
+ "tags": [
+  "暗影",
+  "位移",
+  "瞬移",
+  "刺客"
+ ],
+ "description": "左邊的角色位置炸開一團黑紫色的煙，一道暗紫色的殘影拖著尾巴瞬間閃到右邊，右邊再冒出一團煙和一圈紫光，中間留下幾片慢慢散掉的暗影碎片，適合刺客瞬移、閃現或背刺。",
+ "frameWidth": 480,
+ "frameHeight": 288,
+ "frames": 32,
+ "cols": 5,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.2,
+  0.75
+ ],
+ "blend": "normal",
+ "image": "sheets/shadow_step.webp",
+ "imagePng": "sheets/shadow_step.png",
+ "imageHalf": "sheets/half/shadow_step.webp",
+ "seed": 3003,
+ "bytes": 387398
+}

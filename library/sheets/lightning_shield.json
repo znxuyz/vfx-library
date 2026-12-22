@@ -1,0 +1,30 @@
+{
+ "id": "lightning_shield",
+ "name": "雷光護身",
+ "category": "lightning",
+ "tags": [
+  "雷",
+  "護盾",
+  "持續",
+  "反擊",
+  "循環"
+ ],
+ "description": "角色身邊三顆藍白色的電球繞著身體轉圈，電球之間不停拉出劈啪作響的電弧，外面罩著一層淡淡的藍色光殼，腳下一圈電環，可循環當雷系護盾或碰到就電人的反擊狀態。",
+ "frameWidth": 288,
+ "frameHeight": 352,
+ "frames": 32,
+ "cols": 8,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.82
+ ],
+ "blend": "normal",
+ "image": "sheets/lightning_shield.webp",
+ "imagePng": "sheets/lightning_shield.png",
+ "imageHalf": "sheets/half/lightning_shield.webp",
+ "seed": 3002,
+ "bytes": 506112
+}

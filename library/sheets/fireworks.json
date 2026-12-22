@@ -1,0 +1,29 @@
+{
+ "id": "fireworks",
+ "name": "煙火慶祝",
+ "category": "reward",
+ "tags": [
+  "慶祝",
+  "煙火",
+  "獎勵",
+  "過關"
+ ],
+ "description": "三發煙火拖著火光從下面往上衝，到頂一顆接一顆炸開成金色、粉紅、青色的大花，花瓣光點往外散開再慢慢往下飄、閃閃熄滅，適合過關、破紀錄或節慶活動。",
+ "frameWidth": 384,
+ "frameHeight": 448,
+ "frames": 48,
+ "cols": 6,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.95
+ ],
+ "blend": "normal",
+ "image": "sheets/fireworks.webp",
+ "imagePng": "sheets/fireworks.png",
+ "imageHalf": "sheets/half/fireworks.webp",
+ "seed": 3004,
+ "bytes": 837216
+}
