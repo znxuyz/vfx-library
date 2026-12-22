@@ -875,3 +875,60 @@ def _soft_edges(eid, right=None, bottom=None, top=None, left=None):
 
 _soft_edges("frost_breath", right=0.7, top=0.55, bottom=0.55)
 _soft_edges("dragon_breath", right=0.7, top=0.55, bottom=0.55)
+
+
+# ================================================================== round 45: lava_pool with big drifting crust plates and glowing seams
+@upgrade("lava_pool", glam=0.6,
+         desc="一攤發光的岩漿池，表面浮著一大片一片的黑色硬殼慢慢漂動，硬殼之間的裂縫透出橘紅亮光，泡泡冒起來啵一聲破掉，上方飄著熱氣和火星，可循環當陷阱或地形。")
+def lava_pool(c, t, st, old):
+    from core import toon, TAU
+    from sprites import Canvas
+    X, Y = c.X, c.Y
+    img = c.blank()
+    ox, oy = 0.25 * math.cos(TAU * t), 0.25 * math.sin(TAU * t)
+    n = c.warp_noise(4.2, ox, oy, 0.5, 11)
+    n2 = c.noise(11.0, ox * 2, oy * 2, 13)
+    edge_n = c.noise(4.0, 0.1 * math.cos(TAU * t), 0.1 * math.sin(TAU * t), 12)
+    R = np.hypot(X / 0.86, (Y + 0.05) / 0.4)
+    d = 1 - R + (edge_n - 0.5) * 0.16
+    inside = smooth(-0.01, 0.01, d)
+    # scorched rim
+    img = over(img, layer(hexc("#2a1a18"), smooth(-0.1, -0.06, d) * 0.95))
+    img = over(img, layer(hexc("#4a2c24"), smooth(-0.08, -0.05, d) * (1 - smooth(0.0, 0.03, d))))
+    # molten body, hotter towards the middle
+    heat = 0.5 + 0.45 * smooth(0.0, 0.6, d) + (n2 - 0.5) * 0.15
+    img = over(img, toon(heat * inside, [(0.05, "#a01c14"), (0.4, "#e8461a"), (0.8, "#ff9a24"), (1.08, "#ffe07a")]))
+    # crust plates: high noise, shrinking away from the hot middle
+    k = n + (n2 - 0.5) * 0.05 - 0.06 * smooth(0.0, 0.5, d)
+    plate = smooth(0.43, 0.46, k) * inside
+    seam = smooth(0.4, 0.43, k) * (1 - smooth(0.43, 0.46, k)) * inside
+    img = over(img, layer(hexc("#231214"), plate * 0.95))
+    img = over(img, layer(hexc("#43221e"), smooth(0.52, 0.56, k) * plate * 0.9))
+    img = add(img, hot(c, seam, FIRE, sig=3, a=0.9), 1.0)
+    # heat glow over the pool
+    img = add(img, layer(hexc("#ff6a1a"), smooth(0.4, 0.0, np.hypot(X / 1.0, (Y - 0.05) / 0.55)) * 0.18), 1.0)
+    if "b" not in st:
+        r = np.random.default_rng(c.seed)
+        st["b"] = [(r.uniform(-0.55, 0.55), r.uniform(-0.25, 0.12), r.uniform(0, 1), r.uniform(0.04, 0.07)) for _ in range(7)]
+    cv = Canvas(c)
+    for bx, by, ph, sz in st["b"]:
+        if (bx / 0.86) ** 2 + ((by + 0.05) / 0.4) ** 2 > 0.6:
+            continue
+        kk = (t * 2 + ph) % 1
+        if kk < 0.7:
+            s = sz * ease_out(kk / 0.7, 2)
+            cv.ellipse(bx, by + s * 0.4, s, fill="#ffb347", line="#8a1418", width=0.012, alpha=1.0)
+            cv.ellipse(bx - s * 0.3, by + s * 0.65, s * 0.3, fill="#fff1c4", alpha=0.9)
+        elif kk < 0.85:
+            q = (kk - 0.7) / 0.15
+            for j in range(5):
+                a = math.pi * (0.15 + 0.7 * j / 4)
+                cv.ellipse(bx + math.cos(a) * (sz + 0.08 * q), by + 0.02 + math.sin(a) * (sz * 0.8 + 0.14 * q),
+                           0.012 * (1 - q) + 0.004, fill="#ffd65a", line="#8a1418", width=0.004, alpha=1 - q)
+    img = over(img, cv.layer())
+    pts = []
+    for i in range(14):
+        kk = (t + i / 14) % 1
+        pts.append((0.7 * math.sin(i * 2.9), -0.05 + kk * 0.5, 0.008 * (1 - kk) + 0.002))
+    light_dots(img, c, pts, "#ff7a2a", "#fff0c0", a=0.8)
+    return img

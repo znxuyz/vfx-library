@@ -126,6 +126,8 @@
   "final_explosion",
   "blizzard_storm",
   "frost_breath",
-  "dragon_breath"
+  "dragon_breath",
+  "lava_pool",
+  "fire_burst"
  ]
 }

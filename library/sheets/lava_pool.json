@@ -9,7 +9,7 @@
   "地面",
   "持續"
  ],
- "description": "一攤發光的岩漿，表面有黑色硬殼慢慢流動，泡泡冒起來啵一聲破掉，可循環當陷阱或地形。",
+ "description": "一攤發光的岩漿池，表面浮著一大片一片的黑色硬殼慢慢漂動，硬殼之間的裂縫透出橘紅亮光，泡泡冒起來啵一聲破掉，上方飄著熱氣和火星，可循環當陷阱或地形。",
  "frameWidth": 320,
  "frameHeight": 192,
  "frames": 48,
@@ -26,5 +26,5 @@
  "imagePng": "sheets/lava_pool.png",
  "imageHalf": "sheets/half/lava_pool.webp",
  "seed": 903,
- "bytes": 1458994
+ "bytes": 1008066
 }

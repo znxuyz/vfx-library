@@ -60,7 +60,7 @@ def fire_burst(c, t, st):
     # opening flash + pressure ring
     if t < 0.3:
         img = add(img, flash(c, 0.18 + 0.5 * t, "#fff6d6", (1 - t / 0.3) ** 2 * 0.95), 1)
-        rr = 0.2 + 2.6 * ease_out(t / 0.3, 2)
+        rr = 0.15 + 0.72 * ease_out(t / 0.3, 2)
         img = add(img, layer(hexc("#ffd27a"), ring(c, rr, 0.03 * (1 - t / 0.3) + 0.004)
                              * (1 - t / 0.3)), 0.8)
     draw_sparks(img, c, st["emb"], t, hexc("#ff8a2a"), "#fff3b0", tail=0.06)
