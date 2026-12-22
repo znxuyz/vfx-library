@@ -7246,7 +7246,7 @@
    "imagePng": "sheets/lightning_shield.png",
    "imageHalf": "sheets/half/lightning_shield.webp",
    "seed": 3002,
-   "bytes": 506112
+   "bytes": 692116
   },
   {
    "id": "shadow_step",
@@ -7304,7 +7304,7 @@
    "imagePng": "sheets/fireworks.png",
    "imageHalf": "sheets/half/fireworks.webp",
    "seed": 3004,
-   "bytes": 837216
+   "bytes": 924002
   },
   {
    "id": "slash_fire",

@@ -77,7 +77,8 @@ def lightning_shield(c, t, st):
     gy = -c.ar * 0.72
     cy = gy + 0.62
     D = np.hypot(c.X / 0.5, (c.Y - cy) / 0.72)
-    img = add(img, layer(hexc("#4a8aff"), smooth(1.0, 0.75, D) * smooth(0.5, 0.95, D) * 0.25), 1.0)
+    img = add(img, layer(hexc("#4a8aff"), smooth(1.0, 0.75, D) * smooth(0.5, 0.95, D) * 0.35), 1.0)
+    img = add(img, shock(c, 0, cy, 0.5, 0.01, ELEC, sy=1.44, a=0.35 + 0.15 * math.sin(TAU * t * 4), sig=4), 1.0)
     img = add(img, shock(c, 0, gy, 0.42, 0.012, ELEC, sy=0.24, a=0.7 + 0.2 * math.sin(TAU * t * 4), sig=4), 1.0)
     frame = int(round(t * 32)) % 32
     rng = np.random.default_rng(c.seed + frame)
@@ -91,11 +92,11 @@ def lightning_shield(c, t, st):
     for i in range(3):
         a, b = orbs[i], orbs[(i + 1) % 3]
         paths += lightning_tree(rng, (a[0], a[1]), (b[0], b[1]), 5, 0.3, 1, 0.3)
-    m = stroke_mask(c, paths, 0.007)
-    img = add(img, hot(c, m, ELEC, sig=4, a=0.85), 1.0)
+    m = stroke_mask(c, paths, 0.011)
+    img = add(img, hot(c, m, ELEC, sig=5, a=1.0, hdr=1.25), 1.0)
     for x, y, depth in sorted(orbs, key=lambda o: o[2]):
         a = 0.6 if depth < 0 else 1.0
-        img = add(img, hot(c, smooth(0.07, 0.0, np.hypot(c.X - x, c.Y - y)), ELEC, sig=6, a=a), 1.0)
+        img = add(img, hot(c, smooth(0.1, 0.0, np.hypot(c.X - x, c.Y - y)), ELEC, sig=8, a=a), 1.0)
         img = add(img, glint(c, x, y, 0.14, "#f0f8ff", a=a * (0.6 + 0.4 * ((frame + int(x * 9)) % 3 == 0)), rot=0.3), 1.0)
     return img
 
@@ -153,7 +154,7 @@ def fireworks(c, t, st):
               (0.0, 0.95, 0.28, ("#ffffff", "#d8fff8", "#4ae8d8", "#0a4a4a"))]
     if "s" not in st:
         r = np.random.default_rng(c.seed)
-        st["s"] = [[(i / 22 * TAU + r.uniform(-0.08, 0.08), r.uniform(0.75, 1.0)) for i in range(22)] for _ in shells]
+        st["s"] = [[(i / 32 * TAU + r.uniform(-0.06, 0.06), r.uniform(0.7, 1.0)) for i in range(32)] for _ in shells]
     for k, (x, top, t0, cols) in enumerate(shells):
         q = (t - t0) / 0.22
         if 0 < q < 1:
