@@ -164,8 +164,14 @@ def laser_sweep(c, t, st):
                     d = rng.uniform(0.05, 0.2)
                     splat(img, c, hx + d * math.cos(a), gy + d * math.sin(a), 0.01, hexc("#ffd08a"), 1.0,
                           tail=(hx, gy))
-        scar = smooth(0.03, 0.0, np.abs(c.Y - gy)) * (c.X > ox + (gy - oy) / max(-dy, 1e-3) * dx) * (dy < 0)
-        img = over(img, layer(hexc("#ff6a2a"), scar * 0.6))
+        hx0 = ox + (gy - oy) / dy * dx if dy < -1e-3 else 9.0
+        dd = c.X - hx0
+        wid = 0.018 * (0.7 + 0.6 * c.noise(9, 0, 0, 11))
+        scar = smooth(wid, 0.0, np.abs(c.Y - gy - 0.006 * np.sin(c.X * 31))) * smooth(-0.01, 0.03, dd) * smooth(0.97, 0.7, c.X) * (dy < 0)
+        heat = np.exp(-np.clip(dd, 0, None) / 0.35)
+        img = over(img, layer(hexc("#5a140a"), scar * 0.55))
+        img = add(img, layer(hexc("#ff6a2a"), blur(scar * heat, 3) * 0.9), 1.0)
+        img = add(img, layer(hexc("#ffe0a0"), scar * heat ** 3 * 0.8), 1.0)
     return bloom(img, (3, 8, 20), 0.4, 0.8)
 
 

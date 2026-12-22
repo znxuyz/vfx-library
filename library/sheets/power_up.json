@@ -8,7 +8,7 @@
   "怒氣",
   "持續"
  ],
- "description": "腳下冒出紅橘色的氣焰往上竄，箭頭一層層往上推，可循環掛在角色身上表示攻擊力提升。",
+ "description": "腳下冒出紅橘色的氣焰往上竄，外圈罩著一層熱光，金色箭頭一層層往上推，火星往上飄，可循環掛在角色身上表示攻擊力提升。",
  "frameWidth": 256,
  "frameHeight": 320,
  "frames": 32,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/power_up.png",
  "imageHalf": "sheets/half/power_up.webp",
  "seed": 902,
- "bytes": 591014
+ "bytes": 643112
 }

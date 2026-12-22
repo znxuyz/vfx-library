@@ -707,3 +707,55 @@ def palm_wave(c, t, st, old):
                                 angle=(-1.4, 1.4), size=(0.008, 0.018), life=(0.3, 0.55), delay=(0.38, 0.45), drag=2.0)
         draw_sparks(img, c, st["p"], t, "#ffd25a", core="#ffffff", tail=0.05)
     return img
+
+
+# ================================================================== round 39: power_up without the muddy fill, hotter flames
+@upgrade("power_up", glam=0.8,
+         desc="腳下冒出紅橘色的氣焰往上竄，外圈罩著一層熱光，金色箭頭一層層往上推，火星往上飄，可循環掛在角色身上表示攻擊力提升。")
+def power_up(c, t, st, old):
+    from core import toon, TAU
+    from sprites import Canvas
+    X, Y = c.X, c.Y
+    gy = -c.ar * 0.75
+    img = c.blank()
+    hgt = 1.45
+    u = (Y - gy) / hgt
+    n = c.noise(3.2, 0, -t * 2.0, 7, X=X * 1.0, Y=Y)
+    n2 = c.noise(5.5, 0.5 * math.sin(TAU * t), -t * 3.0, 8)
+    width = 0.4 * (1 - np.clip(u, 0, 1) ** 3) + 0.06
+    r = np.hypot(X / width, np.clip(u - 0.75, 0, None) * 2.2)
+    body = 1 - np.abs(r - 0.92) / 0.3
+    v = body + (n - 0.5) * 1.2 + (n2 - 0.5) * 0.5
+    v = v * smooth(-0.05, 0.05, u) - (u > 1.0) * 2 - smooth(0.7, 1.0, u) * 1.2
+    v = np.where(u < -0.05, -3, v)
+    # soft warm glow inside instead of a flat fill
+    inner = smooth(1.0, 0.2, r) * smooth(-0.05, 0.15, u) * (1 - smooth(0.4, 0.9, u))
+    img = add(img, layer(hexc("#ffb050"), inner * 0.12), 1.0)
+    fl = toon(v, [(0.0, "#d42a2a"), (0.25, "#ff6a26"), (0.55, "#ffc04a"), (0.85, "#fff4d0")])
+    img = over(img, aura(fl, c, "#ff5a20", sig=7, k=0.9, a=0.8))
+    img = add(img, hot(c, smooth(0.55, 0.95, v), FIRE, sig=5, a=0.55), 1.0)
+    gx = np.hypot(X, (Y - gy) * 3.2)
+    for ph in (0.0, 0.5):
+        k = (t + ph) % 1
+        img = add(img, shock(c, 0, gy, 0.2 + 0.4 * k, 0.014, FIRE, sy=1 / 3.2, a=(1 - k) * 0.9, sig=4), 1.0)
+    cv = Canvas(c)
+    for i, (x, ph) in enumerate([(-0.32, 0.0), (0.0, 0.33), (0.32, 0.66), (-0.16, 0.5), (0.18, 0.15)]):
+        k = (t + ph) % 1
+        a = smooth(0.0, 0.15, k) * (1 - smooth(0.7, 1.0, k))
+        y = gy + 0.25 + k * 1.2
+        sz = 0.15 if i < 3 else 0.11
+        cv.sprite("chevron", x, y, sz, sy=0.7, fill="#fff4d0", line="#c42a1f", hi="#ffd166", alpha=a)
+    ch = cv.layer()
+    img = add(img, aura(ch, c, "#ffb040", sig=4, k=1.2, a=0.9), 1.0)
+    pts = []
+    for i in range(16):
+        k = (t * (1 + (i % 3) * 0.5) + i / 16) % 1
+        pts.append((0.38 * math.sin(i * 2.3), gy + 0.05 + k * 1.3, 0.008 * (1 - k) + 0.003))
+    light_dots(img, c, pts, "#ff8a30", "#fff0c0", a=0.85)
+    return img
+
+
+# ================================================================== round 40: halos
+for _eid, _col, _k, _s, _f in (("lightning_strike", "#8aa8ff", 0.7, 6, 0.2), ("water_geyser", "#4ac0ff", 0.6, 6, 0.0),
+                               ("fire_tornado", "#ff6a1a", 0.55, 7, 0.1)):
+    _halo(_eid, _col, _k, _s, _f)

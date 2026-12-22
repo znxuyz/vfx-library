@@ -115,6 +115,11 @@
   "hit_slash_x",
   "ice_shatter",
   "enrage_aura",
-  "palm_wave"
+  "palm_wave",
+  "power_up",
+  "laser_sweep",
+  "lightning_strike",
+  "water_geyser",
+  "fire_tornado"
  ]
 }
