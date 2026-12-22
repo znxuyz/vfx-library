@@ -4214,7 +4214,7 @@
    "imagePng": "sheets/slime_splat.png",
    "imageHalf": "sheets/half/slime_splat.webp",
    "seed": 1205,
-   "bytes": 216988
+   "bytes": 242382
   },
   {
    "id": "shadow_tendrils",
@@ -4540,7 +4540,7 @@
    "imagePng": "sheets/thunder_orb.png",
    "imageHalf": "sheets/half/thunder_orb.webp",
    "seed": 1308,
-   "bytes": 219966
+   "bytes": 209806
   },
   {
    "id": "sword_qi",
@@ -4719,7 +4719,7 @@
    "imagePng": "sheets/seal_stamp.png",
    "imageHalf": "sheets/half/seal_stamp.webp",
    "seed": 1406,
-   "bytes": 436976
+   "bytes": 501992
   },
   {
    "id": "qi_aura",
@@ -5550,7 +5550,7 @@
    "imagePng": "sheets/wall_torch.png",
    "imageHalf": "sheets/half/wall_torch.webp",
    "seed": 1802,
-   "bytes": 148456
+   "bytes": 195450
   },
   {
    "id": "fog_drift",
@@ -6405,7 +6405,7 @@
    "imagePng": "sheets/buff_arrows.png",
    "imageHalf": "sheets/half/buff_arrows.webp",
    "seed": 2107,
-   "bytes": 466136
+   "bytes": 480728
   },
   {
    "id": "debuff_arrows",
@@ -6434,7 +6434,7 @@
    "imagePng": "sheets/debuff_arrows.png",
    "imageHalf": "sheets/half/debuff_arrows.webp",
    "seed": 2108,
-   "bytes": 483810
+   "bytes": 492574
   },
   {
    "id": "boss_portal",

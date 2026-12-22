@@ -101,6 +101,12 @@
   "water_splash",
   "web_shot",
   "wind_gust",
-  "xp_orbs"
+  "xp_orbs",
+  "wall_torch",
+  "slime_splat",
+  "seal_stamp",
+  "thunder_orb",
+  "buff_arrows",
+  "debuff_arrows"
  ]
 }

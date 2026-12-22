@@ -615,3 +615,19 @@ def magma_eruption(c, t, st, old):
     light_dots(img, c, pts, "#ffa040", "#fff0c0", a=0.85 * act)
     return img
 _mk("freeze_encase", "#6ad0ff", 0.85)
+
+
+# ================================================================== round 36: warmer halos on small effects that read flat
+def _halo(eid, col, k, sig=6, flick=0.0):
+    @upgrade(eid)
+    def _fn(c, t, st, old):
+        f = 1.0 + flick * (0.5 * math.sin(t * TAU * 3) + 0.3 * math.sin(t * TAU * 7 + 1.3))
+        img = aura(old(c, t, st), c, col, sig=sig * 2.2, k=0.6, a=k * 0.55 * f)
+        return aura(img, c, col, sig=sig, k=0.9, a=k * f)
+    return _fn
+
+
+for _eid, _col, _k, _s, _f in (("wall_torch", "#ff9a30", 0.8, 7, 0.18), ("slime_splat", "#7aff6a", 0.6, 5, 0.0),
+                               ("seal_stamp", "#ff4a3a", 0.6, 6, 0.0), ("thunder_orb", "#7ac8ff", 0.6, 6, 0.12),
+                               ("buff_arrows", "#ffd060", 0.5, 5, 0.0), ("debuff_arrows", "#9a7aff", 0.5, 5, 0.0)):
+    _halo(_eid, _col, _k, _s, _f)
