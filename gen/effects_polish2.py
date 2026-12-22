@@ -962,3 +962,4 @@ def stone_pillar(c, t, st, old):
 
 
 _halo("water_ripple", "#4ab8ff", 0.6, 6, 0.0)
+_halo("fire_loop", "#ff6a1a", 0.6, 7, 0.15)
