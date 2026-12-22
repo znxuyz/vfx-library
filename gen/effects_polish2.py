@@ -759,3 +759,86 @@ def power_up(c, t, st, old):
 for _eid, _col, _k, _s, _f in (("lightning_strike", "#8aa8ff", 0.7, 6, 0.2), ("water_geyser", "#4ac0ff", 0.6, 6, 0.0),
                                ("fire_tornado", "#ff6a1a", 0.55, 7, 0.1)):
     _halo(_eid, _col, _k, _s, _f)
+
+
+# ================================================================== round 41: phoenix_rise rebuilt from feather plumes
+@upgrade("phoenix_rise", glam=0.85,
+         desc="地上燒起一圈火環，一隻由火焰組成的鳳凰從火中往上衝，頭頂有火焰冠羽，兩邊翅膀由一根根火羽排成、用力拍一下，三條長尾羽在下面擺動，四周火星往上飄，最後炸開成金色火羽四散飄落。")
+def phoenix_rise(c, t, st, old):
+    from shine import taper_mask
+    from sprites import Canvas
+    from core import TAU
+    img = c.blank()
+    gy = -c.ar * 0.7
+    # ground ring of fire
+    ringf = smooth(0.0, 0.15, t) * (1 - smooth(0.6, 0.85, t))
+    if ringf > 0.01:
+        img = add(img, shock(c, 0, gy, 0.5, 0.03, FIRE, sy=0.22, a=ringf * 0.9, sig=6), 1.0)
+        Rr = np.hypot(c.X, (c.Y - gy) / 0.22)
+        n0 = c.noise(7, 0, -t * 6, 31)
+        tongue = smooth(0.12, 0.0, np.abs(Rr - 0.5)) * smooth(gy - 0.02, gy + 0.02, c.Y + 0.0) * 0 + \
+            smooth(0.09, 0.0, np.abs(np.hypot(c.X, (c.Y - gy - 0.06) / 0.3) - 0.5)) * smooth(0.45, 0.8, n0)
+        img = add(img, hot(c, tongue * ringf, FIRE, sig=5, a=0.8), 1.0)
+    rise = ease_out(smooth(0.08, 0.42, t), 2)
+    by = gy + 0.12 + 0.72 * rise
+    spread = ease_out(smooth(0.25, 0.5, t), 3)
+    flap = math.sin(smooth(0.5, 0.78, t) * math.pi)
+    vis = smooth(0.06, 0.14, t) * (1 - smooth(0.76, 0.9, t))
+    if vis > 0.01:
+        m = np.zeros_like(c.X)
+        sc = 0.55 + 0.45 * rise
+        # body and head
+        m = np.maximum(m, taper_mask(c, 0, by + 0.1 * sc, 0, by - 0.28 * sc, 0.075 * sc))
+        hy = by + 0.2 * sc
+        m = np.maximum(m, smooth(0.05 * sc, 0.035 * sc, np.hypot(c.X, c.Y - hy)))
+        m = np.maximum(m, taper_mask(c, 0.04 * sc, hy - 0.005, 0.11 * sc, hy - 0.02, 0.018 * sc))  # beak
+        for k, (dx, dy) in enumerate(((-0.05, 0.16), (-0.1, 0.13), (-0.14, 0.08))):
+            sw = 0.015 * math.sin(t * 30 + k)
+            m = np.maximum(m, taper_mask(c, -0.01 * sc, hy + 0.02 * sc, (dx + sw) * sc, hy + dy * sc, 0.02 * sc))
+        # wings: an arm with a row of feather plumes hanging off it
+        span = (0.18 + 0.52 * spread) * sc
+        aw = math.radians(40 - 55 * flap)
+        for s in (-1, 1):
+            sx, sy_ = s * 0.05 * sc, by + 0.06 * sc
+            wx, wy = sx + s * span * math.cos(aw), sy_ + span * math.sin(aw)
+            m = np.maximum(m, taper_mask(c, sx, sy_, wx, wy, 0.06 * sc, power=1.2))
+            ax, ay = (wx - sx) / span, (wy - sy_) / span
+            for k in range(9):
+                f = k / 8
+                bx, by2 = sx + (wx - sx) * (0.15 + 0.85 * f), sy_ + (wy - sy_) * (0.15 + 0.85 * f)
+                rot = math.radians(-(70 - 40 * f) - 10 * flap)
+                dxx = ax * math.cos(rot * s) - ay * math.sin(rot * s)
+                dyy = ax * math.sin(rot * s) + ay * math.cos(rot * s)
+                L = (0.1 + 0.26 * f) * sc * (0.4 + 0.6 * spread) * (1 + 0.08 * math.sin(t * 40 + k * 1.7))
+                m = np.maximum(m, taper_mask(c, bx, by2, bx + dxx * L, by2 + dyy * L, 0.032 * sc, power=0.9))
+        # fan tail: overlapping flame plumes spreading downwards
+        top = by - 0.16 * sc
+        for k, (deg, ln) in enumerate(((0, 0.62), (-16, 0.55), (16, 0.55), (-32, 0.42), (32, 0.42))):
+            ang = math.radians(-90 + deg * (0.6 + 0.4 * spread) + 6 * math.sin(t * 9 + k * 1.3))
+            L = ln * (0.45 + 0.55 * spread) * sc
+            m = np.maximum(m, taper_mask(c, 0, top, L * math.cos(ang), top + L * math.sin(ang), 0.075 * sc, power=1.1))
+        n = c.noise(8, 0, -t * 5, 77)
+        m = m * (0.75 + 0.5 * n)
+        img = add(img, layer(hexc("#ff5a10"), np.clip(blur(m, 18) * 1.4, 0, 1) * 0.45 * vis), 1.0)
+        far = smooth(0.12 * sc, 0.6 * sc, np.hypot(c.X, (c.Y - by) * 1.3))
+        PHX = ("#fff6d8", "#ffb43a", "#ff4a12", "#7a1608")
+        img = add(img, hot(c, m * vis * (1 - 0.45 * far), PHX, sig=7, a=1.0, hdr=1.05,
+                           core_m=smooth(0.22 * sc, 0.0, np.hypot(c.X, c.Y - by - 0.05 * sc))), 1.0)
+        img = add(img, layer(hexc("#ff3a10"), m * far * 0.55 * vis), 1.0)
+    pts = []
+    for i in range(22):
+        k = (t * 1.4 + i / 22) % 1
+        pts.append((0.7 * math.sin(i * 2.7) * (0.5 + 0.5 * k), gy + k * 1.2, 0.009 * (1 - k) + 0.003))
+    light_dots(img, c, pts, "#ff8a30", "#fff0c0", a=0.8 * smooth(0.05, 0.2, t) * (1 - smooth(0.85, 1.0, t)))
+    if t > 0.74:
+        q = (t - 0.74) / 0.26
+        img = add(img, shock(c, 0, by, 0.1 + 0.6 * ease_out(q, 2), 0.02, FIRE, a=(1 - q) ** 1.3, sig=6), 1.0)
+        rng = np.random.default_rng(c.seed)
+        cv = Canvas(c)
+        for i in range(22):
+            a = rng.uniform(0, TAU)
+            d = 0.15 + 0.6 * ease_out(q, 2) * rng.uniform(0.5, 1.0)
+            cv.sprite("leaf", d * math.cos(a), by + d * math.sin(a) - q * 0.35, 0.05, a + q * 4, fill="#ffd25a",
+                      line="#d0601a", lw=0.12, alpha=1 - smooth(0.6, 1.0, q))
+        img = add(img, aura(cv.layer(), c, "#ffb040", sig=4, k=1.0, a=0.8), 1.0)
+    return img

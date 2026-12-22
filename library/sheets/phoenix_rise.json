@@ -9,7 +9,7 @@
   "復活",
   "終極"
  ],
- "description": "地上燒起一圈火，一隻由火焰組成的鳳凰從火中往上衝，張開大大的火焰翅膀拍一下，尾羽拖出長長火線，最後化成金色火羽四散飄落。",
+ "description": "地上燒起一圈火環，一隻由火焰組成的鳳凰從火中往上衝，頭頂有火焰冠羽，兩邊翅膀由一根根火羽排成、用力拍一下，三條長尾羽在下面擺動，四周火星往上飄，最後炸開成金色火羽四散飄落。",
  "frameWidth": 448,
  "frameHeight": 448,
  "frames": 48,
@@ -26,5 +26,5 @@
  "imagePng": "sheets/phoenix_rise.png",
  "imageHalf": "sheets/half/phoenix_rise.webp",
  "seed": 2008,
- "bytes": 1318698
+ "bytes": 1644524
 }
