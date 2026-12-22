@@ -1444,7 +1444,7 @@
    "imagePng": "sheets/ice_shatter.png",
    "imageHalf": "sheets/half/ice_shatter.webp",
    "seed": 21,
-   "bytes": 427126
+   "bytes": 494702
   },
   {
    "id": "frost_nova",
@@ -1910,7 +1910,7 @@
    "imagePng": "sheets/hit_slash_x.png",
    "imageHalf": "sheets/half/hit_slash_x.webp",
    "seed": 92,
-   "bytes": 176068
+   "bytes": 197674
   },
   {
    "id": "hit_shock",
@@ -2838,7 +2838,7 @@
    "imagePng": "sheets/frost_arrow.png",
    "imageHalf": "sheets/half/frost_arrow.webp",
    "seed": 603,
-   "bytes": 230008
+   "bytes": 234040
   },
   {
    "id": "coin_pop",
@@ -4067,7 +4067,7 @@
    "imagePng": "sheets/enrage_aura.png",
    "imageHalf": "sheets/half/enrage_aura.webp",
    "seed": 1112,
-   "bytes": 1213626
+   "bytes": 1192926
   },
   {
    "id": "ghost_wail",
@@ -4361,7 +4361,7 @@
    "imagePng": "sheets/ice_spikes.png",
    "imageHalf": "sheets/half/ice_spikes.webp",
    "seed": 1302,
-   "bytes": 482618
+   "bytes": 517332
   },
   {
    "id": "chain_lightning",
@@ -4582,7 +4582,7 @@
     "衝擊",
     "近戰"
    ],
-   "description": "一個金色的大手掌印往前推出，四周一圈圈氣浪擴散，掌印後面帶著龍形的氣流，打到底時炸開金光。",
+   "description": "一個發光的金色大手掌印往前推出，後面拖著兩道金色殘影和一條氣流，前方一圈圈氣浪往外推，打到底時炸開金光和放射光芒，火星四散。",
    "frameWidth": 384,
    "frameHeight": 256,
    "frames": 30,
@@ -4599,7 +4599,7 @@
    "imagePng": "sheets/palm_wave.png",
    "imageHalf": "sheets/half/palm_wave.webp",
    "seed": 1402,
-   "bytes": 323814
+   "bytes": 525856
   },
   {
    "id": "golden_bell",
@@ -5845,7 +5845,7 @@
    "imagePng": "sheets/charm_hearts.png",
    "imageHalf": "sheets/half/charm_hearts.webp",
    "seed": 1904,
-   "bytes": 371918
+   "bytes": 400906
   },
   {
    "id": "confusion_swirl",
@@ -6288,7 +6288,7 @@
    "imagePng": "sheets/mana_restore.png",
    "imageHalf": "sheets/half/mana_restore.webp",
    "seed": 2103,
-   "bytes": 548680
+   "bytes": 570506
   },
   {
    "id": "cleanse_wave",

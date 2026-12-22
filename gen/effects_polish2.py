@@ -631,3 +631,79 @@ for _eid, _col, _k, _s, _f in (("wall_torch", "#ff9a30", 0.8, 7, 0.18), ("slime_
                                ("seal_stamp", "#ff4a3a", 0.6, 6, 0.0), ("thunder_orb", "#7ac8ff", 0.6, 6, 0.12),
                                ("buff_arrows", "#ffd060", 0.5, 5, 0.0), ("debuff_arrows", "#9a7aff", 0.5, 5, 0.0)):
     _halo(_eid, _col, _k, _s, _f)
+
+
+# ================================================================== round 37: more halos
+for _eid, _col, _k, _s, _f in (("ice_spikes", "#8ae0ff", 0.7, 5, 0.0), ("mana_restore", "#5a9aff", 0.55, 6, 0.0),
+                               ("frost_arrow", "#7ad0ff", 0.45, 5, 0.0), ("charm_hearts", "#ff5aa8", 0.5, 5, 0.0),
+                               ("hit_slash_x", "#ff7aa8", 0.7, 5, 0.0), ("ice_shatter", "#8ae0ff", 0.6, 5, 0.0),
+                               ("enrage_aura", "#ff3a20", 0.45, 7, 0.15)):
+    _halo(_eid, _col, _k, _s, _f)
+
+
+# ================================================================== round 38: palm_wave rewrite (glowing palm imprint)
+GOLDP = ("#ffffff", "#fff0b0", "#ffb52a", "#8a4a08")
+
+
+def _seg(c, x0, y0, x1, y1):
+    dx, dy = x1 - x0, y1 - y0
+    L2 = dx * dx + dy * dy
+    h = np.clip(((c.X - x0) * dx + (c.Y - y0) * dy) / L2, 0, 1)
+    return np.hypot(c.X - x0 - h * dx, c.Y - y0 - h * dy)
+
+
+def _palm_mask(c, px, py, s):
+    e = 0.012
+    d = np.hypot((c.X - px) / (0.36 * s), (c.Y - py + 0.12 * s) / (0.4 * s)) - 1
+    ee = e / (0.38 * s)
+    m = smooth(ee, -ee, d)
+    for fx_, top in ((-0.26, 0.72), (-0.09, 0.86), (0.09, 0.83), (0.26, 0.66)):
+        r = 0.085 * s
+        m = np.maximum(m, smooth(r + e, r - e, _seg(c, px + fx_ * s, py + 0.1 * s, px + fx_ * s * 1.08, py + top * s)))
+    r = 0.095 * s
+    m = np.maximum(m, smooth(r + e, r - e, _seg(c, px - 0.28 * s, py - 0.2 * s, px - 0.6 * s, py + 0.18 * s)))
+    return m
+
+
+@upgrade("palm_wave", glam=0.7,
+         desc="一個發光的金色大手掌印往前推出，後面拖著兩道金色殘影和一條氣流，前方一圈圈氣浪往外推，打到底時炸開金光和放射光芒，火星四散。")
+def palm_wave(c, t, st, old):
+    img = c.blank()
+    q = ease_out(np.clip(t / 0.4, 0, 1), 2.2)
+    px = -0.62 + 1.0 * q
+    burst = np.clip((t - 0.38) / 0.4, 0, 1)
+    fade = 1 - smooth(0.65, 1.0, t)
+    s = 0.42 * (0.55 + 0.45 * q) * (1 + 0.25 * burst)
+    # qi trail
+    if q > 0.05:
+        img = add(img, comet(c, px - 0.05, 0.0, px - 0.85 * q - 0.1, 0.02 * math.sin(t * 9), 0.11 * (0.5 + 0.5 * q),
+                             GOLDP, sig=6, a=0.55 * fade * (1 - burst * 0.5)), 1.0)
+    # afterimages
+    for k, (dx, a) in enumerate(((0.26, 0.22), (0.14, 0.38))):
+        if q < 0.98:
+            m = _palm_mask(c, px - dx * q, 0.0, s * (0.9 + 0.05 * k))
+            img = add(img, layer(hexc("#ffb52a"), m * a * 0.6 * fade * (1 - q * 0.6)), 1.0)
+    # pressure rings ahead of the palm
+    for i in range(4):
+        rq = np.clip((t - 0.05 - i * 0.08) / 0.45, 0, 1)
+        if 0 < rq < 1:
+            img = add(img, shock(c, px + 0.08 + 0.35 * rq, 0.0, 0.1 + 0.22 * rq, 0.012, GOLDP, sy=1.7,
+                                 a=(1 - rq) ** 1.3 * 0.75 * fade, sig=4), 1.0)
+    # the palm itself: translucent gold fill, bright rim
+    m = _palm_mask(c, px, 0.0, s)
+    inner = smooth(0.8, 0.98, blur(m, 3.0))
+    pa = fade * (1 - burst * 0.75)
+    img = over(img, layer(hexc("#ffc03a"), m * 0.55 * pa))
+    img = add(img, layer(hexc("#fff0b0"), inner * smooth(0.35 * s, 0.0, np.hypot(c.X - px, c.Y + 0.1 * s)) * 0.6 * pa), 1.0)
+    img = add(img, hot(c, m * (1 - inner), GOLDP, sig=6, a=pa, hdr=1.15), 1.0)
+    if burst > 0:
+        img = add(img, rays(c, px + 0.05, 0.0, 9, 0.05, 0.7 * ease_out(burst, 2), 6, 1402, burst * 0.6,
+                            "#ffd25a", a=(1 - burst) * 0.85), 1.0)
+        img = add(img, shock(c, px + 0.05, 0.0, 0.08 + 0.55 * ease_out(burst, 2), 0.02, GOLDP, a=(1 - burst) ** 1.2, sig=5), 1.0)
+        img = add(img, hot(c, smooth(0.22 * (1 - burst) + 0.02, 0.0, np.hypot(c.X - px - 0.05, c.Y)), GOLDP, sig=8,
+                           a=(1 - burst) ** 0.8), 1.0)
+        if "p" not in st:
+            st["p"] = Particles(np.random.default_rng(c.seed), 34, origin=(0.42, 0), speed=(0.8, 1.9),
+                                angle=(-1.4, 1.4), size=(0.008, 0.018), life=(0.3, 0.55), delay=(0.38, 0.45), drag=2.0)
+        draw_sparks(img, c, st["p"], t, "#ffd25a", core="#ffffff", tail=0.05)
+    return img

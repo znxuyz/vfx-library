@@ -8,7 +8,7 @@
   "衝擊",
   "近戰"
  ],
- "description": "一個金色的大手掌印往前推出，四周一圈圈氣浪擴散，掌印後面帶著龍形的氣流，打到底時炸開金光。",
+ "description": "一個發光的金色大手掌印往前推出，後面拖著兩道金色殘影和一條氣流，前方一圈圈氣浪往外推，打到底時炸開金光和放射光芒，火星四散。",
  "frameWidth": 384,
  "frameHeight": 256,
  "frames": 30,
@@ -25,5 +25,5 @@
  "imagePng": "sheets/palm_wave.png",
  "imageHalf": "sheets/half/palm_wave.webp",
  "seed": 1402,
- "bytes": 323814
+ "bytes": 525856
 }

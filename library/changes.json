@@ -107,6 +107,14 @@
   "seal_stamp",
   "thunder_orb",
   "buff_arrows",
-  "debuff_arrows"
+  "debuff_arrows",
+  "ice_spikes",
+  "mana_restore",
+  "frost_arrow",
+  "charm_hearts",
+  "hit_slash_x",
+  "ice_shatter",
+  "enrage_aura",
+  "palm_wave"
  ]
 }
