@@ -84,6 +84,11 @@ main{max-width:1240px;margin:auto;padding:16px}
 .arcpair figcaption{font-weight:700;font-size:14.5px;margin:0 0 4px}
 .arcst{background:#100e1b;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
 .arcst canvas{width:100%;height:100%;display:block}
+.mechwrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin:6px 0 10px}
+@media(max-width:760px){.mechwrap{grid-template-columns:1fr}}
+.mechst{aspect-ratio:16/9;touch-action:none}
+.mechinfo{font-size:15px;line-height:1.55}.mechinfo p{margin:0 0 8px}
+#mechlist button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .arcbox .btn{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .arcbox .btn[aria-pressed=true],#arcschools button[aria-pressed=true],#arcskills button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #arcskills button small{opacity:.7;margin-left:4px;font-size:12px}
@@ -193,7 +198,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
 <main>
   <section class="arcbox" id="arcade" aria-labelledby="arch" hidden>
     <h2 id="arch">地下城招式・改前和改後</h2>
-    <p class="edtip">這些是秘儀地城裡真的招式，在雲端開遊戲、對四隻木頭怪放招錄下來的畫面（遊戲鏡頭的距離）。左邊是現在遊戲裡的樣子，右邊是升級後的樣子。</p>
+    <p class="edtip">這些是秘儀地城裡真的招式，在雲端開遊戲、對幾隻木頭怪放招錄下來的畫面（遊戲鏡頭的距離）。左邊是現在遊戲裡的樣子，右邊是升級後的樣子。</p>
     <div class="ctabs" id="arcschools" role="group" aria-label="流派"></div>
     <div class="sbtns" id="arcskills" role="group" aria-label="招式"></div>
     <div class="arcpair">
@@ -204,6 +209,20 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
       <button class="btn" id="arcrep">重播</button>
       <button class="btn" id="arcslow" aria-pressed="false">慢動作</button>
       <span class="ednote" id="arcnow"></span>
+    </div>
+  </section>
+  <section class="arcbox" id="mech" aria-labelledby="mechh">
+    <h2 id="mechh">新招式試玩（提案，還沒放進遊戲）</h2>
+    <p class="edtip">七招的施放方式改成新玩法：彈射、記帳結算、連續突進、分身重放、鎖鏈分傷、封存結算。點一招就會放出來；點場地可以走位，按空白鍵也能放目前這招。白色小光球是自動普攻，用來看鎖鏈、帳本、分身這些「接著打才有效」的招。</p>
+    <div class="sbtns" id="mechlist" role="group" aria-label="提案招式"></div>
+    <div class="mechwrap">
+      <div class="arcst mechst"><canvas id="mechcv" width="960" height="540" aria-label="新招式試玩場地"></canvas></div>
+      <div class="mechinfo" id="mechinfo" aria-live="polite"></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="mechcast">再放一次</button>
+      <button class="btn" id="mechauto" aria-pressed="true">自動普攻</button>
+      <button class="btn" id="mechreset">重新擺怪</button>
     </div>
   </section>
   <section class="skbox" id="skills" aria-labelledby="skh">
@@ -1254,5 +1273,6 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
   $a("#arcslow").onclick = e => { slow = !slow; e.currentTarget.setAttribute("aria-pressed", String(slow)); };
 })();
 </script>
+<script src="player/mech-demo.js"></script>
 </body>
 </html>
