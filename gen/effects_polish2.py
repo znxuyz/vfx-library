@@ -980,3 +980,5 @@ for _eid, _col, _k, _s, _f in (("holo_scan", "#3affc0", 0.5, 5, 0.0), ("flying_s
     _halo(_eid, _col, _k, _s, _f)
 _soft_edges("haste_wind", right=0.7, left=0.7)
 _soft_edges("thunder_god", right=0.8, left=0.8)
+_halo("coin_rain", "#ffc83a", 0.6, 4, 0.0)
+_halo("xp_orbs", "#5aff8a", 0.5, 4, 0.0)

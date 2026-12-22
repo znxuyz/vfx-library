@@ -3423,7 +3423,7 @@
    "imagePng": "sheets/coin_rain.png",
    "imageHalf": "sheets/half/coin_rain.webp",
    "seed": 1002,
-   "bytes": 809908
+   "bytes": 863910
   },
   {
    "id": "leaf_whirl",
@@ -5374,7 +5374,7 @@
    "imagePng": "sheets/xp_orbs.png",
    "imageHalf": "sheets/half/xp_orbs.webp",
    "seed": 1704,
-   "bytes": 623200
+   "bytes": 648780
   },
   {
    "id": "quest_check",
