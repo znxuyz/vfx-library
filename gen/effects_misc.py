@@ -173,12 +173,9 @@ def explosion_big(c, t, st):
     X, Y, R = c.X, c.Y, c.R
     if t > 0.15:
         k = (t - 0.15) / 0.85
-        for i, (cx, cy, rr) in enumerate(((0, 0.05, 0.5), (-0.3, -0.05, 0.32), (0.32, 0.0, 0.34), (0.0, 0.35, 0.36))):
-            Xs = X - cx * (0.5 + 0.5 * k)
-            Ys = Y - cy * (0.5 + 0.5 * k) - 0.3 * k
-            d = puff_field(c, 0, 0, rr * (0.4 + 0.6 * ease_out(k, 2)), k * 0.4 + i, 11 + i, 0.8, 2.2, X=Xs, Y=Ys)
-            d -= ease_in(k, 1.6) * 1.3
-            img = over(img, cel_volume(c, d * 0.6, ("#1c1418", "#3a2a2e", "#5e4646", "#8a6a62"), depth=0.08, soft=0.025))
+        from fxkit import dust_ring_puffs
+        img = dust_ring_puffs(c, img, k, -0.05 + 0.3 * k, 11, sc=1.0, n=13, cols=("#2a1e22", "#4a3638", "#705656", "#9a7a70"),
+                              rim="#140c10", alpha=0.92, sy=0.85, disk=True)
     grow = ease_out(t / 0.35, 3)
     rad = 0.12 + 0.48 * grow
     n = c.warp_noise(2.2, 0.2, -t * 0.3, 1.2, 7, X=X * (1 - 0.4 * grow), Y=Y * (1 - 0.4 * grow) - t * 0.3)
