@@ -54,7 +54,7 @@ import effects_polish2  # noqa: F401,E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")
-LIB_VERSION = "0.29.0"
+LIB_VERSION = "0.30.0"
 
 
 def grid(n, fw, fh):
@@ -168,6 +168,8 @@ def manifest():
                                    "events": a.get("events", [])} for k, a in r.anims.items()}})
     m = {"name": "vfx-library", "version": LIB_VERSION, "count": len(items),
          "categories": cats, "rigs": rigs, "classes": "classes.json", "effects": items}
+    import arcade_entries   # 秘儀地城的招式混進一般分類(帶 uses),寫 uses.json
+    arcade_entries.merge(m)
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf8") as f:
         json.dump(m, f, ensure_ascii=False, indent=1)
     return m

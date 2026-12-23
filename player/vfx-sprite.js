@@ -42,6 +42,17 @@
     });
   }
 
+  // a sheet that is one part of a bigger picture (meta.crop = [x, y, w, h] in that picture's pixels):
+  // copy that part out once, so drawing, recolouring and exporting work the same as for any other sheet
+  function cropImg(img, c) {
+    if (!c || typeof document === "undefined") return img;
+    var w = img.naturalWidth || img.width, k = c[0] + c[2] <= w ? 1 : w / (c[0] + c[2]);
+    var cv = document.createElement("canvas");
+    cv.width = Math.round(c[2] * k); cv.height = Math.round(c[3] * k);
+    cv.getContext("2d").drawImage(img, c[0] * k, c[1] * k, c[2] * k, c[3] * k, 0, 0, cv.width, cv.height);
+    return cv;
+  }
+
   function Sheet(meta, img, half) {
     this.meta = meta;
     this.img = img;
@@ -378,9 +389,21 @@
     var half = this.quality === "half";
     var file = half ? m.imageHalf : this.quality === "png" ? m.imagePng : m.image;
     this._used = this._used || [];
-    this.sheets[id] = loadImage(this.base + file).then(function (img) { self._keep(id); return (self.ready[id] = new Sheet(m, img, half)); },
+    this.sheets[id] = loadImage(this.base + file).then(function (img) { self._keep(id); return (self.ready[id] = new Sheet(m, cropImg(img, m.crop), half)); },
       function (e) { delete self.sheets[id]; throw e; });   // forget a failed load so the next ask tries again
     return this.sheets[id];
+  };
+
+  /** One of an effect's other versions (meta.variants[k]: another picture or another part of one, e.g. 升級前 / 中畫質).
+      Cached like a sheet; draws with the effect's own frame size. */
+  Library.prototype.variant = function (id, k) {
+    var m = this.byId[id], v = m && m.variants && m.variants[k];
+    if (!v) return this.sheet(id);
+    var key = id + "#" + k, self = this;
+    if (this.sheets[key]) return this.sheets[key];
+    this.sheets[key] = loadImage(this.base + v.image).then(function (img) { self._keep(key); return (self.ready[key] = new Sheet(m, cropImg(img, v.crop), false)); },
+      function (e) { delete self.sheets[key]; throw e; });
+    return this.sheets[key];
   };
 
   /** The same sheet with a look's baked parts applied; cached per look. */

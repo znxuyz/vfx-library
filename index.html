@@ -76,6 +76,8 @@ main{max-width:1240px;margin:auto;padding:16px}
 .lookwb .lcols{color:#b9b2d6}
 .lcols input[type=color]{width:44px;height:36px;border:0;background:none;padding:0}
 .f input[type=color]{width:56px;height:36px;border:0;background:none;padding:0}
+.vars .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tile .use{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;background:#ffd36a;color:#2a1d00;font-size:11px;vertical-align:1px}
 .arcbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 18px}
 .arcbox h2{margin:0 0 6px;font-size:22px}
 .arcpair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 10px}
@@ -177,6 +179,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
         <button class="btn pick" id="pickBig" aria-pressed="false">選這個</button>
         <label class="sp">速度 <input type="range" id="speed" min="0.25" max="2" step="0.25" value="1"><span id="spv">1×</span></label>
       </div>
+      <div class="row vars" id="vars" role="group" aria-label="這一招的其他版本" hidden></div>
       <details class="lookwb" id="lookwb">
         <summary>改這款的外觀<small id="lookstate">原樣</small></summary>
         <div class="in">
@@ -197,22 +200,6 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
 </header>
 <nav class="cats" aria-label="分類"><div class="in" id="cats"></div></nav>
 <main>
-  <section class="arcbox" id="arcade" aria-labelledby="arch" hidden>
-    <h2 id="arch">地下城招式・改前和改後</h2>
-    <p class="edtip">這些是秘儀地城裡真的招式，在雲端開遊戲、對幾隻木頭怪放招錄下來的畫面（遊戲鏡頭的距離）。左邊是現在遊戲裡的樣子，右邊是升級後的樣子。</p>
-    <div class="ctabs" id="arcschools" role="group" aria-label="流派"></div>
-    <div class="sbtns" id="arcskills" role="group" aria-label="招式"></div>
-    <div class="arcpair">
-      <figure><figcaption>改前（遊戲現在）</figcaption><div class="arcst"><canvas id="arcA" width="640" height="480" aria-label="改前"></canvas></div></figure>
-      <figure><figcaption>改後</figcaption><div class="arcst"><canvas id="arcB" width="640" height="480" aria-label="改後"></canvas></div></figure>
-    </div>
-    <div class="row">
-      <button class="btn" id="arcrep">重播</button>
-      <button class="btn" id="arcslow" aria-pressed="false">慢動作</button>
-      <span class="arctier" id="arctier" hidden role="group" aria-label="改後的畫質"><button class="btn" data-t="0" aria-pressed="true">高畫質</button><button class="btn" data-t="1" aria-pressed="false">中畫質</button><button class="btn" data-t="2" aria-pressed="false">低畫質</button></span>
-      <span class="ednote" id="arcnow"></span>
-    </div>
-  </section>
   <section class="arcbox" id="mech" aria-labelledby="mechh">
     <h2 id="mechh">新招式試玩（提案，還沒放進遊戲）</h2>
     <p class="edtip">十招的施放方式改成新玩法：彈射、記帳結算、連續突進、分身重放、鎖鏈分傷、封存結算、殘影補刀、聚怪塌陷、疊層收尾。點一招就會放出來；點場地可以走位，按空白鍵也能放目前這招。白色小光球是自動普攻，用來看鎖鏈、帳本、分身這些「接著打才有效」的招。</p>
@@ -323,7 +310,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
 const CAT = {fire:"火焰",ice:"冰霜",lightning:"雷電",holy:"聖光",dark:"暗影",wind:"風",earth:"大地",water:"水",
   impact:"打擊",smoke:"煙塵",explosion:"爆炸",circle:"法陣",
   status:"狀態",reward:"獎勵慶祝",oriental:"東方",
-  projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送",character:"角色動作",nature:"自然植物",scifi:"科幻",ultimate:"終極大招",support:"輔助增益",pet:"寵物召喚",boss:"首領招式"};
+  projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送",character:"角色動作",nature:"自然植物",scifi:"科幻",ultimate:"終極大招",support:"輔助增益",pet:"寵物召喚",boss:"首領招式",magic:"奧術"};
 const $ = s => document.querySelector(s);
 const KEY = "vfx-picks-v1";
 let picks = [];
@@ -331,6 +318,7 @@ try { picks = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { picks
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} };
 
 let bigErr = false;
+let curVar = -1;
 let lib, half, cur = null, bigT = 0, speed = 1, bigSheet = null, curCat = "all", bigLook = null, bigFx = null;
 const tiles = [];
 const visible = new Set();
@@ -395,8 +383,24 @@ async function show(id) {
   $("#nm").textContent = m.name;
   $("#meta").textContent = CAT[m.category] + " · " + m.frames + " 格 · " + m.fps + " fps · " + m.frameWidth + "×" + m.frameHeight + (m.loop ? " · 無縫循環" : " · 單次");
   $("#desc").textContent = m.description;
+  if (m.uses) $("#meta").textContent += " · " + m.uses.join("、") + "在用";
+  curVar = -1; buildVars(m);
   renderPicks();
   await bakeBig();
+}
+
+/* 同一招的其他版本(地下城的招式:升級前、中畫質、低畫質…):大舞台切換播放 */
+function buildVars(m) {
+  const box = $("#vars"); box.textContent = "";
+  box.hidden = !(m.variants && m.variants.length);
+  if (box.hidden) return;
+  const items = [[-1, m.uses ? "現在遊戲裡" : "這一版"]].concat(m.variants.map((v, k) => [k, v.label]));
+  for (const [k, label] of items) {
+    const b = el("button", "btn", label);
+    b.setAttribute("aria-pressed", String(k === curVar));
+    b.onclick = () => { curVar = k; for (const x of box.children) x.setAttribute("aria-pressed", String(x === b)); bigT = 0; bigSheet = null; bakeBig(); };
+    box.append(b);
+  }
 }
 
 // load the big stage's sheet with the baked parts of bigLook
@@ -404,7 +408,7 @@ async function bakeBig() {
   const m = cur; if (!m) return;
   bigErr = false;
   let sh;
-  try { sh = await (bigLook ? lib.sheetLook(m.id, bigLook) : lib.sheet(m.id)); }
+  try { sh = await (curVar >= 0 ? lib.variant(m.id, curVar) : bigLook ? lib.sheetLook(m.id, bigLook) : lib.sheet(m.id)); }
   catch (e) { try { sh = await half.sheet(m.id); } catch (e2) { if (cur === m) bigErr = true; return; } }
   if (cur === m) { bigSheet = sh; bigFx = new VFX.Effect(sh, { look: bigLook || {}, loop: true }); }
 }
@@ -441,6 +445,19 @@ function buildCats() {
     };
     box.append(b);
   }
+  /* 專案在用的特效(library/uses.json;每筆 effect 也帶 uses):多一顆分類鈕,格子上標「地下城」 */
+  const used = lib.manifest.effects.filter(e => e.uses && e.uses.length);
+  if (used.length) {
+    const b = el("button", null, "地下城在用");
+    b.append(el("span", "n", String(used.length)));
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      curCat = "used";
+      for (const x of box.children) x.setAttribute("aria-pressed", x === b);
+      for (const t of tiles) t.box.hidden = !(t.meta.uses && t.meta.uses.length);
+    };
+    box.insertBefore(b, box.children[1] || null);
+  }
   /* 這一輪新做和重做的特效:多一顆分類鈕,格子上標「新」「重做」 */
   fetch("library/changes.json").then(r => r.ok ? r.json() : null).then(ch => {
     if (!ch) return;
@@ -469,6 +486,7 @@ function buildGrid() {
     const cv = el("canvas"); cv.width = 220; cv.height = 220; cvb.append(cv);
     const b = el("div", "b");
     const nm = el("div", "nm", m.name); nm.append(el("small", null, (CAT[m.category] || m.category) + (m.loop ? " · 循環" : "")));
+    if (m.uses) nm.append(el("span", "use", "地下城"));
     const heart = el("button", "heart", "選"); heart.setAttribute("aria-label", "選擇 " + m.name);
     b.append(nm, heart); box.append(cvb, b); g.append(box);
     const t = { id: m.id, meta: m, box, cv, ctx: cv.getContext("2d"), heart, sheet: null, off: Math.random() * 2 };
@@ -609,7 +627,7 @@ const ANIM = { idle: "待機", cast_forward: "向前施法", cast_up: "舉杖向
 const SCREEN = [["shake", "畫面震動"], ["flash", "閃光"], ["slow", "慢動作"]];
 const CATN = {fire:"火焰",ice:"冰霜",lightning:"雷電",holy:"聖光",dark:"暗影",wind:"風",earth:"大地",water:"水",
   impact:"打擊",smoke:"煙塵",explosion:"爆炸",circle:"法陣",status:"狀態",reward:"獎勵慶祝",oriental:"東方",
-  projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送",character:"角色動作",nature:"自然植物",scifi:"科幻",ultimate:"終極大招",support:"輔助增益",pet:"寵物召喚",boss:"首領招式"};
+  projectile:"飛行道具",ui:"介面回饋",ambient:"天氣氛圍",arcane:"傳送",character:"角色動作",nature:"自然植物",scifi:"科幻",ultimate:"終極大招",support:"輔助增益",pet:"寵物召喚",boss:"首領招式",magic:"奧術"};
 const clone = o => JSON.parse(JSON.stringify(o));
 const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 
@@ -828,7 +846,7 @@ function fxSelect(value, allowNone) {
   if (allowNone) { const o = el("option", null, "（不要）"); o.value = ""; sel.append(o); }
   if (!fxOptions) {
     fxOptions = {};
-    for (const m of lib.manifest.effects) (fxOptions[m.category] = fxOptions[m.category] || []).push(m);
+    for (const m of lib.manifest.effects) if (!m.clip) (fxOptions[m.category] = fxOptions[m.category] || []).push(m);
   }
   for (const cat in fxOptions) {
     const g = el("optgroup"); g.label = CATN[cat] || cat;
@@ -1238,79 +1256,6 @@ Promise.all([VFXRig.loadClasses("library/classes.json"), VFX.load("library/manif
   requestAnimationFrame(loop);
 }).catch(() => { $("#sknow").textContent = "角色技能載入失敗"; });
 }
-</script>
-<script>
-/* 地下城招式改前改後:library/arcade/index.json 列出錄好的招式,兩張序列圖並排同步播放 */
-(() => {
-  const $a = s => document.querySelector(s);
-  const SCH = { rune: "盧恩", tarot: "塔羅", iching: "易經", astro: "占星", ganzhi: "干支", alchemy: "煉金" };
-  const KIND = { card: "單牌", combo: "組合", ult: "大招" };
-  let list = [], cur = null, t = 0, slow = false, imgs = {}, tierIx = 0;
-  /* 下載一張序列圖;失敗會再試兩次,還是不行就不記住,下次點再試 */
-  const get1 = (src, n) => new Promise(ok => { const im = new Image(); im.onload = () => ok(im);
-    im.onerror = () => n > 0 ? setTimeout(() => get1(src, n - 1).then(ok), 700) : ok(null); im.src = src; });
-  const load = src => imgs[src] || (imgs[src] = get1(src, 2).then(im => { if (!im) delete imgs[src]; return im; }));
-  fetch("library/arcade/index.json").then(r => r.ok ? r.json() : null).then(j => {
-    if (!j || !j.items || !j.items.length) return;
-    list = j.items; $a("#arcade").hidden = false;
-    const schools = [...new Set(list.map(x => x.school))];
-    const tabs = $a("#arcschools");
-    schools.forEach((s, i) => {
-      const b = document.createElement("button"); b.textContent = SCH[s] || s; b.setAttribute("aria-pressed", i === 0);
-      b.onclick = () => { for (const x of tabs.children) x.setAttribute("aria-pressed", x === b); skills(s); };
-      tabs.append(b);
-    });
-    skills(schools[0]);
-  }).catch(() => {});
-  function skills(s) {
-    const box = $a("#arcskills"); box.textContent = "";
-    list.filter(x => x.school === s).forEach((x, i) => {
-      const b = document.createElement("button"); b.textContent = x.name;
-      const k = document.createElement("small"); k.textContent = KIND[x.kind] || ""; b.append(k);
-      b.setAttribute("aria-pressed", i === 0);
-      b.onclick = () => { for (const y of box.children) y.setAttribute("aria-pressed", y === b); pick(x); };
-      box.append(b);
-      if (i === 0) pick(x);
-    });
-  }
-  async function pick(x) {
-    cur = x; t = 0; x.ia = undefined;
-    for (const id of ["#arcA", "#arcB"]) { const c = $a(id), g = c.getContext("2d"); g.fillStyle = "#100e1b"; g.fillRect(0, 0, c.width, c.height);
-      g.fillStyle = "rgba(255,255,255,.5)"; g.font = "18px sans-serif"; g.textAlign = "center"; g.fillText("載入中…", c.width / 2, c.height / 2); }
-    $a("#arcnow").textContent = (SCH[x.school] || x.school) + "・" + x.name + "（" + (KIND[x.kind] || "") + "）";
-    $a("#arctier").hidden = !x.tiers;
-    if (x.tiers && tierIx > 0) { const [p, q] = await Promise.all([load(x.pair), load(x.tiers)]); if (cur === x) { x.ia = p; x.ib = q; x.ox = x.tierW * tierIx; } }
-    else if (x.pair) { const p = await load(x.pair); if (cur === x) { x.ia = p; x.ib = p; x.ox = x.half; } }
-    else { const [a, b] = await Promise.all([load(x.before), load(x.after)]); if (cur === x) { x.ia = a; x.ib = b; x.ox = 0; } }
-  }
-  function drawOne(cv, im, m, f, ox) {
-    const g = cv.getContext("2d"); g.fillStyle = "#100e1b"; g.fillRect(0, 0, cv.width, cv.height);
-    if (!im) { g.fillStyle = "rgba(255,255,255,.5)"; g.font = "16px sans-serif"; g.textAlign = "center"; g.fillText("沒載到,再點一次這招", cv.width / 2, cv.height / 2); return; }
-    if (f < 0) return;
-    const sx = (ox || 0) + (f % m.cols) * m.frameWidth, sy = Math.floor(f / m.cols) * m.frameHeight;
-    g.drawImage(im, sx, sy, m.frameWidth, m.frameHeight, 0, 0, cv.width, cv.height);
-  }
-  let last = performance.now();
-  function loop(now) {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (cur && cur.ia !== undefined) {
-      t += dt * (slow ? 0.3 : 1);
-      const m = cur.meta, n = m.frames, cyc = n / m.fps + 0.7, k = t % cyc, f = Math.floor(k * m.fps);
-      const fr = f < n ? f : -1;
-      drawOne($a("#arcA"), cur.ia, m, fr, 0); drawOne($a("#arcB"), cur.ib, m, fr, cur.ox);
-    }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-  $a("#arcrep").onclick = () => { t = 0; };
-  /* 有錄三種畫質的招式:改後那一格可以切高 / 中 / 低 */
-  for (const b of $a("#arctier").children) b.onclick = () => {
-    tierIx = +b.dataset.t;
-    for (const y of $a("#arctier").children) y.setAttribute("aria-pressed", String(y === b));
-    if (cur) pick(cur);
-  };
-  $a("#arcslow").onclick = e => { slow = !slow; e.currentTarget.setAttribute("aria-pressed", String(slow)); };
-})();
 </script>
 <script src="player/mech-demo.js"></script>
 <script src="player/stress-demo.js"></script>

@@ -1,5 +1,5 @@
 {
- "note": "秘儀地城的真招式,在雲端試招台錄的;pair 圖左半 = 遊戲現在,右半 = live/arcade 升級後",
+ "note": "秘儀地城的真招式,在雲端試招台錄的;pair 圖左半 = 遊戲現在,右半 = live/arcade 升級後。elem/text 從地下城的牌組資料(js/arcade/01b、01d)抄來,gen/arcade_entries.py 用它把這些招式混進 manifest",
  "items": [
   {
    "school": "alchemy",
@@ -17,7 +17,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/alchemy-sulfur.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "fire",
+   "text": "硫磺火彈:鎖定處爆炸 22 點,留下 2 秒火焰"
   },
   {
    "school": "alchemy",
@@ -33,7 +35,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "三發高速汞珠各 10 點,每發可再穿 1 隻"
   },
   {
    "school": "alchemy",
@@ -49,7 +53,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "鹽晶護殼:得 14 護盾,身邊 2 格鹽圈 3 秒讓怪減速 40%,圈裡的怪持續傷害每秒延長 1 秒"
   },
   {
    "school": "alchemy",
@@ -65,7 +71,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "慢速大鉛球 18 點並減速 50% 3 秒,撞到牆會彈回來 2 次(每彈一次可以再打同一隻)"
   },
   {
    "school": "alchemy",
@@ -81,7 +89,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "得 16 護盾;下一次引爆範圍 +50%,兩張組合技引爆也會傳染"
   },
   {
    "school": "alchemy",
@@ -97,7 +107,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "鐵屑霰彈:前方 7 發各 7 點"
   },
   {
    "school": "alchemy",
@@ -113,7 +125,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "回 8 血;最近的怪被魅惑發呆 2 秒"
   },
   {
    "school": "alchemy",
@@ -129,7 +143,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "水銀在怪物之間彈跳 4 次,每次 14 點"
   },
   {
    "school": "alchemy",
@@ -145,7 +161,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "ice",
+   "text": "鎖定處月銀爆裂 10 點,凍結 1.5 秒"
   },
   {
    "school": "alchemy",
@@ -161,7 +179,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "穿透金光 30 點;被它打倒的怪多掉 2 枚金幣"
   },
   {
    "school": "alchemy",
@@ -177,7 +197,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "二段:腳下火環 2.4 格內 16 點 → 燒剩的灰炸開 3.4 格內 10 點"
   },
   {
    "school": "alchemy",
@@ -193,7 +215,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "鎖定處王水池 3 秒:每 0.5 秒 5 點,泡到的怪受傷 +15%"
   },
   {
    "school": "alchemy",
@@ -209,7 +233,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "腐化黑霧彈 8 點,再疊 3 層中毒"
   },
   {
    "school": "alchemy",
@@ -225,7 +251,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "3 格內的怪 8 點並全部彈開;彈開前層數最多的那隻,把每種層數的一半分給其他怪"
   },
   {
    "school": "alchemy",
@@ -241,7 +269,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "蒸氣噴發:2.5 格內 10 點並潮濕;自己回 6 血"
   },
   {
    "school": "alchemy",
@@ -257,7 +287,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "化成煙往前閃現 4 格,原地爆開 12 點"
   },
   {
    "school": "alchemy",
@@ -273,7 +305,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "把鎖定處 4 格內的小怪吸到一起,12 點"
   },
   {
    "school": "alchemy",
@@ -289,7 +323,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "鎖定處發酵泡泡 3 秒:越脹越大,每 0.5 秒 6 點"
   },
   {
    "school": "alchemy",
@@ -305,7 +341,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "鎖定處 2 格凝固 8 點,全部暈眩 1.2 秒;被凝固的怪下一次被引爆 ×1.5"
   },
   {
    "school": "alchemy",
@@ -321,7 +359,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "3 格內的怪被定在原地(減速 90%)2 秒,期間身上的持續傷害不會倒數;自己 Armor +3 3 秒"
   },
   {
    "school": "alchemy",
@@ -337,7 +377,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "一顆紅丹 10 點,打中或飛到盡頭裂成 4 顆追蹤小紅丹各 9 點;打中的怪層數 ×1.5,小紅丹每打中一隻再疊 1 層"
   },
   {
    "school": "alchemy",
@@ -353,7 +395,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "二段:紅色酊劑穿透 34 點,落點炸開 12 點 → 0.35 秒後同一點噴出火柱 14 點並推開"
   },
   {
    "school": "alchemy",
@@ -371,7 +415,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/alchemy-alPewter.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "phys",
+   "text": "先得 12 護盾,蓄力 0.45 秒後重錘砸下 2.4 格內 44 點,減速 60% 3 秒"
   },
   {
    "school": "alchemy",
@@ -387,7 +433,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "鋼針暴雨:前方 12 發各 9 點"
   },
   {
    "school": "alchemy",
@@ -403,7 +451,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "青銅化 5 秒:Armor +5,兩個青銅齒輪在身邊 1.9 格外對轉,碰到的怪 10 點並撞開"
   },
   {
    "school": "alchemy",
@@ -419,7 +469,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "水銀彈跳 6 次各 16 點,每跳回 1 血"
   },
   {
    "school": "alchemy",
@@ -435,7 +487,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "3 格內的怪 20 點並凍結 2 秒"
   },
   {
    "school": "alchemy",
@@ -451,7 +505,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "ice",
+   "text": "金銀雙光束一順一逆,繞身旁轉一圈(4 秒),掃到的怪各 42 點"
   },
   {
    "school": "alchemy",
@@ -467,7 +523,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "金色酊劑 45 點穿透;被它打中的怪每隻掉 2 枚金幣"
   },
   {
    "school": "alchemy",
@@ -483,7 +541,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "在鎖定處埋下腐土 8 秒,有怪踩到就炸開 14 點,並冒出 3 格毒沼 4 秒:每 0.5 秒 7 點,受傷 +15%"
   },
   {
    "school": "alchemy",
@@ -499,7 +559,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "回 12 血;4 格內的怪 14 點並推開"
   },
   {
    "school": "alchemy",
@@ -515,7 +577,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "把 5 格內小怪吸到鎖定處,爆開 30 點"
   },
   {
    "school": "alchemy",
@@ -531,7 +595,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "6 顆追蹤紅丹各 14 點,命中回 1 血"
   },
   {
    "school": "alchemy",
@@ -549,7 +615,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/alchemy-alStone.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "fire",
+   "text": "回 30% 生命、得 30 護盾,金色新星掃過全場 50 點"
   },
   {
    "school": "alchemy",
@@ -565,7 +633,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "全場每秒 12 點毒傷 5 秒,受傷 +25%"
   },
   {
    "school": "alchemy",
@@ -581,7 +651,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "全場 40 點聖光、凍結 1.5 秒,自己回 20 血"
   },
   {
    "school": "alchemy",
@@ -597,7 +669,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "日輪繞身 6 秒,8 道光刃一內一外伸縮,各 20 點並推開,打倒的怪掉金幣"
   },
   {
    "school": "alchemy",
@@ -613,7 +687,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "化成不死鳥向前衝 7 格,沿路 60 點火傷,身後火路燒 2 秒,盡頭炸開 30 點;5 秒內第一次致命傷改成回 30 血"
   },
   {
    "school": "alchemy",
@@ -629,7 +705,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "二段:全場灌鉛 20 點、減速 60% 3 秒並往你身邊拉 → 1 秒後金光灑落全場 90 點,打倒的怪各掉 3 枚金幣"
   },
   {
    "school": "alchemy",
@@ -645,7 +723,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "日王與月后沿 8 字形交錯飛 6 秒,碰到的怪推開,並輪流朝最近的怪射出日炎、月霜(減速),每 0.4 秒一發 20 點;回 20 血"
   },
   {
    "school": "astro",
@@ -663,7 +743,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/astro-aries.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "fire",
+   "text": "火焰羊角衝撞:前方爆炸 10 點並把怪撞退,留下火海每秒 8 點 3 秒"
   },
   {
    "school": "astro",
@@ -679,7 +761,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "獅鬃火環:熱度額外 +15;身邊爆出火環推開貼身的怪,腳下大片火海每秒 8 點 3 秒"
   },
   {
    "school": "astro",
@@ -695,7 +779,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "火焰神箭:射出 10 點追蹤火箭,遠處落下火雨,火海每秒 8 點 3 秒"
   },
   {
    "school": "astro",
@@ -711,7 +797,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "蟹殼水盾:周圍怪物潮濕(受火、雷傷 +30%)5 秒,自己得 4 護盾"
   },
   {
    "school": "astro",
@@ -727,7 +815,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "毒針自動三連刺:一刺一隻(怪不夠就回頭刺),每刺潮濕 5 秒並中毒每秒 4 點 3 秒,第三刺多 8 點"
   },
   {
    "school": "astro",
@@ -743,7 +833,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "雙魚迴游:兩條水魚繞身游開,周圍怪物潮濕 5 秒,自己回 4 血"
   },
   {
    "school": "astro",
@@ -759,7 +851,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "星影分身:移速 +25% 4 秒,原地留下一個分身吸引怪物"
   },
   {
    "school": "astro",
@@ -775,7 +869,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "天秤平衡:4 秒內熱度不會下降;移速 +25% 4 秒,兩邊秤盤化成 5 護盾"
   },
   {
    "school": "astro",
@@ -791,7 +887,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "水瓶傾注:倒掉一半熱度,倒出一圈水風推開周圍怪物(每倒 10 點熱度多 6 點);移速 +25% 4 秒並解除減速"
   },
   {
    "school": "astro",
@@ -807,7 +905,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "蠻牛蓄力 0.5 秒後踏地:2.6 格 24 點必暈 0.6 秒,地面石化 3 秒每秒 10 點,35% 暈眩"
   },
   {
    "school": "astro",
@@ -823,7 +923,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "豐收晶田:前方長出金色晶石 3 秒,每秒 10 點,20% 暈眩;回 4 血"
   },
   {
    "school": "astro",
@@ -839,7 +941,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "山羊石角陷阱(6 秒):怪踩到才破土 22 點暈 0.6 秒,再石化 3 秒每秒 10 點;Armor +2 4 秒"
   },
   {
    "school": "astro",
@@ -855,7 +959,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "巨大追蹤小太陽,26 點火傷,熱度越高越大越痛;熱度 70 以上放出,5 秒內追加攻擊變成會炸開的火球"
   },
   {
    "school": "astro",
@@ -871,7 +977,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "月刃在怪物之間彈跳 3 次,每次 16 點"
   },
   {
    "school": "astro",
@@ -887,7 +995,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "ice",
+   "text": "向前閃現 3 格,原地冰晶爆裂 12 點並減速"
   },
   {
    "school": "astro",
@@ -903,7 +1013,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "愛心射線 10 點,命中的怪攻擊力 -20% 4 秒"
   },
   {
    "school": "astro",
@@ -919,7 +1031,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "連發 5 枚微型火箭,每枚 6 點;熱度每 20 點多 1 枚"
   },
   {
    "school": "astro",
@@ -935,7 +1049,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "巨大化 4 秒:得 40 臨時護盾、Armor +3;期間熱度滿了放完超新星不會歸零"
   },
   {
    "school": "astro",
@@ -951,7 +1067,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "隕石星環從外往內收緊,繞身 4 秒,每顆撞擊 14 點並推開"
   },
   {
    "school": "astro",
@@ -967,7 +1085,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "前方微型黑洞,把 4 格內小怪吸過來 2 秒"
   },
   {
    "school": "astro",
@@ -983,7 +1103,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "巨浪 15 點,把前方怪物推開 4 格"
   },
   {
    "school": "astro",
@@ -999,7 +1121,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "死光 20 點並留下冥王印,1.5 秒後引爆 20 點;目標 2 秒內死亡會屍爆 40 點"
   },
   {
    "school": "astro",
@@ -1017,7 +1141,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/astro-aResFire.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "fire",
+   "text": "火海範圍 ×2、持續 7 秒"
   },
   {
    "school": "astro",
@@ -1033,7 +1159,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "全場怪物潮濕 8 秒,並減速 30%"
   },
   {
    "school": "astro",
@@ -1049,7 +1177,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "移速 +25% 8 秒,每秒推開周圍怪物"
   },
   {
    "school": "astro",
@@ -1065,7 +1195,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "石化地面範圍 ×2、持續 6 秒"
   },
   {
    "school": "astro",
@@ -1081,7 +1213,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "太陽輪貫穿出去 65 點,在盡頭翻成月輪飛回來再打 30 點"
   },
   {
    "school": "astro",
@@ -1097,7 +1231,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "二段:黑洞聚怪 1.4 秒、火箭轉向飛進去,接著炸成超新星 80 點並把怪震開"
   },
   {
    "school": "astro",
@@ -1113,7 +1249,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "二段:巨浪 55 點推開怪,浪頭一停冥王死光連鎖 4 個目標各 20 點"
   },
   {
    "school": "astro",
@@ -1129,7 +1267,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "8 枚愛心火箭追蹤各 9 點,命中的怪攻擊力 -20% 4 秒"
   },
   {
    "school": "astro",
@@ -1145,7 +1285,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "巨大化 5 秒:30 護盾、Armor +3,6 顆隕石分內外兩圈反方向繞身,各 16 點並推開"
   },
   {
    "school": "astro",
@@ -1161,7 +1303,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "ice",
+   "text": "向前閃現 4 格,原地留下 2 個分身 3 秒,冰晶爆裂 20 點並減速"
   },
   {
    "school": "astro",
@@ -1177,7 +1321,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "前方 3 道死光各 24 點並疊 3 層中毒;2 秒內死亡會屍爆"
   },
   {
    "school": "astro",
@@ -1195,7 +1341,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/astro-aRealmFire.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "fire",
+   "text": "全場每秒 15 點火傷 5 秒,火柱四處噴發"
   },
   {
    "school": "astro",
@@ -1211,7 +1359,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "全場每秒 15 點水傷 5 秒,潮濕並減速 50%"
   },
   {
    "school": "astro",
@@ -1227,7 +1377,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "全場每秒 15 點風傷 5 秒,雷電隨機劈落"
   },
   {
    "school": "astro",
@@ -1243,7 +1395,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "全場每秒 15 點 5 秒,每次 30% 暈眩"
   },
   {
    "school": "astro",
@@ -1259,7 +1413,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "太陽歸位:全場 100 點火傷,之後腳下大火海 5 秒每秒 12 點"
   },
   {
    "school": "astro",
@@ -1275,7 +1431,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "全場潮濕並減速 50% 5 秒,月刃彈跳 10 次各 28 點;自己回 20 血"
   },
   {
    "school": "astro",
@@ -1291,7 +1449,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "任意 3 顆行星:黃道射線每 0.5 秒 45 點真實傷害 3 秒"
   },
   {
    "school": "ganzhi",
@@ -1309,7 +1469,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/ganzhi-jia.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "wind",
+   "text": "通天神木從地底一路竄出,前方一排木刺各 18 點;照相生順序打出時多 2 根"
   },
   {
    "school": "ganzhi",
@@ -1325,7 +1487,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "鎖定處長出藤蔓 3 秒:每 0.5 秒 5 點,纏住的怪減速 50%"
   },
   {
    "school": "ganzhi",
@@ -1341,7 +1505,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "三足金烏化成追蹤火球 24 點,落地再炸一圈 10 點"
   },
   {
    "school": "ganzhi",
@@ -1357,7 +1523,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "燭龍睜眼:吐出 1.5 秒火光束,左右掃過前方 6 格,同一隻怪每 0.25 秒 5 點"
   },
   {
    "school": "ganzhi",
@@ -1373,7 +1541,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "天柱砸落:鎖定處 22 點、40% 暈眩 1 秒;自己 Armor +3 4 秒"
   },
   {
    "school": "ganzhi",
@@ -1389,7 +1559,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "腳下長出會自己生長的神土 4 秒:每秒回 2 血,踩進來的怪減速 30%"
   },
   {
    "school": "ganzhi",
@@ -1405,7 +1577,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "干將三段劍:橫斬、回斬各 8 點,最後往前突刺 12 點並擊退"
   },
   {
    "school": "ganzhi",
@@ -1421,7 +1595,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "莫邪化成兩把迴旋飛劍,飛出去和繞回來各打 7 點;得 10 護盾"
   },
   {
    "school": "ganzhi",
@@ -1437,7 +1613,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "北冥漩渦把前方的怪吸到一處,再爆開 16 點並弄濕"
   },
   {
    "school": "ganzhi",
@@ -1453,7 +1631,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "鎖定處降下甘霖 4 秒:每 0.5 秒 4 點、潮濕減速 30%;自己回 6 血"
   },
   {
    "school": "ganzhi",
@@ -1469,7 +1649,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "放出 3 隻追蹤靈鼠各 8 點,咬中 25% 叼回 1 枚金幣"
   },
   {
    "school": "ganzhi",
@@ -1485,7 +1667,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "鐵牛衝鋒 5 格,撞到的怪 24 點並撞飛"
   },
   {
    "school": "ganzhi",
@@ -1501,7 +1685,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "虎嘯:前方扇形 20 點(每 1 連擊 +1,最多 +20),怪物攻擊力 -25% 3 秒"
   },
   {
    "school": "ganzhi",
@@ -1517,7 +1703,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "往後跳 3.5 格,原地留下月兔替身吸引怪物 2.5 秒;替身在場時連擊倒數停住"
   },
   {
    "school": "ganzhi",
@@ -1533,7 +1721,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "thunder",
+   "text": "蒼龍穿陣:巨大穿透雷龍 24 點;連擊 10 以上變成兩條龍"
   },
   {
    "school": "ganzhi",
@@ -1549,7 +1739,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "追蹤騰蛇 10 點,再疊 3 層中毒"
   },
   {
    "school": "ganzhi",
@@ -1565,7 +1757,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "天馬穿過一排怪衝 4.5 格,沿路 16 點,身後火路燒 2 秒每 0.5 秒 4 點;移速 +40% 3 秒"
   },
   {
    "school": "ganzhi",
@@ -1581,7 +1775,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "祥羊祈福:回 10 血、得 6 護盾"
   },
   {
    "school": "ganzhi",
@@ -1597,7 +1793,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "拔毛變出分身 3 秒吸引怪物,分身丟出 3 顆仙桃各 8 點"
   },
   {
    "school": "ganzhi",
@@ -1613,7 +1811,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "金雞報曉:連擊判定時間 +3 秒;身邊 3 格內 10 點,全部暈眩 0.8 秒"
   },
   {
    "school": "ganzhi",
@@ -1629,7 +1829,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "天狗追咬 20 點並易傷 +20% 3 秒;咬痕在這隻怪下次挨打時炸開 18 點(每 1 連擊 +1 點、範圍變大;3 秒沒挨打也會炸)"
   },
   {
    "school": "ganzhi",
@@ -1645,7 +1847,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "福豬護體:得 18 護盾,Armor +2 4 秒"
   },
   {
    "school": "ganzhi",
@@ -1663,7 +1867,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/ganzhi-gzHeEarth.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "wind",
+   "text": "鎖定處山崩 3 格,30 點並暈眩 1 秒"
   },
   {
    "school": "ganzhi",
@@ -1679,7 +1885,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "8 把飛劍向四面八方射出,各 16 點穿透,撞到牆會彈回來 2 次"
   },
   {
    "school": "ganzhi",
@@ -1695,7 +1903,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "前方大扇形巨浪 28 點,推開並弄濕"
   },
   {
    "school": "ganzhi",
@@ -1711,7 +1921,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "三段:左排、右排木刺各 16 點,最後正中一排最長 30 點;刺中減速 50% 2 秒"
   },
   {
    "school": "ganzhi",
@@ -1727,7 +1939,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "鎖定處隕石 40 點,留下火海 3 秒每 0.5 秒 5 點"
   },
   {
    "school": "ganzhi",
@@ -1743,7 +1957,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "鐵牛載著靈鼠衝鋒 6 格 30 點,撞到的怪各掉 1 枚金幣"
   },
   {
    "school": "ganzhi",
@@ -1759,7 +1975,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "得 25 護盾;5 格內的怪 15 點,攻擊力 -30% 4 秒"
   },
   {
    "school": "ganzhi",
@@ -1775,7 +1993,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "留下月兔替身 3 秒,4 隻火焰天狗追咬各 14 點"
   },
   {
    "school": "ganzhi",
@@ -1791,7 +2011,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "thunder",
+   "text": "金色雷電連鎖 5 個目標,各 20 點"
   },
   {
    "school": "ganzhi",
@@ -1807,7 +2029,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "分身 3 秒 + 鎖定處毒瘴 4 秒,每 0.5 秒 5 點"
   },
   {
    "school": "ganzhi",
@@ -1823,7 +2047,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "回 15 血;身邊 3 格 24 點聖光"
   },
   {
    "school": "ganzhi",
@@ -1841,7 +2067,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/ganzhi-gzSanWater.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "phys",
+   "text": "全場每秒 15 點水傷 5 秒,潮濕並減速 50%"
   },
   {
    "school": "ganzhi",
@@ -1857,7 +2085,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "全場 5 秒:每秒木刺穿出 15 點,30% 定身 1 秒;自己每秒回 2 血"
   },
   {
    "school": "ganzhi",
@@ -1873,7 +2103,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "十隻金烏從天而降,每隻砸中 40 點火傷"
   },
   {
    "school": "ganzhi",
@@ -1889,7 +2121,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "12 把劍從身邊旋出去再收回,6 秒各 18 點並推開,並朝四方齊射一輪"
   },
   {
    "school": "ganzhi",
@@ -1905,7 +2139,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "自動三段:建木一排木刺 40 點 → 不周山砸落 60 點、暈眩 1.5 秒 → 干將劍氣橫掃前方 60 點"
   },
   {
    "school": "ganzhi",
@@ -1921,7 +2157,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "燭龍照亮全場 4 秒:每 0.5 秒 8 點火傷、藤蔓減速 60%;5 隻金烏追蹤各 30 點"
   },
   {
    "school": "ganzhi",
@@ -1937,7 +2175,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "自動三段:北冥巨浪推開全場 40 點並弄濕 → 鯤化為鵬回 20 血、得 20 護盾 → 6 把莫邪飛劍追擊各 22 點"
   },
   {
    "school": "iching",
@@ -1955,7 +2195,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/iching-qian.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "phys",
+   "text": "天罡八卦掌:自動三連掌 8、8、12 點,第三掌把怪推開 2 格;打到的怪身上是 3 陽 0 陰時第三掌 ×2"
   },
   {
    "school": "iching",
@@ -1971,7 +2213,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "前方隆起一道 3.6 格長的黃土牆 4 秒,擋下飛過來的子彈,碰到牆的怪記一陰;牆還在時有卦象爆炸,牆這裡再爆一圈(一半傷害)"
   },
   {
    "school": "iching",
@@ -1987,7 +2231,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "地面噴出沖天火柱,24 點火傷"
   },
   {
    "school": "iching",
@@ -2003,7 +2249,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "water",
+   "text": "高壓水鞭 12 點,擊退 3 格;打到的怪身上每有 1 陰 +4 點"
   },
   {
    "school": "iching",
@@ -2019,7 +2267,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "thunder",
+   "text": "化成閃電穿過一排怪衝 4 格,沿路 18 點;衝完每隻再落雷 8 點,並立刻引爆牠們身上的卦象"
   },
   {
    "school": "iching",
@@ -2035,7 +2285,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "小旋風在身邊 1.8 格外繞轉 3 秒,彈開飛過來的子彈,掃到的怪記一陰並推開;旋風期間所有怪的卦象倒數停住"
   },
   {
    "school": "iching",
@@ -2051,7 +2303,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "重力石:區域內怪物移速 -80%,2.5 秒,被壓住的怪記一陽"
   },
   {
    "school": "iching",
@@ -2067,7 +2321,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "埋下毒囊(6 秒),怪一踩就破成毒沼,每秒 6 點 4 秒"
   },
   {
    "school": "iching",
@@ -2083,7 +2339,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "陰陽調和:回 6 血、得 6 護盾,身邊 3 格內的怪各記一陰一陽"
   },
   {
    "school": "iching",
@@ -2101,7 +2359,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/iching-iSplit.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "phys",
+   "text": "巨石砸出 20 點,撞上或飛到盡頭裂成 5 塊碎石,各 8 點"
   },
   {
    "school": "iching",
@@ -2117,7 +2377,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "35 點水火爆炸,留下每秒 5 點燙傷 3 秒"
   },
   {
    "school": "iching",
@@ -2133,7 +2395,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "thunder",
+   "text": "雷風突進距離加倍,40 點"
   },
   {
    "school": "iching",
@@ -2149,7 +2413,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "移速 -80%,毒傷提高到每秒 16 點 4 秒"
   },
   {
    "school": "iching",
@@ -2165,7 +2431,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "黑白雙魚繞身 5 秒,怪一靠近就游過去撞,每次 10 點並推開"
   },
   {
    "school": "iching",
@@ -2181,7 +2449,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "天火從天降下,鎖定處 3 格 40 點火傷並擊退"
   },
   {
    "school": "iching",
@@ -2197,7 +2467,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "二段:先立 60 血土盾 4 秒,隔一拍盾後甩出 3 道水鞭各 14 點並擊退"
   },
   {
    "school": "iching",
@@ -2213,7 +2485,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "thunder",
+   "text": "雷火突進 4.5 格沿路 24 點,留下 2 秒火路每 0.5 秒 5 點"
   },
   {
    "school": "iching",
@@ -2229,7 +2503,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "水井湧動 4 秒:彈開子彈,每秒從身邊推出一圈水波擴到 3.4 格,經過的怪 6 點並推開"
   },
   {
    "school": "iching",
@@ -2245,7 +2521,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "躍到鎖定處砸下 30 點,落點留 3 秒重力場讓怪移速 -80%"
   },
   {
    "school": "iching",
@@ -2261,7 +2539,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "poison",
+   "text": "毒旋風往前推進 3 秒,每 0.5 秒 6 點毒傷,把怪捲在一起"
   },
   {
    "school": "iching",
@@ -2279,7 +2559,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/iching-iShift.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "phys",
+   "text": "巨型太極圖把 8 格內的怪吸到中心,95 點重擊"
   },
   {
    "school": "iching",
@@ -2295,7 +2577,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "二段:先降冰雹 40 點並緩速,接著地火燒 3.5 秒,每 0.5 秒 16 點"
   },
   {
    "school": "iching",
@@ -2311,7 +2595,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "thunder",
+   "text": "通天龍捲風把怪捲起,每秒 30 點雷擊 3.5 秒"
   },
   {
    "school": "iching",
@@ -2327,7 +2613,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "全場化為毒泥潭,140 點並定身 4 秒"
   },
   {
    "school": "iching",
@@ -2343,7 +2631,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "腳下太極陣:先 40 點,之後 6 秒陣內的怪每秒 15 點,站在陣裡每秒回 3 血"
   },
   {
    "school": "iching",
@@ -2359,7 +2649,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "巨山從天砸下,鎖定處 4 格 120 點並暈眩 2 秒"
   },
   {
    "school": "iching",
@@ -2375,7 +2667,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "全場暴風雨 5 秒:每秒 14 點水傷、潮濕、減速 40%;身邊旋風彈開子彈"
   },
   {
    "school": "rune",
@@ -2393,7 +2687,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/rune-fehu.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "phys",
+   "text": "射出金幣彈 12 點,打中後彈向下一隻(最多 2 次),命中時 15% 掉金幣"
   },
   {
    "school": "rune",
@@ -2409,7 +2705,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "前方埋下荊棘陷阱(6 秒),怪踩到就長出荊棘:8 點並纏住,之後每秒 5 點 3 秒"
   },
   {
    "school": "rune",
@@ -2425,7 +2723,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "張開領域,站在裡面受傷 -20%,5 秒"
   },
   {
    "school": "rune",
@@ -2441,7 +2741,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "ice",
+   "text": "自動三段:三顆冰雹依序砸在同一處(6/8/12 點冰傷),每顆各削一次韌性,第三顆削韌 ×2"
   },
   {
    "school": "rune",
@@ -2457,7 +2759,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "ice",
+   "text": "寒冰射線持續 1 秒,往前左右掃過:每 0.2 秒 3 點並減速 30%(穿透)"
   },
   {
    "school": "rune",
@@ -2473,7 +2777,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "詛咒前方目標:攻擊力減半、全部屬性抗性 -25% 5 秒,印記結束時炸開 14 點"
   },
   {
    "school": "rune",
@@ -2489,7 +2795,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "thunder",
+   "text": "前方地面一排地刺,15 點,削韌 ×2"
   },
   {
    "school": "rune",
@@ -2505,7 +2813,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "施放另一張盧恩的單發技能,優先抽到前方目標弱點屬性的那張"
   },
   {
    "school": "rune",
@@ -2521,7 +2831,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "向前霸體穿身衝撞 18 點,衝過後路徑再震一次 8 點並把怪往兩側推開;衝過擊破中的怪,擊破時間 +1 秒"
   },
   {
    "school": "rune",
@@ -2537,7 +2849,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "射出火球 15 點,打中後裂成 3 顆小火球(各 6 點)"
   },
   {
    "school": "rune",
@@ -2553,7 +2867,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "前方立起一道符文牆 4 秒,擋下所有打過來的子彈,怪碰到會被推回去"
   },
   {
    "school": "rune",
@@ -2569,7 +2885,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "前方重斬,35 點;打擊破中的怪 ×1.5,超擊破 ×2"
   },
   {
    "school": "rune",
@@ -2585,7 +2903,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "三顆小太陽繞身 3 秒,怪一靠近就飛過去撞,6 點火傷並推開"
   },
   {
    "school": "rune",
@@ -2601,7 +2921,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "蓄力 0.35 秒後放出大風波 12 點,擊退 2.5 格"
   },
   {
    "school": "rune",
@@ -2617,7 +2939,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "移動速度 +30%,3 秒"
   },
   {
    "school": "rune",
@@ -2633,7 +2957,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "勾索 5 點,把目標拉近 3 格"
   },
   {
    "school": "rune",
@@ -2649,7 +2975,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "前方怪物原地發呆 1.5 秒"
   },
   {
    "school": "rune",
@@ -2665,7 +2993,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "召喚分身吸引怪物(30 血,3 秒)"
   },
   {
    "school": "rune",
@@ -2681,7 +3011,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "消耗 5% 目前生命,周圍 2.5 格 18 點暗傷,得 10 能量"
   },
   {
    "school": "rune",
@@ -2697,7 +3029,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "向前瞬移 4 格"
   },
   {
    "school": "rune",
@@ -2713,7 +3047,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "回復 10 點生命"
   },
   {
    "school": "rune",
@@ -2729,7 +3065,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "解除減速等異常,並獲得 4 護盾"
   },
   {
    "school": "rune",
@@ -2747,7 +3085,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/rune-goldRain.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "phys",
+   "text": "3 秒金幣雨,每枚 10 點,另得 6 金幣"
   },
   {
    "school": "rune",
@@ -2763,7 +3103,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "6 秒領域:金幣掉落 ×2,受傷 -20%"
   },
   {
    "school": "rune",
@@ -2779,7 +3121,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "ice",
+   "text": "前方範圍凍結 2 秒"
   },
   {
    "school": "rune",
@@ -2795,7 +3139,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "thunder",
+   "text": "冰地刺 15 點,減速 50% 3 秒"
   },
   {
    "school": "rune",
@@ -2811,7 +3157,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "衝撞 30 點,路徑燃燒每秒 8 點 3 秒"
   },
   {
    "school": "rune",
@@ -2827,7 +3175,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "擋 1 次傷害,周圍怪物致盲 2 秒"
   },
   {
    "school": "rune",
@@ -2843,7 +3193,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "4 秒移速 +40%,每 0.5 秒推開周圍怪物"
   },
   {
    "school": "rune",
@@ -2859,7 +3211,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "thunder",
+   "text": "一排地刺 18 點,被刺中的怪攻擊力減半 4 秒"
   },
   {
    "school": "rune",
@@ -2875,7 +3229,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "前方捲起旋風,把怪吸到中間,接著 10 點並發呆 2 秒"
   },
   {
    "school": "rune",
@@ -2891,7 +3247,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "消耗 5% 生命:周圍 3 格 30 點聖傷、解除異常、得 15 護盾與 20 能量"
   },
   {
    "school": "rune",
@@ -2907,7 +3265,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "白馬躍向前方 4 格、回 15 血,落地震暈周圍 1 秒(14 點)"
   },
   {
    "school": "rune",
@@ -2925,7 +3285,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/rune-earthDomain.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "phys",
+   "text": "80 點範圍傷害、暈眩 3 秒、無敵 2 秒"
   },
   {
    "school": "rune",
@@ -2941,7 +3303,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "ice",
+   "text": "暴風雪每秒 12 點 5 秒,敵人受傷 +40%"
   },
   {
    "school": "rune",
@@ -2957,7 +3321,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "自動三段:八方地刺 12 點 → 外圈地刺 12 點 → 中心巨刺 40 點擊飛"
   },
   {
    "school": "rune",
@@ -2973,7 +3339,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "蓄力 0.4 秒後劈下 220 點火焰巨斬,必定爆擊"
   },
   {
    "school": "rune",
@@ -2989,7 +3357,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "6 秒:攻擊 +70%、移速 +30%、霸體"
   },
   {
    "school": "rune",
@@ -3005,7 +3375,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "wind",
+   "text": "自動三段:三道閃電依序落下,一道比一道強(35/45/60 點),各自連鎖彈跳"
   },
   {
    "school": "rune",
@@ -3021,7 +3393,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "生命全滿,全場怪物 50 點神聖傷害"
   },
   {
    "school": "tarot",
@@ -3039,7 +3413,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/tarot-fool.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "none",
+   "text": "下一張牌不是最少段就是最多段"
   },
   {
    "school": "tarot",
@@ -3055,7 +3431,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "自動三段:火、冰、雷三顆元素球依序射出(各 8 點),每顆各自擲 1~2 段,三顆都 2 段再補一顆雷球"
   },
   {
    "school": "tarot",
@@ -3071,7 +3449,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "接下來 3 次出牌,最低段數 +1"
   },
   {
    "school": "tarot",
@@ -3087,7 +3467,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "種下一株向日葵,掉落補 8 血的小愛心"
   },
   {
    "school": "tarot",
@@ -3103,7 +3485,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "皇帝躍向前方 2.4 格砸下:22 點並把周圍的怪震開"
   },
   {
    "school": "tarot",
@@ -3119,7 +3503,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "天降金光釘住目標暈 1.5 秒,金符燒完時炸開 12 點"
   },
   {
    "school": "tarot",
@@ -3135,7 +3521,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "射出愛心 4 點讓怪倒戈 3 秒,打中後分成兩顆小愛心再魅惑兩隻"
   },
   {
    "school": "tarot",
@@ -3151,7 +3539,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "化身戰車向前猛衝,碾壓 25 點"
   },
   {
    "school": "tarot",
@@ -3167,7 +3557,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "往前打出一道正義光束,把上次受到的傷害 ×1.5 還給整排的怪(至少 10 點)"
   },
   {
    "school": "tarot",
@@ -3183,7 +3575,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "隱身 2 秒,小怪失去目標"
   },
   {
    "school": "tarot",
@@ -3199,7 +3593,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "接下來 2 張牌的段數都擲兩次取高的"
   },
   {
    "school": "tarot",
@@ -3215,7 +3611,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "4 秒內出的牌,段數上限 +2"
   },
   {
    "school": "tarot",
@@ -3231,7 +3629,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "原地定住 1.5 秒,期間受到的傷害 -80%"
   },
   {
    "school": "tarot",
@@ -3247,7 +3647,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "鐮刀橫掃 40 點,斬殺生命低於 15% 的小怪"
   },
   {
    "school": "tarot",
@@ -3263,7 +3665,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "把身上的護盾全部轉成生命"
   },
   {
    "school": "tarot",
@@ -3279,7 +3683,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "惡魔鎖鏈連住前方 1 秒,每 0.25 秒吸 4 點血;之後 3 秒受到的傷害 +30%"
   },
   {
    "school": "tarot",
@@ -3295,7 +3701,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "thunder",
+   "text": "自己受 5 點傷,全場怪物受 30 點雷擊"
   },
   {
    "school": "tarot",
@@ -3311,7 +3719,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "流星砸向目標區域,28 點範圍傷害(2~5 段);擲到 5 段再落一顆大流星"
   },
   {
    "school": "tarot",
@@ -3327,7 +3737,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "月光迷霧:全場怪物命中率 -50%,4 秒"
   },
   {
    "school": "tarot",
@@ -3343,7 +3755,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "fire",
+   "text": "日光束燒灼直線上的敵人,每 0.5 秒 8 點,2.5 秒"
   },
   {
    "school": "tarot",
@@ -3359,7 +3773,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "削去全場血最多的怪目前生命的 15%(Boss 減半)"
   },
   {
    "school": "tarot",
@@ -3375,7 +3791,9 @@
     "cols": 6,
     "rows": 4,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "時間停止 1.5 秒,怪物與子彈完全靜止"
   },
   {
    "school": "tarot",
@@ -3393,7 +3811,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/tarot-tScepter.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "phys",
+   "text": "自動二段:權杖震地 15 點,再推出一圈隨機元素波 30 點並擊退"
   },
   {
    "school": "tarot",
@@ -3409,7 +3829,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "周圍定身 2 秒,長出 3 顆小愛心共補 24 血"
   },
   {
    "school": "tarot",
@@ -3425,7 +3847,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "向前瞬移 4 格、移速 +30% 3 秒;接下來 3 次技能的彈幕穿透"
   },
   {
    "school": "tarot",
@@ -3441,7 +3865,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "phys",
+   "text": "霸體穿身衝過一整排 60 點,衝過後身後再碾一次 20 點"
   },
   {
    "school": "tarot",
@@ -3457,7 +3883,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "隱身 2 秒,結束後下一招必定最多段"
   },
   {
    "school": "tarot",
@@ -3473,7 +3901,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "前方扇形 30 點,打中的小怪互相攻擊 3 秒"
   },
   {
    "school": "tarot",
@@ -3489,7 +3919,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "死神鐮刀飛出去再繞回手上,去回各 25 點;打死怪回 20 血"
   },
   {
    "school": "tarot",
@@ -3505,7 +3937,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "得 10 護盾,周圍 60 點雷擊"
   },
   {
    "school": "tarot",
@@ -3521,7 +3955,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "自動二段:先倒吊定住周圍 0.8 秒(20 點),再十字鐮刀環掃 40 點,血少於 20% 直接斬殺"
   },
   {
    "school": "tarot",
@@ -3537,7 +3973,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "日蝕火霧:每 0.5 秒 15 點火傷 4 秒,怪物命中率 -50%"
   },
   {
    "school": "tarot",
@@ -3553,7 +3991,9 @@
     "cols": 6,
     "rows": 6,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "巨型流星 85 點,另削血最多的怪 10% 最大生命"
   },
   {
    "school": "tarot",
@@ -3571,7 +4011,9 @@
     "fps": 15
    },
    "tiers": "library/arcade/tier/tarot-tGenesis.webp",
-   "tierW": 1920
+   "tierW": 1920,
+   "elem": "none",
+   "text": "6 秒內打出的牌都是最多段,移速 +20%"
   },
   {
    "school": "tarot",
@@ -3587,7 +4029,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "自動三段:加冕護盾 30 並聖光 30 點 → 聖光爆發 60 點定身 2 秒 → 落下兩顆愛心"
   },
   {
    "school": "tarot",
@@ -3603,7 +4047,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "隱身 2 秒、下一招必定最多段;周圍 60 點,6 秒內攻擊力 +60%"
   },
   {
    "school": "tarot",
@@ -3619,7 +4065,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "天秤蓄力 0.5 秒後落下審判:周圍 6 格 120 點;之後 5 秒受到的傷害 300% 反彈"
   },
   {
    "school": "tarot",
@@ -3635,7 +4083,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "none",
+   "text": "無敵 2 秒,全場 150 點暗黑地獄火"
   },
   {
    "school": "tarot",
@@ -3651,7 +4101,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "holy",
+   "text": "時間停止 1.5 秒,結束瞬間全場 250 點並清除子彈"
   },
   {
    "school": "tarot",
@@ -3667,7 +4119,9 @@
     "cols": 6,
     "rows": 8,
     "fps": 15
-   }
+   },
+   "elem": "dark",
+   "text": "時停 1.5 秒,全場打上月蝕印記;時間一動一起引爆:扣 30% 血(王 15%)再 60 點"
   }
  ]
 }
