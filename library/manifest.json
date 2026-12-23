@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.32.0",
- "count": 469,
+ "version": "0.33.0",
+ "count": 474,
  "categories": {
   "fire": [
    "fire_burst",
@@ -16,6 +16,7 @@
    "campfire",
    "wall_torch",
    "fire_ring",
+   "sulfur_flames",
    "dg_alchemy_sulfur",
    "dg_alchemy_calcine",
    "dg_alchemy_project",
@@ -63,6 +64,7 @@
    "static_field",
    "lightning_shield",
    "global_lightning_strike",
+   "thunder_pulse",
    "dg_ganzhi_dragon",
    "dg_ganzhi_gzDragonRooster",
    "dg_iching_zhen",
@@ -79,6 +81,7 @@
    "holy_cross",
    "sunbeam_strike",
    "holy_nova",
+   "sun_runes_orbit",
    "dg_alchemy_copper",
    "dg_alchemy_gold",
    "dg_alchemy_conjoin",
@@ -138,6 +141,7 @@
    "sandstorm",
    "wind_gust",
    "wind_barrier",
+   "whirl_aura",
    "dg_alchemy_separate",
    "dg_alchemy_sublime",
    "dg_alchemy_alAlbedo2",
@@ -171,6 +175,7 @@
    "slime_splat",
    "tidal_wave",
    "whirlpool",
+   "water_fish_bolt",
    "dg_alchemy_azoth",
    "dg_alchemy_quick",
    "dg_alchemy_distill",
@@ -8329,6 +8334,156 @@
    "imageHalf": "sheets/half/trap_snap.webp",
    "seed": 3711,
    "bytes": 478318
+  },
+  {
+   "id": "whirl_aura",
+   "name": "旋風護身圈",
+   "category": "wind",
+   "tags": [
+    "光環",
+    "旋風",
+    "環繞",
+    "循環",
+    "邊走邊打"
+   ],
+   "description": "一圈綠白色的旋風繞著角色轉,幾道風刃沿著圈不停追逐,地上有一層淡淡的風壓光。整段可以無縫循環,適合「跟著角色走、圈裡的怪自動挨打」的光環技能。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.55
+   ],
+   "blend": "normal",
+   "image": "sheets/whirl_aura.webp",
+   "imagePng": "sheets/whirl_aura.png",
+   "imageHalf": "sheets/half/whirl_aura.webp",
+   "seed": 3801,
+   "bytes": 827470
+  },
+  {
+   "id": "sun_runes_orbit",
+   "name": "環繞太陽符石",
+   "category": "holy",
+   "tags": [
+    "環繞",
+    "符文",
+    "光",
+    "循環",
+    "邊走邊打"
+   ],
+   "description": "三顆金色的太陽符石繞著角色轉,每顆拖著一小段光尾、中間刻著符號,轉到前面時比較亮。整段無縫循環,適合環繞角色、碰到就傷害的技能。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.55
+   ],
+   "blend": "normal",
+   "image": "sheets/sun_runes_orbit.webp",
+   "imagePng": "sheets/sun_runes_orbit.png",
+   "imageHalf": "sheets/half/sun_runes_orbit.webp",
+   "seed": 3802,
+   "bytes": 647664
+  },
+  {
+   "id": "sulfur_flames",
+   "name": "硫磺火路",
+   "category": "fire",
+   "tags": [
+    "火",
+    "地面",
+    "足跡",
+    "持續",
+    "循環"
+   ],
+   "description": "地上一小塊黃橘色的硫磺火,幾簇矮矮的火苗一直往上竄、帶著細細的火星。無縫循環,一格一格鋪在角色走過的路上就是一條火路,也可以當一般的地面燃燒。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 32,
+   "cols": 10,
+   "rows": 4,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.75
+   ],
+   "blend": "normal",
+   "image": "sheets/sulfur_flames.webp",
+   "imagePng": "sheets/sulfur_flames.png",
+   "imageHalf": "sheets/half/sulfur_flames.webp",
+   "seed": 3803,
+   "bytes": 347922
+  },
+  {
+   "id": "thunder_pulse",
+   "name": "雷圈脈衝",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "範圍",
+    "脈衝",
+    "以自己為中心",
+    "邊走邊打"
+   ],
+   "description": "以角色為中心「啪」地炸出一圈紫白色的電環,環上帶著一圈短電弧,中間閃一下白光、地上留一圈電痕慢慢淡掉。很短,適合連續好幾下的「身邊自動放電」技能。",
+   "frameWidth": 448,
+   "frameHeight": 448,
+   "frames": 26,
+   "cols": 5,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.55
+   ],
+   "blend": "normal",
+   "image": "sheets/thunder_pulse.webp",
+   "imagePng": "sheets/thunder_pulse.png",
+   "imageHalf": "sheets/half/thunder_pulse.webp",
+   "seed": 3804,
+   "bytes": 656996
+  },
+  {
+   "id": "water_fish_bolt",
+   "name": "追蹤水魚",
+   "category": "water",
+   "tags": [
+    "投射",
+    "追蹤",
+    "水",
+    "循環",
+    "小型"
+   ],
+   "description": "一條藍白色的小水魚往右游,尾巴一擺一擺,身後拖著一串小泡泡和水光。無縫循環,當追蹤小飛彈用,轉向時把整張圖跟著旋轉就好。",
+   "frameWidth": 320,
+   "frameHeight": 192,
+   "frames": 24,
+   "cols": 8,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.72,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/water_fish_bolt.webp",
+   "imagePng": "sheets/water_fish_bolt.png",
+   "imageHalf": "sheets/half/water_fish_bolt.webp",
+   "seed": 3805,
+   "bytes": 158278
   },
   {
    "id": "dg_alchemy_sulfur",

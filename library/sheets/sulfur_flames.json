@@ -1,0 +1,30 @@
+{
+ "id": "sulfur_flames",
+ "name": "硫磺火路",
+ "category": "fire",
+ "tags": [
+  "火",
+  "地面",
+  "足跡",
+  "持續",
+  "循環"
+ ],
+ "description": "地上一小塊黃橘色的硫磺火,幾簇矮矮的火苗一直往上竄、帶著細細的火星。無縫循環,一格一格鋪在角色走過的路上就是一條火路,也可以當一般的地面燃燒。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 32,
+ "cols": 10,
+ "rows": 4,
+ "fps": 24,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.75
+ ],
+ "blend": "normal",
+ "image": "sheets/sulfur_flames.webp",
+ "imagePng": "sheets/sulfur_flames.png",
+ "imageHalf": "sheets/half/sulfur_flames.webp",
+ "seed": 3803,
+ "bytes": 347922
+}

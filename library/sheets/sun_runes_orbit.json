@@ -1,0 +1,30 @@
+{
+ "id": "sun_runes_orbit",
+ "name": "環繞太陽符石",
+ "category": "holy",
+ "tags": [
+  "環繞",
+  "符文",
+  "光",
+  "循環",
+  "邊走邊打"
+ ],
+ "description": "三顆金色的太陽符石繞著角色轉,每顆拖著一小段光尾、中間刻著符號,轉到前面時比較亮。整段無縫循環,適合環繞角色、碰到就傷害的技能。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.55
+ ],
+ "blend": "normal",
+ "image": "sheets/sun_runes_orbit.webp",
+ "imagePng": "sheets/sun_runes_orbit.png",
+ "imageHalf": "sheets/half/sun_runes_orbit.webp",
+ "seed": 3802,
+ "bytes": 647664
+}

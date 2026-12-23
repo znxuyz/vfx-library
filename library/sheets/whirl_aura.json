@@ -1,0 +1,30 @@
+{
+ "id": "whirl_aura",
+ "name": "旋風護身圈",
+ "category": "wind",
+ "tags": [
+  "光環",
+  "旋風",
+  "環繞",
+  "循環",
+  "邊走邊打"
+ ],
+ "description": "一圈綠白色的旋風繞著角色轉,幾道風刃沿著圈不停追逐,地上有一層淡淡的風壓光。整段可以無縫循環,適合「跟著角色走、圈裡的怪自動挨打」的光環技能。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.55
+ ],
+ "blend": "normal",
+ "image": "sheets/whirl_aura.webp",
+ "imagePng": "sheets/whirl_aura.png",
+ "imageHalf": "sheets/half/whirl_aura.webp",
+ "seed": 3801,
+ "bytes": 827470
+}

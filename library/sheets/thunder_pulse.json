@@ -1,0 +1,30 @@
+{
+ "id": "thunder_pulse",
+ "name": "雷圈脈衝",
+ "category": "lightning",
+ "tags": [
+  "雷",
+  "範圍",
+  "脈衝",
+  "以自己為中心",
+  "邊走邊打"
+ ],
+ "description": "以角色為中心「啪」地炸出一圈紫白色的電環,環上帶著一圈短電弧,中間閃一下白光、地上留一圈電痕慢慢淡掉。很短,適合連續好幾下的「身邊自動放電」技能。",
+ "frameWidth": 448,
+ "frameHeight": 448,
+ "frames": 26,
+ "cols": 5,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.55
+ ],
+ "blend": "normal",
+ "image": "sheets/thunder_pulse.webp",
+ "imagePng": "sheets/thunder_pulse.png",
+ "imageHalf": "sheets/half/thunder_pulse.webp",
+ "seed": 3804,
+ "bytes": 656996
+}

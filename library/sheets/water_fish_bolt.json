@@ -1,0 +1,30 @@
+{
+ "id": "water_fish_bolt",
+ "name": "追蹤水魚",
+ "category": "water",
+ "tags": [
+  "投射",
+  "追蹤",
+  "水",
+  "循環",
+  "小型"
+ ],
+ "description": "一條藍白色的小水魚往右游,尾巴一擺一擺,身後拖著一串小泡泡和水光。無縫循環,當追蹤小飛彈用,轉向時把整張圖跟著旋轉就好。",
+ "frameWidth": 320,
+ "frameHeight": 192,
+ "frames": 24,
+ "cols": 8,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.72,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/water_fish_bolt.webp",
+ "imagePng": "sheets/water_fish_bolt.png",
+ "imageHalf": "sheets/half/water_fish_bolt.webp",
+ "seed": 3805,
+ "bytes": 158278
+}

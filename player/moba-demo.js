@@ -1,7 +1,10 @@
 /* 施放方式提案:參考 MOBA 電腦遊戲和手遊常見的施放方式(只參考玩法和手感,不照抄任何遊戲的名字和長相)。
-   使用者 12/23:遊戲裡電腦和手機都是「按了就自動放」,所以這裡每一招都是按一下就放:
-   需要方向的自動對準怪(最近的、最密的一群,或照這招最划算的那隻),出手前地上閃一下這招的範圍。
-   十八招各用一種施放方式。這只是給人看手感的試作,數值照「改前大約打多少」去配;
+   使用者 12/23 定的規則(地下城設計文件〈0. 改之前先知道〉第 17 點):
+   卡牌出一次就放完,不能壓著蓄力、不能再按一次發動或返回、沒有充能格;都自動瞄準;
+   盡量讓角色邊走邊打,也可以有「跟著角色、範圍內自動攻擊」的招。
+   所以這裡每一招都是按一下就放完,後面的動作(返回、連射、再衝、引爆)全部自動接上;
+   需要方向的自動對準怪(最近的、最密的一群,或最遠的那隻),出手前地上閃一下這招的範圍。
+   二十二招各用一種施放方式。這只是給人看手感的試作,數值照「改前大約打多少」去配;
    真的放進秘儀地城要照遊戲的韌性、抗性、連擊重新調。
    需要 vfx-sprite.js(window.VFX)。頁面上要有 #moba 區塊(見 index.html)。 */
 (() => {
@@ -17,11 +20,11 @@
 
   /* aim:怎麼自動對準。near 最近、dense 最密的一群、far 射程內最遠、self 自己 */
   const SK = [
-    { id: "ox", mode: "charge", aim: "near", school: "干支", name: "鐵牛衝鋒 → 自動蓄力衝鋒", col: "#ffcf7a", range: 7,
-      how: "按一下:原地自動蓄力到剛好衝得到最近的怪(最多 0.6 秒,身上一圈越來越亮),然後衝過去。",
+    { id: "ox", mode: "charge", aim: "near", school: "干支", name: "鐵牛衝鋒 → 照距離衝鋒", col: "#ffcf7a", range: 7,
+      how: "出牌就衝:自動衝到剛好穿過最近那隻怪的距離(3~7 格),不用蓄力、不會停下來。",
       now: "鐵牛往前衝 5 格,撞到的怪 24 點並撞飛。",
-      next: "怪越遠蓄越久、衝越遠、越痛:18 點(3 格)到 30 點(7 格),撞飛照舊。",
-      bal: "怪在 5 格左右時跟改前一樣 24 點;遠的怪要等一下蓄力,換多一點傷害。" },
+      next: "怪越遠衝越遠、越痛:18 點(3 格)到 30 點(7 格),撞飛照舊。",
+      bal: "怪在 5 格左右時跟改前一樣 24 點;遠一點的怪打得痛一點。" },
     { id: "kun", mode: "vector", aim: "near", school: "易經", name: "黃土牆 → 自動擋線立牆", col: "#e0c070", range: 6,
       how: "按一下:在你和最近的怪中間、橫著立起一道牆,把牠和牠的子彈擋在外面。",
       now: "前方隆起一道 3.6 格長的黃土牆 4 秒,擋子彈,碰到牆的怪記一陰。",
@@ -32,26 +35,26 @@
       now: "流星砸向目標區域 28 點(2~5 段)。",
       next: "自動挑一次能砸到最多隻的地方;砸下前有影子,看得出會打到誰。",
       bal: "傷害不變;多了 0.6 秒延遲,換來每次都砸在怪最多的地方。" },
-    { id: "ehwaz", mode: "recast", aim: "near", school: "盧恩", name: "馬 Ehwaz → 瞬移再按一次返回", col: "#9fe0ff", range: 4,
-      how: "第一次按:朝最近的怪瞬移 4 格,原地留一枚符文。3 秒內再按一次:飛回符文,路上的怪各 10 點。",
+    { id: "ehwaz", mode: "recast", aim: "near", school: "盧恩", name: "馬 Ehwaz → 瞬移後自動返回", col: "#9fe0ff", range: 4,
+      how: "出牌:朝最近的怪瞬移最多 4 格,原地留一枚符文;2.5 秒後自動飛回符文,路上的怪各 10 點。",
       now: "向前瞬移 4 格。",
-      next: "衝進怪群放招、再按一次退回安全的地方;回程會打穿路上的怪。",
-      bal: "改前沒有傷害;回程 10 點是給「進去又出來」的獎勵,不按第二次就跟改前一樣。" },
-    { id: "azoth", mode: "ammo", aim: "near", school: "煉金", name: "靈汞 → 三格充能連射", col: "#d8e8ff", range: 8,
-      how: "放招鈕上有 3 格充能,每按一下射一顆汞珠,自動打最近的怪(連按會輪流打不同隻);每 1.2 秒補回 1 格。",
+      next: "衝進怪群打一下,不用再按就會自己退回原本安全的地方;回程會打穿路上的怪。",
+      bal: "改前沒有傷害;回程 10 點是「進去又出來」的獎勵,但 2.5 秒後一定會被拉回去。" },
+    { id: "azoth", mode: "ammo", aim: "near", school: "煉金", name: "靈汞 → 三發自動分射", col: "#d8e8ff", range: 8,
+      how: "出牌後 0.6 秒內自動連射三顆汞珠,每顆挑不同的怪打(最近的三隻),邊走邊射。",
       now: "一次射出三發高速汞珠,各 10 點,每發可再穿 1 隻。",
-      next: "三發拆成 3 格充能,可以一顆一顆分開打不同的怪,也可以存著等一下用。",
-      bal: "三發全打總量一樣 30 點,差別是可以分開用、但要多按兩下。" },
+      next: "三發分開對準不同的怪,不會三發都打在同一隻身上;射的時候可以繼續走。",
+      bal: "總量一樣 30 點,只是分給三隻。" },
     { id: "gebo", mode: "hook", aim: "near", school: "盧恩", name: "禮物 Gebo → 鉤爪", col: "#7ad0ff", range: 7,
       how: "按一下:鉤爪丟向 7 格內最近的怪;小怪拉到身邊,精英或 Boss 改成把你拉過去。",
       now: "勾索 5 點,把最近的怪拉近 3 格。",
       next: "鉤中小怪拉到身邊並 8 點;鉤中大怪就把你拉過去,變成突進招。",
       bal: "多了「拉自己過去」的用法;傷害從 5 提到 8。" },
-    { id: "ding", mode: "channel", aim: "near", school: "干支", name: "燭龍 → 自動追蹤火光", col: "#ff9a4a", range: 6,
-      how: "按一下:燭龍噴火 2 秒,火光自動慢慢轉向最近的怪、一直燒;噴火時走路變慢,再按一次可以提早停。",
+    { id: "ding", mode: "channel", aim: "near", school: "干支", name: "燭龍 → 邊走邊噴的追蹤火光", col: "#ff9a4a", range: 6,
+      how: "出牌:燭龍跟著你噴火 1.5 秒,火光自動慢慢轉向最近的怪;噴火時照常走路。",
       now: "燭龍吐出 1.5 秒火光束,自動左右掃過前方 6 格,同一隻怪每 0.25 秒 5 點。",
-      next: "火光會追著怪轉,不會掃空;最多 2 秒,想停再按一次。",
-      bal: "每 0.25 秒 5 點不變;最長從 1.5 秒變 2 秒,但噴火時走不快。" },
+      next: "火光會追著怪轉,不會掃空;你可以邊走邊噴。",
+      bal: "時間和每 0.25 秒 5 點都不變,只是不會掃空。" },
     { id: "sag", mode: "snipe", aim: "far", school: "占星", name: "射手 → 遠距神箭", col: "#ffb070", range: 14,
       how: "按一下:神箭自動對準 14 格內最遠的那隻怪,穿透路上的每一隻,飛越遠越痛。",
       now: "射出 10 點追蹤火箭,遠處落下火雨,火海每秒 8 點 3 秒。",
@@ -62,32 +65,32 @@
       now: "皇帝躍向前方 2.4 格砸下,22 點並把周圍的怪震開。",
       next: "自動跳到最划算的地方,最遠 5 格;落地圈先畫出來。",
       bal: "傷害和震開不變;多了選位置和空中 0.4 秒無敵。" },
-    { id: "xun", mode: "toggle", aim: "self", school: "易經", name: "巽 → 旋風開關", col: "#b8ffd0", range: 2,
-      how: "按一下打開旋風、再按一下關掉;開著的時候每秒用掉 6 點能量(試玩場有 60 點)。",
+    { id: "xun", mode: "toggle", aim: "self", school: "易經", name: "巽 → 跟著走的旋風圈", col: "#b8ffd0", range: 2,
+      how: "出牌:身邊 2 格圍起一圈旋風,跟著你走 4 秒,圈裡的怪每 0.5 秒自動挨 3 點、記一陰並被推開。",
       now: "小旋風在身邊 1.8 格外繞轉 3 秒,彈開子彈,掃到的怪記一陰並推開。",
-      next: "旋風想開多久就開多久,能量用完自己關;掃到的怪每 0.5 秒記一陰並推開。",
-      bal: "能量 60 點最多開 10 秒,但開著就不能存能量放大招。" },
+      next: "從 3 秒變 4 秒,範圍變成整圈都算;你走到哪、圈就跟到哪,走進怪群就會自己打。",
+      bal: "每秒 6 點,4 秒共 24 點;多出來的 1 秒換掉「只掃到外圈」。" },
     /* ── 第二批:再多八種 ── */
     { id: "jera", mode: "trap", aim: "near", school: "盧恩", name: "收穫 Jera → 預判陷阱", col: "#a8e070", range: 6,
       how: "按一下:陷阱自動丟到最近那隻怪「1 秒後會走到的地方」,落地 0.3 秒後生效。",
       now: "前方埋下荊棘陷阱(6 秒),怪踩到就長出荊棘:8 點並纏住,之後每秒 5 點 3 秒。",
       next: "陷阱丟在怪的前進路線上,幾乎一定會被踩到;傷害照舊。",
       bal: "傷害不變,命中率變高;只能埋一個,舊的會消失。" },
-    { id: "mars", mode: "summon", aim: "near", school: "占星", name: "火星 → 火箭砲台", col: "#ff7a5a", range: 7,
-      how: "按一下:身邊放一座火星砲台 5 秒,每 1 秒自動對最近的怪射一枚火箭(6 點)。",
+    { id: "mars", mode: "summon", aim: "near", school: "占星", name: "火星 → 跟著飛的火箭砲台", col: "#ff7a5a", range: 7,
+      how: "出牌:一座火星小砲台飛在你肩膀旁邊 5 秒,跟著你走,每 1 秒自動對最近的怪射一枚火箭(6 點)。",
       now: "連發 5 枚微型火箭,每枚 6 點;熱度每 20 點多 1 枚。",
-      next: "5 枚火箭變成一座會自己打的砲台,你可以去放別的招;熱度多 1 枚的規則照舊(砲台多射 1 秒)。",
+      next: "5 枚火箭變成跟著你的砲台,你走到哪就打到哪;熱度多 1 枚的規則照舊(砲台多射 1 秒)。",
       bal: "總量一樣 30 點,只是分 5 秒打完。" },
-    { id: "nauthiz", mode: "detonate", aim: "near", school: "盧恩", name: "匱乏 Nauthiz → 標記再引爆", col: "#c890ff", range: 6,
-      how: "第一次按:詛咒最近的 3 隻怪。5 秒內再按一次:所有印記一起炸開;不按的話 5 秒到自己炸。",
+    { id: "nauthiz", mode: "detonate", aim: "near", school: "盧恩", name: "匱乏 Nauthiz → 標記後自動連爆", col: "#c890ff", range: 6,
+      how: "出牌:詛咒最近的 3 隻怪,1.5 秒後印記一起自動炸開,每多一個印記每個多炸 4 點。",
       now: "詛咒前方目標:攻擊力減半、抗性 -25% 5 秒,印記結束時炸開 14 點。",
-      next: "一次詛咒 3 隻;可以挑時間一起引爆,每多一個印記每個多炸 4 點。",
-      bal: "3 隻一起引爆每隻 22 點;單打一隻跟改前一樣 14 點。" },
-    { id: "horse", mode: "reset", aim: "near", school: "干支", name: "天馬 → 擊倒就再衝一次", col: "#ff9a3a", range: 5,
-      how: "按一下:穿過最近的怪衝 4.5 格,沿路 16 點;這一衝打倒了怪,2 秒內可以免費再衝一次(最多連 3 次)。",
+      next: "一次詛咒 3 隻,1.5 秒後一起炸;攻擊力減半照舊(只到爆炸為止)。",
+      bal: "3 隻一起炸每隻 22 點;只有 1 隻時跟改前一樣 14 點;減攻擊從 5 秒縮成 1.5 秒來平衡。" },
+    { id: "horse", mode: "reset", aim: "near", school: "干支", name: "天馬 → 打倒就自動再衝", col: "#ff9a3a", range: 5,
+      how: "出牌:穿過最近的怪衝 4.5 格,沿路 16 點;這一衝打倒了怪,就自動轉向 5 格內最近的下一隻再衝(最多連 3 衝)。",
       now: "天馬穿過一排怪衝 4.5 格,沿路 16 點,身後火路燒 2 秒。",
-      next: "收掉殘血的怪就能接著衝下一隻,打起來會一直動。",
-      bal: "每衝一次傷害不變;只有打倒怪才有下一次,打不倒就跟改前一樣。" },
+      next: "收掉殘血的怪會自己接著衝下一隻,不用再出牌。",
+      bal: "每衝一次傷害不變;只有打倒怪才會再衝,打不倒就跟改前一樣。" },
     { id: "tower", mode: "global", aim: "self", school: "塔羅", name: "塔 → 全場依序落雷", col: "#c0d8ff", range: 99,
       how: "按一下:全場每隻怪腳下先出現雷圈,從最近到最遠一隻一隻劈下來(每隻隔 0.08 秒)。",
       now: "自己受 5 點傷,全場怪物受 30 點雷擊(同時)。",
@@ -108,6 +111,27 @@
       now: "惡魔鎖鏈連住前方 1 秒,每 0.25 秒吸 4 點血;之後 3 秒受到的傷害 +30%。",
       next: "連住的時間拉長到 1.5 秒,撐滿多一下暈和 12 點;受傷 +30% 照舊。",
       bal: "撐滿比改前多 12 點和 1 秒暈;怪跑掉就少拿。" },
+    /* ── 第三批:邊走邊打(跟著角色、範圍內自動攻擊) ── */
+    { id: "pisces", mode: "barrage", aim: "self", school: "占星", name: "雙魚 → 邊走邊自動連射", col: "#8ad8ff", range: 5,
+      how: "出牌:3 秒內每 0.3 秒自動朝 5 格內隨機一隻怪射一條追蹤水魚(4 點),你照常走路;怪越多分得越散。",
+      now: "(新招提案,參考 MOBA 裡「放了之後角色範圍內自動攻擊」的大招)",
+      next: "走進怪群就會一直打,不用對準;適合拿來當占星的熱度來源(每條 +1 熱度)。",
+      bal: "3 秒共 10 條、40 點,跟一般大招同級;分散打很多隻時每隻比較少。" },
+    { id: "sowilo", mode: "orbit", aim: "self", school: "盧恩", name: "太陽 Sowilo → 環繞符石", col: "#ffe070", range: 1.6,
+      how: "出牌:三顆太陽符石繞著你轉 4 秒(半徑 1.6 格),碰到的怪每 0.5 秒 6 點並削韌。",
+      now: "(新招提案)",
+      next: "繞著走進怪群就會一直磨,適合盧恩的擊破:削韌多、單次傷害低。",
+      bal: "貼著一隻怪 4 秒最多 48 點,但要自己走過去貼。" },
+    { id: "sulfur", mode: "trail", aim: "self", school: "煉金", name: "硫磺 → 走過的路燒起來", col: "#ffb040", range: 0.8,
+      how: "出牌:4 秒內你走過的地方留下一條硫磺火路(每段燒 2.5 秒),踩到的怪每 0.5 秒 4 點並疊一層燃燒。",
+      now: "(新招提案)",
+      next: "繞著怪跑一圈就把牠們圍在火裡;煉金的疊層引爆可以拿來配。",
+      bal: "站著不動火路很短;要一直走才划算。" },
+    { id: "zhen", mode: "pulse", aim: "self", school: "易經", name: "震 → 跟著走的雷圈", col: "#c0b0ff", range: 2.2,
+      how: "出牌:3 秒內每 0.75 秒以你為中心炸一圈雷(2.2 格),圈裡的怪各 10 點並記一陽。",
+      now: "(新招提案)",
+      next: "4 次雷圈都跟著你的位置炸,走到怪多的地方再炸;一隻怪最多記 4 陽,剛好湊成卦象。",
+      bal: "4 次共 40 點,跟其他大招同級;只打得到身邊 2.2 格。" },
   ];
 
   let lib = null;
@@ -115,12 +139,16 @@
     lib = l;
     lib.preload(["hit_spark", "rock_burst", "meteor_shower", "summon_flash", "dust_ring", "wind_slash", "fire_burst",
       "ground_crack", "defeat_poof", "crit_flash", "quake_stomp", "lightning_strike", "spike_trap", "dark_burst",
-      "global_lightning_strike", "mark_rune_detonate", "trap_snap", "dash_afterimage_trail"]).catch(() => {});
+      "global_lightning_strike", "mark_rune_detonate", "trap_snap", "dash_afterimage_trail",
+      "whirl_aura", "sulfur_flames", "thunder_pulse"]).catch(() => {});
   }).catch(() => {});
+  /* 跟著角色走的循環特效(光環):每一格把位置設成角色腳下,時間到就停 */
+  let follows = [];
+  const follow = (id, s, dur) => { if (lib && lib.byId[id]) lib.spawn(id, { x: P.x, y: P.y, scale: s, loop: true }).then(e => follows.push({ e, end: t + dur })).catch(() => {}); };
   const fx = (id, x, y, s, o) => { if (lib && lib.byId[id]) lib.spawn(id, Object.assign({ x, y, scale: s || 0.5 }, o || {})).catch(() => {}); };
 
   /* ---- 場上 ---- */
-  const P = { x: 200, y: H / 2, tx: 200, ty: H / 2, r: 16, dash: null, trail: [], energy: 60, lift: 0 };
+  const P = { x: 200, y: H / 2, tx: 200, ty: H / 2, r: 16, dash: null, trail: [], lift: 0 };
   let foes = [], pops = [], bolts = [], later = [], walls = [], marks = [], beams = [], flashes = [], turrets = [], tethers = [], t = 0;
   const spawnFoe = (elite) => ({ hx: rand(460, W - 80), hy: rand(80, H - 80), x: 0, y: 0, vx: rand(-20, 20), vy: rand(-20, 20),
     r: elite ? 30 : 20, hp: elite ? 400 : 120, max: elite ? 400 : 120, elite: !!elite, hit: 0, yin: 0, kb: null, dead: 0, burn: 0, air: 0, curse: 0, stun: 0 });
@@ -163,15 +191,14 @@
 
   /* ---- 每一招 ---- */
   const ST = {};
-  const st = id => ST[id] || (ST[id] = { ammo: 3, refill: 0, recast: 0, rune: null, on: false, marks: [], resets: 0, resetT: 0, shot: [] });
-  function cast(s) {
+  const st = id => ST[id] || (ST[id] = { until: 0, acc: 0 });
+  function cast(s, o) {
     const S = st(s.id), ai = target(s);
     switch (s.mode) {
       case "charge": {
-        const len = clamp(ai.d + 0.6 * U, 3 * U, 7 * U), k = (len - 3 * U) / (4 * U), wait = 0.15 + 0.45 * k, dmg = Math.round(18 + 12 * k);
-        S.chargeT = t; S.chargeD = wait;
-        flashShape({ kind: "line", x: P.x, y: P.y, ang: ai.ang, len, w: 44, col: s.col, life: wait });
-        after(wait, () => {
+        const len = clamp(ai.d + 0.6 * U, 3 * U, 7 * U), k = (len - 3 * U) / (4 * U), dmg = Math.round(18 + 12 * k);
+        flashShape({ kind: "line", x: P.x, y: P.y, ang: ai.ang, len, w: 44, col: s.col, life: 0.2 });
+        after(0.05, () => {
           const to = inArena({ x: P.x + Math.cos(ai.ang) * len, y: P.y + Math.sin(ai.ang) * len }), from = { x: P.x, y: P.y }, hit = new Set();
           P.dash = { fx: P.x, fy: P.y, tx: to.x, ty: to.y, t: 0, d: 0.22, on: () => alive().forEach(e => {
             if (!hit.has(e) && segD(e, from, P) < e.r + 22) { hit.add(e); damage(e, dmg, s.col, true); knock(e, P, 90); fx("rock_burst", e.x, e.y, 0.32); } }) };
@@ -197,29 +224,28 @@
         break;
       }
       case "recast": {
-        if (S.recast > t && S.rune) {
-          const from = { x: P.x, y: P.y }, to = S.rune, hit = new Set();
-          P.dash = { fx: P.x, fy: P.y, tx: to.x, ty: to.y, t: 0, d: 0.18, on: () => alive().forEach(e => {
+        const rune = { x: P.x, y: P.y }; fx("summon_flash", P.x, P.y, 0.35);
+        const go = Math.min(4 * U, Math.max(0, ai.d - 40));
+        const to = inArena({ x: P.x + Math.cos(ai.ang) * go, y: P.y + Math.sin(ai.ang) * go });
+        P.trail.push({ x: P.x, y: P.y, a: 1 }); P.x = P.tx = to.x; P.y = P.ty = to.y; fx("summon_flash", P.x, P.y, 0.3);
+        S.rune = rune; S.back = t + 2.5;
+        marks.push({ x: rune.x, y: rune.y, r: 22, end: t + 2.5, dur: 2.5, col: s.col, kind: "rune" });
+        after(2.5, () => {
+          const from = { x: P.x, y: P.y }, hit = new Set();
+          P.dash = { fx: P.x, fy: P.y, tx: rune.x, ty: rune.y, t: 0, d: 0.18, on: () => alive().forEach(e => {
             if (!hit.has(e) && segD(e, from, P) < e.r + 20) { hit.add(e); damage(e, 10, s.col); fx("wind_slash", e.x, e.y, 0.3); } }) };
-          S.recast = 0; S.rune = null;
-        } else {
-          S.rune = { x: P.x, y: P.y }; fx("summon_flash", P.x, P.y, 0.35);
-          const go = Math.min(4 * U, Math.max(0, ai.d - 40));
-          const to = inArena({ x: P.x + Math.cos(ai.ang) * go, y: P.y + Math.sin(ai.ang) * go });
-          P.trail.push({ x: P.x, y: P.y, a: 1 }); P.x = P.tx = to.x; P.y = P.ty = to.y; fx("summon_flash", P.x, P.y, 0.3);
-          S.recast = t + 3;
-        }
+          S.rune = null; S.back = 0;
+        });
         break;
       }
       case "ammo": {
-        if (S.ammo <= 0) { pop(P.x, P.y - 40, "充能用完了", "#ff9a9a"); return; }
-        S.ammo--;
-        S.shot = S.shot.filter(q => t - q.t < 0.6);
-        const e = alive().filter(f => dist(P, f) < s.range * U && !S.shot.some(q => q.e === f)).sort((a, b) => dist(P, a) - dist(P, b))[0] || ai.e;
-        const a = e ? Math.atan2(e.y - P.y, e.x - P.x) : ai.ang;
-        if (e) S.shot.push({ e, t });
-        flashShape({ kind: "line", x: P.x, y: P.y, ang: a, len: s.range * U, w: 18, col: s.col });
-        bolts.push({ x: P.x, y: P.y, vx: Math.cos(a) * 900, vy: Math.sin(a) * 900, life: s.range * U / 900, col: s.col, pierce: 1, dmg: 10, hit: new Set(), r: 8 });
+        const L = alive().filter(f => dist(P, f) < s.range * U).sort((a, b) => dist(P, a) - dist(P, b)).slice(0, 3);
+        for (let i = 0; i < 3; i++) after(i * 0.2, () => {
+          const e = L.length ? (L[i % L.length].dead ? nearest(P, s.range * U) : L[i % L.length]) : nearest(P);
+          const a = e ? Math.atan2(e.y - P.y, e.x - P.x) : ai.ang;
+          flashShape({ kind: "line", x: P.x, y: P.y, ang: a, len: s.range * U, w: 18, col: s.col, life: 0.2 });
+          bolts.push({ x: P.x, y: P.y, vx: Math.cos(a) * 900, vy: Math.sin(a) * 900, life: s.range * U / 900, col: s.col, pierce: 1, dmg: 10, hit: new Set(), r: 8 });
+        });
         break;
       }
       case "hook":
@@ -227,7 +253,6 @@
         bolts.push({ x: P.x, y: P.y, vx: Math.cos(ai.ang) * 1000, vy: Math.sin(ai.ang) * 1000, life: s.range * U / 1000, col: s.col, hook: true, hit: new Set(), r: 12 });
         break;
       case "channel":
-        if (S.chan) { S.chan = null; beams = []; break; }
         S.chan = { t0: t, ang: ai.ang, acc: 0.25 };
         break;
       case "snipe":
@@ -243,7 +268,7 @@
         break;
       }
       case "toggle":
-        S.on = !S.on; pop(P.x, P.y - 40, S.on ? "旋風 開" : "旋風 關", s.col, true);
+        S.until = t + 4; S.acc = 0.5; follow("whirl_aura", 0.62, 4);
         break;
       case "trap": {
         const e = ai.e, c = inArena(e ? { x: e.x + e.vx * 1 + (e.hx - e.x) * 0.4, y: e.y + e.vy * 1 + (e.hy - e.y) * 0.4 } : ai.pt);
@@ -253,32 +278,28 @@
         break;
       }
       case "summon":
-        turrets.push({ x: P.x + 30, y: P.y - 30, end: t + 5, next: t + 0.3, col: s.col });
+        turrets.push({ x: P.x + 30, y: P.y - 30, end: t + 5, next: t + 0.3, col: s.col, follow: true });
         fx("summon_flash", P.x + 30, P.y - 30, 0.35);
         break;
       case "detonate": {
-        const live = S.marks.filter(e => !e.dead && e.curse > t);
-        if (live.length) {
-          const n = live.length;
-          live.forEach(e => { damage(e, 14 + 4 * (n - 1), s.col, true); e.curse = 0; fx("mark_rune_detonate", e.x, e.y, 0.35); });
-          S.marks = []; pop(P.x, P.y - 40, "引爆 " + n + " 個", s.col, true); break;
-        }
         const L = alive().filter(e => dist(P, e) < s.range * U).sort((a, b) => dist(P, a) - dist(P, b)).slice(0, 3);
-        L.forEach(e => { e.curse = t + 5; flashShape({ kind: "circle", x: e.x, y: e.y, r: e.r + 10, col: s.col }); });
-        S.marks = L;
-        after(5, () => { L.forEach(e => { if (!e.dead && e.curse && e.curse <= t + 0.01) { damage(e, 14, s.col, true); e.curse = 0; fx("dark_burst", e.x, e.y, 0.35); } }); });
+        L.forEach(e => { e.curse = t + 1.5; flashShape({ kind: "circle", x: e.x, y: e.y, r: e.r + 10, col: s.col }); });
+        after(1.5, () => {
+          const live = L.filter(e => !e.dead), n = live.length;
+          live.forEach(e => { damage(e, 14 + 4 * (n - 1), s.col, true); e.curse = 0; fx("mark_rune_detonate", e.x, e.y, 0.35); });
+          if (n) pop(P.x, P.y - 40, n + " 個印記一起炸", s.col, true);
+        });
         break;
       }
       case "reset": {
-        if (S.resets > 0 && S.resetT < t) S.resets = 0;
+        const n = (o && o.n) || 1;
         const from = { x: P.x, y: P.y }, len = 4.5 * U, to = inArena({ x: P.x + Math.cos(ai.ang) * len, y: P.y + Math.sin(ai.ang) * len }), hit = new Set(), k0 = killed;
         P.dash = { fx: P.x, fy: P.y, tx: to.x, ty: to.y, t: 0, d: 0.2, on: () => alive().forEach(e => {
           if (!hit.has(e) && segD(e, from, P) < e.r + 22) { hit.add(e); damage(e, 16, s.col, true); fx("fire_burst", e.x, e.y, 0.3); } }) };
         marks.push({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2, r: 0, end: t + 2, col: "#ff7a3a", kind: "fireroad", a: from, b: to });
         fx("dash_afterimage_trail", from.x, from.y, 0.4, { rotation: ai.ang });
         after(0.25, () => {
-          if (killed > k0 && S.resets < 2) { S.resets++; S.resetT = t + 2; S.free = t + 2; pop(P.x, P.y - 46, "打倒了!再衝一次", s.col, true); }
-          else { S.free = 0; S.resets = 0; }
+          if (killed > k0 && n < 3 && nearest(P, 5 * U)) { pop(P.x, P.y - 46, "打倒了!自動再衝", s.col, true); after(0.1, () => cast(s, { n: n + 1 })); }
         });
         break;
       }
@@ -312,6 +333,25 @@
         tethers.push({ e, t0: t, acc: 0, col: s.col });
         break;
       }
+      case "barrage": {
+        for (let i = 0; i < 10; i++) after(i * 0.3, () => {
+          const L = alive().filter(f => dist(P, f) < s.range * U); if (!L.length) return;
+          const e = L[Math.floor(Math.random() * L.length)], a = Math.atan2(e.y - P.y, e.x - P.x) + rand(-0.8, 0.8);
+          bolts.push({ x: P.x, y: P.y, vx: Math.cos(a) * 520, vy: Math.sin(a) * 520, life: 1.4, col: s.col, pierce: 0, dmg: 4, hit: new Set(), r: 7, home: e });
+        });
+        S.until = t + 3;
+        if (!nearest(P, s.range * U)) pop(P.x, P.y - 44, "走近怪群就會自己打", s.col, true);
+        break;
+      }
+      case "orbit": S.until = t + 4; S.hitT = new Map(); break;
+      case "trail": S.until = t + 4; S.last = { x: P.x, y: P.y }; break;
+      case "pulse":
+        for (let i = 0; i < 4; i++) after(i * 0.75, () => {
+          flashShape({ kind: "circle", x: P.x, y: P.y, r: 2.2 * U, col: s.col, life: 0.35 });
+          fx("thunder_pulse", P.x, P.y, 0.62);
+          alive().filter(e => dist(e, P) < 2.2 * U + e.r).forEach(e => { damage(e, 10, s.col, true); e.yang = Math.min(4, (e.yang || 0) + 1); });
+        });
+        break;
     }
   }
 
@@ -328,7 +368,10 @@
   SK.forEach(s => { const b = document.createElement("button"); b.textContent = s.name; b.dataset.id = s.id; b.onclick = () => { show(s); cast(s); }; list.append(b); });
   show(SK[0]);
   $q("#mobacast").onclick = () => cast(cur);
-  $q("#mobareset").onclick = () => { reset(); Object.keys(ST).forEach(k => delete ST[k]); P.energy = 60; };
+  let autoWalk = false;
+  const walkBtn = $q("#mobawalk");
+  if (walkBtn) walkBtn.onclick = () => { autoWalk = !autoWalk; walkBtn.setAttribute("aria-pressed", String(autoWalk)); walkBtn.textContent = autoWalk ? "停止自動走" : "讓角色自己走(看邊走邊打)"; };
+  $q("#mobareset").onclick = () => { reset(); Object.keys(ST).forEach(k => delete ST[k]); };
   const BTN = { x: W - 120, y: H - 90, r: 50 };
   const toArena = ev => { const r = cv.getBoundingClientRect(); return { x: (ev.clientX - r.left) * W / r.width, y: (ev.clientY - r.top) * H / r.height }; };
   cv.addEventListener("pointerdown", ev => {
@@ -347,13 +390,19 @@
   function step(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
     later.filter(l => l.at <= t).forEach(l => { later.splice(later.indexOf(l), 1); l.fn(); });
-    const az = st("azoth"); if (az.ammo < 3) { az.refill += dt; if (az.refill >= 1.2) { az.refill = 0; az.ammo++; } } else az.refill = 0;
     const xu = st("xun");
-    if (xu.on) {
-      P.energy -= 6 * dt; if (P.energy <= 0) { P.energy = 0; xu.on = false; pop(P.x, P.y - 40, "能量用完,旋風關了", "#b8ffd0"); }
-      xu.acc = (xu.acc || 0) + dt;
+    if (xu.until > t) {
+      xu.acc += dt;
       if (xu.acc >= 0.5) { xu.acc = 0; alive().filter(e => dist(e, P) < 2 * U + e.r).forEach(e => { e.yin = Math.min(3, e.yin + 1); damage(e, 3, "#b8ffd0"); knock(e, P, 40); }); }
-    } else P.energy = Math.min(60, P.energy + 3 * dt);
+    }
+    const so = st("sowilo");
+    if (so.until > t) for (let i = 0; i < 3; i++) {
+      const a = t * 3.2 + i * TAU / 3, q = { x: P.x + Math.cos(a) * 1.6 * U, y: P.y + Math.sin(a) * 1.6 * U };
+      alive().filter(e => dist(e, q) < e.r + 16).forEach(e => { if ((so.hitT.get(e) || 0) <= t) { so.hitT.set(e, t + 0.5); damage(e, 6, "#ffe070"); fx("hit_spark", e.x, e.y, 0.25); } });
+    }
+    const su = st("sulfur");
+    if (su.until > t && dist(P, su.last) > 14) { marks.push({ x: P.x, y: P.y, r: 0.6 * U, end: t + 2.5, col: "#ffb040", kind: "sulfur" }); su.last = { x: P.x, y: P.y };
+      if (lib && lib.byId.sulfur_flames && (su.n = (su.n || 0) + 1) % 2) lib.spawn("sulfur_flames", { x: P.x, y: P.y, scale: 0.3, loop: true, life: 2.5, alphaTo: 0 }).then(e => follows.push({ e, end: t + 2.5, still: true })).catch(() => {}); }
     // 引導(燭龍):火光慢慢轉向最近的怪
     const dg = st("ding");
     beams = [];
@@ -364,10 +413,11 @@
       beams.push({ a: { x: P.x, y: P.y }, b: end, col: "#ff9a4a" });
       c.acc += dt;
       if (c.acc >= 0.25) { c.acc -= 0.25; alive().filter(f => segD(f, P, end) < f.r + 18).forEach(f => { damage(f, 5, "#ff9a4a"); f.burn = 0.3; }); }
-      if (t - c.t0 >= 2) dg.chan = null;
+      if (t - c.t0 >= 1.5) dg.chan = null;
     }
     // 砲台
-    turrets.forEach(T => { if (t >= T.next && T.end > t) { T.next = t + 1; const e = nearest(T, 7 * U); if (e) { const a = Math.atan2(e.y - T.y, e.x - T.x);
+    turrets.forEach(T => { if (T.follow) { T.x += (P.x + 34 - T.x) * Math.min(1, dt * 6); T.y += (P.y - 34 - T.y) * Math.min(1, dt * 6); }
+      if (t >= T.next && T.end > t) { T.next = t + 1; const e = nearest(T, 7 * U); if (e) { const a = Math.atan2(e.y - T.y, e.x - T.x);
       bolts.push({ x: T.x, y: T.y, vx: Math.cos(a) * 700, vy: Math.sin(a) * 700, life: 1.2, col: T.col, pierce: 0, dmg: 6, hit: new Set(), r: 7 }); } } });
     turrets = turrets.filter(T => T.end > t);
     // 鎖鏈
@@ -378,8 +428,9 @@
       if (t - L.t0 >= 1.5) { L.done = 1; e.stun = t + 1; damage(e, 12, L.col, true); fx("dark_burst", e.x, e.y, 0.4); pop(e.x, e.y - 56, "收緊!暈 1 秒", L.col, true); }
     });
     tethers = tethers.filter(L => !L.done);
-    // 玩家
-    const slowK = dg.chan ? 0.45 : 1;
+    // 玩家(自動走:在場地中間繞 8 字,看邊走邊打)
+    if (autoWalk && !P.dash) { const w = t * 0.55; P.tx = W * 0.5 + Math.sin(w) * W * 0.3; P.ty = H * 0.5 + Math.sin(w * 2) * H * 0.25; }
+    const slowK = 1;   // 規則:放招時角色不停、不變慢
     if (P.dash) {
       const d = P.dash; d.t += dt; const k = Math.min(1, d.t / d.d);
       P.trail.push({ x: P.x, y: P.y, a: 0.6 });
@@ -409,6 +460,7 @@
       if (m.follow && !m.follow.dead) { m.x = m.follow.x; m.y = m.follow.y; }
       m.acc = (m.acc || 0) + dt;
       if (m.kind === "burn" && m.acc >= 1) { m.acc = 0; alive().filter(e => dist(e, m) < m.r + e.r).forEach(e => damage(e, 8, "#ff7a3a")); }
+      if (m.kind === "sulfur" && m.acc >= 0.5) { m.acc = 0; alive().filter(e => dist(e, m) < m.r + e.r).forEach(e => damage(e, 4, "#ffb040")); }
       if (m.kind === "fireroad" && m.acc >= 0.5) { m.acc = 0; alive().filter(e => segD(e, m.a, m.b) < e.r + 16).forEach(e => damage(e, 4, "#ff7a3a")); }
       if (m.kind === "trap" && t > m.armed && !m.sprung) { const e = alive().find(f => dist(f, m) < m.r + f.r);
         if (e) { m.sprung = 1; m.end = t + 0.4; e.root = t + 3; damage(e, 8, "#a8e070", true); fx("trap_snap", m.x, m.y, 0.35);
@@ -420,6 +472,8 @@
     // 子彈
     bolts.forEach(b => {
       if (b.back) { const dx = P.x - b.x, dy = P.y - b.y, d = Math.hypot(dx, dy); if (d < 20) { b.done = 1; return; } b.x += dx / d * 1400 * dt; b.y += dy / d * 1400 * dt; return; }
+      if (b.home && !b.home.dead) { const a = Math.atan2(b.home.y - b.y, b.home.x - b.x), sp = Math.hypot(b.vx, b.vy), k = Math.min(1, dt * 7);
+        b.vx += (Math.cos(a) * sp - b.vx) * k; b.vy += (Math.sin(a) * sp - b.vy) * k; }
       b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
       for (const e of alive()) {
         if (b.hit.has(e) || dist(b, e) > e.r + b.r) continue;
@@ -438,6 +492,7 @@
     });
     bolts = bolts.filter(b => !b.done);
     pops.forEach(p => p.t += dt); pops = pops.filter(p => p.t < 0.9);
+    follows = follows.filter(f => { if (t >= f.end) { f.e.stop(); return false; } if (!f.still) { f.e.x = P.x; f.e.y = P.y; } return true; });
     if (lib) lib.update(dt);
     draw();
     requestAnimationFrame(step);
@@ -464,6 +519,9 @@
     });
     marks.forEach(m => {
       if (m.kind === "burn") { glow(m.x, m.y, m.r, "rgba(255,122,58,.55)", 0.8); return; }
+      if (m.kind === "sulfur") { glow(m.x, m.y, m.r * 1.3, "rgba(255,176,64,.5)", clamp((m.end - t) / 2.5, 0, 1)); return; }
+      if (m.kind === "rune") { glow(m.x, m.y, 26, "rgba(159,224,255,.9)", 0.9); g.strokeStyle = m.col; g.lineWidth = 2; g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(m.x, m.y); g.setLineDash([4, 6]); g.stroke(); g.setLineDash([]);
+        g.fillStyle = "#dff6ff"; g.font = "12px sans-serif"; g.textAlign = "center"; g.fillText(Math.ceil(m.end - t) + " 秒後回來", m.x, m.y - 26); return; }
       if (m.kind === "fireroad") { g.strokeStyle = "rgba(255,122,58,.45)"; g.lineWidth = 24; g.lineCap = "round"; g.beginPath(); g.moveTo(m.a.x, m.a.y); g.lineTo(m.b.x, m.b.y); g.stroke(); g.lineCap = "butt"; return; }
       if (m.kind === "trap") { g.strokeStyle = t > m.armed ? m.col : "rgba(168,224,112,.4)"; g.lineWidth = 3; g.setLineDash([6, 5]); g.beginPath(); g.arc(m.x, m.y, m.r, 0, TAU); g.stroke(); g.setLineDash([]);
         g.fillStyle = "rgba(168,224,112,.18)"; g.fill(); return; }
@@ -481,8 +539,10 @@
       g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(L.e.x, L.e.y); g.stroke(); g.setLineDash([]); });
     bolts.forEach(b => { if (b.hook || b.back) { g.strokeStyle = "rgba(122,208,255,.8)"; g.lineWidth = 3; g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(b.x, b.y); g.stroke(); } glow(b.x, b.y, b.r * 2.2, b.col, 1); });
     turrets.forEach(T => glow(T.x, T.y, 26, "rgba(255,122,90,.8)", 0.9));
-    if (st("xun").on) { for (let i = 0; i < 3; i++) { const a = t * 6 + i * TAU / 3; glow(P.x + Math.cos(a) * 2 * U, P.y + Math.sin(a) * 2 * U * 0.8, 26, "rgba(184,255,208,.8)", 0.9); } }
-    const ox = st("ox"); if (ox.chargeT && t - ox.chargeT < ox.chargeD) glow(P.x, P.y, 30 + 40 * (t - ox.chargeT) / ox.chargeD, "rgba(255,207,122,.9)", 0.9);
+    if (st("xun").until > t) { g.strokeStyle = "rgba(184,255,208,.35)"; g.lineWidth = 3; g.beginPath(); g.arc(P.x, P.y, 2 * U, 0, TAU); g.stroke();
+      for (let i = 0; i < 6; i++) { const a = t * 6 + i * TAU / 6; glow(P.x + Math.cos(a) * 2 * U, P.y + Math.sin(a) * 2 * U, 22, "rgba(184,255,208,.8)", 0.8); } }
+    if (st("sowilo").until > t) for (let i = 0; i < 3; i++) { const a = t * 3.2 + i * TAU / 3; glow(P.x + Math.cos(a) * 1.6 * U, P.y + Math.sin(a) * 1.6 * U, 24, "rgba(255,224,112,.95)", 1); }
+    if (st("pisces").until > t) glow(P.x, P.y, 5 * U, "rgba(138,216,255,.10)", 1);
     P.trail.forEach(q => glow(q.x, q.y, 22, "rgba(255,210,122,.8)", q.a));
     g.globalCompositeOperation = "source-over";
     turrets.forEach(T => { g.fillStyle = "#5a3a30"; g.fillRect(T.x - 10, T.y - 6, 20, 16); g.fillStyle = "#ff7a5a"; g.fillRect(T.x - 4, T.y - 14, 8, 10);
@@ -499,7 +559,7 @@
       g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(e.x - 22, e.y + e.r + 6, 44, 5); g.fillStyle = "#ff6a7a"; g.fillRect(e.x - 22, e.y + e.r + 6, 44 * Math.max(0, e.hp / e.max), 5);
       g.font = "12px sans-serif"; g.textAlign = "center";
       if (e.elite) { g.fillStyle = "#ffb0d0"; g.fillText("精英", e.x, y - e.r - 8); }
-      if (e.yin) { g.fillStyle = "#9ad0ff"; g.fillText("陰".repeat(e.yin), e.x, e.y + e.r + 22); }
+      if (e.yin || e.yang) { g.fillStyle = "#9ad0ff"; g.fillText("陰".repeat(e.yin || 0) + "陽".repeat(e.yang || 0), e.x, e.y + e.r + 22); }
       if (e.air > t) { g.fillStyle = "#ffe0b0"; g.fillText("擊飛", e.x, y - e.r - 20); }
     });
     const ly = P.lift || 0;
@@ -511,13 +571,7 @@
     const S = st(cur.id);
     g.fillStyle = "rgba(255,255,255,.14)"; g.beginPath(); g.arc(BTN.x, BTN.y, BTN.r, 0, TAU); g.fill(); g.strokeStyle = cur.col; g.lineWidth = 3; g.stroke();
     g.fillStyle = "#fff"; g.font = "bold 15px sans-serif"; g.textAlign = "center";
-    const lab = cur.mode === "recast" && S.recast > t ? "再按返回 " + Math.ceil(S.recast - t)
-      : cur.mode === "detonate" && S.marks.some(e => !e.dead && e.curse > t) ? "再按引爆"
-      : cur.mode === "reset" && S.free > t ? "免費再衝" : cur.mode === "toggle" ? (S.on ? "關旋風" : "開旋風")
-      : cur.mode === "channel" && S.chan ? "停" : "放招";
-    g.fillText(lab, BTN.x, BTN.y + 5);
-    if (cur.mode === "ammo") for (let i = 0; i < 3; i++) { g.fillStyle = i < S.ammo ? "#d8e8ff" : "rgba(255,255,255,.2)"; g.beginPath(); g.arc(BTN.x - 22 + i * 22, BTN.y + 30, 6, 0, TAU); g.fill(); }
-    if (cur.mode === "toggle") { g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(BTN.x - 50, BTN.y - BTN.r - 24, 100, 8); g.fillStyle = "#b8ffd0"; g.fillRect(BTN.x - 50, BTN.y - BTN.r - 24, P.energy / 60 * 100, 8); }
+    g.fillText("出牌", BTN.x, BTN.y + 5);
     pops.forEach(p => { const k = p.t / 0.9; g.globalAlpha = 1 - k * k; g.font = (p.big ? "bold 20px" : "bold 15px") + " sans-serif"; g.textAlign = "center";
       g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.7)"; g.strokeText(p.txt, p.x, p.y - k * 34); g.fillStyle = p.col; g.fillText(p.txt, p.x, p.y - k * 34); g.globalAlpha = 1; });
   }
