@@ -1665,11 +1665,11 @@ function lookControls(box, get, hooks) {
       now: "前方地面一排地刺,15 點,削韌 ×2。",
       next: "地刺一節一節往前竄,打到的怪被擊飛 0.6 秒;削韌照舊。",
       bal: "傷害不變;多了 0.6 秒擊飛,讓你接下一招。" },
-    { id: "rabbit", mode: "swap", aim: "near", school: "干支", name: "月兔 → 跟怪換位置", col: "#f0e8ff", range: 6,
-      how: "按一下:跟 6 格內最近的怪交換位置,牠被換到你原本站的地方,那裡留下月兔替身 2.5 秒吸引怪。",
+    { id: "rabbit", mode: "escape", aim: "self", school: "干支", name: "月兔 → 自動跳離怪群", col: "#f0e8ff", range: 6,
+      how: "出牌:自動往「遠離 6 格內怪群中心」的方向跳開 3.5 格(會避開場地邊緣),原地留下月兔替身 2.5 秒把怪吸過去。",
       now: "往後跳 3.5 格,原地留下月兔替身吸引怪物 2.5 秒。",
-      next: "被怪貼身時,把牠換到你剛剛的位置,你換到牠那裡;替身照舊吸引怪。",
-      bal: "沒有傷害,跟改前一樣是逃跑招;只是逃的方向改成「跟怪對調」。" },
+      next: "方向改成看整群怪,不是只看最近的一隻;後期怪聚成一團跟著你跑時,一定是往沒有怪的那邊逃。(使用者 12/23:跟怪換位置不適合,怪聚在一起時換過去會直接吃大量傷害,已拿掉)",
+      bal: "沒有傷害,跟改前一樣是逃跑招。" },
     { id: "devil", mode: "tether", aim: "near", school: "塔羅", name: "惡魔 → 拉不斷的鎖鏈", col: "#ff6a8a", range: 5,
       how: "按一下:鎖鏈連住最近的怪,每 0.25 秒吸 4 點血;牠撐 1.5 秒都沒跑出 5 格,鎖鏈收緊暈 1 秒並再 12 點;跑出去鎖鏈就斷。",
       now: "惡魔鎖鏈連住前方 1 秒,每 0.25 秒吸 4 點血;之後 3 秒受到的傷害 +30%。",
@@ -1730,7 +1730,7 @@ function lookControls(box, get, hooks) {
 
   /* ---- 場上 ---- */
   const P = { x: 200, y: H / 2, tx: 200, ty: H / 2, r: 16, dash: null, trail: [], lift: 0 };
-  let beamsLater = [], foes = [], pops = [], bolts = [], later = [], walls = [], marks = [], beams = [], flashes = [], turrets = [], tethers = [], t = 0;
+  let decoy = null, beamsLater = [], foes = [], pops = [], bolts = [], later = [], walls = [], marks = [], beams = [], flashes = [], turrets = [], tethers = [], t = 0;
   const spawnFoe = (elite) => ({ hx: rand(460, W - 80), hy: rand(80, H - 80), x: 0, y: 0, vx: rand(-20, 20), vy: rand(-20, 20),
     r: elite ? 30 : 20, hp: elite ? 400 : 120, max: elite ? 400 : 120, elite: !!elite, hit: 0, yin: 0, kb: null, dead: 0, burn: 0, air: 0, curse: 0, stun: 0 });
   const place = e => { e.x = e.hx; e.y = e.hy; return e; };
@@ -1900,13 +1900,20 @@ function lookControls(box, get, hooks) {
         });
         break;
       }
-      case "swap": {
-        const e = ai.e; if (!e) break;
-        const p0 = { x: P.x, y: P.y };
-        fx("summon_flash", P.x, P.y, 0.35); fx("summon_flash", e.x, e.y, 0.35);
-        P.trail.push({ x: P.x, y: P.y, a: 1 });
-        P.x = P.tx = e.x; P.y = P.ty = e.y; e.x = p0.x; e.y = p0.y; e.hx = p0.x; e.hy = p0.y;
-        marks.push({ x: e.x, y: e.y, r: 18, end: t + 2.5, col: s.col, kind: "decoy" });
+      case "escape": {
+        const L = alive().filter(e => dist(P, e) < s.range * U);
+        let ang;
+        if (L.length) { const cx = L.reduce((a, e) => a + e.x, 0) / L.length, cy = L.reduce((a, e) => a + e.y, 0) / L.length; ang = Math.atan2(P.y - cy, P.x - cx); }
+        else ang = Math.PI;
+        /* 撞牆就轉一點,找一個跳得滿的方向 */
+        let to = null;
+        for (const da of [0, 0.5, -0.5, 1, -1, 1.5, -1.5]) { const q = { x: P.x + Math.cos(ang + da) * 3.5 * U, y: P.y + Math.sin(ang + da) * 3.5 * U };
+          if (q.x > 30 && q.x < W - 30 && q.y > 30 && q.y < H - 30) { to = q; break; } }
+        to = to || inArena({ x: P.x + Math.cos(ang) * 3.5 * U, y: P.y + Math.sin(ang) * 3.5 * U });
+        marks.push({ x: P.x, y: P.y, r: 18, end: t + 2.5, col: s.col, kind: "decoy" });
+        decoy = { x: P.x, y: P.y, end: t + 2.5 };
+        fx("summon_flash", P.x, P.y, 0.35);
+        P.dash = { fx: P.x, fy: P.y, tx: to.x, ty: to.y, t: 0, d: 0.22 };
         break;
       }
       case "tether": {
@@ -2056,6 +2063,7 @@ function lookControls(box, get, hooks) {
       if (e.kb) { e.x += e.kb.vx * dt; e.y += e.kb.vy * dt; e.kb.t -= dt; if (e.kb.t <= 0) e.kb = null; }
       else if (e.pull) { const k = Math.min(1, dt * 9); e.x += (e.pull.x - e.x) * k; e.y += (e.pull.y - e.y) * k; if (dist(e, e.pull) < 4) e.pull = null; }
       else if (e.air > t || e.stun > t || e.root > t) { /* 擊飛、暈、纏住:不動 */ }
+      else if (decoy && decoy.end > t) { const a = Math.atan2(decoy.y - e.y, decoy.x - e.x); if (dist(e, decoy) > 30) { e.x += Math.cos(a) * 70 * dt; e.y += Math.sin(a) * 70 * dt; } }
       else { e.x += (e.vx + (e.hx - e.x) * 0.4) * dt; e.y += (e.vy + (e.hy - e.y) * 0.4) * dt; if (Math.random() < dt * 0.5) { e.vx = rand(-25, 25); e.vy = rand(-25, 25); } }
       walls.forEach(w => { const d = segD(e, w.a, w.b); if (d < e.r + 6) { if (!w.touched.has(e)) { w.touched.add(e); e.yin = Math.min(3, e.yin + 1); pop(e.x, e.y - 40, "陰", "#9ad0ff"); }
         const vx = w.b.y - w.a.y, vy = -(w.b.x - w.a.x), l = Math.hypot(vx, vy) || 1, side = Math.sign((e.x - w.a.x) * vx + (e.y - w.a.y) * vy) || 1;
