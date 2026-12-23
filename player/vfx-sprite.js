@@ -53,6 +53,21 @@
     return cv;
   }
 
+  // two sheets that sit side by side in one picture (left half starts at 0, right half at x0): one sheet whose every
+  // frame shows the two versions next to each other (variant.side = x0), for 改前 / 改後 comparisons
+  function sideBySide(img, m, x0) {
+    if (typeof document === "undefined") return img;
+    var fw = m.frameWidth, fh = m.frameHeight, c = m.cols, cv = document.createElement("canvas");
+    cv.width = fw * 2 * c; cv.height = fh * m.rows;
+    var g = cv.getContext("2d");
+    for (var i = 0; i < m.frames; i++) {
+      var sx = (i % c) * fw, sy = Math.floor(i / c) * fh, dx = (i % c) * fw * 2;
+      g.drawImage(img, sx, sy, fw, fh, dx, sy, fw, fh);
+      g.drawImage(img, x0 + sx, sy, fw, fh, dx + fw, sy, fw, fh);
+    }
+    return cv;
+  }
+
   function Sheet(meta, img, half) {
     this.meta = meta;
     this.img = img;
@@ -401,7 +416,11 @@
     if (!v) return this.sheet(id);
     var key = id + "#" + k, self = this;
     if (this.sheets[key]) return this.sheets[key];
-    this.sheets[key] = loadImage(this.base + v.image).then(function (img) { self._keep(key); return (self.ready[key] = new Sheet(m, cropImg(img, v.crop), false)); },
+    this.sheets[key] = loadImage(this.base + v.image).then(function (img) {
+      self._keep(key);
+      if (v.side) return (self.ready[key] = new Sheet(Object.assign({}, m, { frameWidth: m.frameWidth * 2 }), sideBySide(img, m, v.side), false));
+      return (self.ready[key] = new Sheet(m, cropImg(img, v.crop), false));
+    },
       function (e) { delete self.sheets[key]; throw e; });
     return this.sheets[key];
   };

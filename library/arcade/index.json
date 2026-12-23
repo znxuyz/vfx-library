@@ -1,5 +1,6 @@
 {
- "note": "秘儀地城的真招式,在雲端試招台錄的;pair 圖左半 = 遊戲現在,右半 = live/arcade 升級後。elem/text 從地下城的牌組資料(js/arcade/01b、01d)抄來,gen/arcade_entries.py 用它把這些招式混進 manifest",
+ "note": "秘儀地城的真招式和敵人,在雲端試招台錄的;pair 圖左半 = 遊戲現在,右半 = 這一輪 live/arcade 的提案(pairMode live-next)",
+ "pairMode": "live-next",
  "items": [
   {
    "school": "alchemy",
@@ -16,10 +17,10 @@
     "rows": 4,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/alchemy-sulfur.webp",
-   "tierW": 1920,
    "elem": "fire",
-   "text": "硫磺火彈:鎖定處爆炸 22 點,留下 2 秒火焰"
+   "text": "硫磺火彈:鎖定處爆炸 22 點,留下 2 秒火焰",
+   "tiers": "library/arcade/tier/alchemy-sulfur.webp",
+   "tierW": 1920
   },
   {
    "school": "alchemy",
@@ -414,10 +415,10 @@
     "rows": 6,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/alchemy-alPewter.webp",
-   "tierW": 1920,
    "elem": "phys",
-   "text": "先得 12 護盾,蓄力 0.45 秒後重錘砸下 2.4 格內 44 點,減速 60% 3 秒"
+   "text": "先得 12 護盾,蓄力 0.45 秒後重錘砸下 2.4 格內 44 點,減速 60% 3 秒",
+   "tiers": "library/arcade/tier/alchemy-alPewter.webp",
+   "tierW": 1920
   },
   {
    "school": "alchemy",
@@ -614,10 +615,10 @@
     "rows": 8,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/alchemy-alStone.webp",
-   "tierW": 1920,
    "elem": "fire",
-   "text": "回 30% 生命、得 30 護盾,金色新星掃過全場 50 點"
+   "text": "回 30% 生命、得 30 護盾,金色新星掃過全場 50 點",
+   "tiers": "library/arcade/tier/alchemy-alStone.webp",
+   "tierW": 1920
   },
   {
    "school": "alchemy",
@@ -742,10 +743,10 @@
     "rows": 4,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/astro-aries.webp",
-   "tierW": 1920,
    "elem": "fire",
-   "text": "火焰羊角衝撞:前方爆炸 10 點並把怪撞退,留下火海每秒 8 點 3 秒"
+   "text": "火焰羊角衝撞:前方爆炸 10 點並把怪撞退,留下火海每秒 8 點 3 秒",
+   "tiers": "library/arcade/tier/astro-aries.webp",
+   "tierW": 1920
   },
   {
    "school": "astro",
@@ -1140,10 +1141,10 @@
     "rows": 6,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/astro-aResFire.webp",
-   "tierW": 1920,
    "elem": "fire",
-   "text": "火海範圍 ×2、持續 7 秒"
+   "text": "火海範圍 ×2、持續 7 秒",
+   "tiers": "library/arcade/tier/astro-aResFire.webp",
+   "tierW": 1920
   },
   {
    "school": "astro",
@@ -1340,10 +1341,10 @@
     "rows": 8,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/astro-aRealmFire.webp",
-   "tierW": 1920,
    "elem": "fire",
-   "text": "全場每秒 15 點火傷 5 秒,火柱四處噴發"
+   "text": "全場每秒 15 點火傷 5 秒,火柱四處噴發",
+   "tiers": "library/arcade/tier/astro-aRealmFire.webp",
+   "tierW": 1920
   },
   {
    "school": "astro",
@@ -1454,6 +1455,182 @@
    "text": "任意 3 顆行星:黃道射線每 0.5 秒 45 點真實傷害 3 秒"
   },
   {
+   "school": "foe",
+   "id": "wisp",
+   "name": "霧魂",
+   "kind": "foe",
+   "pair": "library/arcade/pair/foe-wisp.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 59,
+    "cols": 8,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "foe",
+   "id": "archer",
+   "name": "骨弓手",
+   "kind": "foe",
+   "pair": "library/arcade/pair/foe-archer.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 59,
+    "cols": 8,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "foe",
+   "id": "brute",
+   "name": "岩甲蟲",
+   "kind": "foe",
+   "pair": "library/arcade/pair/foe-brute.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 59,
+    "cols": 8,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "foe",
+   "id": "caster",
+   "name": "咒術師",
+   "kind": "foe",
+   "pair": "library/arcade/pair/foe-caster.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 59,
+    "cols": 8,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "foe",
+   "id": "bomber",
+   "name": "爆裂菇",
+   "kind": "foe",
+   "pair": "library/arcade/pair/foe-bomber.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 59,
+    "cols": 8,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "foe",
+   "id": "frostbat",
+   "name": "霜翼蝠",
+   "kind": "foe",
+   "pair": "library/arcade/pair/foe-frostbat.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 59,
+    "cols": 8,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "foe",
+   "id": "lavaslug",
+   "name": "熔岩蛞蝓",
+   "kind": "foe",
+   "pair": "library/arcade/pair/foe-lavaslug.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 59,
+    "cols": 8,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "foe",
+   "id": "shade",
+   "name": "影刺客",
+   "kind": "foe",
+   "pair": "library/arcade/pair/foe-shade.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 59,
+    "cols": 8,
+    "rows": 8,
+    "fps": 15
+   }
+  },
+  {
+   "school": "foe",
+   "id": "knight",
+   "name": "霧影騎士",
+   "kind": "boss",
+   "pair": "library/arcade/pair/foe-knight.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 64,
+    "cols": 8,
+    "rows": 8,
+    "fps": 10
+   }
+  },
+  {
+   "school": "foe",
+   "id": "treant",
+   "name": "深淵樹妖",
+   "kind": "boss",
+   "pair": "library/arcade/pair/foe-treant.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 64,
+    "cols": 8,
+    "rows": 8,
+    "fps": 10
+   }
+  },
+  {
+   "school": "foe",
+   "id": "warden",
+   "name": "混沌守門者",
+   "kind": "boss",
+   "pair": "library/arcade/pair/foe-warden.webp",
+   "half": 2560,
+   "meta": {
+    "frameWidth": 320,
+    "frameHeight": 240,
+    "frames": 64,
+    "cols": 8,
+    "rows": 8,
+    "fps": 10
+   }
+  },
+  {
    "school": "ganzhi",
    "id": "jia",
    "name": "建木",
@@ -1468,10 +1645,10 @@
     "rows": 4,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/ganzhi-jia.webp",
-   "tierW": 1920,
    "elem": "wind",
-   "text": "通天神木從地底一路竄出,前方一排木刺各 18 點;照相生順序打出時多 2 根"
+   "text": "通天神木從地底一路竄出,前方一排木刺各 18 點;照相生順序打出時多 2 根",
+   "tiers": "library/arcade/tier/ganzhi-jia.webp",
+   "tierW": 1920
   },
   {
    "school": "ganzhi",
@@ -1866,10 +2043,10 @@
     "rows": 6,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/ganzhi-gzHeEarth.webp",
-   "tierW": 1920,
    "elem": "wind",
-   "text": "鎖定處山崩 3 格,30 點並暈眩 1 秒"
+   "text": "鎖定處山崩 3 格,30 點並暈眩 1 秒",
+   "tiers": "library/arcade/tier/ganzhi-gzHeEarth.webp",
+   "tierW": 1920
   },
   {
    "school": "ganzhi",
@@ -2066,10 +2243,10 @@
     "rows": 8,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/ganzhi-gzSanWater.webp",
-   "tierW": 1920,
    "elem": "phys",
-   "text": "全場每秒 15 點水傷 5 秒,潮濕並減速 50%"
+   "text": "全場每秒 15 點水傷 5 秒,潮濕並減速 50%",
+   "tiers": "library/arcade/tier/ganzhi-gzSanWater.webp",
+   "tierW": 1920
   },
   {
    "school": "ganzhi",
@@ -2194,10 +2371,10 @@
     "rows": 4,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/iching-qian.webp",
-   "tierW": 1920,
    "elem": "phys",
-   "text": "天罡八卦掌:自動三連掌 8、8、12 點,第三掌把怪推開 2 格;打到的怪身上是 3 陽 0 陰時第三掌 ×2"
+   "text": "天罡八卦掌:自動三連掌 8、8、12 點,第三掌把怪推開 2 格;打到的怪身上是 3 陽 0 陰時第三掌 ×2",
+   "tiers": "library/arcade/tier/iching-qian.webp",
+   "tierW": 1920
   },
   {
    "school": "iching",
@@ -2358,10 +2535,10 @@
     "rows": 6,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/iching-iSplit.webp",
-   "tierW": 1920,
    "elem": "phys",
-   "text": "巨石砸出 20 點,撞上或飛到盡頭裂成 5 塊碎石,各 8 點"
+   "text": "巨石砸出 20 點,撞上或飛到盡頭裂成 5 塊碎石,各 8 點",
+   "tiers": "library/arcade/tier/iching-iSplit.webp",
+   "tierW": 1920
   },
   {
    "school": "iching",
@@ -2558,10 +2735,10 @@
     "rows": 8,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/iching-iShift.webp",
-   "tierW": 1920,
    "elem": "phys",
-   "text": "巨型太極圖把 8 格內的怪吸到中心,95 點重擊"
+   "text": "巨型太極圖把 8 格內的怪吸到中心,95 點重擊",
+   "tiers": "library/arcade/tier/iching-iShift.webp",
+   "tierW": 1920
   },
   {
    "school": "iching",
@@ -2686,10 +2863,10 @@
     "rows": 4,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/rune-fehu.webp",
-   "tierW": 1920,
    "elem": "phys",
-   "text": "射出金幣彈 12 點,打中後彈向下一隻(最多 2 次),命中時 15% 掉金幣"
+   "text": "射出金幣彈 12 點,打中後彈向下一隻(最多 2 次),命中時 15% 掉金幣",
+   "tiers": "library/arcade/tier/rune-fehu.webp",
+   "tierW": 1920
   },
   {
    "school": "rune",
@@ -3084,10 +3261,10 @@
     "rows": 6,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/rune-goldRain.webp",
-   "tierW": 1920,
    "elem": "phys",
-   "text": "3 秒金幣雨,每枚 10 點,另得 6 金幣"
+   "text": "3 秒金幣雨,每枚 10 點,另得 6 金幣",
+   "tiers": "library/arcade/tier/rune-goldRain.webp",
+   "tierW": 1920
   },
   {
    "school": "rune",
@@ -3284,10 +3461,10 @@
     "rows": 8,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/rune-earthDomain.webp",
-   "tierW": 1920,
    "elem": "phys",
-   "text": "80 點範圍傷害、暈眩 3 秒、無敵 2 秒"
+   "text": "80 點範圍傷害、暈眩 3 秒、無敵 2 秒",
+   "tiers": "library/arcade/tier/rune-earthDomain.webp",
+   "tierW": 1920
   },
   {
    "school": "rune",
@@ -3412,10 +3589,10 @@
     "rows": 4,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/tarot-fool.webp",
-   "tierW": 1920,
    "elem": "none",
-   "text": "下一張牌不是最少段就是最多段"
+   "text": "下一張牌不是最少段就是最多段",
+   "tiers": "library/arcade/tier/tarot-fool.webp",
+   "tierW": 1920
   },
   {
    "school": "tarot",
@@ -3810,10 +3987,10 @@
     "rows": 6,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/tarot-tScepter.webp",
-   "tierW": 1920,
    "elem": "phys",
-   "text": "自動二段:權杖震地 15 點,再推出一圈隨機元素波 30 點並擊退"
+   "text": "自動二段:權杖震地 15 點,再推出一圈隨機元素波 30 點並擊退",
+   "tiers": "library/arcade/tier/tarot-tScepter.webp",
+   "tierW": 1920
   },
   {
    "school": "tarot",
@@ -4010,10 +4187,10 @@
     "rows": 8,
     "fps": 15
    },
-   "tiers": "library/arcade/tier/tarot-tGenesis.webp",
-   "tierW": 1920,
    "elem": "none",
-   "text": "6 秒內打出的牌都是最多段,移速 +20%"
+   "text": "6 秒內打出的牌都是最多段,移速 +20%",
+   "tiers": "library/arcade/tier/tarot-tGenesis.webp",
+   "tierW": 1920
   },
   {
    "school": "tarot",

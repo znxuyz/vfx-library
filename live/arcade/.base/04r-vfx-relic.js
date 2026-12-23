@@ -46,10 +46,13 @@
   V.relicMark = function (x, z, r, tier, o) {
     o = o || {};
     const c = COL(tier);
+    const gm = this.GLAM > 1.5;
     this.decal(x, z, { tex: 'ring', r: Math.max(0.9, r * 1.15), r0: Math.max(0.3, r * 0.3), color: c, life: o.life || 0.45, alpha: 1 });
-    this.burst(x, 0.5, z, { n: this.N(o.n || 6), cell: 'twinkle', color: 0xffffff, color1: c, size: 0.42, size1: 0.08,
-      speed: 2 + r, up: 1.2, life: 0.45, drag: 2 });
-    if (o.rays && this.rays) this.rays(x, 0.9, z, { color: c, size: Math.min(4, 1.6 + r), life: 0.3, op: 0.7 });
+    if (gm) this.decal(x, z, { tex: 'ring', r: Math.max(1.3, r * 1.6), r0: Math.max(0.5, r * 0.5), color: c, life: 0.6, alpha: 0.6 });
+    this.burst(x, 0.5, z, { n: this.N(Math.round((o.n || 6) * (gm ? 1.8 : 1))), cell: 'twinkle', color: 0xffffff, color1: c, size: 0.42, size1: 0.08,
+      speed: 2 + r, up: 1.2, life: gm ? 0.65 : 0.45, drag: 2 });
+    if ((o.rays || gm) && this.rays) this.rays(x, 0.9, z, { color: c, size: Math.min(4, 1.6 + r), life: 0.3, op: o.rays ? 0.7 : 0.5 });
+    if (gm) this.flash(x, 0.9, z, 0xffffff, Math.min(2.6, 1.2 + r * 0.6), 0.1);
   };
 
   /* ── 子彈 ── */
@@ -58,18 +61,18 @@
     const c = COL(b.relicTier), s = b.size || 0.85;
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.tex('glow'), color: c, transparent: true,
       depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9 }));
-    halo.scale.setScalar(s * 2.8);
+    halo.scale.setScalar(s * (V.GLAM > 1.5 ? 4.2 : 2.8));
     b.mesh.add(halo);
     if (this.G && this.G.glyphTex) {
       const st = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.G.glyphTex('✦'), color: c, transparent: true,
         depthWrite: false, blending: THREE.AdditiveBlending }));
-      st.scale.setScalar(s * 1.6);
+      st.scale.setScalar(s * (V.GLAM > 1.5 ? 2.2 : 1.6));
       b.mesh.add(st);
       b._relicStar = st;
     }
     if (this.ribbon) {
       this.ribbon({ track: () => (b.dead || !b.mesh || !b.mesh.parent ? null : { x: b.x, y: 0.8, z: b.z }),
-        color: c, hot: 0xffffff, w: Math.min(0.55, 0.3 + s * 0.12), n: 12, life: 0.25 });
+        color: c, hot: 0xffffff, w: Math.min(0.7, 0.36 + s * 0.16), n: 16, life: V.GLAM > 1.5 ? 0.34 : 0.25 });
     }
     this.flash(b.x, 0.8, b.z, c, s * 2.2, 0.16);
   });
@@ -127,5 +130,10 @@
     const t = tierNow() || 3, c = COL(t);
     this.burst(e.x, 0.9, e.z, { n: this.N(5), cell: 'twinkle', color: 0xffffff, color1: c, size: 0.5, size1: 0.08, speed: 2.4, up: 1, life: 0.4 });
     this.flash(e.x, 0.9, e.z, c, 1.6, 0.16);
+    /* 華麗度高時(高畫質檔):多一圈稀有度色的環和放射光,遺物打中的跟卡牌打中的分得出來 */
+    if (this.GLAM > 1.5) {
+      this.decal(e.x, e.z, { tex: 'ring', r: 1.1, r0: 0.3, color: c, life: 0.35, alpha: 0.9 });
+      if (this.rays) this.rays(e.x, 0.9, e.z, { color: c, size: 1.8, life: 0.22, op: 0.6 });
+    }
   });
 })();

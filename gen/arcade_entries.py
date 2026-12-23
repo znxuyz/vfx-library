@@ -10,8 +10,8 @@ clip: True = 遊戲畫面錄影(有地板、不透明),角色技能編輯器不�
 import json, os
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "library")
-SCHOOL = {"rune": "盧恩", "tarot": "塔羅", "iching": "易經", "astro": "占星", "ganzhi": "干支", "alchemy": "煉金"}
-KIND = {"card": "卡牌", "combo": "組合技", "ult": "大招"}
+SCHOOL = {"foe": "敵人", "rune": "盧恩", "tarot": "塔羅", "iching": "易經", "astro": "占星", "ganzhi": "干支", "alchemy": "煉金"}
+KIND = {"card": "卡牌", "combo": "組合技", "ult": "大招", "foe": "敵人", "boss": "首領"}
 ELEM = {"fire": ("fire", "火"), "ice": ("ice", "冰"), "thunder": ("lightning", "雷"), "holy": ("holy", "聖"),
         "dark": ("dark", "暗"), "wind": ("wind", "風"), "water": ("water", "水"), "poison": ("status", "毒"),
         "phys": ("impact", "物理"), "none": ("magic", "無屬性"), "gold": ("reward", "金"), "true": ("magic", "真傷")}
@@ -23,25 +23,30 @@ def entries():
     if not os.path.exists(p):
         return []
     out = []
-    for i in json.load(open(p, encoding="utf8"))["items"]:
+    J = json.load(open(p, encoding="utf8"))
+    nxt = J.get("pairMode") == "live-next"   # 左半是遊戲現在、右半是這一輪的提案
+    for i in J["items"]:
         m = i["meta"]
         cat, ez = ELEM.get(i.get("elem") or "none", ELEM["none"])
         if i["kind"] == "ult":
             cat = "ultimate"
+        if i["kind"] in ("foe", "boss"):
+            cat, ez = "enemy", "敵人"
         img = i["pair"].replace("library/", "", 1)
         w, h = m["cols"] * m["frameWidth"], m["rows"] * m["frameHeight"]
         e = {"id": f"dg_{i['school']}_{i['id']}", "name": i["name"], "category": cat,
-             "tags": [ez, SCHOOL[i["school"]], KIND[i["kind"]], "地下城"],
-             "description": f"秘儀地城・{SCHOOL[i['school']]}{KIND[i['kind']]}:{i.get('text', '')}(遊戲裡真的招式錄下來的)",
+             "tags": [ez, KIND[i["kind"]], "地下城"] if i["kind"] in ("foe", "boss") else [ez, SCHOOL[i["school"]], KIND[i["kind"]], "地下城"],
+             "description": (f"秘儀地城的{i['name']}:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)" if i["kind"] in ("foe", "boss") else
+                             f"秘儀地城・{SCHOOL[i['school']]}{KIND[i['kind']]}:{i.get('text', '')}(遊戲裡真的招式錄下來的)"),
              "frameWidth": m["frameWidth"], "frameHeight": m["frameHeight"], "frames": m["frames"],
              "cols": m["cols"], "rows": m["rows"], "fps": m["fps"], "loop": False, "anchor": [0.5, 0.5], "blend": "normal",
-             "image": img, "imagePng": img, "imageHalf": img, "crop": [i["half"], 0, w, h],
+             "image": img, "imagePng": img, "imageHalf": img, "crop": [0 if nxt else i["half"], 0, w, h],
              "uses": [PROJECT], "clip": True, "school": i["school"], "kind": i["kind"], "elem": i.get("elem")}
-        v = [{"label": "升級前", "image": img, "crop": [0, 0, w, h]}]
+        v = [{"label": "這輪提案(還沒上線)", "image": img, "crop": [i["half"], 0, w, h]},
+             {"label": "並排對照(左現在、右提案)", "image": img, "side": i["half"]}] if nxt else [{"label": "升級前", "image": img, "crop": [0, 0, w, h]}]
         if i.get("tiers"):
             t = i["tiers"].replace("library/", "", 1)
-            v = [{"label": "高畫質", "image": t, "crop": [0, 0, w, h]}, {"label": "中畫質", "image": t, "crop": [w, 0, w, h]},
-                 {"label": "低畫質", "image": t, "crop": [2 * w, 0, w, h]}] + v
+            v = v + [{"label": "中畫質", "image": t, "crop": [w, 0, w, h]}, {"label": "低畫質", "image": t, "crop": [2 * w, 0, w, h]}]
         e["variants"] = v
         out.append(e)
     return out

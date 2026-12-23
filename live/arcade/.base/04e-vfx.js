@@ -42,9 +42,27 @@ const ARC_VFX_ELEM = {
 
 const ArcVfx = {
   THEMES: {},         // 流派風格:{ cast(G, ctx, color), hit(x, y, z, info), trail(b), zone(z) }(各派的檔案自己登記)
-  MAX: 3000,
+  MAX: 3000,          // 粒子上限(依畫質檔)
+  POOL: 3000,         // 粒子陣列大小(固定 = 最高檔的上限)
   SIZE: 1.9,          // 粒子整體放大(鏡頭在高處,太小看不到)
   q: 1,               // 品質:1 正常,0.5 省電
+  GLAM: 2,          // 華麗度(3.19 起):1 = 舊版,越大光越亮、粒子越多、留越久(04n、04q 讀這個)
+  tier: 'high',       // 畫質檔:'high' 高、'mid' 中、'low' 低(setTier 換;太慢時會自己往下降一檔)
+  TIERS: {            // 每一檔的設定:GLAM 華麗度、q 粒子留下的比例、MAX 粒子上限、gpu 後製光暈層(04q)、light 動態燈
+    high: { GLAM: 2,   q: 1,    MAX: 3000, gpu: true,  light: true,  items: 240 },
+    mid:  { GLAM: 1.4, q: 1,    MAX: 2000, gpu: true,  light: false, items: 160 },
+    low:  { GLAM: 1,   q: 0.5,  MAX: 1200, gpu: false, light: false, items: 100 }
+  },
+  /* 換畫質檔(之後設定頁的「畫質 低 / 中 / 高」就呼叫這個);auto = 由效能自動降檔時傳 true */
+  setTier(t, auto) {
+    const T = this.TIERS[t] || this.TIERS.high;
+    this.tier = this.TIERS[t] ? t : 'high';
+    this.GLAM = T.GLAM; this.q = T.q; this.MAX = Math.min(T.MAX, this.POOL); this.gpuOn = T.gpu; this.lightOn = T.light; this.itemCap = T.items;
+    if (!T.light && this.lights) this.lights.forEach(L => { L.t = 0; L.l.intensity = 0; });
+    if (!auto) this._autoDrops = 0;
+  },
+  gpuOn: true,
+  lightOn: true,
 
   /* ═════════ 程式畫的圖 ═════════ */
   canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h || w; return c; },
@@ -496,11 +514,13 @@ const ArcVfx = {
   init(G) {
     const T = THREE;
     this.G = G;
+    /* 畫質檔跟場地外觀用同一個選擇(ArcRoomDecor.tier:學生自己選的 arc-gfx,沒選就省電低、觸控中、電腦高) */
+    try { this.setTier(typeof ArcRoomDecor !== 'undefined' && ArcRoomDecor.tier ? ArcRoomDecor.tier(G) : (G && G.low ? 'low' : 'high')); } catch (e) { this.setTier('high'); }
     this.scene = G.scene;
     this.items = [];
     this.n = 0;
     this._frameHits = 0;
-    const N = this.MAX;
+    const N = this.POOL;   // 粒子陣列一開始就開到最大檔的大小,換畫質檔只改上限 MAX
     this.P = {
       pos: new Float32Array(N * 3), vel: new Float32Array(N * 3), col: new Float32Array(N * 4),
       size: new Float32Array(N), rot: new Float32Array(N), cell: new Float32Array(N), str: new Float32Array(N),
@@ -704,6 +724,9 @@ const ArcVfx = {
   /* ═════════ 有形的東西(法陣、斬擊、光柱…) ═════════ */
   add(mesh, life, update, o) {
     const it = Object.assign({ mesh, life, max: life, update }, o || {});
+    /* 畫面上的特效物件太多時(依畫質檔),一秒內就會消失的裝飾先不加,每多一個就多一次繪圖;
+       留比較久的(地形、陷阱圈這類跟玩法有關的)一律照加 */
+    if (life < 1 && this.itemCap && this.items.length >= this.itemCap) { it.skipped = true; return it; }
     (it.parent || this.scene).add(mesh);
     this.items.push(it);
     return it;
@@ -1115,7 +1138,7 @@ const ArcVfx = {
 
   /* 真的光源:把地板照亮 */
   light(x, z, color, intensity, dur, y) {
-    if (!this.lights || this.q < 1) return;
+    if (!this.lights || this.q < 1 || this.lightOn === false) return;
     let L = this.lights[0];
     this.lights.forEach(c => { if (c.l.intensity < L.l.intensity) L = c; });
     L.l.color.setHex(color);
@@ -1328,7 +1351,8 @@ const ArcVfx = {
     P.t += dt; P.n++;
     if (P.t >= 2) {
       const avg = P.t / P.n;
-      if (avg > 0.028 && this.q === 1) { this.q = 0.5; this.lights.forEach(L => { L.t = 0; L.l.intensity = 0; }); }
+      /* 太慢就往下降一檔(高 → 中 → 低),一局最多降兩次;已經是低檔就維持 */
+      if (avg > 0.028 && this.tier !== 'low') { this._autoDrops = (this._autoDrops || 0) + 1; this.setTier(this.tier === 'high' ? 'mid' : 'low', true); }
       P.t = 0; P.n = 0;
     }
   }

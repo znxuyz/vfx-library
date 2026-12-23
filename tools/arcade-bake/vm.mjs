@@ -2,7 +2,8 @@
    bootArcade() 回傳 { ctx, run, srcs, loadErr, errs, warns }。 */
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
-import { createCanvas, Canvas } from '@napi-rs/canvas';
+import { createCanvas, Canvas, Image as NapiImage } from '@napi-rs/canvas';
+const SRC = Object.getOwnPropertyDescriptor(NapiImage.prototype, 'src');
 import createGL from 'gl';
 
 /* Same fake browser as the dungeon's tests/arcade-vm.mjs, except canvases are real
@@ -108,7 +109,20 @@ export function bootArcade({ root, live, W = 960, H = 540 }) {
     innerWidth: 1280, innerHeight: 720, devicePixelRatio: 1,
     alert() {}, confirm: () => true, prompt: () => null,
     fetch: () => Promise.reject(new Error('測試環境沒有網路')),
-    Image: function () { return { complete: false, width: 0, height: 0, naturalWidth: 0, addEventListener() {}, removeEventListener() {}, set src(v) {}, get src() { return ''; } }; }, Audio: function () { return fake('audio'); }, AudioContext: function () { return fake('audioctx'); },
+    /* 圖片:從地下城資料夾讀(特效庫的序列圖 assets/vfx/…);找不到就 onerror */
+    Image: function () {
+      const im = new NapiImage(); let s0 = '';
+      const L = { load: [], error: [] };
+      im.addEventListener = (t, f) => { (L[t] = L[t] || []).push(f); };
+      im.removeEventListener = (t, f) => { if (L[t]) L[t] = L[t].filter(x => x !== f); };
+      Object.defineProperty(im, 'src', { configurable: true, get: () => s0, set: v => {
+        s0 = v; const p = root + '/' + String(v).split('?')[0];
+        if (!existsSync(p)) { setTimeout(() => { if (im.onerror) im.onerror(); L.error.forEach(f => f()); }, 0); return; }
+        const fire = im.onload; im.onload = () => { if (fire) fire(); L.load.forEach(f => f()); };
+        SRC.set.call(im, readFileSync(p));
+      } });
+      return im;
+    }, Audio: function () { return fake('audio'); }, AudioContext: function () { return fake('audioctx'); },
     ResizeObserver: function () { return { observe() {}, disconnect() {} }; },
     IntersectionObserver: function () { return { observe() {}, disconnect() {} }; },
     MutationObserver: function () { return { observe() {}, disconnect() {} }; },

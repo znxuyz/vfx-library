@@ -44,6 +44,7 @@ await run(`(async () => {
   globalThis.__G = G;
 })()`);
 
+await new Promise(r => setTimeout(r, 800));   // let pictures (assets/vfx sheets) finish loading
 /* 60 fps steps: the game drops to half quality when frames average over 28 ms */
 if (arg('pre')) run(arg('pre'));   // e.g. --pre "ArcVfx.SIZE = 2.4" to try a setting
 const step = n => run(`(() => { const G = __G; for (let i = 0; i < ${n}; i++) { __now += 1000 / 60; try { G.update(1 / 60); } catch (e) { (globalThis.__e = globalThis.__e || []).push(e.message); }

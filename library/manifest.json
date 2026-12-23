@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.30.0",
- "count": 451,
+ "version": "0.31.0",
+ "count": 462,
  "categories": {
   "fire": [
    "fire_burst",
@@ -507,6 +507,19 @@
    "dg_tarot_tHidden",
    "dg_tarot_tVow",
    "dg_tarot_tGallows"
+  ],
+  "enemy": [
+   "dg_foe_wisp",
+   "dg_foe_archer",
+   "dg_foe_brute",
+   "dg_foe_caster",
+   "dg_foe_bomber",
+   "dg_foe_frostbat",
+   "dg_foe_lavaslug",
+   "dg_foe_shade",
+   "dg_foe_knight",
+   "dg_foe_treant",
+   "dg_foe_warden"
   ]
  },
  "rigs": [
@@ -8127,7 +8140,7 @@
    "imagePng": "arcade/pair/alchemy-sulfur.webp",
    "imageHalf": "arcade/pair/alchemy-sulfur.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8141,14 +8154,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/alchemy-sulfur.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/alchemy-sulfur.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-sulfur.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -8165,16 +8183,6 @@
      "image": "arcade/tier/alchemy-sulfur.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      960
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/alchemy-sulfur.webp",
-     "crop": [
-      0,
       0,
       1920,
       960
@@ -8209,7 +8217,7 @@
    "imagePng": "arcade/pair/alchemy-azoth.webp",
    "imageHalf": "arcade/pair/alchemy-azoth.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8223,14 +8231,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-azoth.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-azoth.webp",
+     "side": 1920
     }
    ]
   },
@@ -8261,7 +8274,7 @@
    "imagePng": "arcade/pair/alchemy-salt.webp",
    "imageHalf": "arcade/pair/alchemy-salt.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8275,14 +8288,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-salt.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-salt.webp",
+     "side": 1920
     }
    ]
   },
@@ -8313,7 +8331,7 @@
    "imagePng": "arcade/pair/alchemy-lead.webp",
    "imageHalf": "arcade/pair/alchemy-lead.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8327,14 +8345,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-lead.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-lead.webp",
+     "side": 1920
     }
    ]
   },
@@ -8365,7 +8388,7 @@
    "imagePng": "arcade/pair/alchemy-tin.webp",
    "imageHalf": "arcade/pair/alchemy-tin.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8379,14 +8402,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-tin.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-tin.webp",
+     "side": 1920
     }
    ]
   },
@@ -8417,7 +8445,7 @@
    "imagePng": "arcade/pair/alchemy-iron.webp",
    "imageHalf": "arcade/pair/alchemy-iron.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8431,14 +8459,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-iron.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-iron.webp",
+     "side": 1920
     }
    ]
   },
@@ -8469,7 +8502,7 @@
    "imagePng": "arcade/pair/alchemy-copper.webp",
    "imageHalf": "arcade/pair/alchemy-copper.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8483,14 +8516,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-copper.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-copper.webp",
+     "side": 1920
     }
    ]
   },
@@ -8521,7 +8559,7 @@
    "imagePng": "arcade/pair/alchemy-quick.webp",
    "imageHalf": "arcade/pair/alchemy-quick.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8535,14 +8573,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-quick.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-quick.webp",
+     "side": 1920
     }
    ]
   },
@@ -8573,7 +8616,7 @@
    "imagePng": "arcade/pair/alchemy-silver.webp",
    "imageHalf": "arcade/pair/alchemy-silver.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8587,14 +8630,19 @@
    "elem": "ice",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-silver.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-silver.webp",
+     "side": 1920
     }
    ]
   },
@@ -8625,7 +8673,7 @@
    "imagePng": "arcade/pair/alchemy-gold.webp",
    "imageHalf": "arcade/pair/alchemy-gold.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8639,14 +8687,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-gold.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-gold.webp",
+     "side": 1920
     }
    ]
   },
@@ -8677,7 +8730,7 @@
    "imagePng": "arcade/pair/alchemy-calcine.webp",
    "imageHalf": "arcade/pair/alchemy-calcine.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8691,14 +8744,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-calcine.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-calcine.webp",
+     "side": 1920
     }
    ]
   },
@@ -8729,7 +8787,7 @@
    "imagePng": "arcade/pair/alchemy-dissolve.webp",
    "imageHalf": "arcade/pair/alchemy-dissolve.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8743,14 +8801,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-dissolve.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-dissolve.webp",
+     "side": 1920
     }
    ]
   },
@@ -8781,7 +8844,7 @@
    "imagePng": "arcade/pair/alchemy-putrefy.webp",
    "imageHalf": "arcade/pair/alchemy-putrefy.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8795,14 +8858,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-putrefy.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-putrefy.webp",
+     "side": 1920
     }
    ]
   },
@@ -8833,7 +8901,7 @@
    "imagePng": "arcade/pair/alchemy-separate.webp",
    "imageHalf": "arcade/pair/alchemy-separate.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8847,14 +8915,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-separate.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-separate.webp",
+     "side": 1920
     }
    ]
   },
@@ -8885,7 +8958,7 @@
    "imagePng": "arcade/pair/alchemy-distill.webp",
    "imageHalf": "arcade/pair/alchemy-distill.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8899,14 +8972,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-distill.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-distill.webp",
+     "side": 1920
     }
    ]
   },
@@ -8937,7 +9015,7 @@
    "imagePng": "arcade/pair/alchemy-sublime.webp",
    "imageHalf": "arcade/pair/alchemy-sublime.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -8951,14 +9029,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-sublime.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-sublime.webp",
+     "side": 1920
     }
    ]
   },
@@ -8989,7 +9072,7 @@
    "imagePng": "arcade/pair/alchemy-conjoin.webp",
    "imageHalf": "arcade/pair/alchemy-conjoin.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -9003,14 +9086,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-conjoin.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-conjoin.webp",
+     "side": 1920
     }
    ]
   },
@@ -9041,7 +9129,7 @@
    "imagePng": "arcade/pair/alchemy-ferment.webp",
    "imageHalf": "arcade/pair/alchemy-ferment.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -9055,14 +9143,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-ferment.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-ferment.webp",
+     "side": 1920
     }
    ]
   },
@@ -9093,7 +9186,7 @@
    "imagePng": "arcade/pair/alchemy-coagulate.webp",
    "imageHalf": "arcade/pair/alchemy-coagulate.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -9107,14 +9200,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-coagulate.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-coagulate.webp",
+     "side": 1920
     }
    ]
   },
@@ -9145,7 +9243,7 @@
    "imagePng": "arcade/pair/alchemy-fixate.webp",
    "imageHalf": "arcade/pair/alchemy-fixate.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -9159,14 +9257,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-fixate.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-fixate.webp",
+     "side": 1920
     }
    ]
   },
@@ -9197,7 +9300,7 @@
    "imagePng": "arcade/pair/alchemy-multiply.webp",
    "imageHalf": "arcade/pair/alchemy-multiply.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -9211,14 +9314,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-multiply.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-multiply.webp",
+     "side": 1920
     }
    ]
   },
@@ -9249,7 +9357,7 @@
    "imagePng": "arcade/pair/alchemy-project.webp",
    "imageHalf": "arcade/pair/alchemy-project.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -9263,14 +9371,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-project.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-project.webp",
+     "side": 1920
     }
    ]
   },
@@ -9301,7 +9414,7 @@
    "imagePng": "arcade/pair/alchemy-alPewter.webp",
    "imageHalf": "arcade/pair/alchemy-alPewter.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9315,14 +9428,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/alchemy-alPewter.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/alchemy-alPewter.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alPewter.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -9339,16 +9457,6 @@
      "image": "arcade/tier/alchemy-alPewter.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1440
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/alchemy-alPewter.webp",
-     "crop": [
-      0,
       0,
       1920,
       1440
@@ -9383,7 +9491,7 @@
    "imagePng": "arcade/pair/alchemy-alSteel.webp",
    "imageHalf": "arcade/pair/alchemy-alSteel.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9397,14 +9505,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alSteel.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alSteel.webp",
+     "side": 1920
     }
    ]
   },
@@ -9435,7 +9548,7 @@
    "imagePng": "arcade/pair/alchemy-alBronze.webp",
    "imageHalf": "arcade/pair/alchemy-alBronze.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9449,14 +9562,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alBronze.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alBronze.webp",
+     "side": 1920
     }
    ]
   },
@@ -9487,7 +9605,7 @@
    "imagePng": "arcade/pair/alchemy-alAmalgam.webp",
    "imageHalf": "arcade/pair/alchemy-alAmalgam.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9501,14 +9619,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alAmalgam.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alAmalgam.webp",
+     "side": 1920
     }
    ]
   },
@@ -9539,7 +9662,7 @@
    "imagePng": "arcade/pair/alchemy-alLunar.webp",
    "imageHalf": "arcade/pair/alchemy-alLunar.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9553,14 +9676,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alLunar.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alLunar.webp",
+     "side": 1920
     }
    ]
   },
@@ -9591,7 +9719,7 @@
    "imagePng": "arcade/pair/alchemy-alElectrum.webp",
    "imageHalf": "arcade/pair/alchemy-alElectrum.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9605,14 +9733,19 @@
    "elem": "ice",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alElectrum.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alElectrum.webp",
+     "side": 1920
     }
    ]
   },
@@ -9643,7 +9776,7 @@
    "imagePng": "arcade/pair/alchemy-alMidas.webp",
    "imageHalf": "arcade/pair/alchemy-alMidas.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9657,14 +9790,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alMidas.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alMidas.webp",
+     "side": 1920
     }
    ]
   },
@@ -9695,7 +9833,7 @@
    "imagePng": "arcade/pair/alchemy-alNigredo2.webp",
    "imageHalf": "arcade/pair/alchemy-alNigredo2.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9709,14 +9847,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alNigredo2.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alNigredo2.webp",
+     "side": 1920
     }
    ]
   },
@@ -9747,7 +9890,7 @@
    "imagePng": "arcade/pair/alchemy-alAlbedo2.webp",
    "imageHalf": "arcade/pair/alchemy-alAlbedo2.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9761,14 +9904,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alAlbedo2.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alAlbedo2.webp",
+     "side": 1920
     }
    ]
   },
@@ -9799,7 +9947,7 @@
    "imagePng": "arcade/pair/alchemy-alCitrin2.webp",
    "imageHalf": "arcade/pair/alchemy-alCitrin2.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9813,14 +9961,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alCitrin2.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alCitrin2.webp",
+     "side": 1920
     }
    ]
   },
@@ -9851,7 +10004,7 @@
    "imagePng": "arcade/pair/alchemy-alRubedo2.webp",
    "imageHalf": "arcade/pair/alchemy-alRubedo2.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -9865,14 +10018,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alRubedo2.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alRubedo2.webp",
+     "side": 1920
     }
    ]
   },
@@ -9903,7 +10061,7 @@
    "imagePng": "arcade/pair/alchemy-alStone.webp",
    "imageHalf": "arcade/pair/alchemy-alStone.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -9917,14 +10075,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/alchemy-alStone.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/alchemy-alStone.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alStone.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -9941,16 +10104,6 @@
      "image": "arcade/tier/alchemy-alStone.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1920
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/alchemy-alStone.webp",
-     "crop": [
-      0,
       0,
       1920,
       1920
@@ -9985,7 +10138,7 @@
    "imagePng": "arcade/pair/alchemy-alNigredo3.webp",
    "imageHalf": "arcade/pair/alchemy-alNigredo3.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -9999,14 +10152,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alNigredo3.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alNigredo3.webp",
+     "side": 1920
     }
    ]
   },
@@ -10037,7 +10195,7 @@
    "imagePng": "arcade/pair/alchemy-alAlbedo3.webp",
    "imageHalf": "arcade/pair/alchemy-alAlbedo3.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -10051,14 +10209,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alAlbedo3.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alAlbedo3.webp",
+     "side": 1920
     }
    ]
   },
@@ -10089,7 +10252,7 @@
    "imagePng": "arcade/pair/alchemy-alCitrin3.webp",
    "imageHalf": "arcade/pair/alchemy-alCitrin3.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -10103,14 +10266,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alCitrin3.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alCitrin3.webp",
+     "side": 1920
     }
    ]
   },
@@ -10141,7 +10309,7 @@
    "imagePng": "arcade/pair/alchemy-alRubedo3.webp",
    "imageHalf": "arcade/pair/alchemy-alRubedo3.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -10155,14 +10323,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alRubedo3.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alRubedo3.webp",
+     "side": 1920
     }
    ]
   },
@@ -10193,7 +10366,7 @@
    "imagePng": "arcade/pair/alchemy-alOpus.webp",
    "imageHalf": "arcade/pair/alchemy-alOpus.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -10207,14 +10380,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alOpus.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alOpus.webp",
+     "side": 1920
     }
    ]
   },
@@ -10245,7 +10423,7 @@
    "imagePng": "arcade/pair/alchemy-alWedding.webp",
    "imageHalf": "arcade/pair/alchemy-alWedding.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -10259,14 +10437,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/alchemy-alWedding.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/alchemy-alWedding.webp",
+     "side": 1920
     }
    ]
   },
@@ -10297,7 +10480,7 @@
    "imagePng": "arcade/pair/astro-aries.webp",
    "imageHalf": "arcade/pair/astro-aries.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10311,14 +10494,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/astro-aries.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/astro-aries.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aries.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -10335,16 +10523,6 @@
      "image": "arcade/tier/astro-aries.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      960
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/astro-aries.webp",
-     "crop": [
-      0,
       0,
       1920,
       960
@@ -10379,7 +10557,7 @@
    "imagePng": "arcade/pair/astro-leo.webp",
    "imageHalf": "arcade/pair/astro-leo.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10393,14 +10571,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-leo.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-leo.webp",
+     "side": 1920
     }
    ]
   },
@@ -10431,7 +10614,7 @@
    "imagePng": "arcade/pair/astro-sagittarius.webp",
    "imageHalf": "arcade/pair/astro-sagittarius.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10445,14 +10628,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-sagittarius.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-sagittarius.webp",
+     "side": 1920
     }
    ]
   },
@@ -10483,7 +10671,7 @@
    "imagePng": "arcade/pair/astro-cancer.webp",
    "imageHalf": "arcade/pair/astro-cancer.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10497,14 +10685,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-cancer.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-cancer.webp",
+     "side": 1920
     }
    ]
   },
@@ -10535,7 +10728,7 @@
    "imagePng": "arcade/pair/astro-scorpio.webp",
    "imageHalf": "arcade/pair/astro-scorpio.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10549,14 +10742,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-scorpio.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-scorpio.webp",
+     "side": 1920
     }
    ]
   },
@@ -10587,7 +10785,7 @@
    "imagePng": "arcade/pair/astro-pisces.webp",
    "imageHalf": "arcade/pair/astro-pisces.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10601,14 +10799,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pisces.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pisces.webp",
+     "side": 1920
     }
    ]
   },
@@ -10639,7 +10842,7 @@
    "imagePng": "arcade/pair/astro-gemini.webp",
    "imageHalf": "arcade/pair/astro-gemini.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10653,14 +10856,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-gemini.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-gemini.webp",
+     "side": 1920
     }
    ]
   },
@@ -10691,7 +10899,7 @@
    "imagePng": "arcade/pair/astro-libra.webp",
    "imageHalf": "arcade/pair/astro-libra.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10705,14 +10913,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-libra.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-libra.webp",
+     "side": 1920
     }
    ]
   },
@@ -10743,7 +10956,7 @@
    "imagePng": "arcade/pair/astro-aquarius.webp",
    "imageHalf": "arcade/pair/astro-aquarius.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10757,14 +10970,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aquarius.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aquarius.webp",
+     "side": 1920
     }
    ]
   },
@@ -10795,7 +11013,7 @@
    "imagePng": "arcade/pair/astro-taurus.webp",
    "imageHalf": "arcade/pair/astro-taurus.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10809,14 +11027,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-taurus.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-taurus.webp",
+     "side": 1920
     }
    ]
   },
@@ -10847,7 +11070,7 @@
    "imagePng": "arcade/pair/astro-virgo.webp",
    "imageHalf": "arcade/pair/astro-virgo.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10861,14 +11084,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-virgo.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-virgo.webp",
+     "side": 1920
     }
    ]
   },
@@ -10899,7 +11127,7 @@
    "imagePng": "arcade/pair/astro-capricorn.webp",
    "imageHalf": "arcade/pair/astro-capricorn.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10913,14 +11141,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-capricorn.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-capricorn.webp",
+     "side": 1920
     }
    ]
   },
@@ -10951,7 +11184,7 @@
    "imagePng": "arcade/pair/astro-pSun.webp",
    "imageHalf": "arcade/pair/astro-pSun.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -10965,14 +11198,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pSun.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pSun.webp",
+     "side": 1920
     }
    ]
   },
@@ -11003,7 +11241,7 @@
    "imagePng": "arcade/pair/astro-pMoon.webp",
    "imageHalf": "arcade/pair/astro-pMoon.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -11017,14 +11255,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pMoon.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pMoon.webp",
+     "side": 1920
     }
    ]
   },
@@ -11055,7 +11298,7 @@
    "imagePng": "arcade/pair/astro-pMercury.webp",
    "imageHalf": "arcade/pair/astro-pMercury.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -11069,14 +11312,19 @@
    "elem": "ice",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pMercury.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pMercury.webp",
+     "side": 1920
     }
    ]
   },
@@ -11107,7 +11355,7 @@
    "imagePng": "arcade/pair/astro-pVenus.webp",
    "imageHalf": "arcade/pair/astro-pVenus.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -11121,14 +11369,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pVenus.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pVenus.webp",
+     "side": 1920
     }
    ]
   },
@@ -11159,7 +11412,7 @@
    "imagePng": "arcade/pair/astro-pMars.webp",
    "imageHalf": "arcade/pair/astro-pMars.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -11173,14 +11426,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pMars.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pMars.webp",
+     "side": 1920
     }
    ]
   },
@@ -11211,7 +11469,7 @@
    "imagePng": "arcade/pair/astro-pJupiter.webp",
    "imageHalf": "arcade/pair/astro-pJupiter.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -11225,14 +11483,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pJupiter.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pJupiter.webp",
+     "side": 1920
     }
    ]
   },
@@ -11263,7 +11526,7 @@
    "imagePng": "arcade/pair/astro-pSaturn.webp",
    "imageHalf": "arcade/pair/astro-pSaturn.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -11277,14 +11540,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pSaturn.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pSaturn.webp",
+     "side": 1920
     }
    ]
   },
@@ -11315,7 +11583,7 @@
    "imagePng": "arcade/pair/astro-pUranus.webp",
    "imageHalf": "arcade/pair/astro-pUranus.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -11329,14 +11597,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pUranus.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pUranus.webp",
+     "side": 1920
     }
    ]
   },
@@ -11367,7 +11640,7 @@
    "imagePng": "arcade/pair/astro-pNeptune.webp",
    "imageHalf": "arcade/pair/astro-pNeptune.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -11381,14 +11654,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pNeptune.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pNeptune.webp",
+     "side": 1920
     }
    ]
   },
@@ -11419,7 +11697,7 @@
    "imagePng": "arcade/pair/astro-pPluto.webp",
    "imageHalf": "arcade/pair/astro-pPluto.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -11433,14 +11711,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-pPluto.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-pPluto.webp",
+     "side": 1920
     }
    ]
   },
@@ -11471,7 +11754,7 @@
    "imagePng": "arcade/pair/astro-aResFire.webp",
    "imageHalf": "arcade/pair/astro-aResFire.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -11485,14 +11768,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/astro-aResFire.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/astro-aResFire.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aResFire.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -11509,16 +11797,6 @@
      "image": "arcade/tier/astro-aResFire.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1440
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/astro-aResFire.webp",
-     "crop": [
-      0,
       0,
       1920,
       1440
@@ -11553,7 +11831,7 @@
    "imagePng": "arcade/pair/astro-aResWater.webp",
    "imageHalf": "arcade/pair/astro-aResWater.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -11567,14 +11845,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aResWater.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aResWater.webp",
+     "side": 1920
     }
    ]
   },
@@ -11605,7 +11888,7 @@
    "imagePng": "arcade/pair/astro-aResAir.webp",
    "imageHalf": "arcade/pair/astro-aResAir.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -11619,14 +11902,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aResAir.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aResAir.webp",
+     "side": 1920
     }
    ]
   },
@@ -11657,7 +11945,7 @@
    "imagePng": "arcade/pair/astro-aResEarth.webp",
    "imageHalf": "arcade/pair/astro-aResEarth.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -11671,14 +11959,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aResEarth.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aResEarth.webp",
+     "side": 1920
     }
    ]
   },
@@ -11709,7 +12002,7 @@
    "imagePng": "arcade/pair/astro-aSunMoon.webp",
    "imageHalf": "arcade/pair/astro-aSunMoon.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -11723,14 +12016,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aSunMoon.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aSunMoon.webp",
+     "side": 1920
     }
    ]
   },
@@ -11761,7 +12059,7 @@
    "imagePng": "arcade/pair/astro-aNova.webp",
    "imageHalf": "arcade/pair/astro-aNova.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -11775,14 +12073,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aNova.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aNova.webp",
+     "side": 1920
     }
    ]
   },
@@ -11813,7 +12116,7 @@
    "imagePng": "arcade/pair/astro-aTide.webp",
    "imageHalf": "arcade/pair/astro-aTide.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -11827,14 +12130,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aTide.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aTide.webp",
+     "side": 1920
     }
    ]
   },
@@ -11865,7 +12173,7 @@
    "imagePng": "arcade/pair/astro-aVenusMars.webp",
    "imageHalf": "arcade/pair/astro-aVenusMars.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -11879,14 +12187,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aVenusMars.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aVenusMars.webp",
+     "side": 1920
     }
    ]
   },
@@ -11917,7 +12230,7 @@
    "imagePng": "arcade/pair/astro-aGreatConj.webp",
    "imageHalf": "arcade/pair/astro-aGreatConj.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -11931,14 +12244,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aGreatConj.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aGreatConj.webp",
+     "side": 1920
     }
    ]
   },
@@ -11969,7 +12287,7 @@
    "imagePng": "arcade/pair/astro-aMercGemini.webp",
    "imageHalf": "arcade/pair/astro-aMercGemini.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -11983,14 +12301,19 @@
    "elem": "ice",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aMercGemini.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aMercGemini.webp",
+     "side": 1920
     }
    ]
   },
@@ -12021,7 +12344,7 @@
    "imagePng": "arcade/pair/astro-aPlutoScorp.webp",
    "imageHalf": "arcade/pair/astro-aPlutoScorp.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -12035,14 +12358,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aPlutoScorp.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aPlutoScorp.webp",
+     "side": 1920
     }
    ]
   },
@@ -12073,7 +12401,7 @@
    "imagePng": "arcade/pair/astro-aRealmFire.webp",
    "imageHalf": "arcade/pair/astro-aRealmFire.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -12087,14 +12415,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/astro-aRealmFire.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/astro-aRealmFire.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aRealmFire.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -12111,16 +12444,6 @@
      "image": "arcade/tier/astro-aRealmFire.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1920
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/astro-aRealmFire.webp",
-     "crop": [
-      0,
       0,
       1920,
       1920
@@ -12155,7 +12478,7 @@
    "imagePng": "arcade/pair/astro-aRealmWater.webp",
    "imageHalf": "arcade/pair/astro-aRealmWater.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -12169,14 +12492,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aRealmWater.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aRealmWater.webp",
+     "side": 1920
     }
    ]
   },
@@ -12207,7 +12535,7 @@
    "imagePng": "arcade/pair/astro-aRealmAir.webp",
    "imageHalf": "arcade/pair/astro-aRealmAir.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -12221,14 +12549,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aRealmAir.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aRealmAir.webp",
+     "side": 1920
     }
    ]
   },
@@ -12259,7 +12592,7 @@
    "imagePng": "arcade/pair/astro-aRealmEarth.webp",
    "imageHalf": "arcade/pair/astro-aRealmEarth.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -12273,14 +12606,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aRealmEarth.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aRealmEarth.webp",
+     "side": 1920
     }
    ]
   },
@@ -12311,7 +12649,7 @@
    "imagePng": "arcade/pair/astro-aSunThrone.webp",
    "imageHalf": "arcade/pair/astro-aSunThrone.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -12325,14 +12663,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aSunThrone.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aSunThrone.webp",
+     "side": 1920
     }
    ]
   },
@@ -12363,7 +12706,7 @@
    "imagePng": "arcade/pair/astro-aMoonTide.webp",
    "imageHalf": "arcade/pair/astro-aMoonTide.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -12377,14 +12720,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aMoonTide.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aMoonTide.webp",
+     "side": 1920
     }
    ]
   },
@@ -12415,7 +12763,7 @@
    "imagePng": "arcade/pair/astro-aNine.webp",
    "imageHalf": "arcade/pair/astro-aNine.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -12429,14 +12777,635 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/astro-aNine.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/astro-aNine.webp",
+     "side": 1920
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_wisp",
+   "name": "霧魂",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "敵人",
+    "地下城"
+   ],
+   "description": "秘儀地城的霧魂:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 59,
+   "cols": 8,
+   "rows": 8,
+   "fps": 15,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-wisp.webp",
+   "imagePng": "arcade/pair/foe-wisp.webp",
+   "imageHalf": "arcade/pair/foe-wisp.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "foe",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-wisp.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-wisp.webp",
+     "side": 2560
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_archer",
+   "name": "骨弓手",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "敵人",
+    "地下城"
+   ],
+   "description": "秘儀地城的骨弓手:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 59,
+   "cols": 8,
+   "rows": 8,
+   "fps": 15,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-archer.webp",
+   "imagePng": "arcade/pair/foe-archer.webp",
+   "imageHalf": "arcade/pair/foe-archer.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "foe",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-archer.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-archer.webp",
+     "side": 2560
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_brute",
+   "name": "岩甲蟲",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "敵人",
+    "地下城"
+   ],
+   "description": "秘儀地城的岩甲蟲:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 59,
+   "cols": 8,
+   "rows": 8,
+   "fps": 15,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-brute.webp",
+   "imagePng": "arcade/pair/foe-brute.webp",
+   "imageHalf": "arcade/pair/foe-brute.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "foe",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-brute.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-brute.webp",
+     "side": 2560
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_caster",
+   "name": "咒術師",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "敵人",
+    "地下城"
+   ],
+   "description": "秘儀地城的咒術師:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 59,
+   "cols": 8,
+   "rows": 8,
+   "fps": 15,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-caster.webp",
+   "imagePng": "arcade/pair/foe-caster.webp",
+   "imageHalf": "arcade/pair/foe-caster.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "foe",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-caster.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-caster.webp",
+     "side": 2560
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_bomber",
+   "name": "爆裂菇",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "敵人",
+    "地下城"
+   ],
+   "description": "秘儀地城的爆裂菇:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 59,
+   "cols": 8,
+   "rows": 8,
+   "fps": 15,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-bomber.webp",
+   "imagePng": "arcade/pair/foe-bomber.webp",
+   "imageHalf": "arcade/pair/foe-bomber.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "foe",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-bomber.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-bomber.webp",
+     "side": 2560
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_frostbat",
+   "name": "霜翼蝠",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "敵人",
+    "地下城"
+   ],
+   "description": "秘儀地城的霜翼蝠:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 59,
+   "cols": 8,
+   "rows": 8,
+   "fps": 15,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-frostbat.webp",
+   "imagePng": "arcade/pair/foe-frostbat.webp",
+   "imageHalf": "arcade/pair/foe-frostbat.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "foe",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-frostbat.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-frostbat.webp",
+     "side": 2560
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_lavaslug",
+   "name": "熔岩蛞蝓",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "敵人",
+    "地下城"
+   ],
+   "description": "秘儀地城的熔岩蛞蝓:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 59,
+   "cols": 8,
+   "rows": 8,
+   "fps": 15,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-lavaslug.webp",
+   "imagePng": "arcade/pair/foe-lavaslug.webp",
+   "imageHalf": "arcade/pair/foe-lavaslug.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "foe",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-lavaslug.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-lavaslug.webp",
+     "side": 2560
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_shade",
+   "name": "影刺客",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "敵人",
+    "地下城"
+   ],
+   "description": "秘儀地城的影刺客:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 59,
+   "cols": 8,
+   "rows": 8,
+   "fps": 15,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-shade.webp",
+   "imagePng": "arcade/pair/foe-shade.webp",
+   "imageHalf": "arcade/pair/foe-shade.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "foe",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-shade.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-shade.webp",
+     "side": 2560
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_knight",
+   "name": "霧影騎士",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "首領",
+    "地下城"
+   ],
+   "description": "秘儀地城的霧影騎士:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 64,
+   "cols": 8,
+   "rows": 8,
+   "fps": 10,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-knight.webp",
+   "imagePng": "arcade/pair/foe-knight.webp",
+   "imageHalf": "arcade/pair/foe-knight.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "boss",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-knight.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-knight.webp",
+     "side": 2560
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_treant",
+   "name": "深淵樹妖",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "首領",
+    "地下城"
+   ],
+   "description": "秘儀地城的深淵樹妖:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 64,
+   "cols": 8,
+   "rows": 8,
+   "fps": 10,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-treant.webp",
+   "imagePng": "arcade/pair/foe-treant.webp",
+   "imageHalf": "arcade/pair/foe-treant.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "boss",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-treant.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-treant.webp",
+     "side": 2560
+    }
+   ]
+  },
+  {
+   "id": "dg_foe_warden",
+   "name": "混沌守門者",
+   "category": "enemy",
+   "tags": [
+    "敵人",
+    "首領",
+    "地下城"
+   ],
+   "description": "秘儀地城的混沌守門者:出現預告、攻擊、子彈、被打和倒下(遊戲裡錄下來的)",
+   "frameWidth": 320,
+   "frameHeight": 240,
+   "frames": 64,
+   "cols": 8,
+   "rows": 8,
+   "fps": 10,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "arcade/pair/foe-warden.webp",
+   "imagePng": "arcade/pair/foe-warden.webp",
+   "imageHalf": "arcade/pair/foe-warden.webp",
+   "crop": [
+    0,
+    0,
+    2560,
+    1920
+   ],
+   "uses": [
+    "秘儀地城"
+   ],
+   "clip": true,
+   "school": "foe",
+   "kind": "boss",
+   "elem": null,
+   "variants": [
+    {
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/foe-warden.webp",
+     "crop": [
+      2560,
+      0,
+      2560,
+      1920
+     ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/foe-warden.webp",
+     "side": 2560
     }
    ]
   },
@@ -12467,7 +13436,7 @@
    "imagePng": "arcade/pair/ganzhi-jia.webp",
    "imageHalf": "arcade/pair/ganzhi-jia.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -12481,14 +13450,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/ganzhi-jia.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/ganzhi-jia.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-jia.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -12505,16 +13479,6 @@
      "image": "arcade/tier/ganzhi-jia.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      960
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/ganzhi-jia.webp",
-     "crop": [
-      0,
       0,
       1920,
       960
@@ -12549,7 +13513,7 @@
    "imagePng": "arcade/pair/ganzhi-yi.webp",
    "imageHalf": "arcade/pair/ganzhi-yi.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -12563,14 +13527,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-yi.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-yi.webp",
+     "side": 1920
     }
    ]
   },
@@ -12601,7 +13570,7 @@
    "imagePng": "arcade/pair/ganzhi-bing.webp",
    "imageHalf": "arcade/pair/ganzhi-bing.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -12615,14 +13584,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-bing.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-bing.webp",
+     "side": 1920
     }
    ]
   },
@@ -12653,7 +13627,7 @@
    "imagePng": "arcade/pair/ganzhi-ding.webp",
    "imageHalf": "arcade/pair/ganzhi-ding.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -12667,14 +13641,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-ding.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-ding.webp",
+     "side": 1920
     }
    ]
   },
@@ -12705,7 +13684,7 @@
    "imagePng": "arcade/pair/ganzhi-wu.webp",
    "imageHalf": "arcade/pair/ganzhi-wu.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -12719,14 +13698,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-wu.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-wu.webp",
+     "side": 1920
     }
    ]
   },
@@ -12757,7 +13741,7 @@
    "imagePng": "arcade/pair/ganzhi-ji.webp",
    "imageHalf": "arcade/pair/ganzhi-ji.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -12771,14 +13755,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-ji.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-ji.webp",
+     "side": 1920
     }
    ]
   },
@@ -12809,7 +13798,7 @@
    "imagePng": "arcade/pair/ganzhi-geng.webp",
    "imageHalf": "arcade/pair/ganzhi-geng.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -12823,14 +13812,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-geng.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-geng.webp",
+     "side": 1920
     }
    ]
   },
@@ -12861,7 +13855,7 @@
    "imagePng": "arcade/pair/ganzhi-xin.webp",
    "imageHalf": "arcade/pair/ganzhi-xin.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -12875,14 +13869,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-xin.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-xin.webp",
+     "side": 1920
     }
    ]
   },
@@ -12913,7 +13912,7 @@
    "imagePng": "arcade/pair/ganzhi-ren.webp",
    "imageHalf": "arcade/pair/ganzhi-ren.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -12927,14 +13926,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-ren.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-ren.webp",
+     "side": 1920
     }
    ]
   },
@@ -12965,7 +13969,7 @@
    "imagePng": "arcade/pair/ganzhi-gui.webp",
    "imageHalf": "arcade/pair/ganzhi-gui.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -12979,14 +13983,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gui.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gui.webp",
+     "side": 1920
     }
    ]
   },
@@ -13017,7 +14026,7 @@
    "imagePng": "arcade/pair/ganzhi-rat.webp",
    "imageHalf": "arcade/pair/ganzhi-rat.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13031,14 +14040,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-rat.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-rat.webp",
+     "side": 1920
     }
    ]
   },
@@ -13069,7 +14083,7 @@
    "imagePng": "arcade/pair/ganzhi-ox.webp",
    "imageHalf": "arcade/pair/ganzhi-ox.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13083,14 +14097,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-ox.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-ox.webp",
+     "side": 1920
     }
    ]
   },
@@ -13121,7 +14140,7 @@
    "imagePng": "arcade/pair/ganzhi-tiger.webp",
    "imageHalf": "arcade/pair/ganzhi-tiger.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13135,14 +14154,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-tiger.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-tiger.webp",
+     "side": 1920
     }
    ]
   },
@@ -13173,7 +14197,7 @@
    "imagePng": "arcade/pair/ganzhi-rabbit.webp",
    "imageHalf": "arcade/pair/ganzhi-rabbit.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13187,14 +14211,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-rabbit.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-rabbit.webp",
+     "side": 1920
     }
    ]
   },
@@ -13225,7 +14254,7 @@
    "imagePng": "arcade/pair/ganzhi-dragon.webp",
    "imageHalf": "arcade/pair/ganzhi-dragon.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13239,14 +14268,19 @@
    "elem": "thunder",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-dragon.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-dragon.webp",
+     "side": 1920
     }
    ]
   },
@@ -13277,7 +14311,7 @@
    "imagePng": "arcade/pair/ganzhi-snake.webp",
    "imageHalf": "arcade/pair/ganzhi-snake.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13291,14 +14325,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-snake.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-snake.webp",
+     "side": 1920
     }
    ]
   },
@@ -13329,7 +14368,7 @@
    "imagePng": "arcade/pair/ganzhi-horse.webp",
    "imageHalf": "arcade/pair/ganzhi-horse.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13343,14 +14382,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-horse.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-horse.webp",
+     "side": 1920
     }
    ]
   },
@@ -13381,7 +14425,7 @@
    "imagePng": "arcade/pair/ganzhi-goat.webp",
    "imageHalf": "arcade/pair/ganzhi-goat.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13395,14 +14439,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-goat.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-goat.webp",
+     "side": 1920
     }
    ]
   },
@@ -13433,7 +14482,7 @@
    "imagePng": "arcade/pair/ganzhi-monkey.webp",
    "imageHalf": "arcade/pair/ganzhi-monkey.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13447,14 +14496,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-monkey.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-monkey.webp",
+     "side": 1920
     }
    ]
   },
@@ -13485,7 +14539,7 @@
    "imagePng": "arcade/pair/ganzhi-rooster.webp",
    "imageHalf": "arcade/pair/ganzhi-rooster.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13499,14 +14553,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-rooster.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-rooster.webp",
+     "side": 1920
     }
    ]
   },
@@ -13537,7 +14596,7 @@
    "imagePng": "arcade/pair/ganzhi-dog.webp",
    "imageHalf": "arcade/pair/ganzhi-dog.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13551,14 +14610,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-dog.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-dog.webp",
+     "side": 1920
     }
    ]
   },
@@ -13589,7 +14653,7 @@
    "imagePng": "arcade/pair/ganzhi-pig.webp",
    "imageHalf": "arcade/pair/ganzhi-pig.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -13603,14 +14667,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-pig.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-pig.webp",
+     "side": 1920
     }
    ]
   },
@@ -13641,7 +14710,7 @@
    "imagePng": "arcade/pair/ganzhi-gzHeEarth.webp",
    "imageHalf": "arcade/pair/ganzhi-gzHeEarth.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -13655,14 +14724,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/ganzhi-gzHeEarth.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/ganzhi-gzHeEarth.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzHeEarth.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -13679,16 +14753,6 @@
      "image": "arcade/tier/ganzhi-gzHeEarth.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1440
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/ganzhi-gzHeEarth.webp",
-     "crop": [
-      0,
       0,
       1920,
       1440
@@ -13723,7 +14787,7 @@
    "imagePng": "arcade/pair/ganzhi-gzHeMetal.webp",
    "imageHalf": "arcade/pair/ganzhi-gzHeMetal.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -13737,14 +14801,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzHeMetal.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzHeMetal.webp",
+     "side": 1920
     }
    ]
   },
@@ -13775,7 +14844,7 @@
    "imagePng": "arcade/pair/ganzhi-gzHeWater.webp",
    "imageHalf": "arcade/pair/ganzhi-gzHeWater.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -13789,14 +14858,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzHeWater.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzHeWater.webp",
+     "side": 1920
     }
    ]
   },
@@ -13827,7 +14901,7 @@
    "imagePng": "arcade/pair/ganzhi-gzHeWood.webp",
    "imageHalf": "arcade/pair/ganzhi-gzHeWood.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -13841,14 +14915,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzHeWood.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzHeWood.webp",
+     "side": 1920
     }
    ]
   },
@@ -13879,7 +14958,7 @@
    "imagePng": "arcade/pair/ganzhi-gzHeFire.webp",
    "imageHalf": "arcade/pair/ganzhi-gzHeFire.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -13893,14 +14972,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzHeFire.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzHeFire.webp",
+     "side": 1920
     }
    ]
   },
@@ -13931,7 +15015,7 @@
    "imagePng": "arcade/pair/ganzhi-gzRatOx.webp",
    "imageHalf": "arcade/pair/ganzhi-gzRatOx.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -13945,14 +15029,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzRatOx.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzRatOx.webp",
+     "side": 1920
     }
    ]
   },
@@ -13983,7 +15072,7 @@
    "imagePng": "arcade/pair/ganzhi-gzTigerPig.webp",
    "imageHalf": "arcade/pair/ganzhi-gzTigerPig.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -13997,14 +15086,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzTigerPig.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzTigerPig.webp",
+     "side": 1920
     }
    ]
   },
@@ -14035,7 +15129,7 @@
    "imagePng": "arcade/pair/ganzhi-gzRabbitDog.webp",
    "imageHalf": "arcade/pair/ganzhi-gzRabbitDog.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -14049,14 +15143,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzRabbitDog.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzRabbitDog.webp",
+     "side": 1920
     }
    ]
   },
@@ -14087,7 +15186,7 @@
    "imagePng": "arcade/pair/ganzhi-gzDragonRooster.webp",
    "imageHalf": "arcade/pair/ganzhi-gzDragonRooster.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -14101,14 +15200,19 @@
    "elem": "thunder",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzDragonRooster.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzDragonRooster.webp",
+     "side": 1920
     }
    ]
   },
@@ -14139,7 +15243,7 @@
    "imagePng": "arcade/pair/ganzhi-gzSnakeMonkey.webp",
    "imageHalf": "arcade/pair/ganzhi-gzSnakeMonkey.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -14153,14 +15257,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzSnakeMonkey.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzSnakeMonkey.webp",
+     "side": 1920
     }
    ]
   },
@@ -14191,7 +15300,7 @@
    "imagePng": "arcade/pair/ganzhi-gzHorseGoat.webp",
    "imageHalf": "arcade/pair/ganzhi-gzHorseGoat.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -14205,14 +15314,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzHorseGoat.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzHorseGoat.webp",
+     "side": 1920
     }
    ]
   },
@@ -14243,7 +15357,7 @@
    "imagePng": "arcade/pair/ganzhi-gzSanWater.webp",
    "imageHalf": "arcade/pair/ganzhi-gzSanWater.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -14257,14 +15371,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/ganzhi-gzSanWater.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/ganzhi-gzSanWater.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzSanWater.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -14281,16 +15400,6 @@
      "image": "arcade/tier/ganzhi-gzSanWater.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1920
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/ganzhi-gzSanWater.webp",
-     "crop": [
-      0,
       0,
       1920,
       1920
@@ -14325,7 +15434,7 @@
    "imagePng": "arcade/pair/ganzhi-gzSanWood.webp",
    "imageHalf": "arcade/pair/ganzhi-gzSanWood.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -14339,14 +15448,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzSanWood.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzSanWood.webp",
+     "side": 1920
     }
    ]
   },
@@ -14377,7 +15491,7 @@
    "imagePng": "arcade/pair/ganzhi-gzSanFire.webp",
    "imageHalf": "arcade/pair/ganzhi-gzSanFire.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -14391,14 +15505,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzSanFire.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzSanFire.webp",
+     "side": 1920
     }
    ]
   },
@@ -14429,7 +15548,7 @@
    "imagePng": "arcade/pair/ganzhi-gzSanMetal.webp",
    "imageHalf": "arcade/pair/ganzhi-gzSanMetal.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -14443,14 +15562,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzSanMetal.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzSanMetal.webp",
+     "side": 1920
     }
    ]
   },
@@ -14481,7 +15605,7 @@
    "imagePng": "arcade/pair/ganzhi-gzQiHeaven.webp",
    "imageHalf": "arcade/pair/ganzhi-gzQiHeaven.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -14495,14 +15619,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzQiHeaven.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzQiHeaven.webp",
+     "side": 1920
     }
    ]
   },
@@ -14533,7 +15662,7 @@
    "imagePng": "arcade/pair/ganzhi-gzQiEarth.webp",
    "imageHalf": "arcade/pair/ganzhi-gzQiEarth.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -14547,14 +15676,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzQiEarth.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzQiEarth.webp",
+     "side": 1920
     }
    ]
   },
@@ -14585,7 +15719,7 @@
    "imagePng": "arcade/pair/ganzhi-gzQiHuman.webp",
    "imageHalf": "arcade/pair/ganzhi-gzQiHuman.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -14599,14 +15733,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/ganzhi-gzQiHuman.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/ganzhi-gzQiHuman.webp",
+     "side": 1920
     }
    ]
   },
@@ -14637,7 +15776,7 @@
    "imagePng": "arcade/pair/iching-qian.webp",
    "imageHalf": "arcade/pair/iching-qian.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -14651,14 +15790,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/iching-qian.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/iching-qian.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-qian.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -14675,16 +15819,6 @@
      "image": "arcade/tier/iching-qian.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      960
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/iching-qian.webp",
-     "crop": [
-      0,
       0,
       1920,
       960
@@ -14719,7 +15853,7 @@
    "imagePng": "arcade/pair/iching-kun.webp",
    "imageHalf": "arcade/pair/iching-kun.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -14733,14 +15867,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-kun.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-kun.webp",
+     "side": 1920
     }
    ]
   },
@@ -14771,7 +15910,7 @@
    "imagePng": "arcade/pair/iching-li.webp",
    "imageHalf": "arcade/pair/iching-li.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -14785,14 +15924,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-li.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-li.webp",
+     "side": 1920
     }
    ]
   },
@@ -14823,7 +15967,7 @@
    "imagePng": "arcade/pair/iching-kan.webp",
    "imageHalf": "arcade/pair/iching-kan.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -14837,14 +15981,19 @@
    "elem": "water",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-kan.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-kan.webp",
+     "side": 1920
     }
    ]
   },
@@ -14875,7 +16024,7 @@
    "imagePng": "arcade/pair/iching-zhen.webp",
    "imageHalf": "arcade/pair/iching-zhen.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -14889,14 +16038,19 @@
    "elem": "thunder",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-zhen.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-zhen.webp",
+     "side": 1920
     }
    ]
   },
@@ -14927,7 +16081,7 @@
    "imagePng": "arcade/pair/iching-xun.webp",
    "imageHalf": "arcade/pair/iching-xun.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -14941,14 +16095,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-xun.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-xun.webp",
+     "side": 1920
     }
    ]
   },
@@ -14979,7 +16138,7 @@
    "imagePng": "arcade/pair/iching-gen.webp",
    "imageHalf": "arcade/pair/iching-gen.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -14993,14 +16152,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-gen.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-gen.webp",
+     "side": 1920
     }
    ]
   },
@@ -15031,7 +16195,7 @@
    "imagePng": "arcade/pair/iching-dui.webp",
    "imageHalf": "arcade/pair/iching-dui.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -15045,14 +16209,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-dui.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-dui.webp",
+     "side": 1920
     }
    ]
   },
@@ -15083,7 +16252,7 @@
    "imagePng": "arcade/pair/iching-taiji.webp",
    "imageHalf": "arcade/pair/iching-taiji.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -15097,14 +16266,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-taiji.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-taiji.webp",
+     "side": 1920
     }
    ]
   },
@@ -15135,7 +16309,7 @@
    "imagePng": "arcade/pair/iching-iSplit.webp",
    "imageHalf": "arcade/pair/iching-iSplit.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15149,14 +16323,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/iching-iSplit.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/iching-iSplit.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iSplit.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -15173,16 +16352,6 @@
      "image": "arcade/tier/iching-iSplit.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1440
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/iching-iSplit.webp",
-     "crop": [
-      0,
       0,
       1920,
       1440
@@ -15217,7 +16386,7 @@
    "imagePng": "arcade/pair/iching-iSteam.webp",
    "imageHalf": "arcade/pair/iching-iSteam.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15231,14 +16400,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iSteam.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iSteam.webp",
+     "side": 1920
     }
    ]
   },
@@ -15269,7 +16443,7 @@
    "imagePng": "arcade/pair/iching-iRush.webp",
    "imageHalf": "arcade/pair/iching-iRush.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15283,14 +16457,19 @@
    "elem": "thunder",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iRush.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iRush.webp",
+     "side": 1920
     }
    ]
   },
@@ -15321,7 +16500,7 @@
    "imagePng": "arcade/pair/iching-iGravity.webp",
    "imageHalf": "arcade/pair/iching-iGravity.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15335,14 +16514,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iGravity.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iGravity.webp",
+     "side": 1920
     }
    ]
   },
@@ -15373,7 +16557,7 @@
    "imagePng": "arcade/pair/iching-iTwo.webp",
    "imageHalf": "arcade/pair/iching-iTwo.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15387,14 +16571,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iTwo.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iTwo.webp",
+     "side": 1920
     }
    ]
   },
@@ -15425,7 +16614,7 @@
    "imagePng": "arcade/pair/iching-iDayou.webp",
    "imageHalf": "arcade/pair/iching-iDayou.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15439,14 +16628,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iDayou.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iDayou.webp",
+     "side": 1920
     }
    ]
   },
@@ -15477,7 +16671,7 @@
    "imagePng": "arcade/pair/iching-iShi.webp",
    "imageHalf": "arcade/pair/iching-iShi.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15491,14 +16685,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iShi.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iShi.webp",
+     "side": 1920
     }
    ]
   },
@@ -15529,7 +16728,7 @@
    "imagePng": "arcade/pair/iching-iFeng.webp",
    "imageHalf": "arcade/pair/iching-iFeng.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15543,14 +16742,19 @@
    "elem": "thunder",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iFeng.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iFeng.webp",
+     "side": 1920
     }
    ]
   },
@@ -15581,7 +16785,7 @@
    "imagePng": "arcade/pair/iching-iJing.webp",
    "imageHalf": "arcade/pair/iching-iJing.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15595,14 +16799,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iJing.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iJing.webp",
+     "side": 1920
     }
    ]
   },
@@ -15633,7 +16842,7 @@
    "imagePng": "arcade/pair/iching-iDaxu.webp",
    "imageHalf": "arcade/pair/iching-iDaxu.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15647,14 +16856,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iDaxu.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iDaxu.webp",
+     "side": 1920
     }
    ]
   },
@@ -15685,7 +16899,7 @@
    "imagePng": "arcade/pair/iching-iDaguo.webp",
    "imageHalf": "arcade/pair/iching-iDaguo.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -15699,14 +16913,19 @@
    "elem": "poison",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iDaguo.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iDaguo.webp",
+     "side": 1920
     }
    ]
   },
@@ -15737,7 +16956,7 @@
    "imagePng": "arcade/pair/iching-iShift.webp",
    "imageHalf": "arcade/pair/iching-iShift.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -15751,14 +16970,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/iching-iShift.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/iching-iShift.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iShift.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -15775,16 +16999,6 @@
      "image": "arcade/tier/iching-iShift.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1920
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/iching-iShift.webp",
-     "crop": [
-      0,
       0,
       1920,
       1920
@@ -15819,7 +17033,7 @@
    "imagePng": "arcade/pair/iching-iDual.webp",
    "imageHalf": "arcade/pair/iching-iDual.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -15833,14 +17047,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iDual.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iDual.webp",
+     "side": 1920
     }
    ]
   },
@@ -15871,7 +17090,7 @@
    "imagePng": "arcade/pair/iching-iThunder.webp",
    "imageHalf": "arcade/pair/iching-iThunder.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -15885,14 +17104,19 @@
    "elem": "thunder",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iThunder.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iThunder.webp",
+     "side": 1920
     }
    ]
   },
@@ -15923,7 +17147,7 @@
    "imagePng": "arcade/pair/iching-iSwamp.webp",
    "imageHalf": "arcade/pair/iching-iSwamp.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -15937,14 +17161,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iSwamp.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iSwamp.webp",
+     "side": 1920
     }
    ]
   },
@@ -15975,7 +17204,7 @@
    "imagePng": "arcade/pair/iching-iLiangyi.webp",
    "imageHalf": "arcade/pair/iching-iLiangyi.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -15989,14 +17218,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iLiangyi.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iLiangyi.webp",
+     "side": 1920
     }
    ]
   },
@@ -16027,7 +17261,7 @@
    "imagePng": "arcade/pair/iching-iTaishan.webp",
    "imageHalf": "arcade/pair/iching-iTaishan.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -16041,14 +17275,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iTaishan.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iTaishan.webp",
+     "side": 1920
     }
    ]
   },
@@ -16079,7 +17318,7 @@
    "imagePng": "arcade/pair/iching-iFengyu.webp",
    "imageHalf": "arcade/pair/iching-iFengyu.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -16093,14 +17332,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/iching-iFengyu.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/iching-iFengyu.webp",
+     "side": 1920
     }
    ]
   },
@@ -16131,7 +17375,7 @@
    "imagePng": "arcade/pair/rune-fehu.webp",
    "imageHalf": "arcade/pair/rune-fehu.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16145,14 +17389,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/rune-fehu.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/rune-fehu.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-fehu.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -16169,16 +17418,6 @@
      "image": "arcade/tier/rune-fehu.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      960
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/rune-fehu.webp",
-     "crop": [
-      0,
       0,
       1920,
       960
@@ -16213,7 +17452,7 @@
    "imagePng": "arcade/pair/rune-jera.webp",
    "imageHalf": "arcade/pair/rune-jera.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16227,14 +17466,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-jera.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-jera.webp",
+     "side": 1920
     }
    ]
   },
@@ -16265,7 +17509,7 @@
    "imagePng": "arcade/pair/rune-othala.webp",
    "imageHalf": "arcade/pair/rune-othala.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16279,14 +17523,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-othala.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-othala.webp",
+     "side": 1920
     }
    ]
   },
@@ -16317,7 +17566,7 @@
    "imagePng": "arcade/pair/rune-hagalaz.webp",
    "imageHalf": "arcade/pair/rune-hagalaz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16331,14 +17580,19 @@
    "elem": "ice",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-hagalaz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-hagalaz.webp",
+     "side": 1920
     }
    ]
   },
@@ -16369,7 +17623,7 @@
    "imagePng": "arcade/pair/rune-isa.webp",
    "imageHalf": "arcade/pair/rune-isa.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16383,14 +17637,19 @@
    "elem": "ice",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-isa.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-isa.webp",
+     "side": 1920
     }
    ]
   },
@@ -16421,7 +17680,7 @@
    "imagePng": "arcade/pair/rune-nauthiz.webp",
    "imageHalf": "arcade/pair/rune-nauthiz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16435,14 +17694,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-nauthiz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-nauthiz.webp",
+     "side": 1920
     }
    ]
   },
@@ -16473,7 +17737,7 @@
    "imagePng": "arcade/pair/rune-thurisaz.webp",
    "imageHalf": "arcade/pair/rune-thurisaz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16487,14 +17751,19 @@
    "elem": "thunder",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-thurisaz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-thurisaz.webp",
+     "side": 1920
     }
    ]
   },
@@ -16525,7 +17794,7 @@
    "imagePng": "arcade/pair/rune-perthro.webp",
    "imageHalf": "arcade/pair/rune-perthro.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16539,14 +17808,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-perthro.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-perthro.webp",
+     "side": 1920
     }
    ]
   },
@@ -16577,7 +17851,7 @@
    "imagePng": "arcade/pair/rune-uruz.webp",
    "imageHalf": "arcade/pair/rune-uruz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16591,14 +17865,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-uruz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-uruz.webp",
+     "side": 1920
     }
    ]
   },
@@ -16629,7 +17908,7 @@
    "imagePng": "arcade/pair/rune-kenaz.webp",
    "imageHalf": "arcade/pair/rune-kenaz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16643,14 +17922,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-kenaz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-kenaz.webp",
+     "side": 1920
     }
    ]
   },
@@ -16681,7 +17965,7 @@
    "imagePng": "arcade/pair/rune-algiz.webp",
    "imageHalf": "arcade/pair/rune-algiz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16695,14 +17979,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-algiz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-algiz.webp",
+     "side": 1920
     }
    ]
   },
@@ -16733,7 +18022,7 @@
    "imagePng": "arcade/pair/rune-tiwaz.webp",
    "imageHalf": "arcade/pair/rune-tiwaz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16747,14 +18036,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-tiwaz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-tiwaz.webp",
+     "side": 1920
     }
    ]
   },
@@ -16785,7 +18079,7 @@
    "imagePng": "arcade/pair/rune-sowilo.webp",
    "imageHalf": "arcade/pair/rune-sowilo.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16799,14 +18093,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-sowilo.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-sowilo.webp",
+     "side": 1920
     }
    ]
   },
@@ -16837,7 +18136,7 @@
    "imagePng": "arcade/pair/rune-ansuz.webp",
    "imageHalf": "arcade/pair/rune-ansuz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16851,14 +18150,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-ansuz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-ansuz.webp",
+     "side": 1920
     }
    ]
   },
@@ -16889,7 +18193,7 @@
    "imagePng": "arcade/pair/rune-raidho.webp",
    "imageHalf": "arcade/pair/rune-raidho.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16903,14 +18207,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-raidho.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-raidho.webp",
+     "side": 1920
     }
    ]
   },
@@ -16941,7 +18250,7 @@
    "imagePng": "arcade/pair/rune-gebo.webp",
    "imageHalf": "arcade/pair/rune-gebo.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -16955,14 +18264,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-gebo.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-gebo.webp",
+     "side": 1920
     }
    ]
   },
@@ -16993,7 +18307,7 @@
    "imagePng": "arcade/pair/rune-wunjo.webp",
    "imageHalf": "arcade/pair/rune-wunjo.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -17007,14 +18321,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-wunjo.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-wunjo.webp",
+     "side": 1920
     }
    ]
   },
@@ -17045,7 +18364,7 @@
    "imagePng": "arcade/pair/rune-mannaz.webp",
    "imageHalf": "arcade/pair/rune-mannaz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -17059,14 +18378,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-mannaz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-mannaz.webp",
+     "side": 1920
     }
    ]
   },
@@ -17097,7 +18421,7 @@
    "imagePng": "arcade/pair/rune-eihwaz.webp",
    "imageHalf": "arcade/pair/rune-eihwaz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -17111,14 +18435,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-eihwaz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-eihwaz.webp",
+     "side": 1920
     }
    ]
   },
@@ -17149,7 +18478,7 @@
    "imagePng": "arcade/pair/rune-ehwaz.webp",
    "imageHalf": "arcade/pair/rune-ehwaz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -17163,14 +18492,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-ehwaz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-ehwaz.webp",
+     "side": 1920
     }
    ]
   },
@@ -17201,7 +18535,7 @@
    "imagePng": "arcade/pair/rune-berkano.webp",
    "imageHalf": "arcade/pair/rune-berkano.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -17215,14 +18549,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-berkano.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-berkano.webp",
+     "side": 1920
     }
    ]
   },
@@ -17253,7 +18592,7 @@
    "imagePng": "arcade/pair/rune-dagaz.webp",
    "imageHalf": "arcade/pair/rune-dagaz.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -17267,14 +18606,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-dagaz.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-dagaz.webp",
+     "side": 1920
     }
    ]
   },
@@ -17305,7 +18649,7 @@
    "imagePng": "arcade/pair/rune-goldRain.webp",
    "imageHalf": "arcade/pair/rune-goldRain.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17319,14 +18663,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/rune-goldRain.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/rune-goldRain.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-goldRain.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -17343,16 +18692,6 @@
      "image": "arcade/tier/rune-goldRain.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1440
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/rune-goldRain.webp",
-     "crop": [
-      0,
       0,
       1920,
       1440
@@ -17387,7 +18726,7 @@
    "imagePng": "arcade/pair/rune-wealthField.webp",
    "imageHalf": "arcade/pair/rune-wealthField.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17401,14 +18740,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-wealthField.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-wealthField.webp",
+     "side": 1920
     }
    ]
   },
@@ -17439,7 +18783,7 @@
    "imagePng": "arcade/pair/rune-absZero.webp",
    "imageHalf": "arcade/pair/rune-absZero.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17453,14 +18797,19 @@
    "elem": "ice",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-absZero.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-absZero.webp",
+     "side": 1920
     }
    ]
   },
@@ -17491,7 +18840,7 @@
    "imagePng": "arcade/pair/rune-frostSpike.webp",
    "imageHalf": "arcade/pair/rune-frostSpike.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17505,14 +18854,19 @@
    "elem": "thunder",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-frostSpike.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-frostSpike.webp",
+     "side": 1920
     }
    ]
   },
@@ -17543,7 +18897,7 @@
    "imagePng": "arcade/pair/rune-fireChariot.webp",
    "imageHalf": "arcade/pair/rune-fireChariot.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17557,14 +18911,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-fireChariot.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-fireChariot.webp",
+     "side": 1920
     }
    ]
   },
@@ -17595,7 +18954,7 @@
    "imagePng": "arcade/pair/rune-sunShield.webp",
    "imageHalf": "arcade/pair/rune-sunShield.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17609,14 +18968,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-sunShield.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-sunShield.webp",
+     "side": 1920
     }
    ]
   },
@@ -17647,7 +19011,7 @@
    "imagePng": "arcade/pair/rune-windTrail.webp",
    "imageHalf": "arcade/pair/rune-windTrail.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17661,14 +19025,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-windTrail.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-windTrail.webp",
+     "side": 1920
     }
    ]
   },
@@ -17699,7 +19068,7 @@
    "imagePng": "arcade/pair/rune-giantChain.webp",
    "imageHalf": "arcade/pair/rune-giantChain.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17713,14 +19082,19 @@
    "elem": "thunder",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-giantChain.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-giantChain.webp",
+     "side": 1920
     }
    ]
   },
@@ -17751,7 +19125,7 @@
    "imagePng": "arcade/pair/rune-joyGift.webp",
    "imageHalf": "arcade/pair/rune-joyGift.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17765,14 +19139,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-joyGift.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-joyGift.webp",
+     "side": 1920
     }
    ]
   },
@@ -17803,7 +19182,7 @@
    "imagePng": "arcade/pair/rune-dawnCycle.webp",
    "imageHalf": "arcade/pair/rune-dawnCycle.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17817,14 +19196,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-dawnCycle.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-dawnCycle.webp",
+     "side": 1920
     }
    ]
   },
@@ -17855,7 +19239,7 @@
    "imagePng": "arcade/pair/rune-whiteHorse.webp",
    "imageHalf": "arcade/pair/rune-whiteHorse.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -17869,14 +19253,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-whiteHorse.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-whiteHorse.webp",
+     "side": 1920
     }
    ]
   },
@@ -17907,7 +19296,7 @@
    "imagePng": "arcade/pair/rune-earthDomain.webp",
    "imageHalf": "arcade/pair/rune-earthDomain.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -17921,14 +19310,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/rune-earthDomain.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/rune-earthDomain.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-earthDomain.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -17945,16 +19339,6 @@
      "image": "arcade/tier/rune-earthDomain.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1920
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/rune-earthDomain.webp",
-     "crop": [
-      0,
       0,
       1920,
       1920
@@ -17989,7 +19373,7 @@
    "imagePng": "arcade/pair/rune-blizzard.webp",
    "imageHalf": "arcade/pair/rune-blizzard.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -18003,14 +19387,19 @@
    "elem": "ice",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-blizzard.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-blizzard.webp",
+     "side": 1920
     }
    ]
   },
@@ -18041,7 +19430,7 @@
    "imagePng": "arcade/pair/rune-fateSpikes.webp",
    "imageHalf": "arcade/pair/rune-fateSpikes.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -18055,14 +19444,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-fateSpikes.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-fateSpikes.webp",
+     "side": 1920
     }
    ]
   },
@@ -18093,7 +19487,7 @@
    "imagePng": "arcade/pair/rune-ragnarok.webp",
    "imageHalf": "arcade/pair/rune-ragnarok.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -18107,14 +19501,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-ragnarok.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-ragnarok.webp",
+     "side": 1920
     }
    ]
   },
@@ -18145,7 +19544,7 @@
    "imagePng": "arcade/pair/rune-berserk.webp",
    "imageHalf": "arcade/pair/rune-berserk.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -18159,14 +19558,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-berserk.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-berserk.webp",
+     "side": 1920
     }
    ]
   },
@@ -18197,7 +19601,7 @@
    "imagePng": "arcade/pair/rune-stormSym.webp",
    "imageHalf": "arcade/pair/rune-stormSym.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -18211,14 +19615,19 @@
    "elem": "wind",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-stormSym.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-stormSym.webp",
+     "side": 1920
     }
    ]
   },
@@ -18249,7 +19658,7 @@
    "imagePng": "arcade/pair/rune-nirvana.webp",
    "imageHalf": "arcade/pair/rune-nirvana.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -18263,14 +19672,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/rune-nirvana.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/rune-nirvana.webp",
+     "side": 1920
     }
    ]
   },
@@ -18301,7 +19715,7 @@
    "imagePng": "arcade/pair/tarot-fool.webp",
    "imageHalf": "arcade/pair/tarot-fool.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18315,14 +19729,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/tarot-fool.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/tarot-fool.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-fool.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -18339,16 +19758,6 @@
      "image": "arcade/tier/tarot-fool.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      960
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/tarot-fool.webp",
-     "crop": [
-      0,
       0,
       1920,
       960
@@ -18383,7 +19792,7 @@
    "imagePng": "arcade/pair/tarot-magician.webp",
    "imageHalf": "arcade/pair/tarot-magician.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18397,14 +19806,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-magician.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-magician.webp",
+     "side": 1920
     }
    ]
   },
@@ -18435,7 +19849,7 @@
    "imagePng": "arcade/pair/tarot-priestess.webp",
    "imageHalf": "arcade/pair/tarot-priestess.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18449,14 +19863,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-priestess.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-priestess.webp",
+     "side": 1920
     }
    ]
   },
@@ -18487,7 +19906,7 @@
    "imagePng": "arcade/pair/tarot-empress.webp",
    "imageHalf": "arcade/pair/tarot-empress.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18501,14 +19920,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-empress.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-empress.webp",
+     "side": 1920
     }
    ]
   },
@@ -18539,7 +19963,7 @@
    "imagePng": "arcade/pair/tarot-emperor.webp",
    "imageHalf": "arcade/pair/tarot-emperor.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18553,14 +19977,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-emperor.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-emperor.webp",
+     "side": 1920
     }
    ]
   },
@@ -18591,7 +20020,7 @@
    "imagePng": "arcade/pair/tarot-hierophant.webp",
    "imageHalf": "arcade/pair/tarot-hierophant.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18605,14 +20034,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-hierophant.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-hierophant.webp",
+     "side": 1920
     }
    ]
   },
@@ -18643,7 +20077,7 @@
    "imagePng": "arcade/pair/tarot-lovers.webp",
    "imageHalf": "arcade/pair/tarot-lovers.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18657,14 +20091,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-lovers.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-lovers.webp",
+     "side": 1920
     }
    ]
   },
@@ -18695,7 +20134,7 @@
    "imagePng": "arcade/pair/tarot-chariot.webp",
    "imageHalf": "arcade/pair/tarot-chariot.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18709,14 +20148,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-chariot.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-chariot.webp",
+     "side": 1920
     }
    ]
   },
@@ -18747,7 +20191,7 @@
    "imagePng": "arcade/pair/tarot-justice.webp",
    "imageHalf": "arcade/pair/tarot-justice.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18761,14 +20205,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-justice.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-justice.webp",
+     "side": 1920
     }
    ]
   },
@@ -18799,7 +20248,7 @@
    "imagePng": "arcade/pair/tarot-hermit.webp",
    "imageHalf": "arcade/pair/tarot-hermit.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18813,14 +20262,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-hermit.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-hermit.webp",
+     "side": 1920
     }
    ]
   },
@@ -18851,7 +20305,7 @@
    "imagePng": "arcade/pair/tarot-wheel.webp",
    "imageHalf": "arcade/pair/tarot-wheel.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18865,14 +20319,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-wheel.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-wheel.webp",
+     "side": 1920
     }
    ]
   },
@@ -18903,7 +20362,7 @@
    "imagePng": "arcade/pair/tarot-strength.webp",
    "imageHalf": "arcade/pair/tarot-strength.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18917,14 +20376,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-strength.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-strength.webp",
+     "side": 1920
     }
    ]
   },
@@ -18955,7 +20419,7 @@
    "imagePng": "arcade/pair/tarot-hanged.webp",
    "imageHalf": "arcade/pair/tarot-hanged.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -18969,14 +20433,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-hanged.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-hanged.webp",
+     "side": 1920
     }
    ]
   },
@@ -19007,7 +20476,7 @@
    "imagePng": "arcade/pair/tarot-death.webp",
    "imageHalf": "arcade/pair/tarot-death.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -19021,14 +20490,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-death.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-death.webp",
+     "side": 1920
     }
    ]
   },
@@ -19059,7 +20533,7 @@
    "imagePng": "arcade/pair/tarot-temperance.webp",
    "imageHalf": "arcade/pair/tarot-temperance.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -19073,14 +20547,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-temperance.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-temperance.webp",
+     "side": 1920
     }
    ]
   },
@@ -19111,7 +20590,7 @@
    "imagePng": "arcade/pair/tarot-devil.webp",
    "imageHalf": "arcade/pair/tarot-devil.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -19125,14 +20604,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-devil.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-devil.webp",
+     "side": 1920
     }
    ]
   },
@@ -19163,7 +20647,7 @@
    "imagePng": "arcade/pair/tarot-tower.webp",
    "imageHalf": "arcade/pair/tarot-tower.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -19177,14 +20661,19 @@
    "elem": "thunder",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tower.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tower.webp",
+     "side": 1920
     }
    ]
   },
@@ -19215,7 +20704,7 @@
    "imagePng": "arcade/pair/tarot-star.webp",
    "imageHalf": "arcade/pair/tarot-star.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -19229,14 +20718,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-star.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-star.webp",
+     "side": 1920
     }
    ]
   },
@@ -19267,7 +20761,7 @@
    "imagePng": "arcade/pair/tarot-moon.webp",
    "imageHalf": "arcade/pair/tarot-moon.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -19281,14 +20775,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-moon.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-moon.webp",
+     "side": 1920
     }
    ]
   },
@@ -19319,7 +20818,7 @@
    "imagePng": "arcade/pair/tarot-sun.webp",
    "imageHalf": "arcade/pair/tarot-sun.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -19333,14 +20832,19 @@
    "elem": "fire",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-sun.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-sun.webp",
+     "side": 1920
     }
    ]
   },
@@ -19371,7 +20875,7 @@
    "imagePng": "arcade/pair/tarot-judgement.webp",
    "imageHalf": "arcade/pair/tarot-judgement.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -19385,14 +20889,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-judgement.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-judgement.webp",
+     "side": 1920
     }
    ]
   },
@@ -19423,7 +20932,7 @@
    "imagePng": "arcade/pair/tarot-world.webp",
    "imageHalf": "arcade/pair/tarot-world.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     960
@@ -19437,14 +20946,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-world.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       960
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-world.webp",
+     "side": 1920
     }
    ]
   },
@@ -19475,7 +20989,7 @@
    "imagePng": "arcade/pair/tarot-tScepter.webp",
    "imageHalf": "arcade/pair/tarot-tScepter.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -19489,14 +21003,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/tarot-tScepter.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/tarot-tScepter.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tScepter.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -19513,16 +21032,6 @@
      "image": "arcade/tier/tarot-tScepter.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1440
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/tarot-tScepter.webp",
-     "crop": [
-      0,
       0,
       1920,
       1440
@@ -19557,7 +21066,7 @@
    "imagePng": "arcade/pair/tarot-tGarden.webp",
    "imageHalf": "arcade/pair/tarot-tGarden.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -19571,14 +21080,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tGarden.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tGarden.webp",
+     "side": 1920
     }
    ]
   },
@@ -19609,7 +21123,7 @@
    "imagePng": "arcade/pair/tarot-tRevelation.webp",
    "imageHalf": "arcade/pair/tarot-tRevelation.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -19623,14 +21137,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tRevelation.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tRevelation.webp",
+     "side": 1920
     }
    ]
   },
@@ -19661,7 +21180,7 @@
    "imagePng": "arcade/pair/tarot-tIron.webp",
    "imageHalf": "arcade/pair/tarot-tIron.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -19675,14 +21194,19 @@
    "elem": "phys",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tIron.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tIron.webp",
+     "side": 1920
     }
    ]
   },
@@ -19713,7 +21237,7 @@
    "imagePng": "arcade/pair/tarot-tHidden.webp",
    "imageHalf": "arcade/pair/tarot-tHidden.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -19727,14 +21251,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tHidden.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tHidden.webp",
+     "side": 1920
     }
    ]
   },
@@ -19765,7 +21294,7 @@
    "imagePng": "arcade/pair/tarot-tVow.webp",
    "imageHalf": "arcade/pair/tarot-tVow.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -19779,14 +21308,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tVow.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tVow.webp",
+     "side": 1920
     }
    ]
   },
@@ -19817,7 +21351,7 @@
    "imagePng": "arcade/pair/tarot-tReaper.webp",
    "imageHalf": "arcade/pair/tarot-tReaper.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -19831,14 +21365,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tReaper.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tReaper.webp",
+     "side": 1920
     }
    ]
   },
@@ -19869,7 +21408,7 @@
    "imagePng": "arcade/pair/tarot-tBalance.webp",
    "imageHalf": "arcade/pair/tarot-tBalance.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -19883,14 +21422,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tBalance.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tBalance.webp",
+     "side": 1920
     }
    ]
   },
@@ -19921,7 +21465,7 @@
    "imagePng": "arcade/pair/tarot-tGallows.webp",
    "imageHalf": "arcade/pair/tarot-tGallows.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -19935,14 +21479,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tGallows.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tGallows.webp",
+     "side": 1920
     }
    ]
   },
@@ -19973,7 +21522,7 @@
    "imagePng": "arcade/pair/tarot-tEclipse.webp",
    "imageHalf": "arcade/pair/tarot-tEclipse.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -19987,14 +21536,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tEclipse.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tEclipse.webp",
+     "side": 1920
     }
    ]
   },
@@ -20025,7 +21579,7 @@
    "imagePng": "arcade/pair/tarot-tStarJudge.webp",
    "imageHalf": "arcade/pair/tarot-tStarJudge.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1440
@@ -20039,14 +21593,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tStarJudge.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1440
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tStarJudge.webp",
+     "side": 1920
     }
    ]
   },
@@ -20077,7 +21636,7 @@
    "imagePng": "arcade/pair/tarot-tGenesis.webp",
    "imageHalf": "arcade/pair/tarot-tGenesis.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -20091,14 +21650,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "高畫質",
-     "image": "arcade/tier/tarot-tGenesis.webp",
+     "label": "這輪提案(還沒上線)",
+     "image": "arcade/pair/tarot-tGenesis.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tGenesis.webp",
+     "side": 1920
     },
     {
      "label": "中畫質",
@@ -20115,16 +21679,6 @@
      "image": "arcade/tier/tarot-tGenesis.webp",
      "crop": [
       3840,
-      0,
-      1920,
-      1920
-     ]
-    },
-    {
-     "label": "升級前",
-     "image": "arcade/pair/tarot-tGenesis.webp",
-     "crop": [
-      0,
       0,
       1920,
       1920
@@ -20159,7 +21713,7 @@
    "imagePng": "arcade/pair/tarot-tCrown.webp",
    "imageHalf": "arcade/pair/tarot-tCrown.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -20173,14 +21727,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tCrown.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tCrown.webp",
+     "side": 1920
     }
    ]
   },
@@ -20211,7 +21770,7 @@
    "imagePng": "arcade/pair/tarot-tReverse.webp",
    "imageHalf": "arcade/pair/tarot-tReverse.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -20225,14 +21784,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tReverse.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tReverse.webp",
+     "side": 1920
     }
    ]
   },
@@ -20263,7 +21827,7 @@
    "imagePng": "arcade/pair/tarot-tKarma.webp",
    "imageHalf": "arcade/pair/tarot-tKarma.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -20277,14 +21841,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tKarma.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tKarma.webp",
+     "side": 1920
     }
    ]
   },
@@ -20315,7 +21884,7 @@
    "imagePng": "arcade/pair/tarot-tBabel.webp",
    "imageHalf": "arcade/pair/tarot-tBabel.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -20329,14 +21898,19 @@
    "elem": "none",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tBabel.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tBabel.webp",
+     "side": 1920
     }
    ]
   },
@@ -20367,7 +21941,7 @@
    "imagePng": "arcade/pair/tarot-tSupernova.webp",
    "imageHalf": "arcade/pair/tarot-tSupernova.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -20381,14 +21955,19 @@
    "elem": "holy",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tSupernova.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tSupernova.webp",
+     "side": 1920
     }
    ]
   },
@@ -20419,7 +21998,7 @@
    "imagePng": "arcade/pair/tarot-tDoom.webp",
    "imageHalf": "arcade/pair/tarot-tDoom.webp",
    "crop": [
-    1920,
+    0,
     0,
     1920,
     1920
@@ -20433,14 +22012,19 @@
    "elem": "dark",
    "variants": [
     {
-     "label": "升級前",
+     "label": "這輪提案(還沒上線)",
      "image": "arcade/pair/tarot-tDoom.webp",
      "crop": [
-      0,
+      1920,
       0,
       1920,
       1920
      ]
+    },
+    {
+     "label": "並排對照(左現在、右提案)",
+     "image": "arcade/pair/tarot-tDoom.webp",
+     "side": 1920
     }
    ]
   }

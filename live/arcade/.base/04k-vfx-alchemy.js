@@ -72,6 +72,7 @@
       m.rotation.z += (o.spin == null ? 2 : o.spin) * dt;
       mat.opacity = a0 * Math.min(1, k / 0.1) * Math.min(1, (1 - k) / 0.25);
       if (o.follow && G) m.position.set(G.p.x + ox, 0.07, G.p.z + oz);
+      if (o.track) { const p = o.track(); if (p) m.position.set(p.x, 0.07, p.z); }
     }, { mat });
   };
 
@@ -393,8 +394,9 @@
     /* 青銅巨人:兩個大齒輪在身邊咬合轉動,一圈青銅色的護盾 */
     acBronze(G) {
       gear(G.p.x, G.p.z, { r: 1.6, life: 5, spin: 1.5, color: 0xd08a50, follow: true, alpha: 0.7 });
-      gear(G.p.x, G.p.z, { r: 0.8, life: 5, spin: -3, color: AMBER, follow: true, ox: 1.6, oz: 1, alpha: 0.6 });
-      gear(G.p.x, G.p.z, { r: 0.8, life: 5, spin: -3, color: AMBER, follow: true, ox: -1.6, oz: 1, alpha: 0.6 });
+      /* 3.19.2:兩個齒輪跟著繞身的青銅齒輪(bronzeGear)走 */
+      G.orbit.filter(o => o.group === 'bronzeGear').slice(-2).forEach((g, i) =>
+        gear(g.x, g.z, { r: 0.9, life: 5, spin: i ? 3 : -3, color: AMBER, track: () => (g.dead || g.life <= 0 ? null : g), alpha: 0.85 }));
       V.dome(G.p.x, G.p.z, { r: 1.4, color: 0xd08a50, life: 1.2, op: 0.6, follow: true });
     },
     /* 汞齊:銅與汞混在一起濺開,連鎖的光比水銀更長 */
