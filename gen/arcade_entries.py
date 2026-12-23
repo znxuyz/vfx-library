@@ -43,7 +43,8 @@ def entries():
              "image": img, "imagePng": img, "imageHalf": img, "crop": [0 if nxt else i["half"], 0, w, h],
              "uses": [PROJECT], "clip": True, "school": i["school"], "kind": i["kind"], "elem": i.get("elem")}
         v = [{"label": "這輪提案(還沒上線)", "image": img, "crop": [i["half"], 0, w, h]},
-             {"label": "並排對照(左現在、右提案)", "image": img, "side": i["half"]}] if nxt else [{"label": "升級前", "image": img, "crop": [0, 0, w, h]}]
+             {"label": "並排對照(左現在、右提案)", "image": img, "side": i["half"]}] if nxt else [{"label": "升級前", "image": img, "crop": [0, 0, w, h]},
+             {"label": "並排對照(左升級前、右現在)", "image": img, "side": i["half"]}]
         if i.get("tiers"):
             t = i["tiers"].replace("library/", "", 1)
             v = v + [{"label": "中畫質", "image": t, "crop": [w, 0, w, h]}, {"label": "低畫質", "image": t, "crop": [2 * w, 0, w, h]}]

@@ -1,6 +1,6 @@
 {
- "note": "秘儀地城的真招式和敵人,在雲端試招台錄的;pair 圖左半 = 遊戲現在,右半 = 這一輪 live/arcade 的提案(pairMode live-next)",
- "pairMode": "live-next",
+ "note": "秘儀地城的真招式和敵人,在雲端試招台錄的;pair 圖左半 = 遊戲現在,右半 = 這一輪 live/arcade 的提案(pairMode live-next);裝回地下城以後改 pre-live:左半 = 升級前、右半 = 現在遊戲裡",
+ "pairMode": "pre-live",
  "items": [
   {
    "school": "alchemy",
