@@ -1,0 +1,30 @@
+{
+ "id": "chain_lightning_hop",
+ "name": "連鎖閃電一跳",
+ "category": "lightning",
+ "tags": [
+  "連鎖",
+  "閃電",
+  "彈跳",
+  "多目標",
+  "雷"
+ ],
+ "description": "一道藍白色的閃電從左邊跳到右邊,兩端各有一團電光,右邊落點炸出小電環和火花。只是「一跳」,連鎖幾隻就照每一跳的方向和距離旋轉縮放、一段接一段播。",
+ "frameWidth": 512,
+ "frameHeight": 192,
+ "frames": 14,
+ "cols": 5,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.06,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/chain_lightning_hop.webp",
+ "imagePng": "sheets/chain_lightning_hop.png",
+ "imageHalf": "sheets/half/chain_lightning_hop.webp",
+ "seed": 3903,
+ "bytes": 316016
+}

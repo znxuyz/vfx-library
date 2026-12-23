@@ -1,0 +1,30 @@
+{
+ "id": "spirit_fox_bite",
+ "name": "靈狐撲咬",
+ "category": "impact",
+ "tags": [
+  "撲咬",
+  "寵物",
+  "召喚獸",
+  "爪痕",
+  "小型"
+ ],
+ "description": "兩道月光色的弧形咬痕從上下往中間一合,合起來的地方閃一顆星芒、噴幾點碎光。很短很小,適合跟隨寵物或召喚獸每一下的攻擊。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 18,
+ "cols": 10,
+ "rows": 2,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/spirit_fox_bite.webp",
+ "imagePng": "sheets/spirit_fox_bite.png",
+ "imageHalf": "sheets/half/spirit_fox_bite.webp",
+ "seed": 3901,
+ "bytes": 150706
+}

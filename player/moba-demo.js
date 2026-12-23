@@ -4,7 +4,7 @@
    盡量讓角色邊走邊打,也可以有「跟著角色、範圍內自動攻擊」的招。
    所以這裡每一招都是按一下就放完,後面的動作(返回、連射、再衝、引爆)全部自動接上;
    需要方向的自動對準怪(最近的、最密的一群,或最遠的那隻),出手前地上閃一下這招的範圍。
-   二十二招各用一種施放方式。這只是給人看手感的試作,數值照「改前大約打多少」去配;
+   二十五招各用一種施放方式(最後三招:跟隨靈狐、連鎖閃電、邊走邊撒地雷)。這只是給人看手感的試作,數值照「改前大約打多少」去配;
    真的放進秘儀地城要照遊戲的韌性、抗性、連擊重新調。
    需要 vfx-sprite.js(window.VFX)。頁面上要有 #moba 區塊(見 index.html)。 */
 (() => {
@@ -132,6 +132,21 @@
       now: "(新招提案)",
       next: "4 次雷圈都跟著你的位置炸,走到怪多的地方再炸;一隻怪最多記 4 陽,剛好湊成卦象。",
       bal: "4 次共 40 點,跟其他大招同級;只打得到身邊 2.2 格。" },
+    { id: "moon", mode: "pet", aim: "self", school: "塔羅", name: "月亮 → 跟著走的靈狐", col: "#d0c8ff", range: 2.5,
+      how: "出牌:召喚一隻月光靈狐跟在你身邊 5 秒,每 0.6 秒自動撲咬 2.5 格內最近的怪(8 點),你走到哪牠跟到哪。",
+      now: "(新招提案)",
+      next: "像寵物一樣幫你打,你可以專心走位閃子彈。",
+      bal: "5 秒最多 8 口、64 點;怪不在身邊就咬不到,要帶牠走進去。" },
+    { id: "uranus", mode: "chain", aim: "near", school: "占星", name: "天王星 → 連鎖閃電", col: "#9ae0ff", range: 6,
+      how: "出牌:閃電自動打最近的怪,再跳到 3 格內下一隻沒被打過的怪,最多跳 5 隻,一隻比一隻少 2 點(12、10、8、6、4)。",
+      now: "(新招提案,使用者 12/22 提過「在數個敵人身上彈射 X 次」)",
+      next: "怪擠在一起時一張牌打一整串;不用瞄準。",
+      bal: "全中共 40 點;怪散開就跳不過去。" },
+    { id: "powder", mode: "mines", aim: "self", school: "煉金", name: "爆裂粉 → 邊走邊撒地雷", col: "#ffcf5a", range: 1,
+      how: "出牌:3 秒內每 0.5 秒在你腳下留一顆地雷(最多 6 顆,放 6 秒),怪碰到就炸,1 格內 12 點。",
+      now: "(新招提案)",
+      next: "被怪追的時候一邊跑一邊撒,追在後面的怪會一路踩雷。",
+      bal: "6 顆全踩到 72 點,但要怪跟在你後面才踩得到。" },
   ];
 
   let lib = null;
@@ -140,8 +155,10 @@
     lib.preload(["hit_spark", "rock_burst", "meteor_shower", "summon_flash", "dust_ring", "wind_slash", "fire_burst",
       "ground_crack", "defeat_poof", "crit_flash", "quake_stomp", "lightning_strike", "spike_trap", "dark_burst",
       "global_lightning_strike", "mark_rune_detonate", "trap_snap", "dash_afterimage_trail",
-      "whirl_aura", "sulfur_flames", "thunder_pulse"]).catch(() => {});
+      "whirl_aura", "sulfur_flames", "thunder_pulse", "spirit_fox_bite", "chain_lightning_hop", "powder_mine"]).catch(() => {});
   }).catch(() => {});
+  /* 低畫質不畫地上一格一格的循環裝飾(火路、地雷),只留程式畫的小光點,省掉一堆同時在播的圖 */
+  const rich = () => lib && lib.tier && lib.tier.trail > 0;
   /* 跟著角色走的循環特效(光環):每一格把位置設成角色腳下,時間到就停 */
   let follows = [];
   const follow = (id, s, dur) => { if (lib && lib.byId[id]) lib.spawn(id, { x: P.x, y: P.y, scale: s, loop: true }).then(e => follows.push({ e, end: t + dur })).catch(() => {}); };
@@ -149,7 +166,7 @@
 
   /* ---- 場上 ---- */
   const P = { x: 200, y: H / 2, tx: 200, ty: H / 2, r: 16, dash: null, trail: [], lift: 0 };
-  let foes = [], pops = [], bolts = [], later = [], walls = [], marks = [], beams = [], flashes = [], turrets = [], tethers = [], t = 0;
+  let beamsLater = [], foes = [], pops = [], bolts = [], later = [], walls = [], marks = [], beams = [], flashes = [], turrets = [], tethers = [], t = 0;
   const spawnFoe = (elite) => ({ hx: rand(460, W - 80), hy: rand(80, H - 80), x: 0, y: 0, vx: rand(-20, 20), vy: rand(-20, 20),
     r: elite ? 30 : 20, hp: elite ? 400 : 120, max: elite ? 400 : 120, elite: !!elite, hit: 0, yin: 0, kb: null, dead: 0, burn: 0, air: 0, curse: 0, stun: 0 });
   const place = e => { e.x = e.hx; e.y = e.hy; return e; };
@@ -344,6 +361,23 @@
         break;
       }
       case "orbit": S.until = t + 4; S.hitT = new Map(); break;
+      case "pet": S.until = t + 5; S.pet = { x: P.x - 30, y: P.y + 20, next: t + 0.3, bite: 0 }; fx("summon_flash", P.x - 30, P.y + 20, 0.3); break;
+      case "chain": {
+        let from = { x: P.x, y: P.y }, e = ai.e && dist(P, ai.e) < s.range * U ? ai.e : null; const done = [];
+        for (let i = 0; i < 5 && e; i++) {
+          const a = from, b = e, n = 12 - 2 * i;
+          done.push(e);
+          after(i * 0.09, () => { beamsLater.push({ a: { x: a.x, y: a.y }, b: { x: b.x, y: b.y }, end: t + 0.18, col: s.col }); damage(b, n, s.col, true); fx("hit_spark", b.x, b.y, 0.3);
+            fx("chain_lightning_hop", a.x, a.y, Math.max(0.15, dist(a, b) / 440), { rotation: Math.atan2(b.y - a.y, b.x - a.x) }); });
+          from = e; e = nearest(e, 3 * U, done);
+        }
+        if (!done.length) pop(P.x, P.y - 40, "6 格內沒有怪", "#ffb0b0");
+        break;
+      }
+      case "mines":
+        for (let i = 0; i < 6; i++) after(i * 0.5, () => { const m = { x: P.x, y: P.y, r: 0.35 * U, end: t + 6, armed: t + 0.3, col: s.col, kind: "mine" }; marks.push(m);
+          if (rich() && lib.byId.powder_mine) lib.spawn("powder_mine", { x: m.x, y: m.y, scale: 0.28, loop: true }).then(e => follows.push({ e, end: m.end, still: true, mark: m })).catch(() => {}); });
+        break;
       case "trail": S.until = t + 4; S.last = { x: P.x, y: P.y }; break;
       case "pulse":
         for (let i = 0; i < 4; i++) after(i * 0.75, () => {
@@ -400,9 +434,13 @@
       const a = t * 3.2 + i * TAU / 3, q = { x: P.x + Math.cos(a) * 1.6 * U, y: P.y + Math.sin(a) * 1.6 * U };
       alive().filter(e => dist(e, q) < e.r + 16).forEach(e => { if ((so.hitT.get(e) || 0) <= t) { so.hitT.set(e, t + 0.5); damage(e, 6, "#ffe070"); fx("hit_spark", e.x, e.y, 0.25); } });
     }
+    const mo = st("moon");
+    if (mo.until > t && mo.pet) { const q = mo.pet; q.x += (P.x - 34 - q.x) * Math.min(1, dt * 5); q.y += (P.y + 24 - q.y) * Math.min(1, dt * 5);
+      if (t >= q.next) { const e = nearest(P, 2.5 * U); if (e) { q.next = t + 0.6; q.bite = t; q.bx = e.x; q.by = e.y; damage(e, 8, "#d0c8ff"); fx("spirit_fox_bite", e.x, e.y, 0.3); } } }
+    else if (mo.pet) mo.pet = null;
     const su = st("sulfur");
     if (su.until > t && dist(P, su.last) > 14) { marks.push({ x: P.x, y: P.y, r: 0.6 * U, end: t + 2.5, col: "#ffb040", kind: "sulfur" }); su.last = { x: P.x, y: P.y };
-      if (lib && lib.byId.sulfur_flames && (su.n = (su.n || 0) + 1) % 2) lib.spawn("sulfur_flames", { x: P.x, y: P.y, scale: 0.3, loop: true, life: 2.5, alphaTo: 0 }).then(e => follows.push({ e, end: t + 2.5, still: true })).catch(() => {}); }
+      if (rich() && lib.byId.sulfur_flames && (su.n = (su.n || 0) + 1) % 2) lib.spawn("sulfur_flames", { x: P.x, y: P.y, scale: 0.3, loop: true, life: 2.5, alphaTo: 0 }).then(e => follows.push({ e, end: t + 2.5, still: true })).catch(() => {}); }
     // 引導(燭龍):火光慢慢轉向最近的怪
     const dg = st("ding");
     beams = [];
@@ -421,6 +459,12 @@
       bolts.push({ x: T.x, y: T.y, vx: Math.cos(a) * 700, vy: Math.sin(a) * 700, life: 1.2, col: T.col, pierce: 0, dmg: 6, hit: new Set(), r: 7 }); } } });
     turrets = turrets.filter(T => T.end > t);
     // 鎖鏈
+    beamsLater = beamsLater.filter(b => b.end > t);
+    beamsLater.forEach(b => { g.strokeStyle = b.col; g.lineWidth = 6; g.beginPath(); g.moveTo(b.a.x, b.a.y);
+      for (let k = 1; k < 6; k++) { const u = k / 6; g.lineTo(b.a.x + (b.b.x - b.a.x) * u + rand(-10, 10), b.a.y + (b.b.y - b.a.y) * u + rand(-10, 10)); }
+      g.lineTo(b.b.x, b.b.y); g.stroke(); g.strokeStyle = "#fff"; g.lineWidth = 2; g.stroke(); });
+    const pet = st("moon").pet;
+    if (pet) { glow(pet.x, pet.y, 26, "rgba(208,200,255,.9)", 1); if (t - pet.bite < 0.15) { g.strokeStyle = "#e8e0ff"; g.lineWidth = 3; g.beginPath(); g.moveTo(pet.x, pet.y); g.lineTo(pet.bx, pet.by); g.stroke(); } }
     tethers.forEach(L => {
       const e = L.e;
       if (e.dead || dist(P, e) > 5 * U) { L.done = 1; pop((P.x + e.x) / 2, (P.y + e.y) / 2 - 20, "鎖鏈斷了", "#ffb0c0", true); return; }
@@ -460,6 +504,8 @@
       if (m.follow && !m.follow.dead) { m.x = m.follow.x; m.y = m.follow.y; }
       m.acc = (m.acc || 0) + dt;
       if (m.kind === "burn" && m.acc >= 1) { m.acc = 0; alive().filter(e => dist(e, m) < m.r + e.r).forEach(e => damage(e, 8, "#ff7a3a")); }
+      if (m.kind === "mine" && t > m.armed && !m.sprung) { const e = alive().find(f => dist(f, m) < m.r + f.r);
+        if (e) { m.sprung = 1; m.end = t; fx("fire_burst", m.x, m.y, 0.35); alive().filter(f => dist(f, m) < U + f.r).forEach(f => damage(f, 12, "#ffcf5a", true)); } }
       if (m.kind === "sulfur" && m.acc >= 0.5) { m.acc = 0; alive().filter(e => dist(e, m) < m.r + e.r).forEach(e => damage(e, 4, "#ffb040")); }
       if (m.kind === "fireroad" && m.acc >= 0.5) { m.acc = 0; alive().filter(e => segD(e, m.a, m.b) < e.r + 16).forEach(e => damage(e, 4, "#ff7a3a")); }
       if (m.kind === "trap" && t > m.armed && !m.sprung) { const e = alive().find(f => dist(f, m) < m.r + f.r);
@@ -492,7 +538,7 @@
     });
     bolts = bolts.filter(b => !b.done);
     pops.forEach(p => p.t += dt); pops = pops.filter(p => p.t < 0.9);
-    follows = follows.filter(f => { if (t >= f.end) { f.e.stop(); return false; } if (!f.still) { f.e.x = P.x; f.e.y = P.y; } return true; });
+    follows = follows.filter(f => { if (t >= f.end || (f.mark && f.mark.sprung)) { f.e.stop(); return false; } if (!f.still) { f.e.x = P.x; f.e.y = P.y; } return true; });
     if (lib) lib.update(dt);
     draw();
     requestAnimationFrame(step);
@@ -519,6 +565,7 @@
     });
     marks.forEach(m => {
       if (m.kind === "burn") { glow(m.x, m.y, m.r, "rgba(255,122,58,.55)", 0.8); return; }
+      if (m.kind === "mine") { g.fillStyle = "#5a4020"; g.beginPath(); g.arc(m.x, m.y, 9, 0, TAU); g.fill(); glow(m.x, m.y, 14, "rgba(255,207,90,.9)", (Math.sin(t * 12) > 0 && t > m.armed) ? 1 : 0.3); return; }
       if (m.kind === "sulfur") { glow(m.x, m.y, m.r * 1.3, "rgba(255,176,64,.5)", clamp((m.end - t) / 2.5, 0, 1)); return; }
       if (m.kind === "rune") { glow(m.x, m.y, 26, "rgba(159,224,255,.9)", 0.9); g.strokeStyle = m.col; g.lineWidth = 2; g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(m.x, m.y); g.setLineDash([4, 6]); g.stroke(); g.setLineDash([]);
         g.fillStyle = "#dff6ff"; g.font = "12px sans-serif"; g.textAlign = "center"; g.fillText(Math.ceil(m.end - t) + " 秒後回來", m.x, m.y - 26); return; }
@@ -535,6 +582,12 @@
     g.globalCompositeOperation = "lighter";
     beams.forEach(b => { g.strokeStyle = b.col; g.lineWidth = 22; g.globalAlpha = 0.6; g.beginPath(); g.moveTo(b.a.x, b.a.y); g.lineTo(b.b.x, b.b.y); g.stroke();
       g.strokeStyle = "#fff"; g.lineWidth = 6; g.globalAlpha = 1; g.stroke(); });
+    beamsLater = beamsLater.filter(b => b.end > t);
+    beamsLater.forEach(b => { g.strokeStyle = b.col; g.lineWidth = 6; g.beginPath(); g.moveTo(b.a.x, b.a.y);
+      for (let k = 1; k < 6; k++) { const u = k / 6; g.lineTo(b.a.x + (b.b.x - b.a.x) * u + rand(-10, 10), b.a.y + (b.b.y - b.a.y) * u + rand(-10, 10)); }
+      g.lineTo(b.b.x, b.b.y); g.stroke(); g.strokeStyle = "#fff"; g.lineWidth = 2; g.stroke(); });
+    const pet = st("moon").pet;
+    if (pet) { glow(pet.x, pet.y, 26, "rgba(208,200,255,.9)", 1); if (t - pet.bite < 0.15) { g.strokeStyle = "#e8e0ff"; g.lineWidth = 3; g.beginPath(); g.moveTo(pet.x, pet.y); g.lineTo(pet.bx, pet.by); g.stroke(); } }
     tethers.forEach(L => { const k = (t - L.t0) / 1.5; g.strokeStyle = L.col; g.lineWidth = 3 + 5 * k; g.setLineDash([10, 6]); g.lineDashOffset = -t * 80;
       g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(L.e.x, L.e.y); g.stroke(); g.setLineDash([]); });
     bolts.forEach(b => { if (b.hook || b.back) { g.strokeStyle = "rgba(122,208,255,.8)"; g.lineWidth = 3; g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(b.x, b.y); g.stroke(); } glow(b.x, b.y, b.r * 2.2, b.col, 1); });

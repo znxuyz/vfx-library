@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.33.0",
- "count": 474,
+ "version": "0.34.0",
+ "count": 477,
  "categories": {
   "fire": [
    "fire_burst",
@@ -65,6 +65,7 @@
    "lightning_shield",
    "global_lightning_strike",
    "thunder_pulse",
+   "chain_lightning_hop",
    "dg_ganzhi_dragon",
    "dg_ganzhi_gzDragonRooster",
    "dg_iching_zhen",
@@ -207,6 +208,7 @@
    "shield_block",
    "rush_slashes",
    "dash_afterimage_trail",
+   "spirit_fox_bite",
    "dg_alchemy_salt",
    "dg_alchemy_lead",
    "dg_alchemy_iron",
@@ -258,7 +260,8 @@
    "explosion_arcane",
    "explosion_frost",
    "explosion_toxic",
-   "explosion_electric"
+   "explosion_electric",
+   "powder_mine"
   ],
   "circle": [
    "circle_rune",
@@ -8484,6 +8487,96 @@
    "imageHalf": "sheets/half/water_fish_bolt.webp",
    "seed": 3805,
    "bytes": 158278
+  },
+  {
+   "id": "spirit_fox_bite",
+   "name": "靈狐撲咬",
+   "category": "impact",
+   "tags": [
+    "撲咬",
+    "寵物",
+    "召喚獸",
+    "爪痕",
+    "小型"
+   ],
+   "description": "兩道月光色的弧形咬痕從上下往中間一合,合起來的地方閃一顆星芒、噴幾點碎光。很短很小,適合跟隨寵物或召喚獸每一下的攻擊。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 18,
+   "cols": 10,
+   "rows": 2,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/spirit_fox_bite.webp",
+   "imagePng": "sheets/spirit_fox_bite.png",
+   "imageHalf": "sheets/half/spirit_fox_bite.webp",
+   "seed": 3901,
+   "bytes": 150706
+  },
+  {
+   "id": "chain_lightning_hop",
+   "name": "連鎖閃電一跳",
+   "category": "lightning",
+   "tags": [
+    "連鎖",
+    "閃電",
+    "彈跳",
+    "多目標",
+    "雷"
+   ],
+   "description": "一道藍白色的閃電從左邊跳到右邊,兩端各有一團電光,右邊落點炸出小電環和火花。只是「一跳」,連鎖幾隻就照每一跳的方向和距離旋轉縮放、一段接一段播。",
+   "frameWidth": 512,
+   "frameHeight": 192,
+   "frames": 14,
+   "cols": 5,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.06,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/chain_lightning_hop.webp",
+   "imagePng": "sheets/chain_lightning_hop.png",
+   "imageHalf": "sheets/half/chain_lightning_hop.webp",
+   "seed": 3903,
+   "bytes": 316016
+  },
+  {
+   "id": "powder_mine",
+   "name": "爆裂粉地雷",
+   "category": "explosion",
+   "tags": [
+    "地雷",
+    "陷阱",
+    "煉金",
+    "閃爍",
+    "循環"
+   ],
+   "description": "地上一顆小小的煉金粉包地雷,上面的引信火星一閃一閃、身邊一圈淡淡的警示光在呼吸。無縫循環,當「已經放好的地雷或陷阱」標記,踩到時接一個爆炸特效。",
+   "frameWidth": 192,
+   "frameHeight": 192,
+   "frames": 24,
+   "cols": 13,
+   "rows": 2,
+   "fps": 24,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.6
+   ],
+   "blend": "normal",
+   "image": "sheets/powder_mine.webp",
+   "imagePng": "sheets/powder_mine.png",
+   "imageHalf": "sheets/half/powder_mine.webp",
+   "seed": 3905,
+   "bytes": 134744
   },
   {
    "id": "dg_alchemy_sulfur",
