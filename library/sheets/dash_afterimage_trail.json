@@ -1,0 +1,30 @@
+{
+ "id": "dash_afterimage_trail",
+ "name": "突進殘影",
+ "category": "impact",
+ "tags": [
+  "突進",
+  "殘影",
+  "衝刺",
+  "速度線",
+  "位移"
+ ],
+ "description": "角色形狀的金色殘影從左往右一個接一個留在路上、越後面越淡，周圍拉出一道道速度線，最前面衝到底時爆一小圈光。疊在任何衝刺、瞬移、連續突進的招式上都適合。",
+ "frameWidth": 640,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 4,
+ "rows": 8,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.06,
+  0.55
+ ],
+ "blend": "normal",
+ "image": "sheets/dash_afterimage_trail.webp",
+ "imagePng": "sheets/dash_afterimage_trail.png",
+ "imageHalf": "sheets/half/dash_afterimage_trail.webp",
+ "seed": 3709,
+ "bytes": 559444
+}

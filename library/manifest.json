@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.31.0",
- "count": 462,
+ "version": "0.32.0",
+ "count": 469,
  "categories": {
   "fire": [
    "fire_burst",
@@ -62,6 +62,7 @@
    "chain_lightning",
    "static_field",
    "lightning_shield",
+   "global_lightning_strike",
    "dg_ganzhi_dragon",
    "dg_ganzhi_gzDragonRooster",
    "dg_iching_zhen",
@@ -113,6 +114,8 @@
    "shadow_tendrils",
    "void_orb",
    "shadow_step",
+   "mark_rune_detonate",
+   "tether_chain",
    "dg_astro_pMoon",
    "dg_astro_pUranus",
    "dg_astro_pPluto",
@@ -158,7 +161,8 @@
    "spike_trap",
    "stone_pillar",
    "quake_stomp",
-   "orbit_rocks"
+   "orbit_rocks",
+   "knockup_spikes"
   ],
   "water": [
    "water_splash",
@@ -197,6 +201,7 @@
    "slash_dark",
    "shield_block",
    "rush_slashes",
+   "dash_afterimage_trail",
    "dg_alchemy_salt",
    "dg_alchemy_lead",
    "dg_alchemy_iron",
@@ -368,7 +373,8 @@
    "time_stop",
    "energy_charge",
    "mana_burst",
-   "teleport_in"
+   "teleport_in",
+   "swap_portal"
   ],
   "character": [
    "hero_idle",
@@ -382,7 +388,8 @@
    "vine_whip",
    "falling_leaves",
    "thorn_burst",
-   "root_snare"
+   "root_snare",
+   "trap_snap"
   ],
   "scifi": [
    "plasma_bolt",
@@ -8112,6 +8119,216 @@
    "imageHalf": "sheets/half/rush_slashes.webp",
    "seed": 3602,
    "bytes": 795128
+  },
+  {
+   "id": "mark_rune_detonate",
+   "name": "印記引爆",
+   "category": "dark",
+   "tags": [
+    "印記",
+    "詛咒",
+    "引爆",
+    "延遲",
+    "標記"
+   ],
+   "description": "紫色詛咒符文圈繞著目標慢慢轉，外圈刻度一格一格亮起來，最後往中心一縮、炸成紫白色的爆光和一圈衝擊波。前半段可以拿來當「已標記」的狀態，整段用在「標記後引爆」的技能。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/mark_rune_detonate.webp",
+   "imagePng": "sheets/mark_rune_detonate.png",
+   "imageHalf": "sheets/half/mark_rune_detonate.webp",
+   "seed": 3701,
+   "bytes": 1309120
+  },
+  {
+   "id": "knockup_spikes",
+   "name": "地刺竄出擊飛",
+   "category": "earth",
+   "tags": [
+    "地刺",
+    "擊飛",
+    "直線",
+    "土",
+    "控場"
+   ],
+   "description": "一排尖石從左往右一節一節竄出地面，每一根冒出時帶起一小圈塵土和碎石，竄到盡頭最大的一根把東西頂上天。適合「直線前進、打到就擊飛」的技能。",
+   "frameWidth": 640,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 4,
+   "rows": 10,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.06,
+    0.78
+   ],
+   "blend": "normal",
+   "image": "sheets/knockup_spikes.webp",
+   "imagePng": "sheets/knockup_spikes.png",
+   "imageHalf": "sheets/half/knockup_spikes.webp",
+   "seed": 3703,
+   "bytes": 441412
+  },
+  {
+   "id": "tether_chain",
+   "name": "鎖鏈連結",
+   "category": "dark",
+   "tags": [
+    "鎖鏈",
+    "連結",
+    "吸血",
+    "收緊",
+    "斷裂"
+   ],
+   "description": "一條紅色的光鏈從左邊甩出去扣住右邊，鏈節一閃一閃往左邊流（像在吸東西過來），接著整條繃緊變亮，最後在右端「啪」一聲收緊爆光。也可以只拿中段循環當「連住中」，或從中間斷開的那幾格當「鎖鏈斷了」。",
+   "frameWidth": 640,
+   "frameHeight": 256,
+   "frames": 44,
+   "cols": 4,
+   "rows": 11,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.08,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/tether_chain.webp",
+   "imagePng": "sheets/tether_chain.png",
+   "imageHalf": "sheets/half/tether_chain.webp",
+   "seed": 3704,
+   "bytes": 771516
+  },
+  {
+   "id": "global_lightning_strike",
+   "name": "預警落雷",
+   "category": "lightning",
+   "tags": [
+    "落雷",
+    "預警",
+    "全場",
+    "雷",
+    "範圍"
+   ],
+   "description": "地上先出現一圈閃爍收縮的藍色雷圈（預警），圈縮到最小時一道粗雷從天上劈下來，地面爆白光、裂出一圈電弧。適合全場依序落雷，或任何「先預警、再打下來」的範圍技能。",
+   "frameWidth": 320,
+   "frameHeight": 512,
+   "frames": 36,
+   "cols": 8,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.86
+   ],
+   "blend": "normal",
+   "image": "sheets/global_lightning_strike.webp",
+   "imagePng": "sheets/global_lightning_strike.png",
+   "imageHalf": "sheets/half/global_lightning_strike.webp",
+   "seed": 3706,
+   "bytes": 415966
+  },
+  {
+   "id": "swap_portal",
+   "name": "換位傳送門",
+   "category": "arcane",
+   "tags": [
+    "換位",
+    "傳送",
+    "雙點",
+    "奧術",
+    "位移"
+   ],
+   "description": "左右兩邊同時張開紫色的漩渦門，兩團光點沿著上下兩條弧線交叉飛到對面，到達時兩扇門一起閃白光、收掉。適合「跟目標交換位置」或一進一出的傳送技能。",
+   "frameWidth": 640,
+   "frameHeight": 320,
+   "frames": 40,
+   "cols": 4,
+   "rows": 10,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.6
+   ],
+   "blend": "normal",
+   "image": "sheets/swap_portal.webp",
+   "imagePng": "sheets/swap_portal.png",
+   "imageHalf": "sheets/half/swap_portal.webp",
+   "seed": 3708,
+   "bytes": 814366
+  },
+  {
+   "id": "dash_afterimage_trail",
+   "name": "突進殘影",
+   "category": "impact",
+   "tags": [
+    "突進",
+    "殘影",
+    "衝刺",
+    "速度線",
+    "位移"
+   ],
+   "description": "角色形狀的金色殘影從左往右一個接一個留在路上、越後面越淡，周圍拉出一道道速度線，最前面衝到底時爆一小圈光。疊在任何衝刺、瞬移、連續突進的招式上都適合。",
+   "frameWidth": 640,
+   "frameHeight": 256,
+   "frames": 30,
+   "cols": 4,
+   "rows": 8,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.06,
+    0.55
+   ],
+   "blend": "normal",
+   "image": "sheets/dash_afterimage_trail.webp",
+   "imagePng": "sheets/dash_afterimage_trail.png",
+   "imageHalf": "sheets/half/dash_afterimage_trail.webp",
+   "seed": 3709,
+   "bytes": 559444
+  },
+  {
+   "id": "trap_snap",
+   "name": "荊棘陷阱觸發",
+   "category": "nature",
+   "tags": [
+    "陷阱",
+    "荊棘",
+    "纏繞",
+    "自然",
+    "觸發"
+   ],
+   "description": "地上一圈綠色虛線陷阱慢慢呼吸發光（待機），觸發時圈邊一整排荊棘猛地合起來往中間咬，綠光一閃、葉片碎片噴出，留下一圈纏住的藤蔓光。前段可以循環當「埋好的陷阱」。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.62
+   ],
+   "blend": "normal",
+   "image": "sheets/trap_snap.webp",
+   "imagePng": "sheets/trap_snap.png",
+   "imageHalf": "sheets/half/trap_snap.webp",
+   "seed": 3711,
+   "bytes": 478318
   },
   {
    "id": "dg_alchemy_sulfur",

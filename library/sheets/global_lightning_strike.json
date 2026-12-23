@@ -1,0 +1,30 @@
+{
+ "id": "global_lightning_strike",
+ "name": "預警落雷",
+ "category": "lightning",
+ "tags": [
+  "落雷",
+  "預警",
+  "全場",
+  "雷",
+  "範圍"
+ ],
+ "description": "地上先出現一圈閃爍收縮的藍色雷圈（預警），圈縮到最小時一道粗雷從天上劈下來，地面爆白光、裂出一圈電弧。適合全場依序落雷，或任何「先預警、再打下來」的範圍技能。",
+ "frameWidth": 320,
+ "frameHeight": 512,
+ "frames": 36,
+ "cols": 8,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.86
+ ],
+ "blend": "normal",
+ "image": "sheets/global_lightning_strike.webp",
+ "imagePng": "sheets/global_lightning_strike.png",
+ "imageHalf": "sheets/half/global_lightning_strike.webp",
+ "seed": 3706,
+ "bytes": 415966
+}

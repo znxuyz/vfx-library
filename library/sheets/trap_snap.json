@@ -1,0 +1,30 @@
+{
+ "id": "trap_snap",
+ "name": "荊棘陷阱觸發",
+ "category": "nature",
+ "tags": [
+  "陷阱",
+  "荊棘",
+  "纏繞",
+  "自然",
+  "觸發"
+ ],
+ "description": "地上一圈綠色虛線陷阱慢慢呼吸發光（待機），觸發時圈邊一整排荊棘猛地合起來往中間咬，綠光一閃、葉片碎片噴出，留下一圈纏住的藤蔓光。前段可以循環當「埋好的陷阱」。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.62
+ ],
+ "blend": "normal",
+ "image": "sheets/trap_snap.webp",
+ "imagePng": "sheets/trap_snap.png",
+ "imageHalf": "sheets/half/trap_snap.webp",
+ "seed": 3711,
+ "bytes": 478318
+}

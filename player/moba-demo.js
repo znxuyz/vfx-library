@@ -1,7 +1,8 @@
 /* 施放方式提案:參考 MOBA 電腦遊戲和手遊常見的施放方式(只參考玩法和手感,不照抄任何遊戲的名字和長相)。
-   - 手機的操作:按住右下的放招鈕拖曳瞄準、放開出招;拖到右上「取消」放開就不出;輕點一下 = 快速施放(自動找最近的怪)。
-   - 十招各用一種施放方式:蓄力、向量(兩點)、定點延遲、再按一次、充能、鉤爪、引導、遠距狙擊、跳躍落點、開關。
-   這只是給人看手感的試作,數值照「改前大約打多少」去配;真的放進秘儀地城要照遊戲的韌性、抗性、連擊重新調。
+   使用者 12/23:遊戲裡電腦和手機都是「按了就自動放」,所以這裡每一招都是按一下就放:
+   需要方向的自動對準怪(最近的、最密的一群,或照這招最划算的那隻),出手前地上閃一下這招的範圍。
+   十八招各用一種施放方式。這只是給人看手感的試作,數值照「改前大約打多少」去配;
+   真的放進秘儀地城要照遊戲的韌性、抗性、連擊重新調。
    需要 vfx-sprite.js(window.VFX)。頁面上要有 #moba 區塊(見 index.html)。 */
 (() => {
   const $q = s => document.querySelector(s);
@@ -14,134 +15,179 @@
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  /* mode:charge 蓄力 / vector 向量 / loc 定點 / recast 再按一次 / ammo 充能 / hook 鉤爪 / channel 引導 / snipe 狙擊 / leap 跳躍 / toggle 開關 */
+  /* aim:怎麼自動對準。near 最近、dense 最密的一群、far 射程內最遠、self 自己 */
   const SK = [
-    { id: "ox", mode: "charge", school: "干支", name: "鐵牛衝鋒 → 蓄力衝鋒", col: "#ffcf7a", range: 7,
-      how: "按住放招鈕蓄力(最多 1 秒),衝刺距離從 3 格拉長到 7 格;拖曳決定方向,放開就衝。",
+    { id: "ox", mode: "charge", aim: "near", school: "干支", name: "鐵牛衝鋒 → 自動蓄力衝鋒", col: "#ffcf7a", range: 7,
+      how: "按一下:原地自動蓄力到剛好衝得到最近的怪(最多 0.6 秒,身上一圈越來越亮),然後衝過去。",
       now: "鐵牛往前衝 5 格,撞到的怪 24 點並撞飛。",
-      next: "蓄力越久衝越遠、越痛:18 點(3 格)到 30 點(7 格),撞飛照舊。",
-      bal: "蓄 0.5 秒時約 5 格 24 點,跟改前一樣;想撞遠處的怪要先停一下蓄力。" },
-    { id: "kun", mode: "vector", school: "易經", name: "黃土牆 → 兩點立牆", col: "#e0c070", range: 6,
-      how: "拖到要立牆的地方停一下(定住起點),再往旁邊拖決定牆的方向;放開立牆。輕點一下就在最近的怪前面橫著立。",
+      next: "怪越遠蓄越久、衝越遠、越痛:18 點(3 格)到 30 點(7 格),撞飛照舊。",
+      bal: "怪在 5 格左右時跟改前一樣 24 點;遠的怪要等一下蓄力,換多一點傷害。" },
+    { id: "kun", mode: "vector", aim: "near", school: "易經", name: "黃土牆 → 自動擋線立牆", col: "#e0c070", range: 6,
+      how: "按一下:在你和最近的怪中間、橫著立起一道牆,把牠和牠的子彈擋在外面。",
       now: "前方隆起一道 3.6 格長的黃土牆 4 秒,擋子彈,碰到牆的怪記一陰。",
-      next: "牆可以立在 6 格內的任何地方、轉任何方向:可以把怪圍在牆邊,也可以斜著擋住一排子彈。",
-      bal: "長度、時間、記陰都不變,只是位置和方向自己決定。" },
-    { id: "star", mode: "loc", school: "塔羅", name: "星星 → 定點流星", col: "#ffe89a", range: 8,
-      how: "拖曳移動地上的落點圈(8 格內),放開後落點先出現影子,0.6 秒後流星砸下。",
+      next: "牆自動立在你和最近那隻怪的中間、正對著牠,剛好擋住牠衝過來和射過來的方向。",
+      bal: "長度、時間、記陰都不變,只是位置自動對準。" },
+    { id: "star", mode: "loc", aim: "dense", school: "塔羅", name: "星星 → 自動找怪群落下", col: "#ffe89a", range: 8,
+      how: "按一下:流星自動砸向 8 格內怪最密的那一群,先出現 0.6 秒的影子再砸下。",
       now: "流星砸向目標區域 28 點(2~5 段)。",
-      next: "落點自己選,砸下前有 0.6 秒的影子:可以預判怪會走到哪裡,也看得出會打到誰。",
-      bal: "傷害不變;多了 0.6 秒延遲,換來可以砸在遠處的怪群。" },
-    { id: "ehwaz", mode: "recast", school: "盧恩", name: "馬 Ehwaz → 瞬移再返回", col: "#9fe0ff", range: 4,
-      how: "第一次:往拖的方向瞬移 4 格,原地留一枚符文。3 秒內再按一次:飛回符文,路上的怪各 10 點。",
+      next: "自動挑一次能砸到最多隻的地方;砸下前有影子,看得出會打到誰。",
+      bal: "傷害不變;多了 0.6 秒延遲,換來每次都砸在怪最多的地方。" },
+    { id: "ehwaz", mode: "recast", aim: "near", school: "盧恩", name: "馬 Ehwaz → 瞬移再按一次返回", col: "#9fe0ff", range: 4,
+      how: "第一次按:朝最近的怪瞬移 4 格,原地留一枚符文。3 秒內再按一次:飛回符文,路上的怪各 10 點。",
       now: "向前瞬移 4 格。",
-      next: "可以衝進怪群放招、再按一次退回安全的地方;回程會打穿路上的怪。",
+      next: "衝進怪群放招、再按一次退回安全的地方;回程會打穿路上的怪。",
       bal: "改前沒有傷害;回程 10 點是給「進去又出來」的獎勵,不按第二次就跟改前一樣。" },
-    { id: "azoth", mode: "ammo", school: "煉金", name: "靈汞 → 三發充能", col: "#d8e8ff", range: 8,
-      how: "放招鈕上有 3 格充能,每按一下射一顆汞珠;每 1.2 秒補回 1 格。可以連點也可以拖曳瞄準。",
+    { id: "azoth", mode: "ammo", aim: "near", school: "煉金", name: "靈汞 → 三格充能連射", col: "#d8e8ff", range: 8,
+      how: "放招鈕上有 3 格充能,每按一下射一顆汞珠,自動打最近的怪(連按會輪流打不同隻);每 1.2 秒補回 1 格。",
       now: "一次射出三發高速汞珠,各 10 點,每發可再穿 1 隻。",
-      next: "三發拆開成 3 格充能,一顆一顆瞄,可以打三個方向的怪;每發 10 點、穿 1 隻照舊。",
-      bal: "三發全打總量一樣 30 點,差別是分開瞄得準、但要多按兩下。" },
-    { id: "gebo", mode: "hook", school: "盧恩", name: "禮物 Gebo → 鉤爪直線", col: "#7ad0ff", range: 7,
-      how: "拖曳看一條直線指示,放開丟出鉤爪;打到第一隻小怪把牠拉過來,打到精英或 Boss 改成把你拉過去。",
-      now: "勾索 5 點,自動把最近的怪拉近 3 格。",
-      next: "鉤爪要瞄準,7 格內打到的第一隻:小怪拉到身邊並 8 點,大怪把你拉過去。沒打到就收回。",
-      bal: "會打空,所以打中時傷害從 5 提到 8,並且拉到身邊而不是 3 格。" },
-    { id: "ding", mode: "channel", school: "干支", name: "燭龍 → 引導火光", col: "#ff9a4a", range: 6,
-      how: "按住放招鈕就一直噴火(最多 2 秒),拖曳轉方向;放開就停。噴火時走路變慢。",
+      next: "三發拆成 3 格充能,可以一顆一顆分開打不同的怪,也可以存著等一下用。",
+      bal: "三發全打總量一樣 30 點,差別是可以分開用、但要多按兩下。" },
+    { id: "gebo", mode: "hook", aim: "near", school: "盧恩", name: "禮物 Gebo → 鉤爪", col: "#7ad0ff", range: 7,
+      how: "按一下:鉤爪丟向 7 格內最近的怪;小怪拉到身邊,精英或 Boss 改成把你拉過去。",
+      now: "勾索 5 點,把最近的怪拉近 3 格。",
+      next: "鉤中小怪拉到身邊並 8 點;鉤中大怪就把你拉過去,變成突進招。",
+      bal: "多了「拉自己過去」的用法;傷害從 5 提到 8。" },
+    { id: "ding", mode: "channel", aim: "near", school: "干支", name: "燭龍 → 自動追蹤火光", col: "#ff9a4a", range: 6,
+      how: "按一下:燭龍噴火 2 秒,火光自動慢慢轉向最近的怪、一直燒;噴火時走路變慢,再按一次可以提早停。",
       now: "燭龍吐出 1.5 秒火光束,自動左右掃過前方 6 格,同一隻怪每 0.25 秒 5 點。",
-      next: "火光跟著你拖的方向轉,可以一直燒同一隻,也可以掃一圈;最多 2 秒,想停隨時放開。",
-      bal: "每 0.25 秒 5 點不變;最長從 1.5 秒變 2 秒,但要一直按著、走不快。" },
-    { id: "sag", mode: "snipe", school: "占星", name: "射手 → 遠距神箭", col: "#ffb070", range: 14,
-      how: "拖曳時畫出一條很長的瞄準線(14 格);放開射出穿透神箭,飛越遠越痛。",
+      next: "火光會追著怪轉,不會掃空;最多 2 秒,想停再按一次。",
+      bal: "每 0.25 秒 5 點不變;最長從 1.5 秒變 2 秒,但噴火時走不快。" },
+    { id: "sag", mode: "snipe", aim: "far", school: "占星", name: "射手 → 遠距神箭", col: "#ffb070", range: 14,
+      how: "按一下:神箭自動對準 14 格內最遠的那隻怪,穿透路上的每一隻,飛越遠越痛。",
       now: "射出 10 點追蹤火箭,遠處落下火雨,火海每秒 8 點 3 秒。",
-      next: "神箭不追蹤、會穿透一排怪:近處 10 點,每飛 1 格 +1 點(最多 22 點);落地的地方照舊下火雨。",
-      bal: "近身打跟改前一樣 10 點;站遠、瞄得準才拿得到多的。" },
-    { id: "emperor", mode: "leap", school: "塔羅", name: "皇帝 → 跳躍落點", col: "#ffd060", range: 5,
-      how: "拖曳選落點(5 格內),放開跳過去;飛在空中 0.4 秒不會被打,落地前地上先畫出落地圈。",
+      next: "神箭穿透一排:近處 10 點,每飛 1 格 +1 點(最多 22 點);落地的地方照舊下火雨。",
+      bal: "近身打跟改前一樣 10 點;站遠一點打才拿得到多的。" },
+    { id: "emperor", mode: "leap", aim: "dense", school: "塔羅", name: "皇帝 → 跳進怪群", col: "#ffd060", range: 5,
+      how: "按一下:自動跳到 5 格內怪最密的地方,飛在空中 0.4 秒不會被打,落地前地上先畫出落地圈。",
       now: "皇帝躍向前方 2.4 格砸下,22 點並把周圍的怪震開。",
-      next: "落點自己選,最遠 5 格;落地圈先畫出來,看得到會震到誰。",
+      next: "自動跳到最划算的地方,最遠 5 格;落地圈先畫出來。",
       bal: "傷害和震開不變;多了選位置和空中 0.4 秒無敵。" },
-    { id: "xun", mode: "toggle", school: "易經", name: "巽 → 旋風開關", col: "#b8ffd0", range: 2,
-      how: "點一下打開旋風、再點一下關掉;開著的時候每秒用掉 6 點能量(試玩場有 60 點)。",
+    { id: "xun", mode: "toggle", aim: "self", school: "易經", name: "巽 → 旋風開關", col: "#b8ffd0", range: 2,
+      how: "按一下打開旋風、再按一下關掉;開著的時候每秒用掉 6 點能量(試玩場有 60 點)。",
       now: "小旋風在身邊 1.8 格外繞轉 3 秒,彈開子彈,掃到的怪記一陰並推開。",
       next: "旋風想開多久就開多久,能量用完自己關;掃到的怪每 0.5 秒記一陰並推開。",
       bal: "能量 60 點最多開 10 秒,但開著就不能存能量放大招。" },
+    /* ── 第二批:再多八種 ── */
+    { id: "jera", mode: "trap", aim: "near", school: "盧恩", name: "收穫 Jera → 預判陷阱", col: "#a8e070", range: 6,
+      how: "按一下:陷阱自動丟到最近那隻怪「1 秒後會走到的地方」,落地 0.3 秒後生效。",
+      now: "前方埋下荊棘陷阱(6 秒),怪踩到就長出荊棘:8 點並纏住,之後每秒 5 點 3 秒。",
+      next: "陷阱丟在怪的前進路線上,幾乎一定會被踩到;傷害照舊。",
+      bal: "傷害不變,命中率變高;只能埋一個,舊的會消失。" },
+    { id: "mars", mode: "summon", aim: "near", school: "占星", name: "火星 → 火箭砲台", col: "#ff7a5a", range: 7,
+      how: "按一下:身邊放一座火星砲台 5 秒,每 1 秒自動對最近的怪射一枚火箭(6 點)。",
+      now: "連發 5 枚微型火箭,每枚 6 點;熱度每 20 點多 1 枚。",
+      next: "5 枚火箭變成一座會自己打的砲台,你可以去放別的招;熱度多 1 枚的規則照舊(砲台多射 1 秒)。",
+      bal: "總量一樣 30 點,只是分 5 秒打完。" },
+    { id: "nauthiz", mode: "detonate", aim: "near", school: "盧恩", name: "匱乏 Nauthiz → 標記再引爆", col: "#c890ff", range: 6,
+      how: "第一次按:詛咒最近的 3 隻怪。5 秒內再按一次:所有印記一起炸開;不按的話 5 秒到自己炸。",
+      now: "詛咒前方目標:攻擊力減半、抗性 -25% 5 秒,印記結束時炸開 14 點。",
+      next: "一次詛咒 3 隻;可以挑時間一起引爆,每多一個印記每個多炸 4 點。",
+      bal: "3 隻一起引爆每隻 22 點;單打一隻跟改前一樣 14 點。" },
+    { id: "horse", mode: "reset", aim: "near", school: "干支", name: "天馬 → 擊倒就再衝一次", col: "#ff9a3a", range: 5,
+      how: "按一下:穿過最近的怪衝 4.5 格,沿路 16 點;這一衝打倒了怪,2 秒內可以免費再衝一次(最多連 3 次)。",
+      now: "天馬穿過一排怪衝 4.5 格,沿路 16 點,身後火路燒 2 秒。",
+      next: "收掉殘血的怪就能接著衝下一隻,打起來會一直動。",
+      bal: "每衝一次傷害不變;只有打倒怪才有下一次,打不倒就跟改前一樣。" },
+    { id: "tower", mode: "global", aim: "self", school: "塔羅", name: "塔 → 全場依序落雷", col: "#c0d8ff", range: 99,
+      how: "按一下:全場每隻怪腳下先出現雷圈,從最近到最遠一隻一隻劈下來(每隻隔 0.08 秒)。",
+      now: "自己受 5 點傷,全場怪物受 30 點雷擊(同時)。",
+      next: "全場一樣 30 點,但改成由近到遠一道一道劈,看得到是一個一個打到的。",
+      bal: "傷害不變,只是分開劈,最遠那隻晚不到 1 秒。" },
+    { id: "thurisaz", mode: "knockup", aim: "near", school: "盧恩", name: "巨人 Thurisaz → 地刺擊飛", col: "#d8b080", range: 6,
+      how: "按一下:地刺朝最近的怪一路往前竄出 6 格,被刺到的怪 15 點並擊飛 0.6 秒(浮在空中不能動、不能打)。",
+      now: "前方地面一排地刺,15 點,削韌 ×2。",
+      next: "地刺一節一節往前竄,打到的怪被擊飛 0.6 秒;削韌照舊。",
+      bal: "傷害不變;多了 0.6 秒擊飛,讓你接下一招。" },
+    { id: "rabbit", mode: "swap", aim: "near", school: "干支", name: "月兔 → 跟怪換位置", col: "#f0e8ff", range: 6,
+      how: "按一下:跟 6 格內最近的怪交換位置,牠被換到你原本站的地方,那裡留下月兔替身 2.5 秒吸引怪。",
+      now: "往後跳 3.5 格,原地留下月兔替身吸引怪物 2.5 秒。",
+      next: "被怪貼身時,把牠換到你剛剛的位置,你換到牠那裡;替身照舊吸引怪。",
+      bal: "沒有傷害,跟改前一樣是逃跑招;只是逃的方向改成「跟怪對調」。" },
+    { id: "devil", mode: "tether", aim: "near", school: "塔羅", name: "惡魔 → 拉不斷的鎖鏈", col: "#ff6a8a", range: 5,
+      how: "按一下:鎖鏈連住最近的怪,每 0.25 秒吸 4 點血;牠撐 1.5 秒都沒跑出 5 格,鎖鏈收緊暈 1 秒並再 12 點;跑出去鎖鏈就斷。",
+      now: "惡魔鎖鏈連住前方 1 秒,每 0.25 秒吸 4 點血;之後 3 秒受到的傷害 +30%。",
+      next: "連住的時間拉長到 1.5 秒,撐滿多一下暈和 12 點;受傷 +30% 照舊。",
+      bal: "撐滿比改前多 12 點和 1 秒暈;怪跑掉就少拿。" },
   ];
 
   let lib = null;
   VFX.load("library/manifest.json", { quality: "half" }).then(l => {
     lib = l;
     lib.preload(["hit_spark", "rock_burst", "meteor_shower", "summon_flash", "dust_ring", "wind_slash", "fire_burst",
-      "ground_crack", "defeat_poof", "crit_flash", "quake_stomp", "water_splash"]).catch(() => {});
+      "ground_crack", "defeat_poof", "crit_flash", "quake_stomp", "lightning_strike", "spike_trap", "dark_burst",
+      "global_lightning_strike", "mark_rune_detonate", "trap_snap", "dash_afterimage_trail"]).catch(() => {});
   }).catch(() => {});
-  const fx = (id, x, y, s, o) => { if (lib) lib.spawn(id, Object.assign({ x, y, scale: s || 0.5 }, o || {})).catch(() => {}); };
+  const fx = (id, x, y, s, o) => { if (lib && lib.byId[id]) lib.spawn(id, Object.assign({ x, y, scale: s || 0.5 }, o || {})).catch(() => {}); };
 
   /* ---- 場上 ---- */
-  const P = { x: 200, y: H / 2, tx: 200, ty: H / 2, r: 16, dash: null, trail: [], air: 0, energy: 60, slow: 0 };
-  let foes = [], pops = [], bolts = [], later = [], walls = [], marks = [], beams = [], t = 0;
-  const spawnFoe = (elite) => ({ hx: rand(460, W - 80), hy: rand(80, H - 140), x: 0, y: 0, vx: rand(-20, 20), vy: rand(-20, 20),
-    r: elite ? 30 : 20, hp: elite ? 400 : 120, max: elite ? 400 : 120, elite: !!elite, hit: 0, yin: 0, kb: null, dead: 0, burn: 0 });
+  const P = { x: 200, y: H / 2, tx: 200, ty: H / 2, r: 16, dash: null, trail: [], energy: 60, lift: 0 };
+  let foes = [], pops = [], bolts = [], later = [], walls = [], marks = [], beams = [], flashes = [], turrets = [], tethers = [], t = 0;
+  const spawnFoe = (elite) => ({ hx: rand(460, W - 80), hy: rand(80, H - 80), x: 0, y: 0, vx: rand(-20, 20), vy: rand(-20, 20),
+    r: elite ? 30 : 20, hp: elite ? 400 : 120, max: elite ? 400 : 120, elite: !!elite, hit: 0, yin: 0, kb: null, dead: 0, burn: 0, air: 0, curse: 0, stun: 0 });
   const place = e => { e.x = e.hx; e.y = e.hy; return e; };
-  const reset = () => { foes = []; for (let i = 0; i < 6; i++) foes.push(place(spawnFoe(i === 0))); bolts = []; later = []; walls = []; marks = []; beams = []; };
+  const reset = () => { foes = []; for (let i = 0; i < 6; i++) foes.push(place(spawnFoe(i === 0))); bolts = []; later = []; walls = []; marks = []; beams = []; turrets = []; tethers = []; };
   reset();
   const alive = () => foes.filter(e => !e.dead);
-  const nearest = (from, range) => alive().filter(e => !range || dist(from, e) < range).sort((a, b) => dist(from, a) - dist(from, b))[0];
+  const nearest = (from, range, skip) => alive().filter(e => (!range || dist(from, e) < range) && !(skip && skip.includes(e))).sort((a, b) => dist(from, a) - dist(from, b))[0];
   const after = (s, fn) => later.push({ at: t + s, fn });
   const pop = (x, y, txt, col, big) => pops.push({ x, y, txt, col, big, t: 0 });
+  let killed = 0;
   function damage(e, n, col, big) {
     if (!e || e.dead) return;
     n = Math.max(1, Math.round(n)); e.hp -= n; e.hit = 0.15;
     pop(e.x + rand(-8, 8), e.y - e.r - 6, String(n), col || "#fff", big);
-    if (e.hp <= 0) { e.dead = 1; fx("defeat_poof", e.x, e.y, 0.45); after(1.3, () => Object.assign(e, place(spawnFoe(e.elite)))); }
+    if (e.hp <= 0) { e.dead = 1; killed++; fx("defeat_poof", e.x, e.y, 0.45); after(1.3, () => Object.assign(e, place(spawnFoe(e.elite)))); }
   }
   const knock = (e, from, d) => { const a = Math.atan2(e.y - from.y, e.x - from.x); e.kb = { vx: Math.cos(a) * d * 6, vy: Math.sin(a) * d * 6, t: 0.16 }; };
-  /* 點到線段的距離 */
   const segD = (p, a, b) => { const vx = b.x - a.x, vy = b.y - a.y, l2 = vx * vx + vy * vy || 1, k = clamp(((p.x - a.x) * vx + (p.y - a.y) * vy) / l2, 0, 1);
     return Math.hypot(p.x - a.x - vx * k, p.y - a.y - vy * k); };
+  const inArena = p => ({ x: clamp(p.x, 30, W - 30), y: clamp(p.y, 30, H - 30) });
 
-  /* ---- 瞄準狀態(放招鈕) ---- */
-  const BTN = { x: W - 150, y: H - 110, r: 52 }, CANCEL = { x: W - 80, y: 60, r: 36 };
-  const A = { on: false, sx: 0, sy: 0, px: 0, py: 0, t0: 0, ang: 0, k: 0, moved: false, cancel: false, lockT: 0, vecStart: null, charge: 0 };
-  let cur = SK[0];
-  const ST = {};     // 每招自己的狀態:充能、再按一次、開關
-  const st = id => ST[id] || (ST[id] = { ammo: 3, refill: 0, recast: 0, rune: null, on: false });
-  /* 從瞄準狀態算出方向和距離;沒拖(輕點)就自動找最近的怪(目標寬容) */
-  function aimInfo(s) {
+  /* ---- 自動對準 ---- */
+  function target(s) {
     const R = s.range * U;
-    if (!A.moved) {
-      const e = nearest(P, R * 1.2) || nearest(P);
-      const a = e ? Math.atan2(e.y - P.y, e.x - P.x) : 0, d = e ? Math.min(R, dist(P, e)) : R * 0.6;
-      return { ang: a, d, pt: { x: P.x + Math.cos(a) * d, y: P.y + Math.sin(a) * d }, auto: e };
-    }
-    const d = R * clamp(A.k, 0, 1);
-    return { ang: A.ang, d, pt: { x: P.x + Math.cos(A.ang) * d, y: P.y + Math.sin(A.ang) * d } };
+    if (s.aim === "self") return { pt: { x: P.x, y: P.y }, ang: 0, d: 0 };
+    let e = null;
+    if (s.aim === "far") e = alive().filter(f => dist(P, f) < R).sort((a, b) => dist(P, b) - dist(P, a))[0];
+    else if (s.aim === "dense") {
+      let best = -1;
+      alive().filter(f => dist(P, f) < R + 1.5 * U).forEach(f => { const n = alive().filter(o => dist(o, f) < 1.7 * U).length; if (n > best) { best = n; e = f; } });
+      if (e) { const grp = alive().filter(o => dist(o, e) < 1.7 * U); e = { x: grp.reduce((a, o) => a + o.x, 0) / grp.length, y: grp.reduce((a, o) => a + o.y, 0) / grp.length, group: grp }; }
+    } else e = nearest(P, R) || nearest(P);
+    if (!e) return { pt: { x: P.x + R * 0.6, y: P.y }, ang: 0, d: R * 0.6, e: null };
+    const ang = Math.atan2(e.y - P.y, e.x - P.x), d = Math.min(R, dist(P, e));
+    return { pt: { x: P.x + Math.cos(ang) * d, y: P.y + Math.sin(ang) * d }, ang, d, e };
   }
+  /* 出手前地上閃一下這招的範圍(遊戲裡也是這樣讓人看懂打哪裡) */
+  const flashShape = (o) => flashes.push(Object.assign({ t0: t, life: 0.3 }, o));
 
   /* ---- 每一招 ---- */
-  function release(s, ai) {
-    const S = st(s.id);
+  const ST = {};
+  const st = id => ST[id] || (ST[id] = { ammo: 3, refill: 0, recast: 0, rune: null, on: false, marks: [], resets: 0, resetT: 0, shot: [] });
+  function cast(s) {
+    const S = st(s.id), ai = target(s);
     switch (s.mode) {
       case "charge": {
-        const k = clamp(A.charge, 0, 1), len = (3 + 4 * k) * U, dmg = Math.round(18 + 12 * k);
-        const to = { x: clamp(P.x + Math.cos(ai.ang) * len, 30, W - 30), y: clamp(P.y + Math.sin(ai.ang) * len, 30, H - 30) };
-        const from = { x: P.x, y: P.y }, hit = new Set();
-        P.dash = { fx: P.x, fy: P.y, tx: to.x, ty: to.y, t: 0, d: 0.22, on: () => alive().forEach(e => {
-          if (!hit.has(e) && segD(e, from, P) < e.r + 22) { hit.add(e); damage(e, dmg, s.col, true); knock(e, P, 90); fx("rock_burst", e.x, e.y, 0.32); }
-        }) };
-        fx("dust_ring", P.x, P.y, 0.35);
-        pop(P.x, P.y - 40, "蓄力 " + Math.round(k * 100) + "%", s.col, true);
+        const len = clamp(ai.d + 0.6 * U, 3 * U, 7 * U), k = (len - 3 * U) / (4 * U), wait = 0.15 + 0.45 * k, dmg = Math.round(18 + 12 * k);
+        S.chargeT = t; S.chargeD = wait;
+        flashShape({ kind: "line", x: P.x, y: P.y, ang: ai.ang, len, w: 44, col: s.col, life: wait });
+        after(wait, () => {
+          const to = inArena({ x: P.x + Math.cos(ai.ang) * len, y: P.y + Math.sin(ai.ang) * len }), from = { x: P.x, y: P.y }, hit = new Set();
+          P.dash = { fx: P.x, fy: P.y, tx: to.x, ty: to.y, t: 0, d: 0.22, on: () => alive().forEach(e => {
+            if (!hit.has(e) && segD(e, from, P) < e.r + 22) { hit.add(e); damage(e, dmg, s.col, true); knock(e, P, 90); fx("rock_burst", e.x, e.y, 0.32); } }) };
+          fx("dust_ring", from.x, from.y, 0.35);
+        });
         break;
       }
       case "vector": {
-        const c = A.vecStart || ai.pt, a = A.vecStart ? A.vecAng : ai.ang + Math.PI / 2, L = 3.6 * U;
-        const p1 = { x: c.x - Math.cos(a) * L / 2, y: c.y - Math.sin(a) * L / 2 }, p2 = { x: c.x + Math.cos(a) * L / 2, y: c.y + Math.sin(a) * L / 2 };
-        walls.push({ a: p1, b: p2, end: t + 4, col: s.col, touched: new Set() });
+        const c = ai.e ? { x: P.x + Math.cos(ai.ang) * ai.d * 0.55, y: P.y + Math.sin(ai.ang) * ai.d * 0.55 } : ai.pt, a = ai.ang + Math.PI / 2, L = 3.6 * U;
+        walls.push({ a: { x: c.x - Math.cos(a) * L / 2, y: c.y - Math.sin(a) * L / 2 }, b: { x: c.x + Math.cos(a) * L / 2, y: c.y + Math.sin(a) * L / 2 }, end: t + 4, col: s.col, touched: new Set() });
         fx("ground_crack", c.x, c.y, 0.45, { rotation: a });
         break;
       }
       case "loc": {
-        const c = ai.pt;
-        marks.push({ x: c.x, y: c.y, r: 1.6 * U, end: t + 0.6, col: s.col, kind: "shadow" });
+        const c = ai.e ? { x: ai.e.x, y: ai.e.y } : ai.pt;
+        marks.push({ x: c.x, y: c.y, r: 1.6 * U, end: t + 0.6, dur: 0.6, col: s.col, kind: "shadow" });
         after(0.6, () => {
           fx("meteor_shower", c.x, c.y - 30, 0.5); fx("crit_flash", c.x, c.y, 0.45);
           const seg = 2 + Math.floor(Math.random() * 4);
@@ -151,19 +197,16 @@
         break;
       }
       case "recast": {
-        if (S.recast > t && S.rune) {                  // 第二次:飛回符文,路上打穿
+        if (S.recast > t && S.rune) {
           const from = { x: P.x, y: P.y }, to = S.rune, hit = new Set();
           P.dash = { fx: P.x, fy: P.y, tx: to.x, ty: to.y, t: 0, d: 0.18, on: () => alive().forEach(e => {
-            if (!hit.has(e) && segD(e, from, P) < e.r + 20) { hit.add(e); damage(e, 10, s.col); fx("wind_slash", e.x, e.y, 0.3); }
-          }) };
+            if (!hit.has(e) && segD(e, from, P) < e.r + 20) { hit.add(e); damage(e, 10, s.col); fx("wind_slash", e.x, e.y, 0.3); } }) };
           S.recast = 0; S.rune = null;
-        } else {                                       // 第一次:瞬移,原地留符文
-          S.rune = { x: P.x, y: P.y };
-          fx("summon_flash", P.x, P.y, 0.35);
-          const to = { x: clamp(P.x + Math.cos(ai.ang) * 4 * U, 30, W - 30), y: clamp(P.y + Math.sin(ai.ang) * 4 * U, 30, H - 30) };
-          P.trail.push({ x: P.x, y: P.y, a: 1 });
-          P.x = P.tx = to.x; P.y = P.ty = to.y;
-          fx("summon_flash", P.x, P.y, 0.3);
+        } else {
+          S.rune = { x: P.x, y: P.y }; fx("summon_flash", P.x, P.y, 0.35);
+          const go = Math.min(4 * U, Math.max(0, ai.d - 40));
+          const to = inArena({ x: P.x + Math.cos(ai.ang) * go, y: P.y + Math.sin(ai.ang) * go });
+          P.trail.push({ x: P.x, y: P.y, a: 1 }); P.x = P.tx = to.x; P.y = P.ty = to.y; fx("summon_flash", P.x, P.y, 0.3);
           S.recast = t + 3;
         }
         break;
@@ -171,122 +214,172 @@
       case "ammo": {
         if (S.ammo <= 0) { pop(P.x, P.y - 40, "充能用完了", "#ff9a9a"); return; }
         S.ammo--;
-        bolts.push({ x: P.x, y: P.y, vx: Math.cos(ai.ang) * 900, vy: Math.sin(ai.ang) * 900, life: s.range * U / 900, col: s.col, pierce: 1, dmg: 10, hit: new Set(), r: 8 });
+        S.shot = S.shot.filter(q => t - q.t < 0.6);
+        const e = alive().filter(f => dist(P, f) < s.range * U && !S.shot.some(q => q.e === f)).sort((a, b) => dist(P, a) - dist(P, b))[0] || ai.e;
+        const a = e ? Math.atan2(e.y - P.y, e.x - P.x) : ai.ang;
+        if (e) S.shot.push({ e, t });
+        flashShape({ kind: "line", x: P.x, y: P.y, ang: a, len: s.range * U, w: 18, col: s.col });
+        bolts.push({ x: P.x, y: P.y, vx: Math.cos(a) * 900, vy: Math.sin(a) * 900, life: s.range * U / 900, col: s.col, pierce: 1, dmg: 10, hit: new Set(), r: 8 });
         break;
       }
-      case "hook": {
+      case "hook":
+        flashShape({ kind: "line", x: P.x, y: P.y, ang: ai.ang, len: s.range * U, w: 26, col: s.col });
         bolts.push({ x: P.x, y: P.y, vx: Math.cos(ai.ang) * 1000, vy: Math.sin(ai.ang) * 1000, life: s.range * U / 1000, col: s.col, hook: true, hit: new Set(), r: 12 });
         break;
-      }
-      case "snipe": {
+      case "channel":
+        if (S.chan) { S.chan = null; beams = []; break; }
+        S.chan = { t0: t, ang: ai.ang, acc: 0.25 };
+        break;
+      case "snipe":
+        flashShape({ kind: "line", x: P.x, y: P.y, ang: ai.ang, len: s.range * U, w: 10, col: s.col });
         bolts.push({ x: P.x, y: P.y, ox: P.x, oy: P.y, vx: Math.cos(ai.ang) * 1300, vy: Math.sin(ai.ang) * 1300, life: s.range * U / 1300, col: s.col,
           pierce: 99, snipe: true, hit: new Set(), r: 10, onEnd: b => { marks.push({ x: b.x, y: b.y, r: 1.2 * U, end: t + 3, col: "#ff7a3a", kind: "burn" }); fx("fire_burst", b.x, b.y, 0.4); } });
         break;
-      }
       case "leap": {
-        const c = { x: clamp(ai.pt.x, 30, W - 30), y: clamp(ai.pt.y, 30, H - 30) };
-        marks.push({ x: c.x, y: c.y, r: 1.8 * U, end: t + 0.4, col: s.col, kind: "land" });
+        const c = inArena(ai.e ? { x: ai.e.x, y: ai.e.y } : ai.pt);
+        marks.push({ x: c.x, y: c.y, r: 1.8 * U, end: t + 0.4, dur: 0.4, col: s.col, kind: "land" });
         P.dash = { fx: P.x, fy: P.y, tx: c.x, ty: c.y, t: 0, d: 0.4, arc: true };
-        P.air = t + 0.4;
-        after(0.4, () => {
-          fx("quake_stomp", c.x, c.y, 0.5);
-          alive().filter(e => dist(e, c) < 1.8 * U + e.r).forEach(e => { damage(e, 22, s.col, true); knock(e, c, 80); });
+        after(0.4, () => { fx("quake_stomp", c.x, c.y, 0.5); alive().filter(e => dist(e, c) < 1.8 * U + e.r).forEach(e => { damage(e, 22, s.col, true); knock(e, c, 80); }); });
+        break;
+      }
+      case "toggle":
+        S.on = !S.on; pop(P.x, P.y - 40, S.on ? "旋風 開" : "旋風 關", s.col, true);
+        break;
+      case "trap": {
+        const e = ai.e, c = inArena(e ? { x: e.x + e.vx * 1 + (e.hx - e.x) * 0.4, y: e.y + e.vy * 1 + (e.hy - e.y) * 0.4 } : ai.pt);
+        marks = marks.filter(m => m.kind !== "trap");
+        marks.push({ x: c.x, y: c.y, r: 0.9 * U, end: t + 6, armed: t + 0.3, col: s.col, kind: "trap" });
+        flashShape({ kind: "circle", x: c.x, y: c.y, r: 0.9 * U, col: s.col });
+        break;
+      }
+      case "summon":
+        turrets.push({ x: P.x + 30, y: P.y - 30, end: t + 5, next: t + 0.3, col: s.col });
+        fx("summon_flash", P.x + 30, P.y - 30, 0.35);
+        break;
+      case "detonate": {
+        const live = S.marks.filter(e => !e.dead && e.curse > t);
+        if (live.length) {
+          const n = live.length;
+          live.forEach(e => { damage(e, 14 + 4 * (n - 1), s.col, true); e.curse = 0; fx("mark_rune_detonate", e.x, e.y, 0.35); });
+          S.marks = []; pop(P.x, P.y - 40, "引爆 " + n + " 個", s.col, true); break;
+        }
+        const L = alive().filter(e => dist(P, e) < s.range * U).sort((a, b) => dist(P, a) - dist(P, b)).slice(0, 3);
+        L.forEach(e => { e.curse = t + 5; flashShape({ kind: "circle", x: e.x, y: e.y, r: e.r + 10, col: s.col }); });
+        S.marks = L;
+        after(5, () => { L.forEach(e => { if (!e.dead && e.curse && e.curse <= t + 0.01) { damage(e, 14, s.col, true); e.curse = 0; fx("dark_burst", e.x, e.y, 0.35); } }); });
+        break;
+      }
+      case "reset": {
+        if (S.resets > 0 && S.resetT < t) S.resets = 0;
+        const from = { x: P.x, y: P.y }, len = 4.5 * U, to = inArena({ x: P.x + Math.cos(ai.ang) * len, y: P.y + Math.sin(ai.ang) * len }), hit = new Set(), k0 = killed;
+        P.dash = { fx: P.x, fy: P.y, tx: to.x, ty: to.y, t: 0, d: 0.2, on: () => alive().forEach(e => {
+          if (!hit.has(e) && segD(e, from, P) < e.r + 22) { hit.add(e); damage(e, 16, s.col, true); fx("fire_burst", e.x, e.y, 0.3); } }) };
+        marks.push({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2, r: 0, end: t + 2, col: "#ff7a3a", kind: "fireroad", a: from, b: to });
+        fx("dash_afterimage_trail", from.x, from.y, 0.4, { rotation: ai.ang });
+        after(0.25, () => {
+          if (killed > k0 && S.resets < 2) { S.resets++; S.resetT = t + 2; S.free = t + 2; pop(P.x, P.y - 46, "打倒了!再衝一次", s.col, true); }
+          else { S.free = 0; S.resets = 0; }
         });
         break;
       }
-      case "toggle": {
-        S.on = !S.on;
-        pop(P.x, P.y - 40, S.on ? "旋風 開" : "旋風 關", s.col, true);
+      case "global": {
+        const L = alive().sort((a, b) => dist(P, a) - dist(P, b));
+        L.forEach((e, i) => { marks.push({ x: e.x, y: e.y, r: e.r + 14, end: t + 0.3 + i * 0.08, dur: 0.3 + i * 0.08, col: s.col, kind: "land", follow: e });
+          after(0.3 + i * 0.08, () => { if (!e.dead) { damage(e, 30, s.col, true); fx("global_lightning_strike", e.x, e.y, 0.4); } }); });
+        pop(P.x, P.y - 40, "-5", "#ff6a6a");
+        break;
+      }
+      case "knockup": {
+        const n = 8;
+        for (let i = 1; i <= n; i++) after(i * 0.05, () => {
+          const x = P.x + Math.cos(ai.ang) * i * 0.75 * U, y = P.y + Math.sin(ai.ang) * i * 0.75 * U;
+          flashShape({ kind: "spike", x, y, r: 0.6 * U, col: s.col, life: 0.4 });
+          alive().filter(e => dist(e, { x, y }) < e.r + 0.6 * U && !(e.upT > t - 0.4)).forEach(e => { e.upT = t; e.air = t + 0.6; damage(e, 15, s.col, true); fx("rock_burst", e.x, e.y, 0.3); });
+        });
+        break;
+      }
+      case "swap": {
+        const e = ai.e; if (!e) break;
+        const p0 = { x: P.x, y: P.y };
+        fx("summon_flash", P.x, P.y, 0.35); fx("summon_flash", e.x, e.y, 0.35);
+        P.trail.push({ x: P.x, y: P.y, a: 1 });
+        P.x = P.tx = e.x; P.y = P.ty = e.y; e.x = p0.x; e.y = p0.y; e.hx = p0.x; e.hy = p0.y;
+        marks.push({ x: e.x, y: e.y, r: 18, end: t + 2.5, col: s.col, kind: "decoy" });
+        break;
+      }
+      case "tether": {
+        const e = ai.e; if (!e || dist(P, e) > s.range * U) { pop(P.x, P.y - 40, "5 格內沒有怪", "#ffb0b0"); break; }
+        tethers.push({ e, t0: t, acc: 0, col: s.col });
         break;
       }
     }
   }
-  /* 引導:按著的每一格 */
-  let chanAcc = 0, chanT = 0;
-  function channelTick(s, dt) {
-    chanT += dt; chanAcc += dt;
-    const ai = aimInfo(s), R = s.range * U;
-    const end = { x: P.x + Math.cos(ai.ang) * R, y: P.y + Math.sin(ai.ang) * R };
-    beams = [{ a: { x: P.x, y: P.y }, b: end, col: s.col, life: 0.06 }];
-    if (chanAcc >= 0.25) {
-      chanAcc -= 0.25;
-      alive().filter(e => segD(e, P, end) < e.r + 18).forEach(e => { damage(e, 5, s.col); e.burn = 0.3; });
-    }
-    if (chanT >= 2) endAim(true);
-  }
 
-  /* ---- 輸入 ---- */
-  const toArena = ev => { const r = cv.getBoundingClientRect(); return { x: (ev.clientX - r.left) * W / r.width, y: (ev.clientY - r.top) * H / r.height }; };
-  function startAim(p) {
-    Object.assign(A, { on: true, sx: p.x, sy: p.y, px: p.x, py: p.y, t0: t, moved: false, cancel: false, lockT: 0, vecStart: null, charge: 0, k: 0 });
-    chanAcc = 0.25; chanT = 0;
-    if (cur.mode === "toggle") { release(cur, aimInfo(cur)); A.on = false; }
-  }
-  function moveAim(p) {
-    if (!A.on) return;
-    A.px = p.x; A.py = p.y;
-    const dx = p.x - BTN.x, dy = p.y - BTN.y, d = Math.hypot(dx, dy);
-    if (d > 10) { A.moved = true; A.ang = Math.atan2(dy, dx); A.k = clamp(d / 110, 0, 1); }
-    A.cancel = Math.hypot(p.x - CANCEL.x, p.y - CANCEL.y) < CANCEL.r + 8;
-  }
-  function endAim(force) {
-    if (!A.on) return;
-    A.on = false; beams = [];
-    if (A.cancel && !force) { pop(BTN.x, BTN.y - 70, "取消", "#ffb0b0", true); return; }
-    if (cur.mode === "channel") return;          // 引導:放開就停
-    release(cur, aimInfo(cur));
-  }
-  cv.addEventListener("pointerdown", ev => {
-    const p = toArena(ev);
-    if (Math.hypot(p.x - BTN.x, p.y - BTN.y) < BTN.r + 10) { cv.setPointerCapture(ev.pointerId); startAim(p); ev.preventDefault(); return; }
-    P.tx = p.x; P.ty = p.y;                      // 點場地 = 走過去
-  });
-  cv.addEventListener("pointermove", ev => moveAim(toArena(ev)));
-  cv.addEventListener("pointerup", () => endAim());
-  cv.addEventListener("pointercancel", () => { A.cancel = true; endAim(); });
-  document.addEventListener("keydown", ev => {
-    if (ev.target.closest && ev.target.closest("input,textarea,select")) return;
-    const r = box.getBoundingClientRect();
-    if (ev.key === "q" || ev.key === "Q") if (r.top < innerHeight && r.bottom > 0) { ev.preventDefault(); A.moved = false; A.charge = 1; release(cur, aimInfo(cur)); }
-  });
-
-  /* ---- 介面 ---- */
+  /* ---- 介面:點招式名字 = 選這招並放一次;放招鈕 = 再放一次;Q 也可以 ---- */
   const list = $q("#mobalist"), info = $q("#mobainfo");
+  let cur = SK[0];
   function show(s) {
-    cur = s; A.on = false; beams = [];
+    cur = s;
     for (const b of list.children) b.setAttribute("aria-pressed", String(b.dataset.id === s.id));
     info.textContent = "";
     const add = (lab, txt) => { const p = document.createElement("p"); const b = document.createElement("b"); b.textContent = lab; p.append(b, txt); info.append(p); };
     add("流派：", s.school); add("怎麼放：", s.how); add("現在：", s.now); add("提案：", s.next); add("數值：", s.bal);
   }
-  SK.forEach(s => { const b = document.createElement("button"); b.textContent = s.name; b.dataset.id = s.id; b.onclick = () => show(s); list.append(b); });
+  SK.forEach(s => { const b = document.createElement("button"); b.textContent = s.name; b.dataset.id = s.id; b.onclick = () => { show(s); cast(s); }; list.append(b); });
   show(SK[0]);
+  $q("#mobacast").onclick = () => cast(cur);
   $q("#mobareset").onclick = () => { reset(); Object.keys(ST).forEach(k => delete ST[k]); P.energy = 60; };
+  const BTN = { x: W - 120, y: H - 90, r: 50 };
+  const toArena = ev => { const r = cv.getBoundingClientRect(); return { x: (ev.clientX - r.left) * W / r.width, y: (ev.clientY - r.top) * H / r.height }; };
+  cv.addEventListener("pointerdown", ev => {
+    const p = toArena(ev);
+    if (Math.hypot(p.x - BTN.x, p.y - BTN.y) < BTN.r + 10) { cast(cur); ev.preventDefault(); return; }
+    P.tx = p.x; P.ty = p.y;
+  });
+  document.addEventListener("keydown", ev => {
+    if (ev.target.closest && ev.target.closest("input,textarea,select")) return;
+    const r = box.getBoundingClientRect();
+    if ((ev.key === "q" || ev.key === "Q") && r.top < innerHeight && r.bottom > 0) { ev.preventDefault(); cast(cur); }
+  });
 
   /* ---- 迴圈 ---- */
   let last = performance.now();
   function step(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
     later.filter(l => l.at <= t).forEach(l => { later.splice(later.indexOf(l), 1); l.fn(); });
-    if (A.on) {
-      if (cur.mode === "charge") A.charge = clamp((t - A.t0) / 1, 0, 1);
-      if (cur.mode === "channel" && !A.cancel) channelTick(cur, dt);
-      if (cur.mode === "vector") {                 // 拖到一個地方停 0.35 秒 = 定住起點,接著拖的是方向
-        const sp = Math.hypot(A.px - (A.lx || A.px), A.py - (A.ly || A.py)); A.lx = A.px; A.ly = A.py;
-        if (!A.vecStart && A.moved) { A.lockT = sp < 1.5 ? A.lockT + dt : 0; if (A.lockT > 0.35) { A.vecStart = aimInfo(cur).pt; A.vecBase = { x: A.px, y: A.py }; A.vecAng = A.ang + Math.PI / 2; } }
-        else if (A.vecStart) { const dx = A.px - A.vecBase.x, dy = A.py - A.vecBase.y; if (Math.hypot(dx, dy) > 12) A.vecAng = Math.atan2(dy, dx); }
-      }
-    }
-    // 充能、開關
     const az = st("azoth"); if (az.ammo < 3) { az.refill += dt; if (az.refill >= 1.2) { az.refill = 0; az.ammo++; } } else az.refill = 0;
     const xu = st("xun");
     if (xu.on) {
       P.energy -= 6 * dt; if (P.energy <= 0) { P.energy = 0; xu.on = false; pop(P.x, P.y - 40, "能量用完,旋風關了", "#b8ffd0"); }
       xu.acc = (xu.acc || 0) + dt;
-      if (xu.acc >= 0.5) { xu.acc = 0; alive().filter(e => dist(e, P) < 2 * U + e.r).forEach(e => { e.yin = Math.min(3, e.yin + 1); damage(e, 3, "#b8ffd0"); knock(e, P, 40); fx("wind_slash", e.x, e.y, 0.25, { rotation: Math.random() * TAU }); }); }
+      if (xu.acc >= 0.5) { xu.acc = 0; alive().filter(e => dist(e, P) < 2 * U + e.r).forEach(e => { e.yin = Math.min(3, e.yin + 1); damage(e, 3, "#b8ffd0"); knock(e, P, 40); }); }
     } else P.energy = Math.min(60, P.energy + 3 * dt);
+    // 引導(燭龍):火光慢慢轉向最近的怪
+    const dg = st("ding");
+    beams = [];
+    if (dg.chan) {
+      const c = dg.chan, e = nearest(P, 6 * U);
+      if (e) { const want = Math.atan2(e.y - P.y, e.x - P.x); const d = ((want - c.ang + Math.PI * 3) % TAU) - Math.PI; c.ang += clamp(d, -3 * dt, 3 * dt); }
+      const end = { x: P.x + Math.cos(c.ang) * 6 * U, y: P.y + Math.sin(c.ang) * 6 * U };
+      beams.push({ a: { x: P.x, y: P.y }, b: end, col: "#ff9a4a" });
+      c.acc += dt;
+      if (c.acc >= 0.25) { c.acc -= 0.25; alive().filter(f => segD(f, P, end) < f.r + 18).forEach(f => { damage(f, 5, "#ff9a4a"); f.burn = 0.3; }); }
+      if (t - c.t0 >= 2) dg.chan = null;
+    }
+    // 砲台
+    turrets.forEach(T => { if (t >= T.next && T.end > t) { T.next = t + 1; const e = nearest(T, 7 * U); if (e) { const a = Math.atan2(e.y - T.y, e.x - T.x);
+      bolts.push({ x: T.x, y: T.y, vx: Math.cos(a) * 700, vy: Math.sin(a) * 700, life: 1.2, col: T.col, pierce: 0, dmg: 6, hit: new Set(), r: 7 }); } } });
+    turrets = turrets.filter(T => T.end > t);
+    // 鎖鏈
+    tethers.forEach(L => {
+      const e = L.e;
+      if (e.dead || dist(P, e) > 5 * U) { L.done = 1; pop((P.x + e.x) / 2, (P.y + e.y) / 2 - 20, "鎖鏈斷了", "#ffb0c0", true); return; }
+      L.acc += dt; if (L.acc >= 0.25) { L.acc -= 0.25; damage(e, 4, L.col); }
+      if (t - L.t0 >= 1.5) { L.done = 1; e.stun = t + 1; damage(e, 12, L.col, true); fx("dark_burst", e.x, e.y, 0.4); pop(e.x, e.y - 56, "收緊!暈 1 秒", L.col, true); }
+    });
+    tethers = tethers.filter(L => !L.done);
     // 玩家
-    const slowK = A.on && cur.mode === "channel" ? 0.45 : 1;
+    const slowK = dg.chan ? 0.45 : 1;
     if (P.dash) {
       const d = P.dash; d.t += dt; const k = Math.min(1, d.t / d.d);
       P.trail.push({ x: P.x, y: P.y, a: 0.6 });
@@ -303,6 +396,7 @@
     alive().forEach(e => {
       if (e.kb) { e.x += e.kb.vx * dt; e.y += e.kb.vy * dt; e.kb.t -= dt; if (e.kb.t <= 0) e.kb = null; }
       else if (e.pull) { const k = Math.min(1, dt * 9); e.x += (e.pull.x - e.x) * k; e.y += (e.pull.y - e.y) * k; if (dist(e, e.pull) < 4) e.pull = null; }
+      else if (e.air > t || e.stun > t || e.root > t) { /* 擊飛、暈、纏住:不動 */ }
       else { e.x += (e.vx + (e.hx - e.x) * 0.4) * dt; e.y += (e.vy + (e.hy - e.y) * 0.4) * dt; if (Math.random() < dt * 0.5) { e.vx = rand(-25, 25); e.vy = rand(-25, 25); } }
       walls.forEach(w => { const d = segD(e, w.a, w.b); if (d < e.r + 6) { if (!w.touched.has(e)) { w.touched.add(e); e.yin = Math.min(3, e.yin + 1); pop(e.x, e.y - 40, "陰", "#9ad0ff"); }
         const vx = w.b.y - w.a.y, vy = -(w.b.x - w.a.x), l = Math.hypot(vx, vy) || 1, side = Math.sign((e.x - w.a.x) * vx + (e.y - w.a.y) * vy) || 1;
@@ -310,16 +404,22 @@
       e.x = clamp(e.x, 40, W - 30); e.y = clamp(e.y, 40, H - 30);
       e.hit = Math.max(0, e.hit - dt); e.burn = Math.max(0, e.burn - dt);
     });
-    marks.forEach(m => { if (m.kind === "burn") { m.acc = (m.acc || 0) + dt; if (m.acc >= 1) { m.acc = 0; alive().filter(e => dist(e, m) < m.r + e.r).forEach(e => damage(e, 8, "#ff7a3a")); } } });
+    // 地上的東西:火海、陷阱、火路
+    marks.forEach(m => {
+      if (m.follow && !m.follow.dead) { m.x = m.follow.x; m.y = m.follow.y; }
+      m.acc = (m.acc || 0) + dt;
+      if (m.kind === "burn" && m.acc >= 1) { m.acc = 0; alive().filter(e => dist(e, m) < m.r + e.r).forEach(e => damage(e, 8, "#ff7a3a")); }
+      if (m.kind === "fireroad" && m.acc >= 0.5) { m.acc = 0; alive().filter(e => segD(e, m.a, m.b) < e.r + 16).forEach(e => damage(e, 4, "#ff7a3a")); }
+      if (m.kind === "trap" && t > m.armed && !m.sprung) { const e = alive().find(f => dist(f, m) < m.r + f.r);
+        if (e) { m.sprung = 1; m.end = t + 0.4; e.root = t + 3; damage(e, 8, "#a8e070", true); fx("trap_snap", m.x, m.y, 0.35);
+          for (let i = 1; i <= 3; i++) after(i, () => damage(e, 5, "#a8e070")); pop(e.x, e.y - 56, "纏住", "#a8e070", true); } }
+    });
     marks = marks.filter(m => m.end > t);
     walls = walls.filter(w => w.end > t);
+    flashes = flashes.filter(f => t - f.t0 < f.life);
     // 子彈
     bolts.forEach(b => {
-      if (b.back) {                                  // 鉤爪收回
-        const dx = P.x - b.x, dy = P.y - b.y, d = Math.hypot(dx, dy);
-        if (d < 20) { b.done = 1; return; }
-        b.x += dx / d * 1400 * dt; b.y += dy / d * 1400 * dt; return;
-      }
+      if (b.back) { const dx = P.x - b.x, dy = P.y - b.y, d = Math.hypot(dx, dy); if (d < 20) { b.done = 1; return; } b.x += dx / d * 1400 * dt; b.y += dy / d * 1400 * dt; return; }
       b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
       for (const e of alive()) {
         if (b.hit.has(e) || dist(b, e) > e.r + b.r) continue;
@@ -330,16 +430,13 @@
           else { const a = Math.atan2(e.y - P.y, e.x - P.x); e.pull = { x: P.x + Math.cos(a) * (P.r + e.r + 6), y: P.y + Math.sin(a) * (P.r + e.r + 6) }; damage(e, 8, b.col, true); }
           fx("hit_spark", e.x, e.y, 0.35); b.back = true; return;
         }
-        let n = b.dmg || 10;
-        if (b.snipe) n = Math.min(22, 10 + Math.hypot(b.x - b.ox, b.y - b.oy) / U);
+        const n = b.snipe ? Math.min(22, 10 + Math.hypot(b.x - b.ox, b.y - b.oy) / U) : (b.dmg || 10);
         damage(e, n, b.col, b.snipe); fx("hit_spark", e.x, e.y, 0.3);
         if (b.hit.size > b.pierce) { b.done = 1; return; }
       }
-      // 牆擋子彈:這裡只有玩家的子彈,牆不擋自己人;試玩看的是牆的位置
       if (b.life <= 0) { if (b.hook) b.back = true; else { b.done = 1; if (b.onEnd) b.onEnd(b); } }
     });
     bolts = bolts.filter(b => !b.done);
-    beams.forEach(bm => bm.life -= dt);
     pops.forEach(p => p.t += dt); pops = pops.filter(p => p.t < 0.9);
     if (lib) lib.update(dt);
     draw();
@@ -350,85 +447,77 @@
     const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, "rgba(0,0,0,0)");
     g.globalAlpha = a == null ? 1 : a; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalAlpha = 1;
   }
-  function indicator() {
-    if (!A.on && !(cur.mode === "recast" && st(cur.id).recast > t)) return;
-    const s = cur, R = s.range * U, ai = aimInfo(s), red = A.cancel;
-    const line = red ? "rgba(255,120,120,.9)" : "rgba(255,255,255,.85)", fill = red ? "rgba(255,80,80,.16)" : "rgba(255,255,255,.12)";
-    g.save();
-    if (A.on && s.mode !== "toggle") { g.strokeStyle = "rgba(255,255,255,.18)"; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.arc(P.x, P.y, R, 0, TAU); g.stroke(); g.setLineDash([]); }
-    const lineInd = (len, w) => { g.translate(P.x, P.y); g.rotate(ai.ang); g.fillStyle = fill; g.fillRect(0, -w / 2, len, w); g.strokeStyle = line; g.lineWidth = 2; g.strokeRect(0, -w / 2, len, w);
-      g.beginPath(); g.moveTo(len - 16, -w / 2 - 6); g.lineTo(len, 0); g.lineTo(len - 16, w / 2 + 6); g.stroke(); g.setTransform(1, 0, 0, 1, 0, 0); };
-    const circ = (c, r) => { g.fillStyle = fill; g.beginPath(); g.arc(c.x, c.y, r, 0, TAU); g.fill(); g.strokeStyle = line; g.lineWidth = 2; g.stroke(); };
-    if (A.on) switch (s.mode) {
-      case "charge": lineInd((3 + 4 * A.charge) * U, 44); break;
-      case "hook": case "ammo": lineInd(R, s.mode === "hook" ? 26 : 18); break;
-      case "snipe": lineInd(R, 10); break;
-      case "channel": lineInd(R, 36); break;
-      case "loc": circ(ai.pt, 1.6 * U); break;
-      case "leap": circ(ai.pt, 1.8 * U); g.strokeStyle = line; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(ai.pt.x, ai.pt.y); g.stroke(); g.setLineDash([]); break;
-      case "recast": lineInd(4 * U, 30); break;
-      case "vector": {
-        const c = A.vecStart || ai.pt, a = A.vecStart ? A.vecAng : ai.ang + Math.PI / 2, L = 3.6 * U;
-        g.translate(c.x, c.y); g.rotate(a); g.fillStyle = fill; g.fillRect(-L / 2, -10, L, 20); g.strokeStyle = line; g.lineWidth = 2; g.strokeRect(-L / 2, -10, L, 20); g.setTransform(1, 0, 0, 1, 0, 0);
-        g.fillStyle = line; g.font = "bold 13px sans-serif"; g.textAlign = "center";
-        g.fillText(A.vecStart ? "起點定住了,拖曳轉方向" : "停一下定住起點", c.x, c.y - 26);
-        break;
-      }
-    }
-    if (s.mode === "recast" && st(s.id).rune) { const r = st(s.id).rune; glow(r.x, r.y, 30, "rgba(160,224,255,.9)", 0.9); g.strokeStyle = "rgba(160,224,255,.7)"; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(r.x, r.y); g.stroke(); g.setLineDash([]); }
-    g.restore();
-  }
   function draw() {
     g.fillStyle = "#17142a"; g.fillRect(0, 0, W, H);
     g.strokeStyle = "rgba(255,255,255,.04)"; g.lineWidth = 1;
     for (let x = 0; x < W; x += U) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
     for (let y = 0; y < H; y += U) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-    // 地上的東西
+    // 自動對準時閃一下的範圍
+    flashes.forEach(f => {
+      const k = (t - f.t0) / f.life;
+      g.save(); g.globalAlpha = Math.max(0, 0.5 * (1 - k)); g.fillStyle = "rgba(255,255,255,.35)"; g.strokeStyle = f.col; g.lineWidth = 3;
+      if (f.kind === "line") { g.translate(f.x, f.y); g.rotate(f.ang); g.fillRect(0, -f.w / 2, f.len, f.w); g.strokeRect(0, -f.w / 2, f.len, f.w); }
+      else if (f.kind === "circle") { g.beginPath(); g.arc(f.x, f.y, f.r, 0, TAU); g.fill(); g.stroke(); }
+      else if (f.kind === "spike") { g.globalAlpha = 1 - k; g.fillStyle = f.col; for (let i = 0; i < 3; i++) { const a2 = i / 3 * TAU + f.x; g.beginPath(); g.moveTo(f.x + Math.cos(a2) * 14, f.y + Math.sin(a2) * 8);
+        g.lineTo(f.x + Math.cos(a2) * 4, f.y - 34 * (1 - k * 0.5)); g.lineTo(f.x + Math.cos(a2 + 1) * 14, f.y + Math.sin(a2 + 1) * 8); g.fill(); } }
+      g.restore();
+    });
     marks.forEach(m => {
       if (m.kind === "burn") { glow(m.x, m.y, m.r, "rgba(255,122,58,.55)", 0.8); return; }
-      const k = clamp(1 - (m.end - t) / (m.kind === "land" ? 0.4 : 0.6), 0, 1);
+      if (m.kind === "fireroad") { g.strokeStyle = "rgba(255,122,58,.45)"; g.lineWidth = 24; g.lineCap = "round"; g.beginPath(); g.moveTo(m.a.x, m.a.y); g.lineTo(m.b.x, m.b.y); g.stroke(); g.lineCap = "butt"; return; }
+      if (m.kind === "trap") { g.strokeStyle = t > m.armed ? m.col : "rgba(168,224,112,.4)"; g.lineWidth = 3; g.setLineDash([6, 5]); g.beginPath(); g.arc(m.x, m.y, m.r, 0, TAU); g.stroke(); g.setLineDash([]);
+        g.fillStyle = "rgba(168,224,112,.18)"; g.fill(); return; }
+      if (m.kind === "decoy") { glow(m.x, m.y, 34, "rgba(240,232,255,.8)", 0.8); g.fillStyle = "#f0e8ff"; g.font = "bold 13px sans-serif"; g.textAlign = "center"; g.fillText("替身", m.x, m.y - 26); return; }
+      const k = clamp(1 - (m.end - t) / (m.dur || 0.6), 0, 1);
       g.fillStyle = m.kind === "shadow" ? "rgba(0,0,0,.35)" : "rgba(255,208,96,.18)"; g.beginPath(); g.arc(m.x, m.y, m.r * (0.4 + 0.6 * k), 0, TAU); g.fill();
       g.strokeStyle = m.col; g.lineWidth = 3; g.beginPath(); g.arc(m.x, m.y, m.r, 0, TAU); g.stroke();
     });
     walls.forEach(w => { g.strokeStyle = "#8a6a30"; g.lineWidth = 18; g.lineCap = "round"; g.beginPath(); g.moveTo(w.a.x, w.a.y); g.lineTo(w.b.x, w.b.y); g.stroke();
       g.strokeStyle = w.col; g.lineWidth = 8; g.stroke(); g.lineCap = "butt"; });
-    indicator();
     g.globalCompositeOperation = "lighter";
     beams.forEach(b => { g.strokeStyle = b.col; g.lineWidth = 22; g.globalAlpha = 0.6; g.beginPath(); g.moveTo(b.a.x, b.a.y); g.lineTo(b.b.x, b.b.y); g.stroke();
       g.strokeStyle = "#fff"; g.lineWidth = 6; g.globalAlpha = 1; g.stroke(); });
+    tethers.forEach(L => { const k = (t - L.t0) / 1.5; g.strokeStyle = L.col; g.lineWidth = 3 + 5 * k; g.setLineDash([10, 6]); g.lineDashOffset = -t * 80;
+      g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(L.e.x, L.e.y); g.stroke(); g.setLineDash([]); });
     bolts.forEach(b => { if (b.hook || b.back) { g.strokeStyle = "rgba(122,208,255,.8)"; g.lineWidth = 3; g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(b.x, b.y); g.stroke(); } glow(b.x, b.y, b.r * 2.2, b.col, 1); });
+    turrets.forEach(T => glow(T.x, T.y, 26, "rgba(255,122,90,.8)", 0.9));
     if (st("xun").on) { for (let i = 0; i < 3; i++) { const a = t * 6 + i * TAU / 3; glow(P.x + Math.cos(a) * 2 * U, P.y + Math.sin(a) * 2 * U * 0.8, 26, "rgba(184,255,208,.8)", 0.9); } }
+    const ox = st("ox"); if (ox.chargeT && t - ox.chargeT < ox.chargeD) glow(P.x, P.y, 30 + 40 * (t - ox.chargeT) / ox.chargeD, "rgba(255,207,122,.9)", 0.9);
     P.trail.forEach(q => glow(q.x, q.y, 22, "rgba(255,210,122,.8)", q.a));
     g.globalCompositeOperation = "source-over";
+    turrets.forEach(T => { g.fillStyle = "#5a3a30"; g.fillRect(T.x - 10, T.y - 6, 20, 16); g.fillStyle = "#ff7a5a"; g.fillRect(T.x - 4, T.y - 14, 8, 10);
+      g.fillStyle = "#fff"; g.font = "11px sans-serif"; g.textAlign = "center"; g.fillText(Math.ceil(T.end - t) + "s", T.x, T.y + 24); });
     alive().forEach(e => {
-      g.fillStyle = e.hit > 0 ? "#ffffff" : e.burn > 0 ? "#ffb070" : e.elite ? "#b0507a" : "#8a6ab8";
-      g.beginPath(); g.ellipse(e.x, e.y, e.r, e.r * 0.9, 0, 0, TAU); g.fill();
-      g.fillStyle = "#2a1a40"; g.beginPath(); g.arc(e.x - 6, e.y - 3, 3, 0, TAU); g.arc(e.x + 6, e.y - 3, 3, 0, TAU); g.fill();
+      const up = e.air > t ? 26 * Math.sin(Math.min(1, (e.air - t) / 0.6) * Math.PI) : 0;
+      if (up) { g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(e.x, e.y + 6, e.r, e.r * 0.4, 0, 0, TAU); g.fill(); }
+      const y = e.y - up;
+      g.fillStyle = e.hit > 0 ? "#ffffff" : e.burn > 0 ? "#ffb070" : e.stun > t ? "#ffe080" : e.elite ? "#b0507a" : "#8a6ab8";
+      g.beginPath(); g.ellipse(e.x, y, e.r, e.r * 0.9, 0, 0, TAU); g.fill();
+      g.fillStyle = "#2a1a40"; g.beginPath(); g.arc(e.x - 6, y - 3, 3, 0, TAU); g.arc(e.x + 6, y - 3, 3, 0, TAU); g.fill();
+      if (e.curse > t) { g.strokeStyle = "#c890ff"; g.lineWidth = 3; g.beginPath(); g.arc(e.x, y, e.r + 8, t * 3, t * 3 + 4.5); g.stroke(); }
+      if (e.root > t) { g.strokeStyle = "#a8e070"; g.lineWidth = 2; g.beginPath(); g.ellipse(e.x, e.y + e.r * 0.6, e.r + 6, 8, 0, 0, TAU); g.stroke(); }
       g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(e.x - 22, e.y + e.r + 6, 44, 5); g.fillStyle = "#ff6a7a"; g.fillRect(e.x - 22, e.y + e.r + 6, 44 * Math.max(0, e.hp / e.max), 5);
       g.font = "12px sans-serif"; g.textAlign = "center";
-      if (e.elite) { g.fillStyle = "#ffb0d0"; g.fillText("精英", e.x, e.y - e.r - 8); }
+      if (e.elite) { g.fillStyle = "#ffb0d0"; g.fillText("精英", e.x, y - e.r - 8); }
       if (e.yin) { g.fillStyle = "#9ad0ff"; g.fillText("陰".repeat(e.yin), e.x, e.y + e.r + 22); }
+      if (e.air > t) { g.fillStyle = "#ffe0b0"; g.fillText("擊飛", e.x, y - e.r - 20); }
     });
-    // 玩家(跳起來時畫影子)
     const ly = P.lift || 0;
     if (ly) { g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(P.x, P.y + 6, 18, 8, 0, 0, TAU); g.fill(); }
     glow(P.x, P.y - ly, 34, "rgba(255,240,200,.6)", 0.7);
     g.fillStyle = "#fff3d6"; g.beginPath(); g.arc(P.x, P.y - ly, P.r, 0, TAU); g.fill(); g.strokeStyle = "#ffb020"; g.lineWidth = 3; g.stroke();
     if (lib) lib.draw(g);
-    // 放招鈕、取消、充能、能量
-    const S = st(cur.id), held = A.on;
-    g.fillStyle = held ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.12)"; g.beginPath(); g.arc(BTN.x, BTN.y, BTN.r, 0, TAU); g.fill();
-    g.strokeStyle = cur.col; g.lineWidth = 3; g.stroke();
-    if (cur.mode === "charge" && held) { g.strokeStyle = "#fff"; g.lineWidth = 6; g.beginPath(); g.arc(BTN.x, BTN.y, BTN.r + 6, -Math.PI / 2, -Math.PI / 2 + TAU * A.charge); g.stroke(); }
-    if (cur.mode === "channel" && held) { g.strokeStyle = "#ff9a4a"; g.lineWidth = 6; g.beginPath(); g.arc(BTN.x, BTN.y, BTN.r + 6, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - chanT / 2)); g.stroke(); }
-    if (held && A.moved) { const k = clamp(A.k, 0, 1); glow(BTN.x + Math.cos(A.ang) * BTN.r * k, BTN.y + Math.sin(A.ang) * BTN.r * k, 22, "rgba(255,255,255,.9)", 1); }
+    // 放招鈕(按一下就放)
+    const S = st(cur.id);
+    g.fillStyle = "rgba(255,255,255,.14)"; g.beginPath(); g.arc(BTN.x, BTN.y, BTN.r, 0, TAU); g.fill(); g.strokeStyle = cur.col; g.lineWidth = 3; g.stroke();
     g.fillStyle = "#fff"; g.font = "bold 15px sans-serif"; g.textAlign = "center";
-    const lab = cur.mode === "recast" && S.recast > t ? "再按一次 " + Math.ceil(S.recast - t) : cur.mode === "toggle" ? (S.on ? "關旋風" : "開旋風") : "放招";
+    const lab = cur.mode === "recast" && S.recast > t ? "再按返回 " + Math.ceil(S.recast - t)
+      : cur.mode === "detonate" && S.marks.some(e => !e.dead && e.curse > t) ? "再按引爆"
+      : cur.mode === "reset" && S.free > t ? "免費再衝" : cur.mode === "toggle" ? (S.on ? "關旋風" : "開旋風")
+      : cur.mode === "channel" && S.chan ? "停" : "放招";
     g.fillText(lab, BTN.x, BTN.y + 5);
-    if (cur.mode === "ammo") for (let i = 0; i < 3; i++) { g.fillStyle = i < S.ammo ? "#d8e8ff" : "rgba(255,255,255,.2)"; g.beginPath(); g.arc(BTN.x - 22 + i * 22, BTN.y + 32, 6, 0, TAU); g.fill(); }
+    if (cur.mode === "ammo") for (let i = 0; i < 3; i++) { g.fillStyle = i < S.ammo ? "#d8e8ff" : "rgba(255,255,255,.2)"; g.beginPath(); g.arc(BTN.x - 22 + i * 22, BTN.y + 30, 6, 0, TAU); g.fill(); }
     if (cur.mode === "toggle") { g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(BTN.x - 50, BTN.y - BTN.r - 24, 100, 8); g.fillStyle = "#b8ffd0"; g.fillRect(BTN.x - 50, BTN.y - BTN.r - 24, P.energy / 60 * 100, 8); }
-    if (held) { g.fillStyle = A.cancel ? "rgba(255,90,90,.6)" : "rgba(255,90,90,.25)"; g.beginPath(); g.arc(CANCEL.x, CANCEL.y, CANCEL.r, 0, TAU); g.fill();
-      g.fillStyle = "#fff"; g.font = "bold 14px sans-serif"; g.fillText("取消", CANCEL.x, CANCEL.y + 5); }
     pops.forEach(p => { const k = p.t / 0.9; g.globalAlpha = 1 - k * k; g.font = (p.big ? "bold 20px" : "bold 15px") + " sans-serif"; g.textAlign = "center";
       g.lineWidth = 3; g.strokeStyle = "rgba(0,0,0,.7)"; g.strokeText(p.txt, p.x, p.y - k * 34); g.fillStyle = p.col; g.fillText(p.txt, p.x, p.y - k * 34); g.globalAlpha = 1; });
   }

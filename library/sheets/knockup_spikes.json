@@ -1,0 +1,30 @@
+{
+ "id": "knockup_spikes",
+ "name": "地刺竄出擊飛",
+ "category": "earth",
+ "tags": [
+  "地刺",
+  "擊飛",
+  "直線",
+  "土",
+  "控場"
+ ],
+ "description": "一排尖石從左往右一節一節竄出地面，每一根冒出時帶起一小圈塵土和碎石，竄到盡頭最大的一根把東西頂上天。適合「直線前進、打到就擊飛」的技能。",
+ "frameWidth": 640,
+ "frameHeight": 320,
+ "frames": 40,
+ "cols": 4,
+ "rows": 10,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.06,
+  0.78
+ ],
+ "blend": "normal",
+ "image": "sheets/knockup_spikes.webp",
+ "imagePng": "sheets/knockup_spikes.png",
+ "imageHalf": "sheets/half/knockup_spikes.webp",
+ "seed": 3703,
+ "bytes": 441412
+}

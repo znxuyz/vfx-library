@@ -1,0 +1,30 @@
+{
+ "id": "swap_portal",
+ "name": "換位傳送門",
+ "category": "arcane",
+ "tags": [
+  "換位",
+  "傳送",
+  "雙點",
+  "奧術",
+  "位移"
+ ],
+ "description": "左右兩邊同時張開紫色的漩渦門，兩團光點沿著上下兩條弧線交叉飛到對面，到達時兩扇門一起閃白光、收掉。適合「跟目標交換位置」或一進一出的傳送技能。",
+ "frameWidth": 640,
+ "frameHeight": 320,
+ "frames": 40,
+ "cols": 4,
+ "rows": 10,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.6
+ ],
+ "blend": "normal",
+ "image": "sheets/swap_portal.webp",
+ "imagePng": "sheets/swap_portal.png",
+ "imageHalf": "sheets/half/swap_portal.webp",
+ "seed": 3708,
+ "bytes": 814366
+}

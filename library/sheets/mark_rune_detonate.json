@@ -1,0 +1,30 @@
+{
+ "id": "mark_rune_detonate",
+ "name": "印記引爆",
+ "category": "dark",
+ "tags": [
+  "印記",
+  "詛咒",
+  "引爆",
+  "延遲",
+  "標記"
+ ],
+ "description": "紫色詛咒符文圈繞著目標慢慢轉，外圈刻度一格一格亮起來，最後往中心一縮、炸成紫白色的爆光和一圈衝擊波。前半段可以拿來當「已標記」的狀態，整段用在「標記後引爆」的技能。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/mark_rune_detonate.webp",
+ "imagePng": "sheets/mark_rune_detonate.png",
+ "imageHalf": "sheets/half/mark_rune_detonate.webp",
+ "seed": 3701,
+ "bytes": 1309120
+}

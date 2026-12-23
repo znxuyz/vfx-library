@@ -1,0 +1,30 @@
+{
+ "id": "tether_chain",
+ "name": "鎖鏈連結",
+ "category": "dark",
+ "tags": [
+  "鎖鏈",
+  "連結",
+  "吸血",
+  "收緊",
+  "斷裂"
+ ],
+ "description": "一條紅色的光鏈從左邊甩出去扣住右邊，鏈節一閃一閃往左邊流（像在吸東西過來），接著整條繃緊變亮，最後在右端「啪」一聲收緊爆光。也可以只拿中段循環當「連住中」，或從中間斷開的那幾格當「鎖鏈斷了」。",
+ "frameWidth": 640,
+ "frameHeight": 256,
+ "frames": 44,
+ "cols": 4,
+ "rows": 11,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.08,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/tether_chain.webp",
+ "imagePng": "sheets/tether_chain.png",
+ "imageHalf": "sheets/half/tether_chain.webp",
+ "seed": 3704,
+ "bytes": 771516
+}
