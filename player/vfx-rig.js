@@ -469,8 +469,13 @@
   /** Load classes.json and every rig it names. -> { doc, rigs: { id: Rig } } */
   function loadClasses(url) {
     var base = url.replace(/[^/]*$/, "");
-    return fetch(url).then(function (r) { return r.json(); }).then(function (doc) {
-      return Promise.all(doc.classes.map(function (c) { return load(base + c.rig); })).then(function (rs) {
+    // library/rigs.json holds every rig in one file (tools/bundle.sh makes it); fall back to one file per rig.
+    var all = fetch(base + "rigs.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return Promise.all([fetch(url).then(function (r) { return r.json(); }), all]).then(function (x) {
+      var doc = x[0], pack = x[1];
+      return Promise.all(doc.classes.map(function (c) {
+        return pack && pack[c.rig] ? Promise.resolve(new Rig(pack[c.rig])) : load(base + c.rig);
+      })).then(function (rs) {
         var rigs = {};
         doc.classes.forEach(function (c, i) { rigs[c.id] = rs[i]; });
         return { doc: doc, rigs: rigs };
