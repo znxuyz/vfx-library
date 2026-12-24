@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.55.0",
- "count": 572,
+ "version": "0.56.0",
+ "count": 574,
  "categories": {
   "fire": [
    "fire_burst",
@@ -453,6 +453,7 @@
    "mana_burst",
    "teleport_in",
    "swap_portal",
+   "hex_burst",
    "gd_arcane_matrix",
    "gd_energy_vortex",
    "gd_rainbow_black_hole"
@@ -583,6 +584,7 @@
   "poison": [
    "marsh_bubbles",
    "acid_pool",
+   "dot_detonate",
    "gd_venom_pool",
    "gd_venom_stream"
   ],
@@ -9857,6 +9859,68 @@
    "imageHalf": "sheets/half/super_break.webp",
    "seed": 5202,
    "bytes": 796710
+  },
+  {
+   "id": "dot_detonate",
+   "name": "煉成引爆",
+   "category": "poison",
+   "tags": [
+    "引爆",
+    "持續傷害",
+    "煉金",
+    "爆炸",
+    "可染色",
+    "俯視"
+   ],
+   "description": "俯視的煉金引爆:怪身上的毒泡先鼓起來、表面冒出幾顆小泡,接著啪地炸開,一圈液滴往外濺、落地變成小水漬,中間一團淡淡的霧散掉。顏色偏白,遊戲裡染上被引爆的那種持續傷害的顏色",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/dot_detonate.webp",
+   "imagePng": "sheets/dot_detonate.png",
+   "imageHalf": "sheets/half/dot_detonate.webp",
+   "seed": 5203,
+   "bytes": 480356
+  },
+  {
+   "id": "hex_burst",
+   "name": "卦象爆發",
+   "category": "arcane",
+   "tags": [
+    "卦象",
+    "易經",
+    "陰陽",
+    "爆炸",
+    "可染色",
+    "俯視"
+   ],
+   "description": "俯視的卦象爆發:一圈八卦的爻線(長短橫條)繞著怪亮起、往內收,中間一個陰陽魚轉半圈,接著一下白閃,爻線往外炸成光條、一圈衝擊環散開。顏色偏白,遊戲裡染上陰或陽的顏色",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/hex_burst.webp",
+   "imagePng": "sheets/hex_burst.png",
+   "imageHalf": "sheets/half/hex_burst.webp",
+   "seed": 5204,
+   "bytes": 606624
   },
   {
    "id": "dg_alchemy_sulfur",

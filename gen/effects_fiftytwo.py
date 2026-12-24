@@ -97,3 +97,84 @@ def super_break(c, t, st):
             img = add(img, layer(hexc("#ffe08a"), smooth(0.018, 0.0, np.hypot(c.X - px, c.Y - py)) * (1 - u)), 1.0)
         img = add(img, hot(c, smooth(0.03, 0.0, np.abs(R - (0.2 + 0.75 * e))) * (1 - u), GOLD, sig=4, a=0.9), 1.0)
     return img
+
+
+BREW = ("#ffffff", "#f0fff0", "#c8f0d0", "#4a7060")
+HEXC = ("#ffffff", "#f8f8ff", "#d8dcff", "#505878")
+
+
+# ===================================================================== dot detonate (one-shot)
+@fx("dot_detonate", "煉成引爆", "poison", frames=24, fps=30, loop=False, w=384, h=384, seed=5203, anchor=(0.5, 0.5),
+    tags=("引爆", "持續傷害", "煉金", "爆炸", "可染色", "俯視"),
+    desc="俯視的煉金引爆:怪身上的毒泡先鼓起來、表面冒出幾顆小泡,接著啪地炸開,一圈液滴往外濺、落地變成小水漬,中間一團淡淡的霧散掉。顏色偏白,遊戲裡染上被引爆的那種持續傷害的顏色")
+def dot_detonate(c, t, st):
+    img = c.blank()
+    R = c.R
+    if t < 0.28:
+        k = ease_out(t / 0.28)
+        r = 0.18 + 0.16 * k
+        wob = 1 + 0.06 * np.sin(c.A * 5 + t * 30)
+        ball = smooth(r * wob, r * wob - 0.03, R)
+        img = over(img, layer(hexc("#d8f4e0"), ball * 0.55))
+        img = add(img, hot(c, smooth(0.02, 0.0, np.abs(R - r * wob)), BREW, sig=3, a=0.9), 1.0)
+        rng = np.random.default_rng(5203)
+        for _ in range(5):
+            a = rng.uniform(0, math.tau); s = rng.uniform(0.3, 0.8) * r
+            img = add(img, hot(c, smooth(0.012, 0.0, np.abs(np.hypot(c.X - math.cos(a) * s, c.Y - math.sin(a) * s) - 0.03 * k)), BREW, sig=2, a=0.8), 1.0)
+    u = np.clip((t - 0.25) / 0.75, 0, 1)
+    if u > 0:
+        e = ease_out(u)
+        img = add(img, layer(hexc("#ffffff") * 1.3, smooth(0.4, 0.0, R) * (1 - smooth(0.0, 0.3, u))), 1.0)
+        img = add(img, layer(hexc("#c8f0d0"), smooth(0.7 * e + 0.1, 0.0, R) * 0.35 * (1 - u)), 1.0)
+        img = add(img, hot(c, smooth(0.022, 0.0, np.abs(R - (0.3 + 0.62 * e))) * (1 - u), BREW, sig=3, a=0.7), 1.0)
+        rng = np.random.default_rng(5213)
+        for _ in range(18):
+            a = rng.uniform(0, math.tau); s = rng.uniform(0.45, 1.0)
+            r = 0.25 + 0.65 * s * e
+            px, py = math.cos(a) * r, math.sin(a) * r
+            sz = 0.055 * (1 - 0.4 * u) * rng.uniform(0.7, 1.3)
+            drop = smooth(sz, sz * 0.4, np.hypot(c.X - px, c.Y - py))
+            img = over(img, layer(hexc("#e0f8e8"), drop * (1 - smooth(0.6, 1.0, u))))
+            img = add(img, hot(c, drop, BREW, sig=2, a=0.6 * (1 - u)), 1.0)
+    return img
+
+
+# ===================================================================== hex burst (one-shot)
+@fx("hex_burst", "卦象爆發", "arcane", frames=24, fps=30, loop=False, w=384, h=384, seed=5204, anchor=(0.5, 0.5),
+    tags=("卦象", "易經", "陰陽", "爆炸", "可染色", "俯視"),
+    desc="俯視的卦象爆發:一圈八卦的爻線(長短橫條)繞著怪亮起、往內收,中間一個陰陽魚轉半圈,接著一下白閃,爻線往外炸成光條、一圈衝擊環散開。顏色偏白,遊戲裡染上陰或陽的顏色")
+def hex_burst(c, t, st):
+    img = c.blank()
+    R, A = c.R, c.A
+    if t < 0.35:
+        k = ease_out(t / 0.35)
+        rr = 0.75 - 0.25 * k
+        for i in range(8):
+            a = i * math.tau / 8 + t * 2
+            for j in range(3):
+                r = rr - j * 0.07
+                rel = np.angle(np.exp(1j * (A - a)))
+                broken = (i + j) % 2
+                bar = smooth(0.016, 0.0, np.abs(R - r)) * smooth(0.22, 0.18, np.abs(rel))
+                if broken:
+                    bar = bar * smooth(0.02, 0.05, np.abs(rel))
+                img = add(img, hot(c, bar, HEXC, sig=2, a=0.85 * smooth(0.0, 0.1, t)), 1.0)
+        rot = t * 6
+        yy = smooth(0.18, 0.16, R)
+        side = np.sin(A - rot)
+        sm = np.hypot(c.X - 0.09 * np.cos(rot), c.Y - 0.09 * np.sin(rot))
+        dark = yy * ((side > 0) * 1.0)
+        img = over(img, layer(hexc("#ffffff"), yy * 0.7))
+        img = over(img, layer(hexc("#303850"), dark * 0.8))
+        img = add(img, hot(c, smooth(0.012, 0.0, np.abs(R - 0.17)), HEXC, sig=2, a=0.9), 1.0)
+    u = np.clip((t - 0.3) / 0.7, 0, 1)
+    if u > 0:
+        e = ease_out(u)
+        img = add(img, layer(hexc("#ffffff") * 1.4, smooth(0.45, 0.0, R) * (1 - smooth(0.0, 0.3, u))), 1.0)
+        for i in range(8):
+            a = i * math.tau / 8 + 0.6
+            rel = np.angle(np.exp(1j * (A - a)))
+            ray = smooth(0.03, 0.0, np.abs(rel) * R) * smooth(0.95 * e + 0.05, 0.95 * e - 0.2, R) * smooth(0.95 * e - 0.45, 0.95 * e - 0.2, R)
+            img = add(img, hot(c, ray, HEXC, sig=3, a=1.0 * (1 - u)), 1.0)
+        img = add(img, hot(c, smooth(0.03, 0.0, np.abs(R - (0.2 + 0.75 * e))) * (1 - u), HEXC, sig=4, a=0.9), 1.0)
+    return img

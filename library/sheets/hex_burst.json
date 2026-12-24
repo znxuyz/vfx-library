@@ -1,0 +1,31 @@
+{
+ "id": "hex_burst",
+ "name": "卦象爆發",
+ "category": "arcane",
+ "tags": [
+  "卦象",
+  "易經",
+  "陰陽",
+  "爆炸",
+  "可染色",
+  "俯視"
+ ],
+ "description": "俯視的卦象爆發:一圈八卦的爻線(長短橫條)繞著怪亮起、往內收,中間一個陰陽魚轉半圈,接著一下白閃,爻線往外炸成光條、一圈衝擊環散開。顏色偏白,遊戲裡染上陰或陽的顏色",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/hex_burst.webp",
+ "imagePng": "sheets/hex_burst.png",
+ "imageHalf": "sheets/half/hex_burst.webp",
+ "seed": 5204,
+ "bytes": 606624
+}
