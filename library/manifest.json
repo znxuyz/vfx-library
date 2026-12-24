@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.39.0",
- "count": 492,
+ "version": "0.40.0",
+ "count": 495,
  "categories": {
   "fire": [
    "fire_burst",
@@ -174,7 +174,8 @@
    "quake_stomp",
    "orbit_rocks",
    "knockup_spikes",
-   "gravity_well"
+   "gravity_well",
+   "emperor_slam"
   ],
   "water": [
    "water_splash",
@@ -505,7 +506,9 @@
   ],
   "light": [
    "qian_disc",
-   "rune_wall"
+   "rune_wall",
+   "papal_seal",
+   "justice_blade"
   ],
   "poison": [
    "marsh_bubbles"
@@ -9061,6 +9064,98 @@
    "imageHalf": "sheets/half/rune_wall.webp",
    "seed": 4403,
    "bytes": 438744
+  },
+  {
+   "id": "emperor_slam",
+   "name": "皇帝砸地",
+   "category": "earth",
+   "tags": [
+    "砸地",
+    "跳躍",
+    "裂地",
+    "擊退",
+    "金",
+    "俯視"
+   ],
+   "description": "俯視的砸地落點:一落地中心金光一閃,地面往外裂出八道放射狀裂縫,裂縫裡透出金光,一圈金色塵浪往外推開,石屑往四周飛,最後裂縫慢慢暗下去。平貼地上播一次,適合跳起砸地、震地的招。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 26,
+   "cols": 6,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/emperor_slam.webp",
+   "imagePng": "sheets/emperor_slam.png",
+   "imageHalf": "sheets/half/emperor_slam.webp",
+   "seed": 4501,
+   "bytes": 969266
+  },
+  {
+   "id": "papal_seal",
+   "name": "教皇封印",
+   "category": "light",
+   "tags": [
+    "封印",
+    "暈眩",
+    "聖",
+    "標記",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的金白色封印:兩圈刻著紋路的光環一正一反慢慢轉,中間一個十字鑰匙形的聖印發光,四根光釘從外圈往內釘住。平貼在被定住的怪腳下循環播,適合暈眩、定身、倒數引爆的聖光標記。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 30,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/papal_seal.webp",
+   "imagePng": "sheets/papal_seal.png",
+   "imageHalf": "sheets/half/papal_seal.webp",
+   "seed": 4502,
+   "bytes": 739504
+  },
+  {
+   "id": "justice_blade",
+   "name": "正義審判之刃",
+   "category": "light",
+   "tags": [
+    "光束",
+    "直線",
+    "聖",
+    "反傷",
+    "俯視"
+   ],
+   "description": "俯視的一道長條審判之刃:從左邊起點一瞬間往右劈出一道金白色的光刃,刃身兩側噴出細光屑,接著光刃收窄,只剩一道細線和幾點光屑慢慢淡掉。平貼地上沿著直線播一次,適合直線一擊、穿透整排的招。",
+   "frameWidth": 640,
+   "frameHeight": 128,
+   "frames": 20,
+   "cols": 4,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.03,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/justice_blade.webp",
+   "imagePng": "sheets/justice_blade.png",
+   "imageHalf": "sheets/half/justice_blade.webp",
+   "seed": 4503,
+   "bytes": 100632
   },
   {
    "id": "dg_alchemy_sulfur",

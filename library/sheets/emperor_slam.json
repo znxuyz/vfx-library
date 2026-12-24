@@ -1,0 +1,31 @@
+{
+ "id": "emperor_slam",
+ "name": "皇帝砸地",
+ "category": "earth",
+ "tags": [
+  "砸地",
+  "跳躍",
+  "裂地",
+  "擊退",
+  "金",
+  "俯視"
+ ],
+ "description": "俯視的砸地落點:一落地中心金光一閃,地面往外裂出八道放射狀裂縫,裂縫裡透出金光,一圈金色塵浪往外推開,石屑往四周飛,最後裂縫慢慢暗下去。平貼地上播一次,適合跳起砸地、震地的招。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 26,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/emperor_slam.webp",
+ "imagePng": "sheets/emperor_slam.png",
+ "imageHalf": "sheets/half/emperor_slam.webp",
+ "seed": 4501,
+ "bytes": 969266
+}

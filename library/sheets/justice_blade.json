@@ -1,0 +1,30 @@
+{
+ "id": "justice_blade",
+ "name": "正義審判之刃",
+ "category": "light",
+ "tags": [
+  "光束",
+  "直線",
+  "聖",
+  "反傷",
+  "俯視"
+ ],
+ "description": "俯視的一道長條審判之刃:從左邊起點一瞬間往右劈出一道金白色的光刃,刃身兩側噴出細光屑,接著光刃收窄,只剩一道細線和幾點光屑慢慢淡掉。平貼地上沿著直線播一次,適合直線一擊、穿透整排的招。",
+ "frameWidth": 640,
+ "frameHeight": 128,
+ "frames": 20,
+ "cols": 4,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.03,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/justice_blade.webp",
+ "imagePng": "sheets/justice_blade.png",
+ "imageHalf": "sheets/half/justice_blade.webp",
+ "seed": 4503,
+ "bytes": 100632
+}

@@ -1,0 +1,31 @@
+{
+ "id": "papal_seal",
+ "name": "教皇封印",
+ "category": "light",
+ "tags": [
+  "封印",
+  "暈眩",
+  "聖",
+  "標記",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的金白色封印:兩圈刻著紋路的光環一正一反慢慢轉,中間一個十字鑰匙形的聖印發光,四根光釘從外圈往內釘住。平貼在被定住的怪腳下循環播,適合暈眩、定身、倒數引爆的聖光標記。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/papal_seal.webp",
+ "imagePng": "sheets/papal_seal.png",
+ "imageHalf": "sheets/half/papal_seal.webp",
+ "seed": 4502,
+ "bytes": 739504
+}
