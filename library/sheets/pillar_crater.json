@@ -1,0 +1,31 @@
+{
+ "id": "pillar_crater",
+ "name": "天柱砸落",
+ "category": "earth",
+ "tags": [
+  "砸落",
+  "土",
+  "暈眩",
+  "隕坑",
+  "範圍",
+  "俯視"
+ ],
+ "description": "俯視的天柱砸落:一根巨柱的圓形底面重重壓下,中心一閃,地上壓出一個圓坑,坑邊一圈石塊往外崩開,一圈土色衝擊波推出去,塵土慢慢落下。平貼地上播一次,適合從天而降的重擊。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 26,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/pillar_crater.webp",
+ "imagePng": "sheets/pillar_crater.png",
+ "imageHalf": "sheets/half/pillar_crater.webp",
+ "seed": 4802,
+ "bytes": 972714
+}

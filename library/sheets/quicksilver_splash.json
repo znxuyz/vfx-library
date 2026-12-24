@@ -1,0 +1,30 @@
+{
+ "id": "quicksilver_splash",
+ "name": "水銀飛濺",
+ "category": "ice",
+ "tags": [
+  "水銀",
+  "閃現",
+  "減速",
+  "冰",
+  "俯視"
+ ],
+ "description": "俯視的水銀飛濺:原地炸開一圈銀亮的液態金屬,一顆顆水銀珠往外滾開並拉出細細的亮線,地上留下一圈帶霜的銀色水痕,慢慢淡掉。平貼地上播一次,適合閃現後原地留下的減速範圍。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/quicksilver_splash.webp",
+ "imagePng": "sheets/quicksilver_splash.png",
+ "imageHalf": "sheets/half/quicksilver_splash.webp",
+ "seed": 4803,
+ "bytes": 733654
+}

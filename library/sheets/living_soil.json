@@ -1,0 +1,32 @@
+{
+ "id": "living_soil",
+ "name": "息壤",
+ "category": "earth",
+ "tags": [
+  "土",
+  "治療",
+  "減速",
+  "地面",
+  "跟隨",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一片會自己長的神土:深褐色的土面一圈圈慢慢往外隆起,土上冒出一叢叢嫩芽,金色的光點從土裡一顆顆往上飄,邊緣一圈淡金色的光。平貼地上跟著角色循環播,適合持續回血、減速的地面區域。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/living_soil.webp",
+ "imagePng": "sheets/living_soil.png",
+ "imageHalf": "sheets/half/living_soil.webp",
+ "seed": 4801,
+ "bytes": 2014968
+}

@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.42.0",
- "count": 501,
+ "version": "0.43.0",
+ "count": 504,
  "categories": {
   "fire": [
    "fire_burst",
@@ -51,6 +51,7 @@
    "salt_crystal_ring",
    "frost_beam",
    "hail_burst",
+   "quicksilver_splash",
    "dg_alchemy_silver",
    "dg_alchemy_alElectrum",
    "dg_astro_pMercury",
@@ -177,7 +178,9 @@
    "knockup_spikes",
    "gravity_well",
    "emperor_slam",
-   "lead_orb"
+   "lead_orb",
+   "living_soil",
+   "pillar_crater"
   ],
   "water": [
    "water_splash",
@@ -9349,6 +9352,99 @@
    "imageHalf": "sheets/half/sublime_vapor.webp",
    "seed": 4703,
    "bytes": 452988
+  },
+  {
+   "id": "living_soil",
+   "name": "息壤",
+   "category": "earth",
+   "tags": [
+    "土",
+    "治療",
+    "減速",
+    "地面",
+    "跟隨",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一片會自己長的神土:深褐色的土面一圈圈慢慢往外隆起,土上冒出一叢叢嫩芽,金色的光點從土裡一顆顆往上飄,邊緣一圈淡金色的光。平貼地上跟著角色循環播,適合持續回血、減速的地面區域。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/living_soil.webp",
+   "imagePng": "sheets/living_soil.png",
+   "imageHalf": "sheets/half/living_soil.webp",
+   "seed": 4801,
+   "bytes": 2014968
+  },
+  {
+   "id": "pillar_crater",
+   "name": "天柱砸落",
+   "category": "earth",
+   "tags": [
+    "砸落",
+    "土",
+    "暈眩",
+    "隕坑",
+    "範圍",
+    "俯視"
+   ],
+   "description": "俯視的天柱砸落:一根巨柱的圓形底面重重壓下,中心一閃,地上壓出一個圓坑,坑邊一圈石塊往外崩開,一圈土色衝擊波推出去,塵土慢慢落下。平貼地上播一次,適合從天而降的重擊。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 26,
+   "cols": 6,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/pillar_crater.webp",
+   "imagePng": "sheets/pillar_crater.png",
+   "imageHalf": "sheets/half/pillar_crater.webp",
+   "seed": 4802,
+   "bytes": 972714
+  },
+  {
+   "id": "quicksilver_splash",
+   "name": "水銀飛濺",
+   "category": "ice",
+   "tags": [
+    "水銀",
+    "閃現",
+    "減速",
+    "冰",
+    "俯視"
+   ],
+   "description": "俯視的水銀飛濺:原地炸開一圈銀亮的液態金屬,一顆顆水銀珠往外滾開並拉出細細的亮線,地上留下一圈帶霜的銀色水痕,慢慢淡掉。平貼地上播一次,適合閃現後原地留下的減速範圍。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/quicksilver_splash.webp",
+   "imagePng": "sheets/quicksilver_splash.png",
+   "imageHalf": "sheets/half/quicksilver_splash.webp",
+   "seed": 4803,
+   "bytes": 733654
   },
   {
    "id": "dg_alchemy_sulfur",
