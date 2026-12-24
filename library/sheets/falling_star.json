@@ -1,0 +1,31 @@
+{
+ "id": "falling_star",
+ "name": "星星墜落",
+ "category": "light",
+ "tags": [
+  "流星",
+  "星",
+  "預警",
+  "爆炸",
+  "聖",
+  "俯視"
+ ],
+ "description": "俯視的星星墜落:地上先亮出一圈淡藍的星形預警,一顆星光從上方斜斜落下拉著長尾,大約 0.45 秒時砸中中心,炸開一圈藍白色光環和一圈星屑往外飛。平貼地上播一次,適合先預警後砸落的範圍招。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 30,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/falling_star.webp",
+ "imagePng": "sheets/falling_star.png",
+ "imageHalf": "sheets/half/falling_star.webp",
+ "seed": 5001,
+ "bytes": 814452
+}

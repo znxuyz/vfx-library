@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.44.0",
- "count": 507,
+ "version": "0.45.0",
+ "count": 510,
  "categories": {
   "fire": [
    "fire_burst",
@@ -18,6 +18,7 @@
    "fire_ring",
    "sulfur_flames",
    "li_fire_seal",
+   "sun_crow_flame",
    "dg_alchemy_sulfur",
    "dg_alchemy_calcine",
    "dg_alchemy_project",
@@ -515,7 +516,9 @@
    "papal_seal",
    "justice_blade",
    "amber_set",
-   "conjoin_pull"
+   "conjoin_pull",
+   "falling_star",
+   "venus_ribbon"
   ],
   "poison": [
    "marsh_bubbles",
@@ -9542,6 +9545,100 @@
    "imageHalf": "sheets/half/spinning_sword.webp",
    "seed": 4903,
    "bytes": 116180
+  },
+  {
+   "id": "falling_star",
+   "name": "星星墜落",
+   "category": "light",
+   "tags": [
+    "流星",
+    "星",
+    "預警",
+    "爆炸",
+    "聖",
+    "俯視"
+   ],
+   "description": "俯視的星星墜落:地上先亮出一圈淡藍的星形預警,一顆星光從上方斜斜落下拉著長尾,大約 0.45 秒時砸中中心,炸開一圈藍白色光環和一圈星屑往外飛。平貼地上播一次,適合先預警後砸落的範圍招。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 30,
+   "cols": 6,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/falling_star.webp",
+   "imagePng": "sheets/falling_star.png",
+   "imageHalf": "sheets/half/falling_star.webp",
+   "seed": 5001,
+   "bytes": 814452
+  },
+  {
+   "id": "sun_crow_flame",
+   "name": "三足金烏",
+   "category": "fire",
+   "tags": [
+    "火",
+    "追蹤",
+    "火鳥",
+    "投射物",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一隻金色火鳥往右飛:中間一團白金色的火核,兩邊火焰翅膀一張一合拍動,身後拖著三道火尾和一串火星。平貼跟著追蹤火球飛、循環播,適合火鳥、追蹤火球。",
+   "frameWidth": 320,
+   "frameHeight": 256,
+   "frames": 24,
+   "cols": 8,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.6,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sun_crow_flame.webp",
+   "imagePng": "sheets/sun_crow_flame.png",
+   "imageHalf": "sheets/half/sun_crow_flame.webp",
+   "seed": 5002,
+   "bytes": 380572
+  },
+  {
+   "id": "venus_ribbon",
+   "name": "金星緞帶",
+   "category": "light",
+   "tags": [
+    "聖",
+    "穿透",
+    "虛弱",
+    "愛心",
+    "投射物",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一道粉紅色光束往右飛:前端一顆小愛心形的亮光,後面拖著兩條互相纏繞的粉色緞帶,緞帶上灑著細細的亮粉。平貼跟著穿透光彈飛、循環播,適合穿透、虛弱、魅惑的聖系飛行招。",
+   "frameWidth": 384,
+   "frameHeight": 128,
+   "frames": 20,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.7,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/venus_ribbon.webp",
+   "imagePng": "sheets/venus_ribbon.png",
+   "imageHalf": "sheets/half/venus_ribbon.webp",
+   "seed": 5003,
+   "bytes": 176950
   },
   {
    "id": "dg_alchemy_sulfur",

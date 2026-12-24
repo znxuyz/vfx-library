@@ -1,0 +1,32 @@
+{
+ "id": "venus_ribbon",
+ "name": "金星緞帶",
+ "category": "light",
+ "tags": [
+  "聖",
+  "穿透",
+  "虛弱",
+  "愛心",
+  "投射物",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一道粉紅色光束往右飛:前端一顆小愛心形的亮光,後面拖著兩條互相纏繞的粉色緞帶,緞帶上灑著細細的亮粉。平貼跟著穿透光彈飛、循環播,適合穿透、虛弱、魅惑的聖系飛行招。",
+ "frameWidth": 384,
+ "frameHeight": 128,
+ "frames": 20,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.7,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/venus_ribbon.webp",
+ "imagePng": "sheets/venus_ribbon.png",
+ "imageHalf": "sheets/half/venus_ribbon.webp",
+ "seed": 5003,
+ "bytes": 176950
+}

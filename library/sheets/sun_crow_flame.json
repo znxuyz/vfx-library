@@ -1,0 +1,31 @@
+{
+ "id": "sun_crow_flame",
+ "name": "三足金烏",
+ "category": "fire",
+ "tags": [
+  "火",
+  "追蹤",
+  "火鳥",
+  "投射物",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一隻金色火鳥往右飛:中間一團白金色的火核,兩邊火焰翅膀一張一合拍動,身後拖著三道火尾和一串火星。平貼跟著追蹤火球飛、循環播,適合火鳥、追蹤火球。",
+ "frameWidth": 320,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 8,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.6,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sun_crow_flame.webp",
+ "imagePng": "sheets/sun_crow_flame.png",
+ "imageHalf": "sheets/half/sun_crow_flame.webp",
+ "seed": 5002,
+ "bytes": 380572
+}
