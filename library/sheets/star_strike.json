@@ -1,0 +1,31 @@
+{
+ "id": "star_strike",
+ "name": "星芒追擊",
+ "category": "holy",
+ "tags": [
+  "占星",
+  "追加攻擊",
+  "星",
+  "命中",
+  "可染色",
+  "俯視"
+ ],
+ "description": "俯視的占星追加攻擊:一顆四芒星從上方斜斜落下、越落越亮,碰到怪的那一下炸成一個大十字星芒,四周灑出小星點,一圈細環散開。顏色偏白,遊戲裡染上這一招屬性的顏色",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 20,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/star_strike.webp",
+ "imagePng": "sheets/star_strike.png",
+ "imageHalf": "sheets/half/star_strike.webp",
+ "seed": 5205,
+ "bytes": 369990
+}

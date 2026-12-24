@@ -178,3 +178,46 @@ def hex_burst(c, t, st):
             img = add(img, hot(c, ray, HEXC, sig=3, a=1.0 * (1 - u)), 1.0)
         img = add(img, hot(c, smooth(0.03, 0.0, np.abs(R - (0.2 + 0.75 * e))) * (1 - u), HEXC, sig=4, a=0.9), 1.0)
     return img
+
+
+STAR = ("#ffffff", "#fffaf0", "#e0d0ff", "#605080")
+
+
+def _star4(c, px, py, r, rot=0.0):
+    """Mask of a thin four-point star centred at (px, py)."""
+    dx, dy = c.X - px, c.Y - py
+    a = np.arctan2(dy, dx) - rot
+    rr = np.hypot(dx, dy)
+    k = np.abs(np.cos(2 * a)) ** 8
+    return smooth(r * (0.18 + 0.82 * k), r * (0.18 + 0.82 * k) * 0.6, rr)
+
+
+# ===================================================================== star strike (one-shot)
+@fx("star_strike", "星芒追擊", "holy", frames=20, fps=30, loop=False, w=384, h=384, seed=5205, anchor=(0.5, 0.5),
+    tags=("占星", "追加攻擊", "星", "命中", "可染色", "俯視"),
+    desc="俯視的占星追加攻擊:一顆四芒星從上方斜斜落下、越落越亮,碰到怪的那一下炸成一個大十字星芒,四周灑出小星點,一圈細環散開。顏色偏白,遊戲裡染上這一招屬性的顏色")
+def star_strike(c, t, st):
+    img = c.blank()
+    R = c.R
+    if t < 0.3:
+        k = t / 0.3
+        e = k * k
+        px, py = -0.55 * (1 - e), -0.55 * (1 - e)
+        img = add(img, hot(c, _star4(c, px, py, 0.12 + 0.06 * e, 0.4), STAR, sig=3, a=0.7 + 0.3 * e), 1.0)
+        for j in range(1, 5):
+            q = max(0.0, e - j * 0.06)
+            tx, ty = -0.55 * (1 - q), -0.55 * (1 - q)
+            img = add(img, layer(hexc("#e0d0ff"), smooth(0.03, 0.0, np.hypot(c.X - tx, c.Y - ty)) * (0.5 - j * 0.1)), 1.0)
+    u = np.clip((t - 0.28) / 0.72, 0, 1)
+    if u > 0:
+        e = ease_out(u)
+        img = add(img, layer(hexc("#ffffff") * 1.4, smooth(0.35, 0.0, R) * (1 - smooth(0.0, 0.35, u))), 1.0)
+        img = add(img, hot(c, _star4(c, 0, 0, 0.25 + 0.55 * e, 0.0), STAR, sig=4, a=1.0 * (1 - u)), 1.0)
+        img = add(img, hot(c, _star4(c, 0, 0, 0.18 + 0.35 * e, math.pi / 4), STAR, sig=3, a=0.6 * (1 - u)), 1.0)
+        img = add(img, hot(c, smooth(0.02, 0.0, np.abs(R - (0.15 + 0.7 * e))) * (1 - u), STAR, sig=3, a=0.8), 1.0)
+        rng = np.random.default_rng(5205)
+        for _ in range(16):
+            a = rng.uniform(0, math.tau); s = rng.uniform(0.35, 1.0)
+            r = 0.15 + 0.7 * s * e
+            img = add(img, hot(c, _star4(c, math.cos(a) * r, math.sin(a) * r, 0.04 * (1 - u) + 0.01, a), STAR, sig=2, a=0.9 * (1 - u)), 1.0)
+    return img
