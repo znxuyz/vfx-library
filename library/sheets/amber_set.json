@@ -1,0 +1,31 @@
+{
+ "id": "amber_set",
+ "name": "凝結琥珀",
+ "category": "light",
+ "tags": [
+  "凝結",
+  "暈眩",
+  "結晶",
+  "金",
+  "爆炸",
+  "俯視"
+ ],
+ "description": "俯視的凝結一擊:中心一團金色光炸開成一圈,接著地上一塊塊多角形的琥珀結晶從外往內凝固起來,結晶邊閃著金光,最後慢慢淡掉。平貼地上播一次,適合凝固、定身、結晶化的範圍招。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 28,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/amber_set.webp",
+ "imagePng": "sheets/amber_set.png",
+ "imageHalf": "sheets/half/amber_set.webp",
+ "seed": 4603,
+ "bytes": 959122
+}

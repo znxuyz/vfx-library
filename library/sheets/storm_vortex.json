@@ -1,0 +1,32 @@
+{
+ "id": "storm_vortex",
+ "name": "天王風暴漩渦",
+ "category": "thunder",
+ "tags": [
+  "漩渦",
+  "吸入",
+  "拉怪",
+  "雷",
+  "風",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的紫色風暴漩渦:四道紫白色氣流沿著螺旋往中心捲,中心一點亮光,漩渦裡不時劈出細細的紫色電弧,外圈一圈碎雲跟著轉。平貼地上循環播,適合把怪往中心吸的風雷招。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 32,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/storm_vortex.webp",
+ "imagePng": "sheets/storm_vortex.png",
+ "imageHalf": "sheets/half/storm_vortex.webp",
+ "seed": 4601,
+ "bytes": 1709650
+}

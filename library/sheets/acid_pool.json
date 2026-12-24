@@ -1,0 +1,31 @@
+{
+ "id": "acid_pool",
+ "name": "溶解酸池",
+ "category": "poison",
+ "tags": [
+  "酸",
+  "毒",
+  "易傷",
+  "地面",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一池亮黃綠色酸液:表面一層層往外擴的波紋,邊緣冒著淡淡的白煙,酸泡冒出來破掉時噴出一小圈飛沫。平貼地上循環播,適合溶解、腐蝕、易傷的地面區域。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/acid_pool.webp",
+ "imagePng": "sheets/acid_pool.png",
+ "imageHalf": "sheets/half/acid_pool.webp",
+ "seed": 4602,
+ "bytes": 2203776
+}
