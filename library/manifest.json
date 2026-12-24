@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.48.0",
- "count": 547,
+ "version": "0.49.0",
+ "count": 553,
  "categories": {
   "fire": [
    "fire_burst",
@@ -44,7 +44,8 @@
    "gd_flame_surge",
    "gd_burning_ground",
    "gd_fire_vortex",
-   "gd_hellfire_pillar"
+   "gd_hellfire_pillar",
+   "gd_lightning_fire_tornado"
   ],
   "ice": [
    "ice_shatter",
@@ -157,7 +158,8 @@
    "dg_tarot_tEclipse",
    "gd_binding_curse",
    "gd_darkchain_detonation",
-   "gd_dark_pillar_burst"
+   "gd_dark_pillar_burst",
+   "gd_dark_gravity_sphere"
   ],
   "wind": [
    "wind_slash",
@@ -286,7 +288,10 @@
    "dg_tarot_chariot",
    "dg_tarot_tScepter",
    "dg_tarot_tIron",
-   "gd_shockwave"
+   "gd_shockwave",
+   "gd_thousand_slashes",
+   "gd_energy_blade_flying_slash",
+   "gd_energy_sword_wave"
   ],
   "smoke": [
    "smoke_puff",
@@ -306,7 +311,8 @@
    "gd_fire_explosion",
    "gd_meteor_strike",
    "gd_starblade_explosion",
-   "gd_rolling_fireburst"
+   "gd_rolling_fireburst",
+   "gd_colorful_big_explosion"
   ],
   "circle": [
    "circle_rune",
@@ -24840,6 +24846,212 @@
    "licenseFile": "ext/00gamedevs/LICENSE",
    "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
    "sourceId": "rolling-fireburst"
+  },
+  {
+   "id": "gd_lightning_fire_tornado",
+   "name": "雷焰龍捲",
+   "category": "fire",
+   "tags": [
+    "雷",
+    "火",
+    "龍捲",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "雷焰龍捲(Lightning Fire Tornado):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_lightning_fire_tornado.webp",
+   "imagePng": "ext/00gamedevs/gd_lightning_fire_tornado.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_lightning_fire_tornado.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "lightning-fire-tornado"
+  },
+  {
+   "id": "gd_colorful_big_explosion",
+   "name": "七彩流星",
+   "category": "explosion",
+   "tags": [
+    "爆炸",
+    "彩色",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "七彩流星(Rainbow Meteor):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_colorful_big_explosion.webp",
+   "imagePng": "ext/00gamedevs/gd_colorful_big_explosion.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_colorful_big_explosion.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "colorful-big-explosion"
+  },
+  {
+   "id": "gd_thousand_slashes",
+   "name": "一瞬千斬",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "千刃",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "一瞬千斬(Thousand Slashes):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_thousand_slashes.webp",
+   "imagePng": "ext/00gamedevs/gd_thousand_slashes.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_thousand_slashes.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "thousand-slashes"
+  },
+  {
+   "id": "gd_energy_blade_flying_slash",
+   "name": "蒼刃連爆",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "飛斬",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "蒼刃連爆(Azure Blade Barrage):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_energy_blade_flying_slash.webp",
+   "imagePng": "ext/00gamedevs/gd_energy_blade_flying_slash.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_energy_blade_flying_slash.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "energy-blade-flying-slash"
+  },
+  {
+   "id": "gd_dark_gravity_sphere",
+   "name": "暗黑重力球",
+   "category": "dark",
+   "tags": [
+    "重力",
+    "黑洞",
+    "法陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "暗黑重力球(Dark Gravity Sphere):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_dark_gravity_sphere.webp",
+   "imagePng": "ext/00gamedevs/gd_dark_gravity_sphere.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_dark_gravity_sphere.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "dark-gravity-sphere"
+  },
+  {
+   "id": "gd_energy_sword_wave",
+   "name": "扇形劍氣",
+   "category": "impact",
+   "tags": [
+    "劍氣",
+    "爆發",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "扇形劍氣(Energy Sword Wave):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 31,
+   "cols": 6,
+   "rows": 6,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_energy_sword_wave.webp",
+   "imagePng": "ext/00gamedevs/gd_energy_sword_wave.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_energy_sword_wave.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "energy-sword-wave"
   }
  ],
  "uses": "uses.json",

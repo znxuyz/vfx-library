@@ -819,6 +819,154 @@
     "fire",
     "light"
    ]
+  },
+  {
+   "id": "gd_lightning_fire_tornado",
+   "source": "lightning-fire-tornado",
+   "name": "雷焰龍捲",
+   "en": "Lightning Fire Tornado",
+   "category": "fire",
+   "tags": [
+    "雷",
+    "火",
+    "龍捲",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/lightning-fire-tornado/",
+   "school": [
+    "fire",
+    "storm"
+   ]
+  },
+  {
+   "id": "gd_colorful_big_explosion",
+   "source": "colorful-big-explosion",
+   "name": "七彩流星",
+   "en": "Rainbow Meteor",
+   "category": "explosion",
+   "tags": [
+    "爆炸",
+    "彩色",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/colorful-big-explosion/",
+   "school": [
+    "fire",
+    "arcane"
+   ]
+  },
+  {
+   "id": "gd_thousand_slashes",
+   "source": "thousand-slashes",
+   "name": "一瞬千斬",
+   "en": "Thousand Slashes",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "千刃",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/thousand-slashes/",
+   "school": [
+    "arcane"
+   ]
+  },
+  {
+   "id": "gd_energy_blade_flying_slash",
+   "source": "energy-blade-flying-slash",
+   "name": "蒼刃連爆",
+   "en": "Azure Blade Barrage",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "飛斬",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/energy-blade-flying-slash/",
+   "school": [
+    "arcane"
+   ]
+  },
+  {
+   "id": "gd_dark_gravity_sphere",
+   "source": "dark-gravity-sphere",
+   "name": "暗黑重力球",
+   "en": "Dark Gravity Sphere",
+   "category": "dark",
+   "tags": [
+    "重力",
+    "黑洞",
+    "法陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/dark-gravity-sphere/",
+   "school": [
+    "dark"
+   ]
+  },
+  {
+   "id": "gd_energy_sword_wave",
+   "source": "energy-sword-wave",
+   "name": "扇形劍氣",
+   "en": "Energy Sword Wave",
+   "category": "impact",
+   "tags": [
+    "劍氣",
+    "爆發",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 31,
+   "cols": 6,
+   "rows": 6,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/energy-sword-wave/",
+   "school": [
+    "arcane"
+   ]
   }
  ]
 }
