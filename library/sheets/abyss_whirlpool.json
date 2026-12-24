@@ -1,0 +1,31 @@
+{
+ "id": "abyss_whirlpool",
+ "name": "北冥漩渦",
+ "category": "water",
+ "tags": [
+  "漩渦",
+  "水",
+  "吸入",
+  "拉怪",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的深藍色漩渦:一道道白色浪花沿著螺旋往中心捲,越靠近中心轉得越快、顏色越深,外圈一圈泡沫。平貼地上循環播,適合把怪吸到一處的水系技能。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/abyss_whirlpool.webp",
+ "imagePng": "sheets/abyss_whirlpool.png",
+ "imageHalf": "sheets/half/abyss_whirlpool.webp",
+ "seed": 4102,
+ "bytes": 1982430
+}

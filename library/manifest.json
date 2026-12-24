@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.35.0",
- "count": 480,
+ "version": "0.36.0",
+ "count": 483,
  "categories": {
   "fire": [
    "fire_burst",
@@ -180,6 +180,8 @@
    "tidal_wave",
    "whirlpool",
    "water_fish_bolt",
+   "abyss_whirlpool",
+   "rain_circle",
    "dg_alchemy_azoth",
    "dg_alchemy_quick",
    "dg_alchemy_distill",
@@ -400,7 +402,8 @@
    "falling_leaves",
    "thorn_burst",
    "root_snare",
-   "trap_snap"
+   "trap_snap",
+   "vine_patch"
   ],
   "scifi": [
    "plasma_bolt",
@@ -8671,6 +8674,99 @@
    "imageHalf": "sheets/half/frost_beam.webp",
    "seed": 4003,
    "bytes": 419908
+  },
+  {
+   "id": "vine_patch",
+   "name": "纏龍藤",
+   "category": "nature",
+   "tags": [
+    "藤蔓",
+    "纏繞",
+    "減速",
+    "地面",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一圈綠色藤蔓:五條粗藤從外圈往中心盤繞,藤上的葉子跟著扭動,藤身有一道道綠光往裡流,地上一層深綠的苔。平貼地上循環播,適合纏住、減速、毒藤區。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/vine_patch.webp",
+   "imagePng": "sheets/vine_patch.png",
+   "imageHalf": "sheets/half/vine_patch.webp",
+   "seed": 4101,
+   "bytes": 2333608
+  },
+  {
+   "id": "abyss_whirlpool",
+   "name": "北冥漩渦",
+   "category": "water",
+   "tags": [
+    "漩渦",
+    "水",
+    "吸入",
+    "拉怪",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的深藍色漩渦:一道道白色浪花沿著螺旋往中心捲,越靠近中心轉得越快、顏色越深,外圈一圈泡沫。平貼地上循環播,適合把怪吸到一處的水系技能。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/abyss_whirlpool.webp",
+   "imagePng": "sheets/abyss_whirlpool.png",
+   "imageHalf": "sheets/half/abyss_whirlpool.webp",
+   "seed": 4102,
+   "bytes": 1982430
+  },
+  {
+   "id": "rain_circle",
+   "name": "甘霖雨圈",
+   "category": "water",
+   "tags": [
+    "雨",
+    "水",
+    "潮濕",
+    "治療",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一圈甘霖:淡藍的雨圈邊上一圈水光,圈裡雨點一顆顆落下、在地上濺出小漣漪,此起彼落。平貼地上循環播,適合下雨、潮濕、持續回血的區域。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 30,
+   "cols": 6,
+   "rows": 5,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/rain_circle.webp",
+   "imagePng": "sheets/rain_circle.png",
+   "imageHalf": "sheets/half/rain_circle.webp",
+   "seed": 4103,
+   "bytes": 1257940
   },
   {
    "id": "dg_alchemy_sulfur",

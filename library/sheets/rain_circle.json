@@ -1,0 +1,31 @@
+{
+ "id": "rain_circle",
+ "name": "甘霖雨圈",
+ "category": "water",
+ "tags": [
+  "雨",
+  "水",
+  "潮濕",
+  "治療",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一圈甘霖:淡藍的雨圈邊上一圈水光,圈裡雨點一顆顆落下、在地上濺出小漣漪,此起彼落。平貼地上循環播,適合下雨、潮濕、持續回血的區域。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 30,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/rain_circle.webp",
+ "imagePng": "sheets/rain_circle.png",
+ "imageHalf": "sheets/half/rain_circle.webp",
+ "seed": 4103,
+ "bytes": 1257940
+}

@@ -1,0 +1,31 @@
+{
+ "id": "vine_patch",
+ "name": "纏龍藤",
+ "category": "nature",
+ "tags": [
+  "藤蔓",
+  "纏繞",
+  "減速",
+  "地面",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一圈綠色藤蔓:五條粗藤從外圈往中心盤繞,藤上的葉子跟著扭動,藤身有一道道綠光往裡流,地上一層深綠的苔。平貼地上循環播,適合纏住、減速、毒藤區。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/vine_patch.webp",
+ "imagePng": "sheets/vine_patch.png",
+ "imageHalf": "sheets/half/vine_patch.webp",
+ "seed": 4101,
+ "bytes": 2333608
+}
