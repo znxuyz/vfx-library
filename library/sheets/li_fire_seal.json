@@ -1,0 +1,31 @@
+{
+ "id": "li_fire_seal",
+ "name": "離卦火印",
+ "category": "fire",
+ "tags": [
+  "易經",
+  "離",
+  "火",
+  "爆炸",
+  "預警",
+  "俯視"
+ ],
+ "description": "俯視的離卦火印:地上先亮出一圈火紋和離卦(中間斷開的三條線),一下子收緊,接著從中心炸開一團火光和一圈火環,最後剩幾點火星。平貼地上播一次,適合先預警再爆炸的火系招。",
+ "frameWidth": 320,
+ "frameHeight": 320,
+ "frames": 28,
+ "cols": 8,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/li_fire_seal.webp",
+ "imagePng": "sheets/li_fire_seal.png",
+ "imageHalf": "sheets/half/li_fire_seal.webp",
+ "seed": 4302,
+ "bytes": 685780
+}

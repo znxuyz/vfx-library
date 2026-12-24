@@ -1,0 +1,32 @@
+{
+ "id": "marsh_bubbles",
+ "name": "兌澤毒沼",
+ "category": "poison",
+ "tags": [
+  "易經",
+  "兌",
+  "毒",
+  "沼澤",
+  "地面",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一池黃綠色毒沼:邊緣不規則地輕輕起伏,水面一圈圈慢慢流動,泡泡此起彼落冒上來又破掉。平貼地上循環播,適合毒沼、持續傷害的地面區域。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/marsh_bubbles.webp",
+ "imagePng": "sheets/marsh_bubbles.png",
+ "imageHalf": "sheets/half/marsh_bubbles.webp",
+ "seed": 4303,
+ "bytes": 1390440
+}

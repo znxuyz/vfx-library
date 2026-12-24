@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.37.0",
- "count": 486,
+ "version": "0.38.0",
+ "count": 489,
  "categories": {
   "fire": [
    "fire_burst",
@@ -17,6 +17,7 @@
    "wall_torch",
    "fire_ring",
    "sulfur_flames",
+   "li_fire_seal",
    "dg_alchemy_sulfur",
    "dg_alchemy_calcine",
    "dg_alchemy_project",
@@ -499,6 +500,12 @@
    "soul_harvest",
    "final_explosion",
    "dark_shield"
+  ],
+  "light": [
+   "qian_disc"
+  ],
+  "poison": [
+   "marsh_bubbles"
   ],
   "magic": [
    "dg_alchemy_tin",
@@ -8863,6 +8870,101 @@
    "imageHalf": "sheets/half/death_brand.webp",
    "seed": 4203,
    "bytes": 940386
+  },
+  {
+   "id": "qian_disc",
+   "name": "乾卦金輪",
+   "category": "light",
+   "tags": [
+    "易經",
+    "乾",
+    "金",
+    "投射物",
+    "旋轉",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一面金色輪盤:外圈一圈刻紋一直轉,中間浮著乾卦三條實線,邊上拖著幾道金光。平貼跟著投射物飛、循環播,適合易經乾卦、金屬性的飛行招。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 24,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/qian_disc.webp",
+   "imagePng": "sheets/qian_disc.png",
+   "imageHalf": "sheets/half/qian_disc.webp",
+   "seed": 4301,
+   "bytes": 415388
+  },
+  {
+   "id": "li_fire_seal",
+   "name": "離卦火印",
+   "category": "fire",
+   "tags": [
+    "易經",
+    "離",
+    "火",
+    "爆炸",
+    "預警",
+    "俯視"
+   ],
+   "description": "俯視的離卦火印:地上先亮出一圈火紋和離卦(中間斷開的三條線),一下子收緊,接著從中心炸開一團火光和一圈火環,最後剩幾點火星。平貼地上播一次,適合先預警再爆炸的火系招。",
+   "frameWidth": 320,
+   "frameHeight": 320,
+   "frames": 28,
+   "cols": 8,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/li_fire_seal.webp",
+   "imagePng": "sheets/li_fire_seal.png",
+   "imageHalf": "sheets/half/li_fire_seal.webp",
+   "seed": 4302,
+   "bytes": 685780
+  },
+  {
+   "id": "marsh_bubbles",
+   "name": "兌澤毒沼",
+   "category": "poison",
+   "tags": [
+    "易經",
+    "兌",
+    "毒",
+    "沼澤",
+    "地面",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一池黃綠色毒沼:邊緣不規則地輕輕起伏,水面一圈圈慢慢流動,泡泡此起彼落冒上來又破掉。平貼地上循環播,適合毒沼、持續傷害的地面區域。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/marsh_bubbles.webp",
+   "imagePng": "sheets/marsh_bubbles.png",
+   "imageHalf": "sheets/half/marsh_bubbles.webp",
+   "seed": 4303,
+   "bytes": 1390440
   },
   {
    "id": "dg_alchemy_sulfur",

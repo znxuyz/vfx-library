@@ -1,0 +1,32 @@
+{
+ "id": "qian_disc",
+ "name": "乾卦金輪",
+ "category": "light",
+ "tags": [
+  "易經",
+  "乾",
+  "金",
+  "投射物",
+  "旋轉",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一面金色輪盤:外圈一圈刻紋一直轉,中間浮著乾卦三條實線,邊上拖著幾道金光。平貼跟著投射物飛、循環播,適合易經乾卦、金屬性的飛行招。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/qian_disc.webp",
+ "imagePng": "sheets/qian_disc.png",
+ "imageHalf": "sheets/half/qian_disc.webp",
+ "seed": 4301,
+ "bytes": 415388
+}
