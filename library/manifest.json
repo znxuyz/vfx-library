@@ -1,6 +1,6 @@
 {
  "name": "vfx-library",
- "version": "0.63.0",
+ "version": "0.64.0",
  "count": 582,
  "categories": {
   "fire": [
@@ -2253,7 +2253,7 @@
    "imagePng": "sheets/hit_spark.png",
    "imageHalf": "sheets/half/hit_spark.webp",
    "seed": 91,
-   "bytes": 161800
+   "bytes": 159904
   },
   {
    "id": "hit_slash_x",
@@ -2282,7 +2282,7 @@
    "imagePng": "sheets/hit_slash_x.png",
    "imageHalf": "sheets/half/hit_slash_x.webp",
    "seed": 92,
-   "bytes": 197674
+   "bytes": 216450
   },
   {
    "id": "hit_shock",
@@ -2311,7 +2311,7 @@
    "imagePng": "sheets/hit_shock.png",
    "imageHalf": "sheets/half/hit_shock.webp",
    "seed": 93,
-   "bytes": 219670
+   "bytes": 203706
   },
   {
    "id": "smoke_puff",

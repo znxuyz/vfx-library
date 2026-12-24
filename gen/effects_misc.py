@@ -27,6 +27,15 @@ def hit_spark(c, t, st):
         st["sp"] = Particles(np.random.default_rng(c.seed), 16, speed=(1.8, 3.6), size=(0.008, 0.016),
                              life=(0.4, 0.9), drag=4.0)
     draw_sparks(img, c, st["sp"], t * 0.6, hexc("#ffb030"), "#fffbe0", tail=0.06)
+    # 12/25 細緻化:四道細長的十字閃光、中心白點,讓打擊點更利
+    g = (1 - smooth(0.0, 0.45, t)) * smooth(0.0, 0.04, t)
+    if g > 0.01:
+        ang = np.arctan2(c.Y, c.X)
+        for rot, ln, wd in ((0.3, 0.85, 0.012), (0.3 + math.pi / 4, 0.45, 0.008)):
+            arm = np.abs(np.sin((ang - rot) * 2))
+            m = smooth(wd / (c.R + 0.02) * 0.5 + 0.004, 0.0, arm * c.R) * smooth(ln * (0.6 + 0.4 * k), 0.0, c.R)
+            img = add(img, layer(hexc("#fff6d8") * 1.2, m * g), 1.0)
+        img = add(img, layer(hexc("#ffffff") * 1.3, smooth(0.08, 0.0, c.R) * g), 1.0)
     return bloom(img, (3, 8, 16), 0.45, 0.75)
 
 
@@ -49,6 +58,17 @@ def hit_slash_x(c, t, st):
         inside = (u > -L) & (u < head)
         d = np.where(inside, 1 - np.abs(v + 0.08 * (u / L) ** 2) / (w + 1e-4), -1)
         img = over(img, toon(d, [(0.0, "#7a1030"), (0.15, "#ff4d6a"), (0.45, "#ffd0d8"), (0.7, "#ffffff")]))
+        # 12/25 細緻化:刀痕外側兩條很細的平行速度線,刀尖一點亮光
+        for off, aa in ((0.11, 0.5), (-0.1, 0.35)):
+            ln = np.where((u > -L * 0.9) & (u < head - 0.1), smooth(0.006, 0.0, np.abs(v + 0.08 * (u / L) ** 2 - off)), 0)
+            img = add(img, layer(hexc("#ffc0cc"), ln * along * aa * fade), 1.0)
+        if q < 1:
+            hx, hy = ca * head, sa * head
+            img = add(img, layer(hexc("#ffffff") * 1.2, smooth(0.07, 0.0, np.hypot(c.X - hx, c.Y - hy - 0.0)) * 0.9), 1.0)
+    if "xs" not in st:
+        st["xs"] = Particles(np.random.default_rng(c.seed + 7), 18, speed=(1.4, 3.0), size=(0.006, 0.013),
+                             life=(0.3, 0.7), delay=(0.1, 0.2), drag=4.5)
+    draw_sparks(img, c, st["xs"], t * 0.6, hexc("#ff7a9a"), "#fff0f4", tail=0.07)
     if t > 0.1:
         k = (t - 0.1) / 0.9
         img = add(img, flash(c, 0.25 * (1 - k) + 0.02, "#ffffff", (1 - k) ** 2), 1)
@@ -67,9 +87,24 @@ def hit_shock(c, t, st):
     d = 1 - np.abs(c.R - r) / (w * (0.8 + 0.4 * n))
     d -= smooth(0.5, 1.0, t) * 1.2
     img = over(img, toon(d, [(0.0, "#4b5a78"), (0.2, "#a9c2e8"), (0.55, "#ffffff")]))
-    dd = 1 - np.abs(c.R - r * 0.88) / (0.12 + 0.05 * k) + (c.warp_noise(1.8, t * 0.2, 0, 0.6, 5) - 0.5) * 1.0
-    dd -= 0.35 + ease_in(t, 1.3) * 1.1
-    img = over(cel_volume(c, dd * 0.5, ("#6e5a46", "#9c8466", "#c9b08a"), alpha=0.9, depth=0.07, soft=0.02), img)
+    # 12/25 細緻化:拿掉褐色土塊,改成第二道細環、放射速度線、往外飛的亮碎點
+    from shine import hot as _hot
+    k2 = ease_out(np.clip((t - 0.08) / 0.8, 0, 1), 2.2)
+    r2 = 0.08 + 0.6 * k2
+    img = add(img, layer(hexc("#cfe2ff"), smooth(0.012, 0.0, np.abs(c.R - r2)) * (1 - k2) * 0.8), 1.0)
+    ang = np.arctan2(c.Y, c.X)
+    rays = np.clip(np.cos(ang * 9 + 1.3) * np.cos(ang * 5 - 0.4), 0, 1) ** 6
+    band = smooth(0.0, 0.05, c.R - r * 0.55) * smooth(0.05, 0.0, c.R - r * 1.05)
+    img = add(img, layer(hexc("#e8f2ff"), rays * band * (1 - smooth(0.2, 0.6, t)) * 0.7), 1.0)
+    rng = np.random.default_rng(93)
+    for i in range(16):
+        a0 = rng.uniform(0, math.tau); sp = rng.uniform(0.55, 1.05); dl = rng.uniform(0, 0.08)
+        q = np.clip((t - dl) / 0.7, 0, 1)
+        if 0 < q < 1:
+            rr = 0.1 + sp * ease_out(q, 2.4)
+            px, py = math.cos(a0) * rr, math.sin(a0) * rr - 0.12 * q * q
+            dot = smooth(0.016 * (1 - q) + 0.004, 0.0, np.hypot(c.X - px, c.Y - py))
+            img = add(img, layer(hexc("#ffffff") * 1.2, dot * (1 - q)), 1.0)
     if t < 0.2:
         img = add(img, flash(c, 0.3, "#ffffff", 1 - t / 0.2), 1)
     return bloom(img, (3, 8, 16), 0.3, 0.85)
