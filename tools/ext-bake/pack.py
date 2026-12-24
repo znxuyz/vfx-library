@@ -26,10 +26,17 @@ PICK = {
  'lightning-fire-tornado': ('fire', ['雷', '火', '龍捲'], None), 'colorful-big-explosion': ('explosion', ['爆炸', '彩色'], None),
  'thousand-slashes': ('impact', ['斬擊', '千刃'], None), 'energy-blade-flying-slash': ('impact', ['斬擊', '飛斬'], None),
  'dark-gravity-sphere': ('dark', ['重力', '黑洞', '法陣'], None), 'energy-sword-wave': ('impact', ['劍氣', '爆發'], None),
+ 'frost-wheel': ('projectile', ['冰', '投射物', '飛輪'], None), 'spiral-gale': ('projectile', ['風', '投射物', '螺旋'], None),
+ 'shadow-glaive': ('projectile', ['暗', '投射物', '迴旋刃'], None), 'smoke-column': ('smoke', ['煙', '煙柱'], None),
+ 'steam-jet': ('smoke', ['水', '蒸氣'], None), 'azure-sweep': ('impact', ['斬擊', '橫掃'], None),
+ 'rainbow-flame': ('fire', ['火', '彩虹', '法陣'], None),
 }
 DIRS = {'lightning-fire-tornado': '/home/user/refbake/out30', 'colorful-big-explosion': '/home/user/refbake/out30',
         'thousand-slashes': '/home/user/refbake/out36b', 'energy-blade-flying-slash': '/home/user/refbake/out36b',
-        'dark-gravity-sphere': '/home/user/refbake/out36b', 'energy-sword-wave': '/home/user/refbake/out36b'}
+        'dark-gravity-sphere': '/home/user/refbake/out36b', 'energy-sword-wave': '/home/user/refbake/out36b',
+        'frost-wheel': '/home/user/refbake/out12', 'spiral-gale': '/home/user/refbake/out12', 'shadow-glaive': '/home/user/refbake/out12',
+        'smoke-column': '/home/user/refbake/out12', 'steam-jet': '/home/user/refbake/out12', 'azure-sweep': '/home/user/refbake/out30',
+        'rainbow-flame': '/home/user/refbake/out30'}
 ALT = {'meteor-strike', 'dark-pillar-burst', 'precision-sword-rain', 'starblade-explosion', 'ice-pillar-skill', 'hellfire-pillar',
        'fireworks-bloom', 'darkchain-detonation', 'golden-chain-rain', 'sacred-relic-descent'}
 items = []

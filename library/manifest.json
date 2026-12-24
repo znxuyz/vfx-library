@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.49.0",
- "count": 553,
+ "version": "0.50.0",
+ "count": 560,
  "categories": {
   "fire": [
    "fire_burst",
@@ -45,7 +45,8 @@
    "gd_burning_ground",
    "gd_fire_vortex",
    "gd_hellfire_pillar",
-   "gd_lightning_fire_tornado"
+   "gd_lightning_fire_tornado",
+   "gd_rainbow_flame"
   ],
   "ice": [
    "ice_shatter",
@@ -291,7 +292,8 @@
    "gd_shockwave",
    "gd_thousand_slashes",
    "gd_energy_blade_flying_slash",
-   "gd_energy_sword_wave"
+   "gd_energy_sword_wave",
+   "gd_azure_sweep"
   ],
   "smoke": [
    "smoke_puff",
@@ -299,7 +301,9 @@
    "defeat_poof",
    "spore_cloud",
    "smoke_bomb",
-   "gd_smoke_puff"
+   "gd_smoke_puff",
+   "gd_smoke_column",
+   "gd_steam_jet"
   ],
   "explosion": [
    "explosion_big",
@@ -408,7 +412,10 @@
    "bat_swarm",
    "thunder_orb",
    "arrow_rain",
-   "ricochet_bolt"
+   "ricochet_bolt",
+   "gd_frost_wheel",
+   "gd_spiral_gale",
+   "gd_shadow_glaive"
   ],
   "ui": [
    "coin_pop",
@@ -25052,6 +25059,248 @@
    "licenseFile": "ext/00gamedevs/LICENSE",
    "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
    "sourceId": "energy-sword-wave"
+  },
+  {
+   "id": "gd_frost_wheel",
+   "name": "晶齒冰輪",
+   "category": "projectile",
+   "tags": [
+    "冰",
+    "投射物",
+    "飛輪",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "晶齒冰輪(Crystal-Toothed Ice Wheel):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_frost_wheel.webp",
+   "imagePng": "ext/00gamedevs/gd_frost_wheel.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_frost_wheel.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "frost-wheel"
+  },
+  {
+   "id": "gd_spiral_gale",
+   "name": "旋流風矛",
+   "category": "projectile",
+   "tags": [
+    "風",
+    "投射物",
+    "螺旋",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "旋流風矛(Spiraling Wind Spear):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_spiral_gale.webp",
+   "imagePng": "ext/00gamedevs/gd_spiral_gale.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_spiral_gale.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "spiral-gale"
+  },
+  {
+   "id": "gd_shadow_glaive",
+   "name": "殘影弧刃",
+   "category": "projectile",
+   "tags": [
+    "暗",
+    "投射物",
+    "迴旋刃",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "殘影弧刃(Afterimage Glaive):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_shadow_glaive.webp",
+   "imagePng": "ext/00gamedevs/gd_shadow_glaive.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_shadow_glaive.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "shadow-glaive"
+  },
+  {
+   "id": "gd_smoke_column",
+   "name": "湧升煙柱",
+   "category": "smoke",
+   "tags": [
+    "煙",
+    "煙柱",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "湧升煙柱(Billowing Smoke Column):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_smoke_column.webp",
+   "imagePng": "ext/00gamedevs/gd_smoke_column.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_smoke_column.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "smoke-column"
+  },
+  {
+   "id": "gd_steam_jet",
+   "name": "沖天汽柱",
+   "category": "smoke",
+   "tags": [
+    "水",
+    "蒸氣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "沖天汽柱(Rising Steam Jet):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_steam_jet.webp",
+   "imagePng": "ext/00gamedevs/gd_steam_jet.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_steam_jet.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "steam-jet"
+  },
+  {
+   "id": "gd_azure_sweep",
+   "name": "蒼刃迴斬",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "橫掃",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "蒼刃迴斬(Azure Blade Sweep):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 17,
+   "cols": 5,
+   "rows": 4,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_azure_sweep.webp",
+   "imagePng": "ext/00gamedevs/gd_azure_sweep.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_azure_sweep.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "azure-sweep"
+  },
+  {
+   "id": "gd_rainbow_flame",
+   "name": "七彩火焰",
+   "category": "fire",
+   "tags": [
+    "火",
+    "彩虹",
+    "法陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "七彩火焰(Rainbow Flame):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_rainbow_flame.webp",
+   "imagePng": "ext/00gamedevs/gd_rainbow_flame.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_rainbow_flame.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "rainbow-flame"
   }
  ],
  "uses": "uses.json",

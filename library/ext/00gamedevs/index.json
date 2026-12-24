@@ -967,6 +967,177 @@
    "school": [
     "arcane"
    ]
+  },
+  {
+   "id": "gd_frost_wheel",
+   "source": "frost-wheel",
+   "name": "晶齒冰輪",
+   "en": "Crystal-Toothed Ice Wheel",
+   "category": "projectile",
+   "tags": [
+    "冰",
+    "投射物",
+    "飛輪",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/frost-wheel/",
+   "school": [
+    "ice"
+   ]
+  },
+  {
+   "id": "gd_spiral_gale",
+   "source": "spiral-gale",
+   "name": "旋流風矛",
+   "en": "Spiraling Wind Spear",
+   "category": "projectile",
+   "tags": [
+    "風",
+    "投射物",
+    "螺旋",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/spiral-gale/",
+   "school": [
+    "wind"
+   ]
+  },
+  {
+   "id": "gd_shadow_glaive",
+   "source": "shadow-glaive",
+   "name": "殘影弧刃",
+   "en": "Afterimage Glaive",
+   "category": "projectile",
+   "tags": [
+    "暗",
+    "投射物",
+    "迴旋刃",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/shadow-glaive/",
+   "school": [
+    "shadow"
+   ]
+  },
+  {
+   "id": "gd_smoke_column",
+   "source": "smoke-column",
+   "name": "湧升煙柱",
+   "en": "Billowing Smoke Column",
+   "category": "smoke",
+   "tags": [
+    "煙",
+    "煙柱",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/smoke-column/",
+   "school": []
+  },
+  {
+   "id": "gd_steam_jet",
+   "source": "steam-jet",
+   "name": "沖天汽柱",
+   "en": "Rising Steam Jet",
+   "category": "smoke",
+   "tags": [
+    "水",
+    "蒸氣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/steam-jet/",
+   "school": [
+    "water"
+   ]
+  },
+  {
+   "id": "gd_azure_sweep",
+   "source": "azure-sweep",
+   "name": "蒼刃迴斬",
+   "en": "Azure Blade Sweep",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "橫掃",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 17,
+   "cols": 5,
+   "rows": 4,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/azure-sweep/",
+   "school": [
+    "arcane"
+   ]
+  },
+  {
+   "id": "gd_rainbow_flame",
+   "source": "rainbow-flame",
+   "name": "七彩火焰",
+   "en": "Rainbow Flame",
+   "category": "fire",
+   "tags": [
+    "火",
+    "彩虹",
+    "法陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/rainbow-flame/",
+   "school": [
+    "fire",
+    "arcane"
+   ]
   }
  ]
 }
