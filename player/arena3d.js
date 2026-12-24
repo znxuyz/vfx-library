@@ -101,16 +101,7 @@
     return g;
   }
 
-  function create(canvas, opt) {
-    opt = opt || {};
-    if (!THREE) throw new Error("arena3d: THREE missing");
-    var dpr = Math.min(root.devicePixelRatio || 1, 2);
-    var R = new THREE.WebGLRenderer({ canvas: canvas, antialias: dpr < 2, alpha: false, powerPreference: "high-performance" });
-    R.setPixelRatio(dpr); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(0x0d0a16, 1);
-    var S = new THREE.Scene(); S.fog = new THREE.Fog(0x0d0a16, 14, 26);
-    var C = new THREE.PerspectiveCamera(40, 4 / 3, 0.1, 60);
-    C.position.set(0, 9.2, 7.2); C.lookAt(0, 0, 0.5);
-
+  function buildRoom(S) {
     S.add(new THREE.HemisphereLight(0x8f9cff, 0x1a1024, 0.55));
     var sun = new THREE.DirectionalLight(0xffe6c8, 0.55); sun.position.set(-4, 10, 6); S.add(sun);
 
@@ -136,6 +127,20 @@
     var FS = FOES.map(function (d, i) { var f = foe(d); var p = [[2.0, -0.5], [3.3, 0.9], [1.7, 1.9]][i]; f.position.set(p[0], 0, p[1]); f.userData.home = p; blob(f, 1.1); S.add(f); return f; });
     function center() { var x = 0, z = 0; FS.forEach(function (f) { x += f.position.x; z += f.position.z; }); return { x: x / FS.length, z: z / FS.length }; }
     var aim = center(); H.rotation.y = Math.atan2(aim.x - H.position.x, aim.z - H.position.z);
+    return { H: H, FS: FS, torches: torches, center: center };
+  }
+
+  function create(canvas, opt) {
+    opt = opt || {};
+    if (!THREE) throw new Error("arena3d: THREE missing");
+    var dpr = Math.min(root.devicePixelRatio || 1, 2);
+    var R = new THREE.WebGLRenderer({ canvas: canvas, antialias: dpr < 2, alpha: false, powerPreference: "high-performance" });
+    R.setPixelRatio(dpr); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(0x0d0a16, 1);
+    var S = new THREE.Scene(); S.fog = new THREE.Fog(0x0d0a16, 14, 26);
+    var C = new THREE.PerspectiveCamera(40, 4 / 3, 0.1, 60);
+    C.position.set(0, 9.2, 7.2); C.lookAt(0, 0, 0.5);
+
+    var RM = buildRoom(S), H = RM.H, FS = RM.FS, torches = RM.torches, center = RM.center;
 
     /* ── effect instances ── */
     var live = [], nums = [], cur = null, curSheet = null, curMode = "target", t = 0, cycle = 2.6, hits = [], paused = false;
@@ -288,5 +293,93 @@
     };
   }
 
-  root.Arena3D = { create: create, modeOf: modeOf };
+
+  /* ── tiles: one shared WebGL canvas draws every small tile in turn (iPads allow few WebGL canvases) ──
+     T = Arena3D.tiles(); T.draw(ctx2d, w, h, meta, sheet, t) renders that effect at cycle time t and copies it into the tile */
+  function tiles() {
+    if (!THREE) throw new Error("arena3d: THREE missing");
+    var cv = document.createElement("canvas"), PX = 256;
+    cv.width = PX; cv.height = PX;
+    var R = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "low-power" });
+    R.setPixelRatio(1); R.setSize(PX, PX, false); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(0x0d0a16, 1);
+    var S = new THREE.Scene(); S.fog = new THREE.Fog(0x0d0a16, 12, 22);
+    var C = new THREE.PerspectiveCamera(56, 1, 0.1, 60);
+    C.position.set(0, 6.4, 7.4); C.lookAt(0, 0.4, 0.05);
+    var RM = buildRoom(S), H = RM.H, FS = RM.FS, c0 = RM.center();
+    RM.torches.forEach(function (o) { o.L.intensity = 1.9; });
+    var texs = [], slots = [];
+    function texFor(sheet) {
+      for (var i = 0; i < texs.length; i++) if (texs[i].sheet === sheet) { var hit = texs.splice(i, 1)[0]; texs.push(hit); return hit.tex; }
+      var tx = new THREE.Texture(sheet.img); tx.needsUpdate = true; tx.encoding = THREE.sRGBEncoding;
+      tx.minFilter = THREE.LinearFilter; tx.generateMipmaps = false;
+      tx.repeat.set(1 / sheet.meta.cols, 1 / sheet.meta.rows);
+      texs.push({ sheet: sheet, tex: tx });
+      if (texs.length > 18) texs.shift().tex.dispose();   // keep GPU memory small
+      return tx;
+    }
+    var bill = [0, 1, 2].map(function () { var o = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthWrite: false })); o.visible = false; o.renderOrder = 5; S.add(o); return o; });
+    var flat = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    flat.rotation.order = "YXZ"; flat.visible = false; flat.renderOrder = 5; S.add(flat);
+    function setMat(o, tx, add) {
+      var mm = o.material;
+      if (mm.map !== tx || mm._add !== add) { mm.map = tx; mm.blending = add ? THREE.AdditiveBlending : THREE.NormalBlending; mm._add = add; mm.needsUpdate = true; }
+      mm.opacity = 1;
+    }
+    function pose(t, hitAt) {
+      var cs = t < 0.32 ? Math.sin(t / 0.32 * Math.PI) : 0, u = H.userData;
+      u.arm.rotation.x = -cs * 1.4; u.arm.rotation.z = -0.15 - cs * 0.2; H.position.y = cs * 0.12;
+      u.glow.material.opacity = 0.5 + cs * 0.5; u.glow.scale.setScalar(0.8 + cs * 1.4);
+      FS.forEach(function (f, n) {
+        var q = f.userData, a = hitAt == null ? -1 : t - hitAt - n * 0.06, fl = a >= 0 && a < 0.35 ? 1 - a / 0.35 : 0;
+        q.mat.emissiveIntensity = fl * 0.9;
+        var push = a >= 0 && a < 0.33 ? Math.sin(a / 0.33 * Math.PI) * 0.3 : 0;
+        var dx = f.position.x - H.position.x, dz = f.position.z - H.position.z, L = Math.hypot(dx, dz) || 1;
+        f.position.x = q.home[0] + dx / L * push; f.position.z = q.home[1] + dz / L * push;
+        q.bar.visible = false;
+      });
+    }
+    return {
+      /* t is seconds since this tile's cast began; returns how long one cast takes, so the caller can loop it */
+      draw: function (ctx, w, h, meta, sheet, t) {
+        var m = meta, mode = modeOf(m), tx = texFor(sheet), add = m.blend === "add";
+        var D = m.loop ? 2.2 : m.frames / m.fps, go = 0.32, cyc = Math.max(2.4, go + D + 0.8);
+        t = t % cyc;
+        var a = t - go, fi = a < 0 || a > D ? -1 : (m.loop ? Math.floor(a * m.fps) % m.frames : Math.min(m.frames - 1, Math.floor(a * m.fps)));
+        var asp = m.frameWidth / m.frameHeight, big = m.category === "ultimate" || has(m, ["大招", "終極"]);
+        bill.forEach(function (o) { o.visible = false; }); flat.visible = false;
+        var hx = H.position.x, hz = H.position.z, hitAt = null;
+        if (fi >= 0) {
+          tx.offset.set((fi % m.cols) / m.cols, 1 - (Math.floor(fi / m.cols) + 1) / m.rows);
+          var put = function (o, x, y, z, sz) { sz *= 1.15; setMat(o, tx, add); var an = m.anchor || [0.5, 0.5]; o.center.set(an[0], 1 - an[1]); o.scale.set(sz * asp, sz, 1); o.position.set(x, y, z); o.visible = true; };
+          if (mode === "self") put(bill[0], hx, 0.9, hz, 2.6);
+          else if (mode === "shot") {
+            FS.forEach(function (f, i) { var k = Math.min(1, Math.max(0, (a - i * 0.12) / 0.5)); if (a - i * 0.12 < 0) return;
+              put(bill[i], hx + (f.userData.home[0] - hx) * k, 1.1, hz + (f.userData.home[1] - hz) * k, 1.4); });
+            hitAt = go + 0.5;
+          } else if (mode === "line" || mode === "ground") {
+            setMat(flat, tx, add); flat.visible = true;
+            if (mode === "line") {
+              var L = Math.hypot(c0.x - hx, c0.z - hz) + 0.8;
+              flat.position.set((hx + c0.x) / 2, 0.5, (hz + c0.z) / 2); flat.rotation.set(-Math.PI / 2, Math.atan2(c0.x - hx, c0.z - hz) - Math.PI / 2, 0, "YXZ");
+              flat.scale.set(L, L / asp, 1); hitAt = go + D * 0.3;
+            } else {
+              var gs = big ? 5.4 : 4.2; flat.position.set(c0.x, 0.05, c0.z); flat.rotation.set(-Math.PI / 2, 0, 0, "YXZ"); flat.scale.set(gs * asp, gs, 1); hitAt = go + 0.35;
+            }
+          } else if (mode === "status" || mode === "each") {
+            FS.forEach(function (f, i) { put(bill[i], f.userData.home[0], mode === "status" ? 1.5 : 0.7, f.userData.home[1], mode === "status" ? 1.4 : 2); });
+            hitAt = go;
+          } else {
+            var sz = m.billboard ? 3.4 : big ? 5.2 : 3.2;
+            put(bill[0], c0.x, m.billboard ? sz * 0.42 : sz * 0.4, c0.z, sz); hitAt = go + Math.max(0.15, D * 0.35);
+          }
+        } else if (a > D) hitAt = mode === "self" ? null : go + Math.max(0.15, D * 0.35);
+        pose(t, hitAt);
+        R.render(S, C);
+        ctx.drawImage(cv, 0, 0, PX, PX, 0, 0, w, h);
+        return cyc;
+      }
+    };
+  }
+
+  root.Arena3D = { create: create, tiles: tiles, modeOf: modeOf };
 })(typeof window !== "undefined" ? window : this);

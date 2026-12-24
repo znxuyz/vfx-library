@@ -555,7 +555,18 @@ function frame(now) {
     if (t.box.hidden || !visible.has(t.cv)) continue;
     if (!t.sheet) { if (!t.drewWait) { t.drewWait = true; t.ctx.clearRect(0, 0, t.cv.width, t.cv.height); t.ctx.fillStyle = "rgba(255,255,255,.45)";
       t.ctx.font = "15px sans-serif"; t.ctx.textAlign = "center"; t.ctx.fillText("載入中…", t.cv.width / 2, t.cv.height / 2); } continue; }
+    if (tile3d && !isClip(t.meta)) { t.need = true; continue; }
     drawFit(t.ctx, t.sheet, frameAt(t.meta, clock * speed + t.off, 0.8), t.cv.width, t.cv.height, 1);
+  }
+  /* 小格子的地城畫面:全部共用一個立體畫布,每一格輪流畫,一次只畫幾格(iPad 省電) */
+  if (tile3d) {
+    const due = tiles.filter(t => t.need && t.sheet);
+    for (let k = 0; k < Math.min(TILE_BUDGET, due.length); k++) {
+      const t = due[(tileTurn + k) % due.length];
+      try { tile3d.draw(t.ctx, t.cv.width, t.cv.height, t.meta, t.sheet, clock * speed + t.off * 3); } catch (e) {}
+    }
+    tileTurn = (tileTurn + TILE_BUDGET) % Math.max(1, due.length);
+    for (const t of tiles) t.need = false;
   }
   requestAnimationFrame(frame);
 }
@@ -569,8 +580,10 @@ for (const b of document.querySelectorAll(".seg:not(.mode) button")) b.onclick =
 $("#replay").onclick = () => { bigT = 0; if (arena) arena.replay(); };
 
 /* 地城實戰:用 player/arena3d.js 在小地城裡讓玩家放出這款,打中三隻敵人(遊戲畫面錄影那幾款照舊平面播) */
-let arena = null, viewMode = "arena";
+let arena = null, viewMode = "arena", tile3d = null, tileTurn = 0;
+const TILE_BUDGET = /iPad|iPhone|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) ? 2 : 4;
 try { if (window.THREE && window.Arena3D) arena = Arena3D.create($("#arena"), { speed: () => speed }); } catch (e) { arena = null; }
+try { if (arena) tile3d = Arena3D.tiles(); } catch (e) { tile3d = null; }
 function isClip(m) { return !!(m && (m.clip || /^dg_/.test(m.id))); }
 function applyMode() {
   const clip = isClip(cur) || curVar >= 0, m = arena && !clip ? viewMode : "flat";
