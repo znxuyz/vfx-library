@@ -1,0 +1,31 @@
+{
+ "id": "spinning_sword",
+ "name": "莫邪飛劍",
+ "category": "metal",
+ "tags": [
+  "劍",
+  "飛劍",
+  "迴旋",
+  "投射物",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一把飛速旋轉的銀劍:劍身繞著中心一直轉,轉過的地方拖出一圈半透明的銀白光輪,劍鍔和劍尖各有一點亮光。平貼跟著投射物飛、循環播,適合迴旋飛劍、飛出去再飛回來的招。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 16,
+ "cols": 10,
+ "rows": 2,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/spinning_sword.webp",
+ "imagePng": "sheets/spinning_sword.png",
+ "imageHalf": "sheets/half/spinning_sword.webp",
+ "seed": 4903,
+ "bytes": 116180
+}

@@ -61,12 +61,13 @@ import effects_fortyfive  # noqa: F401,E402
 import effects_fortysix  # noqa: F401,E402
 import effects_fortyseven  # noqa: F401,E402
 import effects_fortyeight  # noqa: F401,E402
+import effects_fortynine  # noqa: F401,E402
 import effects_polish  # noqa: F401,E402  (polish rounds replace weak effects by id)
 import effects_polish2  # noqa: F401,E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")
-LIB_VERSION = "0.43.0"
+LIB_VERSION = "0.44.0"
 
 
 def grid(n, fw, fh):

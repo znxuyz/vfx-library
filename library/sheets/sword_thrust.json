@@ -1,0 +1,31 @@
+{
+ "id": "sword_thrust",
+ "name": "干將突刺",
+ "category": "metal",
+ "tags": [
+  "劍",
+  "突刺",
+  "直線",
+  "擊退",
+  "金屬",
+  "俯視"
+ ],
+ "description": "俯視的一記往前突刺:一道細長的銀白劍氣從起點一瞬間刺到最前端,尖端一點強光,劍氣兩側拉出細細的風痕,刺完收成一條亮線淡掉。平貼地上沿著直線播一次,適合最後一段往前突刺。",
+ "frameWidth": 512,
+ "frameHeight": 128,
+ "frames": 16,
+ "cols": 5,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.03,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sword_thrust.webp",
+ "imagePng": "sheets/sword_thrust.png",
+ "imageHalf": "sheets/half/sword_thrust.webp",
+ "seed": 4902,
+ "bytes": 81670
+}

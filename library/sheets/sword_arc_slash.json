@@ -1,0 +1,30 @@
+{
+ "id": "sword_arc_slash",
+ "name": "干將劍弧",
+ "category": "metal",
+ "tags": [
+  "劍",
+  "斬擊",
+  "扇形",
+  "金屬",
+  "俯視"
+ ],
+ "description": "俯視的一記橫斬:以中心為圓心,一道銀白色的劍弧從一側往另一側掃過前方約 130 度,刀鋒最亮、後面拖著漸淡的劍光,掃完留下幾點火花。平貼地上、刀弧朝 +x 方向播一次,適合近身扇形斬擊。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 14,
+ "cols": 6,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sword_arc_slash.webp",
+ "imagePng": "sheets/sword_arc_slash.png",
+ "imageHalf": "sheets/half/sword_arc_slash.webp",
+ "seed": 4901,
+ "bytes": 101592
+}
