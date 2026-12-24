@@ -221,3 +221,38 @@ def star_strike(c, t, st):
             r = 0.15 + 0.7 * s * e
             img = add(img, hot(c, _star4(c, math.cos(a) * r, math.sin(a) * r, 0.04 * (1 - u) + 0.01, a), STAR, sig=2, a=0.9 * (1 - u)), 1.0)
     return img
+
+
+FLOW = ("#ffffff", "#fffdf0", "#e8e0c0", "#6a6040")
+
+
+# ===================================================================== wuxing flow (one-shot)
+@fx("wuxing_flow", "五行相生", "nature", frames=24, fps=30, loop=False, w=384, h=384, seed=5206, anchor=(0.5, 0.5),
+    tags=("干支", "五行", "連擊", "相生", "腳下", "可染色", "俯視"),
+    desc="俯視的五行相生:腳下五顆小光珠排成五角形一顆顆亮起,一道光沿著相生的順序繞一圈把它們連起來,繞完一下閃光,五顆珠往外飛散成星點,一圈細環散開。顏色偏白,遊戲裡染上這一招的五行顏色")
+def wuxing_flow(c, t, st):
+    img = c.blank()
+    R, A = c.R, c.A
+    rr = 0.55
+    pts = [(math.cos(-math.pi / 2 + i * math.tau / 5) * rr, math.sin(-math.pi / 2 + i * math.tau / 5) * rr) for i in range(5)]
+    k = min(1.0, t / 0.55)
+    fade = 1 - smooth(0.7, 1.0, t)
+    img = add(img, hot(c, smooth(0.012, 0.0, np.abs(R - rr)) * smooth(0.0, 0.15, t), FLOW, sig=2, a=0.5 * fade), 1.0)
+    for i, (px, py) in enumerate(pts):
+        on = smooth(i * 0.1, i * 0.1 + 0.06, t)
+        if t < 0.62:
+            img = add(img, hot(c, smooth(0.06, 0.03, np.hypot(c.X - px, c.Y - py)), FLOW, sig=3, a=0.9 * on), 1.0)
+    head = k * math.tau
+    rel = (A + math.pi / 2) % math.tau
+    trail = (rel <= head) * np.clip(1 - (head - rel) / 2.2, 0, 1)
+    if t < 0.62:
+        img = add(img, hot(c, smooth(0.022, 0.0, np.abs(R - rr)) * trail, FLOW, sig=3, a=1.0), 1.0)
+    u = np.clip((t - 0.55) / 0.45, 0, 1)
+    if u > 0:
+        e = ease_out(u)
+        img = add(img, layer(hexc("#ffffff") * 1.3, smooth(0.35, 0.0, R) * (1 - smooth(0.0, 0.35, u))), 1.0)
+        for (px, py) in pts:
+            qx, qy = px * (1 + 0.6 * e), py * (1 + 0.6 * e)
+            img = add(img, hot(c, smooth(0.045 * (1 - u) + 0.01, 0.0, np.hypot(c.X - qx, c.Y - qy)), FLOW, sig=3, a=1.0 * (1 - u)), 1.0)
+        img = add(img, hot(c, smooth(0.02, 0.0, np.abs(R - (rr + 0.35 * e))) * (1 - u), FLOW, sig=3, a=0.8), 1.0)
+    return img

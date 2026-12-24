@@ -1,0 +1,32 @@
+{
+ "id": "wuxing_flow",
+ "name": "五行相生",
+ "category": "nature",
+ "tags": [
+  "干支",
+  "五行",
+  "連擊",
+  "相生",
+  "腳下",
+  "可染色",
+  "俯視"
+ ],
+ "description": "俯視的五行相生:腳下五顆小光珠排成五角形一顆顆亮起,一道光沿著相生的順序繞一圈把它們連起來,繞完一下閃光,五顆珠往外飛散成星點,一圈細環散開。顏色偏白,遊戲裡染上這一招的五行顏色",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/wuxing_flow.webp",
+ "imagePng": "sheets/wuxing_flow.png",
+ "imageHalf": "sheets/half/wuxing_flow.webp",
+ "seed": 5206,
+ "bytes": 413988
+}
