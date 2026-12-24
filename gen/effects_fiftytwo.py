@@ -450,3 +450,38 @@ def ult_ready(c, t, st):
         y = base + 0.6 + 0.9 * u
         img = add(img, layer(hexc("#fff0c0"), smooth(0.018, 0.0, np.hypot(X - x0, Y - y)) * (1 - u)), 1.0)
     return img
+
+
+ARRIVE = ("#ffffff", "#eefcff", "#a0e8ff", "#205070")
+
+
+# ===================================================================== arrive (one-shot, side view)
+@fx("arrive_warp", "進房傳送光", "arcane", frames=20, fps=30, loop=False, w=384, h=384, seed=5212, anchor=(0.5, 0.8),
+    tags=("傳送", "進場", "出現", "光柱", "側視", "可染色"),
+    desc="走進新房間時:幾道細光從上方落下、往角色身上收攏,腳下一圈淡藍光環縮小又彈開,最後一陣小光點往外散。很短(0.6 秒),用在角色出現或傳送到的位置")
+def arrive_warp(c, t, st):
+    img = c.blank()
+    X, Y = c.X, c.Y
+    base = -0.6
+    fade = 1 - smooth(0.6, 1.0, t)
+    rng = np.random.default_rng(5212)
+    k = min(1.0, t / 0.4)
+    for i in range(7):
+        x0 = rng.uniform(-0.45, 0.45)
+        x = x0 * (1 - ease_out(k))
+        head = 1.0 - 1.6 * ease_out(k)
+        line = smooth(0.016, 0.0, np.abs(X - x)) * smooth(head - 0.02, head + 0.05, Y) * smooth(head + 0.6, head + 0.1, Y)
+        img = add(img, hot(c, line, ARRIVE, sig=3, a=0.9 * (1 - smooth(0.35, 0.5, t))), 1.0)
+    r = 0.7 - 0.5 * ease_out(k) + 0.6 * ease_out(np.clip((t - 0.4) / 0.6, 0, 1))
+    ell = np.hypot(X / 0.62, (Y - base) / 0.16)
+    img = add(img, hot(c, smooth(0.07, 0.0, np.abs(ell - r)), ARRIVE, sig=3, a=0.9 * fade), 1.0)
+    if 0.35 < t < 0.6:
+        q = 1 - abs(t - 0.45) / 0.15
+        img = add(img, layer(hexc("#ffffff") * 1.2, smooth(0.5, 0.0, np.hypot(X / 0.4, (Y - base - 0.45) / 0.7)) * q), 1.0)
+    u = np.clip((t - 0.42) / 0.58, 0, 1)
+    if u > 0:
+        for _ in range(14):
+            a = rng.uniform(0, math.tau); s = rng.uniform(0.4, 1.0)
+            px = math.cos(a) * 0.65 * s * ease_out(u); py = base + 0.2 + math.sin(a) * 0.35 * s * ease_out(u) + 0.3 * u
+            img = add(img, layer(hexc("#e0f8ff"), smooth(0.018, 0.0, np.hypot(X - px, Y - py)) * (1 - u)), 1.0)
+    return img

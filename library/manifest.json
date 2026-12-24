@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.62.0",
- "count": 581,
+ "version": "0.63.0",
+ "count": 582,
  "categories": {
   "fire": [
    "fire_burst",
@@ -457,6 +457,7 @@
    "swap_portal",
    "hex_burst",
    "fate_slash",
+   "arrive_warp",
    "gd_arcane_matrix",
    "gd_energy_vortex",
    "gd_rainbow_black_hole"
@@ -10147,6 +10148,37 @@
    "imageHalf": "sheets/half/ult_ready.webp",
    "seed": 5211,
    "bytes": 670254
+  },
+  {
+   "id": "arrive_warp",
+   "name": "進房傳送光",
+   "category": "arcane",
+   "tags": [
+    "傳送",
+    "進場",
+    "出現",
+    "光柱",
+    "側視",
+    "可染色"
+   ],
+   "description": "走進新房間時:幾道細光從上方落下、往角色身上收攏,腳下一圈淡藍光環縮小又彈開,最後一陣小光點往外散。很短(0.6 秒),用在角色出現或傳送到的位置",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 20,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.8
+   ],
+   "blend": "normal",
+   "image": "sheets/arrive_warp.webp",
+   "imagePng": "sheets/arrive_warp.png",
+   "imageHalf": "sheets/half/arrive_warp.webp",
+   "seed": 5212,
+   "bytes": 173522
   },
   {
    "id": "dg_alchemy_sulfur",
