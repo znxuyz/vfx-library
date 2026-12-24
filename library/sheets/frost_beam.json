@@ -1,0 +1,30 @@
+{
+ "id": "frost_beam",
+ "name": "寒冰射線",
+ "category": "ice",
+ "tags": [
+  "光束",
+  "冰",
+  "持續",
+  "循環",
+  "穿透"
+ ],
+ "description": "一道從左往右射出去的寒冰光束:白色的芯、淡藍的外光,束身上冰霜一節一節往前流,周圍飄著細小的冰晶,出口有一團冷光。無縫循環,拉長、旋轉後鋪在持續光束上。",
+ "frameWidth": 640,
+ "frameHeight": 160,
+ "frames": 24,
+ "cols": 4,
+ "rows": 6,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.03,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/frost_beam.webp",
+ "imagePng": "sheets/frost_beam.png",
+ "imageHalf": "sheets/half/frost_beam.webp",
+ "seed": 4003,
+ "bytes": 419908
+}

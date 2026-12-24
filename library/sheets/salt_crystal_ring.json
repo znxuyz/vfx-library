@@ -1,0 +1,31 @@
+{
+ "id": "salt_crystal_ring",
+ "name": "結晶鹽圈",
+ "category": "ice",
+ "tags": [
+  "結晶",
+  "鹽",
+  "護盾",
+  "減速",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一圈白藍色鹽結晶:十二根尖尖的晶柱圍成一圈慢慢轉,晶面一閃一閃,地上有一層淡淡的結晶霜。平貼地上循環播,適合跟著角色的護身圈或減速區。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/salt_crystal_ring.webp",
+ "imagePng": "sheets/salt_crystal_ring.png",
+ "imageHalf": "sheets/half/salt_crystal_ring.webp",
+ "seed": 4002,
+ "bytes": 1914222
+}

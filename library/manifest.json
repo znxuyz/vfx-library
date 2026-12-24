@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.34.0",
- "count": 477,
+ "version": "0.35.0",
+ "count": 480,
  "categories": {
   "fire": [
    "fire_burst",
@@ -47,6 +47,8 @@
    "frost_breath",
    "ice_spikes",
    "ice_lance",
+   "salt_crystal_ring",
+   "frost_beam",
    "dg_alchemy_silver",
    "dg_alchemy_alElectrum",
    "dg_astro_pMercury",
@@ -167,7 +169,8 @@
    "stone_pillar",
    "quake_stomp",
    "orbit_rocks",
-   "knockup_spikes"
+   "knockup_spikes",
+   "gravity_well"
   ],
   "water": [
    "water_splash",
@@ -8577,6 +8580,97 @@
    "imageHalf": "sheets/half/powder_mine.webp",
    "seed": 3905,
    "bytes": 134744
+  },
+  {
+   "id": "gravity_well",
+   "name": "重力井",
+   "category": "earth",
+   "tags": [
+    "重力",
+    "減速",
+    "地面",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一圈土金色重力井:外圈是一圈慢慢轉的山形刻紋,裡面一道道塵土光痕往中心捲進去,中心一點暗暗的重心在呼吸。平貼地上循環播,適合減速、拉怪、壓制區域。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/gravity_well.webp",
+   "imagePng": "sheets/gravity_well.png",
+   "imageHalf": "sheets/half/gravity_well.webp",
+   "seed": 4001,
+   "bytes": 1796578
+  },
+  {
+   "id": "salt_crystal_ring",
+   "name": "結晶鹽圈",
+   "category": "ice",
+   "tags": [
+    "結晶",
+    "鹽",
+    "護盾",
+    "減速",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一圈白藍色鹽結晶:十二根尖尖的晶柱圍成一圈慢慢轉,晶面一閃一閃,地上有一層淡淡的結晶霜。平貼地上循環播,適合跟著角色的護身圈或減速區。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 40,
+   "cols": 6,
+   "rows": 7,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/salt_crystal_ring.webp",
+   "imagePng": "sheets/salt_crystal_ring.png",
+   "imageHalf": "sheets/half/salt_crystal_ring.webp",
+   "seed": 4002,
+   "bytes": 1914222
+  },
+  {
+   "id": "frost_beam",
+   "name": "寒冰射線",
+   "category": "ice",
+   "tags": [
+    "光束",
+    "冰",
+    "持續",
+    "循環",
+    "穿透"
+   ],
+   "description": "一道從左往右射出去的寒冰光束:白色的芯、淡藍的外光,束身上冰霜一節一節往前流,周圍飄著細小的冰晶,出口有一團冷光。無縫循環,拉長、旋轉後鋪在持續光束上。",
+   "frameWidth": 640,
+   "frameHeight": 160,
+   "frames": 24,
+   "cols": 4,
+   "rows": 6,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.03,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/frost_beam.webp",
+   "imagePng": "sheets/frost_beam.png",
+   "imageHalf": "sheets/half/frost_beam.webp",
+   "seed": 4003,
+   "bytes": 419908
   },
   {
    "id": "dg_alchemy_sulfur",

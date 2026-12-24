@@ -1,0 +1,30 @@
+{
+ "id": "gravity_well",
+ "name": "重力井",
+ "category": "earth",
+ "tags": [
+  "重力",
+  "減速",
+  "地面",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一圈土金色重力井:外圈是一圈慢慢轉的山形刻紋,裡面一道道塵土光痕往中心捲進去,中心一點暗暗的重心在呼吸。平貼地上循環播,適合減速、拉怪、壓制區域。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 40,
+ "cols": 6,
+ "rows": 7,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/gravity_well.webp",
+ "imagePng": "sheets/gravity_well.png",
+ "imageHalf": "sheets/half/gravity_well.webp",
+ "seed": 4001,
+ "bytes": 1796578
+}
