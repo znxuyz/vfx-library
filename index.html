@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>特效素材庫預覽</title>
-<meta name="claude:search" content="A preview page for a library of 2D frame-by-frame visual effect sprite sheets: fire, ice, lightning, holy light, dark, wind, earth, water, hits, smoke, explosions and magic circles. Each effect plays on its own small stage; click one to watch it large on a dark, lavender, white or checkerboard ground, change the speed, and mark favourites. Like a game asset store or VFX gallery, with a picks list to copy or send.">
+<meta name="claude:search" content="A preview page for a library of 2D frame-by-frame visual effect sprite sheets: fire, ice, lightning, holy light, dark, wind, earth, water, hits, smoke, explosions and magic circles. Each effect plays on its own small tile; click one to watch it cast in a small 3D dungeon room where a hero hits three monsters, or flat on a dark, lavender, white or checkerboard ground, change the speed, and mark favourites. Like a game asset store or VFX gallery, with a picks list to copy or send.">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#f4f1fa,#100e1b);--panel:light-dark(#ffffff,#1a1729);--ink:light-dark(#1b1730,#efeaff);
@@ -22,6 +22,10 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:800;lett
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#151223}
 .stage canvas{width:100%;height:100%;display:block}
+.stage #arena{position:absolute;inset:0}
+.stage[data-mode=arena] #big,.stage[data-mode=flat] #arena{visibility:hidden}
+footer.credit{max-width:1240px;margin:0 auto;padding:12px 16px 36px;font-size:13px;color:var(--muted,#a8a0bc)}footer.credit a{color:inherit}
+.stagenote{position:absolute;left:10px;bottom:8px;margin:0;font-size:13px;color:#e8e2f6;background:rgba(14,10,24,.72);padding:4px 10px;border-radius:8px}
 .stage[data-bg=lav]{background:var(--floor)}.stage[data-bg=white]{background:#fafafa}
 .stage[data-bg=check],.tile .cv[data-bg=check]{background:repeating-conic-gradient(#9a96a8 0 25%,#d8d5e0 0 50%) 0 0/24px 24px}
 .info h2{margin:0 0 4px;font-size:26px;line-height:1.15}
@@ -161,12 +165,18 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
     <p id="sub">自己烘焙的 2D 序列幀特效，點任何一格就會在大舞台播放。喜歡的按「選」，最後把清單交給我。</p>
   </div>
   <section class="hero">
-    <div class="stage" id="stage" data-bg="dark"><canvas id="big" width="800" height="600" aria-label="特效大舞台"></canvas></div>
+    <div class="stage" id="stage" data-bg="dark" data-mode="arena"><canvas id="big" width="800" height="600" aria-label="特效大舞台"></canvas><canvas id="arena" aria-label="地城實戰:玩家放出這款特效打中敵人"></canvas><p class="stagenote" id="stagenote" hidden></p></div>
     <div class="info">
       <h2 id="nm">載入中…</h2>
       <p class="meta" id="meta"></p>
       <p class="desc" id="desc"></p>
       <div class="row">
+        <div class="seg mode" role="group" aria-label="預覽方式">
+          <button data-mode="arena" aria-pressed="true">地城實戰</button>
+          <button data-mode="flat" aria-pressed="false">平面細看</button>
+        </div>
+      </div>
+      <div class="row" id="bgrow" hidden>
         <div class="seg" role="group" aria-label="背景">
           <button data-bg="dark" aria-pressed="true">深色</button>
           <button data-bg="lav" aria-pressed="false">地板紫</button>
@@ -308,6 +318,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
   <div class="grid" id="grid"></div>
   <p class="foot">每款都有完整版、半解析度版（給比較慢的平板和 Chromebook）和無損 PNG。法陣有「召喚」和「常駐」兩版，常駐版可以無縫循環。小格子用半解析度播放，大舞台是完整版。</p>
 </main>
+<footer class="credit"><p>標著 00GameDevs 的特效來自 <a href="https://github.com/00vchannel/00GameDevs-VFX-Library">00GameDevs VFX Library</a>,MIT 授權,Copyright (c) 2026 00GameDevs (@00vchannel),授權全文在 <a href="library/ext/00gamedevs/LICENSE.txt">LICENSE</a>。這裡是用遊戲鏡頭角度錄成的序列圖。地城實戰的場地、角色和敵人是預覽用的簡單模型,不是遊戲裡的美術。</p></footer>
 <div class="bar">
   <div class="in">
     <strong id="cnt">還沒選</strong>
@@ -318,6 +329,8 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;background:va
   </div>
 </div>
 <script src="player/bundle.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="player/arena3d.js"></script>
 <script>
 {
 const CAT = {fire:"火焰",ice:"冰霜",lightning:"雷電",holy:"聖光",dark:"暗影",wind:"風",earth:"大地",water:"水",
@@ -423,7 +436,8 @@ async function bakeBig() {
   let sh;
   try { sh = await (curVar >= 0 ? lib.variant(m.id, curVar) : bigLook ? lib.sheetLook(m.id, bigLook) : lib.sheet(m.id)); }
   catch (e) { try { sh = await half.sheet(m.id); } catch (e2) { if (cur === m) bigErr = true; return; } }
-  if (cur === m) { bigSheet = sh; bigFx = new VFX.Effect(sh, { look: bigLook || {}, loop: true }); }
+  if (cur === m) { bigSheet = sh; bigFx = new VFX.Effect(sh, { look: bigLook || {}, loop: true });
+    applyMode(); if (arena && !isClip(m) && curVar < 0) try { arena.play(m, sh); } catch (e) {} }
 }
 
 // draw frame time t of the big effect with the whole look (trail, mirror, sparks)
@@ -472,6 +486,19 @@ function buildCats() {
     };
     box.insertBefore(b, box.children[1] || null);
   }
+  /* 00GameDevs 特效庫(MIT)錄成的看板圖:多一顆分類鈕 */
+  const gd = lib.manifest.effects.filter(e => /^gd_/.test(e.id));
+  if (gd.length) {
+    const b = el("button", null, "00GameDevs");
+    b.append(el("span", "n", String(gd.length)));
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      curCat = "gd";
+      for (const x of box.children) x.setAttribute("aria-pressed", x === b);
+      for (const t of tiles) t.box.hidden = !/^gd_/.test(t.meta.id);
+    };
+    box.insertBefore(b, box.children[2] || null);
+  }
   /* 這一輪新做和重做的特效:多一顆分類鈕,格子上標「新」「重做」 */
   fetch("library/changes.json").then(r => r.ok ? r.json() : null).then(ch => {
     if (!ch) return;
@@ -512,7 +539,7 @@ function buildGrid() {
 
 function setBg(bg) {
   $("#stage").dataset.bg = bg;
-  for (const b of document.querySelectorAll(".seg button")) b.setAttribute("aria-pressed", b.dataset.bg === bg);
+  for (const b of document.querySelectorAll(".seg:not(.mode) button")) b.setAttribute("aria-pressed", b.dataset.bg === bg);
   for (const t of tiles) t.box.querySelector(".cv").dataset.bg = bg;
 }
 
@@ -521,7 +548,7 @@ function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now; clock += dt;
   bigT += dt * speed;
   const big = $("#big"), bctx = big.getContext("2d");
-  if (cur && bigSheet) drawBig(bctx, big.width, big.height, bigT);
+  if (cur && bigSheet) { if ($("#stage").dataset.mode === "flat") drawBig(bctx, big.width, big.height, bigT); }
   else if (cur) { bctx.clearRect(0, 0, big.width, big.height); bctx.fillStyle = "rgba(255,255,255,.5)"; bctx.font = "22px sans-serif";
     bctx.textAlign = "center"; bctx.fillText(bigErr ? "這款沒載到,點一下格子再試" : "載入中…", big.width / 2, big.height / 2); }
   for (const t of tiles) {
@@ -538,8 +565,28 @@ function sizeBig() {
   c.width = Math.round(r.width * d); c.height = Math.round(r.height * d);
 }
 
-for (const b of document.querySelectorAll(".seg button")) b.onclick = () => setBg(b.dataset.bg);
-$("#replay").onclick = () => { bigT = 0; };
+for (const b of document.querySelectorAll(".seg:not(.mode) button")) b.onclick = () => setBg(b.dataset.bg);
+$("#replay").onclick = () => { bigT = 0; if (arena) arena.replay(); };
+
+/* 地城實戰:用 player/arena3d.js 在小地城裡讓玩家放出這款,打中三隻敵人(遊戲畫面錄影那幾款照舊平面播) */
+let arena = null, viewMode = "arena";
+try { if (window.THREE && window.Arena3D) arena = Arena3D.create($("#arena"), { speed: () => speed }); } catch (e) { arena = null; }
+function isClip(m) { return !!(m && (m.clip || /^dg_/.test(m.id))); }
+function applyMode() {
+  const clip = isClip(cur) || curVar >= 0, m = arena && !clip ? viewMode : "flat";
+  $("#stage").dataset.mode = m;
+  $("#bgrow").hidden = m !== "flat";
+  const note = $("#stagenote");
+  note.hidden = !(viewMode === "arena" && (clip || !arena));
+  note.textContent = !arena ? "這台裝置開不了立體畫面,先用平面播" : "這款是遊戲畫面錄影,直接平面播";
+  if (arena) arena.pause(m !== "arena");
+}
+for (const b of document.querySelectorAll(".seg.mode button")) b.onclick = () => {
+  viewMode = b.dataset.mode;
+  for (const x of document.querySelectorAll(".seg.mode button")) x.setAttribute("aria-pressed", x === b);
+  applyMode();
+  if (viewMode === "arena" && arena && bigSheet && cur && !isClip(cur)) arena.play(cur, bigSheet);
+};
 $("#pickBig").onclick = () => { if (cur) toggle(cur.id); };
 
 function lookSummary(L) {
