@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.54.0",
- "count": 570,
+ "version": "0.55.0",
+ "count": 572,
  "categories": {
   "fire": [
    "fire_burst",
@@ -253,6 +253,8 @@
    "rush_slashes",
    "dash_afterimage_trail",
    "spirit_fox_bite",
+   "tough_break",
+   "super_break",
    "dg_alchemy_salt",
    "dg_alchemy_lead",
    "dg_alchemy_iron",
@@ -9793,6 +9795,68 @@
    "imageHalf": "sheets/half/gravity_lens.webp",
    "seed": 5103,
    "bytes": 903096
+  },
+  {
+   "id": "tough_break",
+   "name": "護甲擊破",
+   "category": "impact",
+   "tags": [
+    "擊破",
+    "破甲",
+    "碎片",
+    "命中",
+    "可染色",
+    "俯視"
+   ],
+   "description": "俯視的擊破:一層六角形的護甲殼先亮一下、裂出六道縫,接著六塊甲片往外飛散、轉著變小,中間一陣白光和一圈衝擊環。顏色偏白,遊戲裡會染上擊破屬性的顏色",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/tough_break.webp",
+   "imagePng": "sheets/tough_break.png",
+   "imageHalf": "sheets/half/tough_break.webp",
+   "seed": 5201,
+   "bytes": 607074
+  },
+  {
+   "id": "super_break",
+   "name": "超擊破金裂",
+   "category": "impact",
+   "tags": [
+    "超擊破",
+    "擊破",
+    "真實傷害",
+    "金",
+    "命中",
+    "俯視"
+   ],
+   "description": "俯視的超擊破:一道金色的 X 形裂痕瞬間撕開,裂縫裡透出白熱的光,接著一下很硬的白閃和放射光芒,金色碎屑往四周噴,最後裂痕慢慢暗掉",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/super_break.webp",
+   "imagePng": "sheets/super_break.png",
+   "imageHalf": "sheets/half/super_break.webp",
+   "seed": 5202,
+   "bytes": 796710
   },
   {
    "id": "dg_alchemy_sulfur",

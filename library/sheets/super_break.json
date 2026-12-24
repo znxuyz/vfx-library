@@ -1,0 +1,31 @@
+{
+ "id": "super_break",
+ "name": "超擊破金裂",
+ "category": "impact",
+ "tags": [
+  "超擊破",
+  "擊破",
+  "真實傷害",
+  "金",
+  "命中",
+  "俯視"
+ ],
+ "description": "俯視的超擊破:一道金色的 X 形裂痕瞬間撕開,裂縫裡透出白熱的光,接著一下很硬的白閃和放射光芒,金色碎屑往四周噴,最後裂痕慢慢暗掉",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/super_break.webp",
+ "imagePng": "sheets/super_break.png",
+ "imageHalf": "sheets/half/super_break.webp",
+ "seed": 5202,
+ "bytes": 796710
+}
