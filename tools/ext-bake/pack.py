@@ -23,12 +23,18 @@ PICK = {
  'ice-pillar-skill': ('ice', ['冰柱', '突刺'], None), 'hellfire-pillar': ('fire', ['火柱', '獄炎'], None),
  'fireworks-bloom': ('reward', ['煙火', '慶祝'], None), 'celestial-arrow-rain': ('holy', ['箭雨', '星'], None),
  'rolling-fireburst': ('explosion', ['火', '翻滾'], None),
+ 'lightning-fire-tornado': ('fire', ['雷', '火', '龍捲'], None), 'colorful-big-explosion': ('explosion', ['爆炸', '彩色'], None),
+ 'thousand-slashes': ('impact', ['斬擊', '千刃'], None), 'energy-blade-flying-slash': ('impact', ['斬擊', '飛斬'], None),
+ 'dark-gravity-sphere': ('dark', ['重力', '黑洞', '法陣'], None), 'energy-sword-wave': ('impact', ['劍氣', '爆發'], None),
 }
+DIRS = {'lightning-fire-tornado': '/home/user/refbake/out30', 'colorful-big-explosion': '/home/user/refbake/out30',
+        'thousand-slashes': '/home/user/refbake/out36b', 'energy-blade-flying-slash': '/home/user/refbake/out36b',
+        'dark-gravity-sphere': '/home/user/refbake/out36b', 'energy-sword-wave': '/home/user/refbake/out36b'}
 ALT = {'meteor-strike', 'dark-pillar-burst', 'precision-sword-rain', 'starblade-explosion', 'ice-pillar-skill', 'hellfire-pillar',
        'fireworks-bloom', 'darkchain-detonation', 'golden-chain-rain', 'sacred-relic-descent'}
 items = []
 for gid, (ourcat, tags, tint) in PICK.items():
-    sd = SRC + '36' if gid in ALT else SRC
+    sd = DIRS.get(gid) or (SRC + '36' if gid in ALT else SRC)
     j = json.load(open(f'{sd}/{gid}.json')); im = Image.open(f'{sd}/{gid}.png').convert('RGBA')
     c = cat[gid]; nid = 'gd_' + gid.replace('-', '_')
     im.save(f'{DST}/{nid}.webp', 'WEBP', quality=78, method=4)
