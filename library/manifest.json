@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.36.0",
- "count": 483,
+ "version": "0.37.0",
+ "count": 486,
  "categories": {
   "fire": [
    "fire_burst",
@@ -122,6 +122,7 @@
    "shadow_step",
    "mark_rune_detonate",
    "tether_chain",
+   "death_brand",
    "dg_astro_pMoon",
    "dg_astro_pUranus",
    "dg_astro_pPluto",
@@ -182,6 +183,7 @@
    "water_fish_bolt",
    "abyss_whirlpool",
    "rain_circle",
+   "trident_wave",
    "dg_alchemy_azoth",
    "dg_alchemy_quick",
    "dg_alchemy_distill",
@@ -403,7 +405,8 @@
    "thorn_burst",
    "root_snare",
    "trap_snap",
-   "vine_patch"
+   "vine_patch",
+   "sunflower_bloom"
   ],
   "scifi": [
    "plasma_bolt",
@@ -8767,6 +8770,99 @@
    "imageHalf": "sheets/half/rain_circle.webp",
    "seed": 4103,
    "bytes": 1257940
+  },
+  {
+   "id": "trident_wave",
+   "name": "海王三叉浪",
+   "category": "water",
+   "tags": [
+    "浪",
+    "水",
+    "穿透",
+    "擊退",
+    "投射物",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一道弧形浪頭往右推進:前緣白色浪花翻捲,後面拖著一片漸淡的藍色水面和三道三叉戟的水痕,浪花一直在翻。平貼地上跟著投射物走、循環播,適合穿透擊退的水系飛行招。",
+   "frameWidth": 384,
+   "frameHeight": 256,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/trident_wave.webp",
+   "imagePng": "sheets/trident_wave.png",
+   "imageHalf": "sheets/half/trident_wave.webp",
+   "seed": 4201,
+   "bytes": 587486
+  },
+  {
+   "id": "sunflower_bloom",
+   "name": "向日葵綻放",
+   "category": "nature",
+   "tags": [
+    "花",
+    "治療",
+    "愛心",
+    "地面",
+    "俯視"
+   ],
+   "description": "俯視的一朵向日葵從地面綻開:先冒出一圈綠葉,金色花瓣一片片往外打開,花心亮起一圈光,最後輕輕收成柔光。平貼地上播一次,適合種花、補血、祝福。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 30,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sunflower_bloom.webp",
+   "imagePng": "sheets/sunflower_bloom.png",
+   "imageHalf": "sheets/half/sunflower_bloom.webp",
+   "seed": 4202,
+   "bytes": 621762
+  },
+  {
+   "id": "death_brand",
+   "name": "冥王死印",
+   "category": "dark",
+   "tags": [
+    "印記",
+    "暗",
+    "屍爆",
+    "標記",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的紫黑色死印:一圈缺口慢慢轉的符文環,中間一個像冥王星符號的十字鉤,一圈紫焰往上竄,一閃一閃的。平貼在被標記的怪腳下循環播,適合死了就爆、標記倒數這類印記。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 30,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/death_brand.webp",
+   "imagePng": "sheets/death_brand.png",
+   "imageHalf": "sheets/half/death_brand.webp",
+   "seed": 4203,
+   "bytes": 940386
   },
   {
    "id": "dg_alchemy_sulfur",

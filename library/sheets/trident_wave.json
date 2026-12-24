@@ -1,0 +1,32 @@
+{
+ "id": "trident_wave",
+ "name": "海王三叉浪",
+ "category": "water",
+ "tags": [
+  "浪",
+  "水",
+  "穿透",
+  "擊退",
+  "投射物",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一道弧形浪頭往右推進:前緣白色浪花翻捲,後面拖著一片漸淡的藍色水面和三道三叉戟的水痕,浪花一直在翻。平貼地上跟著投射物走、循環播,適合穿透擊退的水系飛行招。",
+ "frameWidth": 384,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/trident_wave.webp",
+ "imagePng": "sheets/trident_wave.png",
+ "imageHalf": "sheets/half/trident_wave.webp",
+ "seed": 4201,
+ "bytes": 587486
+}

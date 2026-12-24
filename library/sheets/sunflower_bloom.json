@@ -1,0 +1,30 @@
+{
+ "id": "sunflower_bloom",
+ "name": "向日葵綻放",
+ "category": "nature",
+ "tags": [
+  "花",
+  "治療",
+  "愛心",
+  "地面",
+  "俯視"
+ ],
+ "description": "俯視的一朵向日葵從地面綻開:先冒出一圈綠葉,金色花瓣一片片往外打開,花心亮起一圈光,最後輕輕收成柔光。平貼地上播一次,適合種花、補血、祝福。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sunflower_bloom.webp",
+ "imagePng": "sheets/sunflower_bloom.png",
+ "imageHalf": "sheets/half/sunflower_bloom.webp",
+ "seed": 4202,
+ "bytes": 621762
+}

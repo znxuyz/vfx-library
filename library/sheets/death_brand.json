@@ -1,0 +1,31 @@
+{
+ "id": "death_brand",
+ "name": "冥王死印",
+ "category": "dark",
+ "tags": [
+  "印記",
+  "暗",
+  "屍爆",
+  "標記",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的紫黑色死印:一圈缺口慢慢轉的符文環,中間一個像冥王星符號的十字鉤,一圈紫焰往上竄,一閃一閃的。平貼在被標記的怪腳下循環播,適合死了就爆、標記倒數這類印記。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 30,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/death_brand.webp",
+ "imagePng": "sheets/death_brand.png",
+ "imageHalf": "sheets/half/death_brand.webp",
+ "seed": 4203,
+ "bytes": 940386
+}
