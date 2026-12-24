@@ -1138,6 +1138,31 @@
     "fire",
     "arcane"
    ]
+  },
+  {
+   "id": "gd_rainbow_black_hole",
+   "source": "rainbow-black-hole",
+   "name": "七彩黑洞",
+   "en": "Rainbow Black Hole",
+   "category": "arcane",
+   "tags": [
+    "黑洞",
+    "彩虹",
+    "吸入",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/rainbow-black-hole/",
+   "school": [
+    "astral"
+   ]
   }
  ]
 }

@@ -30,13 +30,14 @@ PICK = {
  'shadow-glaive': ('projectile', ['暗', '投射物', '迴旋刃'], None), 'smoke-column': ('smoke', ['煙', '煙柱'], None),
  'steam-jet': ('smoke', ['水', '蒸氣'], None), 'azure-sweep': ('impact', ['斬擊', '橫掃'], None),
  'rainbow-flame': ('fire', ['火', '彩虹', '法陣'], None),
+ 'rainbow-black-hole': ('arcane', ['黑洞', '彩虹', '吸入'], None),
 }
 DIRS = {'lightning-fire-tornado': '/home/user/refbake/out30', 'colorful-big-explosion': '/home/user/refbake/out30',
         'thousand-slashes': '/home/user/refbake/out36b', 'energy-blade-flying-slash': '/home/user/refbake/out36b',
         'dark-gravity-sphere': '/home/user/refbake/out36b', 'energy-sword-wave': '/home/user/refbake/out36b',
         'frost-wheel': '/home/user/refbake/out12', 'spiral-gale': '/home/user/refbake/out12', 'shadow-glaive': '/home/user/refbake/out12',
         'smoke-column': '/home/user/refbake/out12', 'steam-jet': '/home/user/refbake/out12', 'azure-sweep': '/home/user/refbake/out30',
-        'rainbow-flame': '/home/user/refbake/out30'}
+        'rainbow-flame': '/home/user/refbake/out30', 'rainbow-black-hole': '/home/user/refbake/out30'}
 ALT = {'meteor-strike', 'dark-pillar-burst', 'precision-sword-rain', 'starblade-explosion', 'ice-pillar-skill', 'hellfire-pillar',
        'fireworks-bloom', 'darkchain-detonation', 'golden-chain-rain', 'sacred-relic-descent'}
 items = []

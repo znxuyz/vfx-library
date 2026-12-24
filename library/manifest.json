@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.50.0",
- "count": 560,
+ "version": "0.51.0",
+ "count": 561,
  "categories": {
   "fire": [
    "fire_burst",
@@ -445,7 +445,8 @@
    "teleport_in",
    "swap_portal",
    "gd_arcane_matrix",
-   "gd_energy_vortex"
+   "gd_energy_vortex",
+   "gd_rainbow_black_hole"
   ],
   "character": [
    "hero_idle",
@@ -25301,6 +25302,41 @@
    "licenseFile": "ext/00gamedevs/LICENSE",
    "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
    "sourceId": "rainbow-flame"
+  },
+  {
+   "id": "gd_rainbow_black_hole",
+   "name": "七彩黑洞",
+   "category": "arcane",
+   "tags": [
+    "黑洞",
+    "彩虹",
+    "吸入",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "七彩黑洞(Rainbow Black Hole):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_rainbow_black_hole.webp",
+   "imagePng": "ext/00gamedevs/gd_rainbow_black_hole.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_rainbow_black_hole.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "rainbow-black-hole"
   }
  ],
  "uses": "uses.json",
