@@ -342,3 +342,70 @@ def relic_gain(c, t, st):
         y = base_y + 1.4 * u
         img = add(img, layer(hexc("#fff2c0"), smooth(0.02, 0.0, np.hypot(X - x0 * (1 - 0.3 * u), Y - y)) * (1 - u)), 1.0)
     return img
+
+
+HEAL = ("#ffffff", "#f0fff4", "#a8f0c0", "#2a6a40")
+SHLD = ("#ffffff", "#eef8ff", "#a8d8ff", "#2a5080")
+
+
+# ===================================================================== heal rise (one-shot, side view)
+@fx("heal_rise", "回復光點", "support", frames=24, fps=30, loop=False, w=384, h=384, seed=5209, anchor=(0.5, 0.8),
+    tags=("治療", "回復", "補血", "十字", "側視"),
+    desc="補血的那一下:腳下一圈淡綠光環往外散,幾個綠白色的小十字和光點從身上往上飄、慢慢變淡,身體周圍有一層柔柔的綠光一亮就退")
+def heal_rise(c, t, st):
+    img = c.blank()
+    X, Y = c.X, c.Y
+    base = -0.6
+    fade = 1 - smooth(0.6, 1.0, t)
+    e = ease_out(min(1.0, t / 0.5))
+    ell = np.hypot(X / 0.6, (Y - base) / 0.15)
+    img = add(img, hot(c, smooth(0.07, 0.0, np.abs(ell - (0.4 + 0.6 * e))) * (1 - smooth(0.3, 0.8, t)), HEAL, sig=3, a=0.9), 1.0)
+    glow = smooth(0.55, 0.0, np.hypot(X / 0.7, (Y - 0.05) / 1.0)) * (1 - smooth(0.0, 0.45, t)) * smooth(0.0, 0.08, t)
+    img = add(img, layer(hexc("#a8f0c0"), glow * 0.35), 1.0)
+    rng = np.random.default_rng(5209)
+    for k in range(9):
+        x0 = rng.uniform(-0.45, 0.45); off = rng.uniform(0, 0.35); sp = rng.uniform(0.9, 1.3)
+        u = (t - off) * sp / 0.8
+        if u <= 0 or u >= 1:
+            continue
+        y = base + 0.2 + 1.3 * ease_out(u)
+        s = 0.06 * (1.0 if k % 2 == 0 else 0.6)
+        dx, dy = np.abs(X - x0), np.abs(Y - y)
+        cross = np.maximum((dx < s * 0.3) * (dy < s), (dy < s * 0.3) * (dx < s)).astype(float)
+        img = add(img, hot(c, cross, HEAL, sig=2, a=1.0 * (1 - u)), 1.0)
+    for _ in range(14):
+        x0 = rng.uniform(-0.55, 0.55); off = rng.uniform(0, 0.5)
+        u = (t - off) / 0.6
+        if u <= 0 or u >= 1:
+            continue
+        y = base + 1.4 * u
+        img = add(img, layer(hexc("#e0ffe8"), smooth(0.018, 0.0, np.hypot(X - x0, Y - y)) * (1 - u)), 1.0)
+    return img * fade if False else img
+
+
+# ===================================================================== shield up (one-shot)
+@fx("shield_up", "護盾展開", "support", frames=24, fps=30, loop=False, w=384, h=384, seed=5210, anchor=(0.5, 0.5),
+    tags=("護盾", "防禦", "六角", "泡泡", "可染色"),
+    desc="得到護盾的那一下:一顆淡藍的泡泡從身上張開,表面浮出一格格六角形的光紋由下往上掃過,邊緣亮一圈,最後六角紋淡掉、只留一層薄薄的泡泡邊慢慢消失")
+def shield_up(c, t, st):
+    img = c.blank()
+    X, Y, R = c.X, c.Y, c.R
+    e = ease_out(min(1.0, t / 0.25))
+    r = 0.35 + 0.5 * e
+    fade = 1 - smooth(0.55, 1.0, t)
+    inside = smooth(r, r - 0.02, R)
+    rim = smooth(0.03, 0.0, np.abs(R - r))
+    img = add(img, layer(hexc("#a8d8ff"), inside * (0.12 + 0.25 * smooth(r * 0.3, r, R)) * fade), 1.0)
+    img = add(img, hot(c, rim, SHLD, sig=4, a=1.0 * fade), 1.0)
+    s = 0.12
+    q = X / (s * 1.5)
+    rr = Y / (s * math.sqrt(3)) - 0.5 * np.round(q) % 1
+    hx = np.abs(q - np.round(q)) * 1.5
+    hy = np.abs(Y / (s * math.sqrt(3)) - np.round(Y / (s * math.sqrt(3)) - 0.5 * (np.round(q) % 2)) - 0.5 * (np.round(q) % 2))
+    edge = np.maximum(hx * 0.0 + np.abs(hy) * 2, hx * 1.1 + np.abs(hy)) 
+    grid = smooth(0.08, 0.0, np.abs(edge - 0.95))
+    sweep = smooth(0.22, 0.0, np.abs(Y - (-r + 2 * r * min(1.0, t / 0.55))))
+    img = add(img, hot(c, grid * inside * (0.25 + sweep) * (1 - smooth(0.4, 0.8, t)), SHLD, sig=2, a=0.9), 1.0)
+    if t < 0.2:
+        img = add(img, layer(hexc("#ffffff") * 1.2, smooth(0.4, 0.0, R) * (1 - t / 0.2)), 1.0)
+    return img

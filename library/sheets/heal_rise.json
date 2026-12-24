@@ -1,0 +1,30 @@
+{
+ "id": "heal_rise",
+ "name": "回復光點",
+ "category": "support",
+ "tags": [
+  "治療",
+  "回復",
+  "補血",
+  "十字",
+  "側視"
+ ],
+ "description": "補血的那一下:腳下一圈淡綠光環往外散,幾個綠白色的小十字和光點從身上往上飄、慢慢變淡,身體周圍有一層柔柔的綠光一亮就退",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.8
+ ],
+ "blend": "normal",
+ "image": "sheets/heal_rise.webp",
+ "imagePng": "sheets/heal_rise.png",
+ "imageHalf": "sheets/half/heal_rise.webp",
+ "seed": 5209,
+ "bytes": 298208
+}

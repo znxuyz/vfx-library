@@ -1,0 +1,30 @@
+{
+ "id": "shield_up",
+ "name": "護盾展開",
+ "category": "support",
+ "tags": [
+  "護盾",
+  "防禦",
+  "六角",
+  "泡泡",
+  "可染色"
+ ],
+ "description": "得到護盾的那一下:一顆淡藍的泡泡從身上張開,表面浮出一格格六角形的光紋由下往上掃過,邊緣亮一圈,最後六角紋淡掉、只留一層薄薄的泡泡邊慢慢消失",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/shield_up.webp",
+ "imagePng": "sheets/shield_up.png",
+ "imageHalf": "sheets/half/shield_up.webp",
+ "seed": 5210,
+ "bytes": 1027516
+}
