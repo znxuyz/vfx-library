@@ -35,6 +35,8 @@ PICK = {
  'electric-magic-arrow-strike': ('projectile', ['雷', '投射物', '箭'], None),
  'radiant-beam': ('holy', ['光束', '聖光', '直線'], None), 'venom-stream': ('poison', ['毒', '噴流', '直線'], None),
  'prism-parry': ('support', ['格擋', '水晶', '護盾'], None),
+ 'dimensional-rend': ('impact', ['斬擊', '裂空', '亂斬'], None), 'magma-fissure': ('earth', ['岩漿', '地裂', '直線'], None),
+ 'starblade-cataclysm': ('explosion', ['星屑', '金', '噴發'], None),
 }
 DIRS = {'lightning-fire-tornado': '/home/user/refbake/out30', 'colorful-big-explosion': '/home/user/refbake/out30',
         'thousand-slashes': '/home/user/refbake/out36b', 'energy-blade-flying-slash': '/home/user/refbake/out36b',
@@ -42,7 +44,8 @@ DIRS = {'lightning-fire-tornado': '/home/user/refbake/out30', 'colorful-big-expl
         'frost-wheel': '/home/user/refbake/out12', 'spiral-gale': '/home/user/refbake/out12', 'shadow-glaive': '/home/user/refbake/out12',
         'smoke-column': '/home/user/refbake/out12', 'steam-jet': '/home/user/refbake/out12', 'azure-sweep': '/home/user/refbake/out30',
         'rainbow-flame': '/home/user/refbake/out30', 'rainbow-black-hole': '/home/user/refbake/out30',
-        'plasma-bolt': '/home/user/refbake/out12', 'arcane-missile': '/home/user/refbake/out12', 'electric-magic-arrow-strike': '/home/user/refbake/out12'}
+        'plasma-bolt': '/home/user/refbake/out12', 'arcane-missile': '/home/user/refbake/out12', 'electric-magic-arrow-strike': '/home/user/refbake/out12',
+        'dimensional-rend': '/home/user/refbake/out36', 'magma-fissure': '/home/user/refbake/out', 'starblade-cataclysm': '/home/user/refbake/out30'}
 ALT = {'meteor-strike', 'dark-pillar-burst', 'precision-sword-rain', 'starblade-explosion', 'ice-pillar-skill', 'hellfire-pillar',
        'fireworks-bloom', 'darkchain-detonation', 'golden-chain-rain', 'sacred-relic-descent'}
 items = []

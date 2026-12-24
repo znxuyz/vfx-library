@@ -1311,6 +1311,82 @@
    "school": [
     "light"
    ]
+  },
+  {
+   "id": "gd_dimensional_rend",
+   "source": "dimensional-rend",
+   "name": "裂空碎斬",
+   "en": "Rift-Shattering Slashes",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "裂空",
+    "亂斬",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/dimensional-rend/",
+   "school": [
+    "astral"
+   ]
+  },
+  {
+   "id": "gd_magma_fissure",
+   "source": "magma-fissure",
+   "name": "熔脈地裂",
+   "en": "Molten Vein Fissure",
+   "category": "earth",
+   "tags": [
+    "岩漿",
+    "地裂",
+    "直線",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/magma-fissure/",
+   "school": [
+    "fire"
+   ]
+  },
+  {
+   "id": "gd_starblade_cataclysm",
+   "source": "starblade-cataclysm",
+   "name": "星劍焚界",
+   "en": "Starblade Cataclysm",
+   "category": "explosion",
+   "tags": [
+    "星屑",
+    "金",
+    "噴發",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/starblade-cataclysm/",
+   "school": [
+    "light",
+    "fire"
+   ]
   }
  ]
 }

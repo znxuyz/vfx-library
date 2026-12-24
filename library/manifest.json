@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.53.0",
- "count": 567,
+ "version": "0.54.0",
+ "count": 570,
  "categories": {
   "fire": [
    "fire_burst",
@@ -206,7 +206,8 @@
    "pillar_crater",
    "gravity_lens",
    "gd_quicksand_seal",
-   "gd_dust_devil"
+   "gd_dust_devil",
+   "gd_magma_fissure"
   ],
   "water": [
    "water_splash",
@@ -294,7 +295,8 @@
    "gd_thousand_slashes",
    "gd_energy_blade_flying_slash",
    "gd_energy_sword_wave",
-   "gd_azure_sweep"
+   "gd_azure_sweep",
+   "gd_dimensional_rend"
   ],
   "smoke": [
    "smoke_puff",
@@ -317,7 +319,8 @@
    "gd_meteor_strike",
    "gd_starblade_explosion",
    "gd_rolling_fireburst",
-   "gd_colorful_big_explosion"
+   "gd_colorful_big_explosion",
+   "gd_starblade_cataclysm"
   ],
   "circle": [
    "circle_rune",
@@ -25553,6 +25556,111 @@
    "licenseFile": "ext/00gamedevs/LICENSE",
    "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
    "sourceId": "prism-parry"
+  },
+  {
+   "id": "gd_dimensional_rend",
+   "name": "裂空碎斬",
+   "category": "impact",
+   "tags": [
+    "斬擊",
+    "裂空",
+    "亂斬",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "裂空碎斬(Rift-Shattering Slashes):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_dimensional_rend.webp",
+   "imagePng": "ext/00gamedevs/gd_dimensional_rend.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_dimensional_rend.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "dimensional-rend"
+  },
+  {
+   "id": "gd_magma_fissure",
+   "name": "熔脈地裂",
+   "category": "earth",
+   "tags": [
+    "岩漿",
+    "地裂",
+    "直線",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "熔脈地裂(Molten Vein Fissure):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_magma_fissure.webp",
+   "imagePng": "ext/00gamedevs/gd_magma_fissure.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_magma_fissure.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "magma-fissure"
+  },
+  {
+   "id": "gd_starblade_cataclysm",
+   "name": "星劍焚界",
+   "category": "explosion",
+   "tags": [
+    "星屑",
+    "金",
+    "噴發",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "星劍焚界(Starblade Cataclysm):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_starblade_cataclysm.webp",
+   "imagePng": "ext/00gamedevs/gd_starblade_cataclysm.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_starblade_cataclysm.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "starblade-cataclysm"
   }
  ],
  "uses": "uses.json",
