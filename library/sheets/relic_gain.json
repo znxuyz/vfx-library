@@ -1,0 +1,32 @@
+{
+ "id": "relic_gain",
+ "name": "獲得遺物",
+ "category": "reward",
+ "tags": [
+  "遺物",
+  "獲得",
+  "升級",
+  "光柱",
+  "獎勵",
+  "可染色",
+  "側視"
+ ],
+ "description": "拿到遺物的那一下:腳下一圈光環亮起,一道光柱從地面往上衝,柱子裡有一顆菱形寶石往上浮、轉著發亮,四周一顆顆小光點往上飄,最後光柱變細消失、寶石閃一下。顏色偏白偏金,遊戲裡染上遺物的稀有度色",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 30,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.85
+ ],
+ "blend": "normal",
+ "image": "sheets/relic_gain.webp",
+ "imagePng": "sheets/relic_gain.png",
+ "imageHalf": "sheets/half/relic_gain.webp",
+ "seed": 5208,
+ "bytes": 450962
+}

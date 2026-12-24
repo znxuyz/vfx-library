@@ -70,7 +70,7 @@ import effects_polish2  # noqa: F401,E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")
-LIB_VERSION = "0.59.0"
+LIB_VERSION = "0.60.0"
 
 
 def grid(n, fw, fh):

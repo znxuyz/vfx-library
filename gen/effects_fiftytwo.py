@@ -302,3 +302,43 @@ def fate_slash(c, t, st):
             shard = smooth(0.01, 0.0, np.maximum(np.abs(uu) - 0.06 * (1 - u), np.abs(vv) - 0.015))
             img = add(img, hot(c, shard, CARD, sig=2, a=0.9 * (1 - u)), 1.0)
     return img
+
+
+GAIN = ("#ffffff", "#fffbe8", "#ffe8a0", "#806020")
+
+
+# ===================================================================== relic gain (one-shot, side view)
+@fx("relic_gain", "獲得遺物", "reward", frames=30, fps=30, loop=False, w=384, h=384, seed=5208, anchor=(0.5, 0.85),
+    tags=("遺物", "獲得", "升級", "光柱", "獎勵", "可染色", "側視"),
+    desc="拿到遺物的那一下:腳下一圈光環亮起,一道光柱從地面往上衝,柱子裡有一顆菱形寶石往上浮、轉著發亮,四周一顆顆小光點往上飄,最後光柱變細消失、寶石閃一下。顏色偏白偏金,遊戲裡染上遺物的稀有度色")
+def relic_gain(c, t, st):
+    img = c.blank()
+    X, Y = c.X, c.Y
+    base_y = -0.7
+    rise = ease_out(min(1.0, t / 0.3))
+    fade = 1 - smooth(0.7, 1.0, t)
+    ell = np.hypot(X / 0.62, (Y - base_y) / 0.16)
+    img = add(img, hot(c, smooth(0.06, 0.0, np.abs(ell - (0.6 + 0.4 * rise))), GAIN, sig=3, a=0.9 * fade), 1.0)
+    top = base_y + 1.7 * rise
+    wid = 0.09 * (1 - 0.6 * smooth(0.5, 1.0, t)) + 0.01
+    col = smooth(wid, 0.0, np.abs(X)) * smooth(top + 0.05, top - 0.15, Y) * smooth(base_y - 0.05, base_y + 0.05, Y)
+    img = add(img, hot(c, col, GAIN, sig=5, a=0.7 * fade), 1.0)
+    gy = base_y + 0.35 + 0.55 * ease_out(min(1.0, t / 0.6))
+    spin = math.cos(t * 12)
+    gw = 0.16 * (0.35 + 0.65 * abs(spin))
+    dd = np.abs(X) / max(gw, 1e-3) + np.abs(Y - gy) / 0.24
+    img = over(img, layer(hexc("#fff4d0"), smooth(1.0, 0.92, dd) * smooth(0.0, 0.1, t) * fade))
+    img = add(img, hot(c, smooth(0.08, 0.0, np.abs(dd - 1.0)), GAIN, sig=3, a=1.0 * fade), 1.0)
+    if 0.55 < t < 0.8:
+        k = 1 - abs(t - 0.67) / 0.13
+        star = (np.abs(X) < 0.012) * smooth(0.45, 0.0, np.abs(Y - gy)) + (np.abs(Y - gy) < 0.012) * smooth(0.45, 0.0, np.abs(X))
+        img = add(img, hot(c, star.astype(float), GAIN, sig=3, a=k), 1.0)
+    rng = np.random.default_rng(5208)
+    for _ in range(18):
+        x0 = rng.uniform(-0.5, 0.5); off = rng.uniform(0, 0.6); sp = rng.uniform(0.8, 1.5)
+        u = (t - off * 0.5) * sp
+        if u <= 0 or u >= 1:
+            continue
+        y = base_y + 1.4 * u
+        img = add(img, layer(hexc("#fff2c0"), smooth(0.02, 0.0, np.hypot(X - x0 * (1 - 0.3 * u), Y - y)) * (1 - u)), 1.0)
+    return img
