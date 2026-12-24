@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.46.0",
- "count": 513,
+ "version": "0.47.0",
+ "count": 538,
  "categories": {
   "fire": [
    "fire_burst",
@@ -40,7 +40,10 @@
    "dg_iching_iSteam",
    "dg_rune_kenaz",
    "dg_rune_sowilo",
-   "dg_tarot_sun"
+   "dg_tarot_sun",
+   "gd_flame_surge",
+   "gd_burning_ground",
+   "gd_fire_vortex"
   ],
   "ice": [
    "ice_shatter",
@@ -59,7 +62,9 @@
    "dg_astro_aMercGemini",
    "dg_rune_hagalaz",
    "dg_rune_isa",
-   "dg_rune_absZero"
+   "dg_rune_absZero",
+   "gd_ice_shatter",
+   "gd_frost_field"
   ],
   "lightning": [
    "lightning_strike",
@@ -80,7 +85,9 @@
    "dg_rune_thurisaz",
    "dg_rune_frostSpike",
    "dg_rune_giantChain",
-   "dg_tarot_tower"
+   "dg_tarot_tower",
+   "gd_energy_burst",
+   "gd_thunder_strike"
   ],
   "holy": [
    "holy_pillar",
@@ -113,7 +120,9 @@
    "dg_tarot_judgement",
    "dg_tarot_tGarden",
    "dg_tarot_tBalance",
-   "dg_tarot_tStarJudge"
+   "dg_tarot_tStarJudge",
+   "gd_golden_chain_rain",
+   "gd_sacred_relic_descent"
   ],
   "dark": [
    "void_vortex",
@@ -142,7 +151,9 @@
    "dg_tarot_devil",
    "dg_tarot_moon",
    "dg_tarot_tReaper",
-   "dg_tarot_tEclipse"
+   "dg_tarot_tEclipse",
+   "gd_binding_curse",
+   "gd_darkchain_detonation"
   ],
   "wind": [
    "wind_slash",
@@ -169,7 +180,8 @@
    "dg_iching_iJing",
    "dg_rune_ansuz",
    "dg_rune_raidho",
-   "dg_rune_windTrail"
+   "dg_rune_windTrail",
+   "gd_wind_vortex"
   ],
   "earth": [
    "rock_burst",
@@ -184,7 +196,9 @@
    "lead_orb",
    "living_soil",
    "pillar_crater",
-   "gravity_lens"
+   "gravity_lens",
+   "gd_quicksand_seal",
+   "gd_dust_devil"
   ],
   "water": [
    "water_splash",
@@ -211,7 +225,8 @@
    "dg_ganzhi_gui",
    "dg_ganzhi_rat",
    "dg_ganzhi_gzRatOx",
-   "dg_iching_kan"
+   "dg_iching_kan",
+   "gd_tidal_surge"
   ],
   "impact": [
    "hit_spark",
@@ -266,14 +281,16 @@
    "dg_tarot_emperor",
    "dg_tarot_chariot",
    "dg_tarot_tScepter",
-   "dg_tarot_tIron"
+   "dg_tarot_tIron",
+   "gd_shockwave"
   ],
   "smoke": [
    "smoke_puff",
    "dust_ring",
    "defeat_poof",
    "spore_cloud",
-   "smoke_bomb"
+   "smoke_bomb",
+   "gd_smoke_puff"
   ],
   "explosion": [
    "explosion_big",
@@ -281,7 +298,8 @@
    "explosion_frost",
    "explosion_toxic",
    "explosion_electric",
-   "powder_mine"
+   "powder_mine",
+   "gd_fire_explosion"
   ],
   "circle": [
    "circle_rune",
@@ -301,7 +319,9 @@
    "sigil_iching",
    "sigil_astro",
    "sigil_ganzhi",
-   "sigil_alchemy"
+   "sigil_alchemy",
+   "gd_healing_field",
+   "gd_magic_barrier"
   ],
   "status": [
    "heal_aura",
@@ -402,7 +422,9 @@
    "energy_charge",
    "mana_burst",
    "teleport_in",
-   "swap_portal"
+   "swap_portal",
+   "gd_arcane_matrix",
+   "gd_energy_vortex"
   ],
   "character": [
    "hero_idle",
@@ -419,7 +441,8 @@
    "root_snare",
    "trap_snap",
    "vine_patch",
-   "sunflower_bloom"
+   "sunflower_bloom",
+   "gd_thorn_crown"
   ],
   "scifi": [
    "plasma_bolt",
@@ -501,7 +524,8 @@
    "haste_wind",
    "barrier_dome",
    "buff_arrows",
-   "debuff_arrows"
+   "debuff_arrows",
+   "gd_revival_bloom"
   ],
   "boss": [
    "boss_portal",
@@ -525,7 +549,8 @@
   ],
   "poison": [
    "marsh_bubbles",
-   "acid_pool"
+   "acid_pool",
+   "gd_venom_pool"
   ],
   "thunder": [
    "storm_vortex"
@@ -23651,7 +23676,865 @@
      "side": 1920
     }
    ]
+  },
+  {
+   "id": "gd_fire_explosion",
+   "name": "白熱炎爆",
+   "category": "explosion",
+   "tags": [
+    "火",
+    "爆炸",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "白熱炎爆(White-Hot Fireburst):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_fire_explosion.webp",
+   "imagePng": "ext/00gamedevs/gd_fire_explosion.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_fire_explosion.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "fire-explosion"
+  },
+  {
+   "id": "gd_energy_burst",
+   "name": "雷弧綻爆",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "爆炸",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "雷弧綻爆(Lightning Arc Burst):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_energy_burst.webp",
+   "imagePng": "ext/00gamedevs/gd_energy_burst.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_energy_burst.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "energy-burst"
+  },
+  {
+   "id": "gd_thunder_strike",
+   "name": "渦雷落擊",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "落雷",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "渦雷落擊(Vortex Lightning Strike):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_thunder_strike.webp",
+   "imagePng": "ext/00gamedevs/gd_thunder_strike.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_thunder_strike.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "thunder-strike"
+  },
+  {
+   "id": "gd_ice_shatter",
+   "name": "裂晶霜爆",
+   "category": "ice",
+   "tags": [
+    "冰",
+    "碎裂",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "裂晶霜爆(Shattering Frostburst):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_ice_shatter.webp",
+   "imagePng": "ext/00gamedevs/gd_ice_shatter.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_ice_shatter.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "ice-shatter"
+  },
+  {
+   "id": "gd_revival_bloom",
+   "name": "生機光綻",
+   "category": "support",
+   "tags": [
+    "治療",
+    "花",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "生機光綻(Vitality Blossom):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 44,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_revival_bloom.webp",
+   "imagePng": "ext/00gamedevs/gd_revival_bloom.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_revival_bloom.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "revival-bloom"
+  },
+  {
+   "id": "gd_shockwave",
+   "name": "揚塵震波",
+   "category": "impact",
+   "tags": [
+    "震波",
+    "塵土",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "揚塵震波(Dust-Raising Shockwave):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_shockwave.webp",
+   "imagePng": "ext/00gamedevs/gd_shockwave.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_shockwave.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "shockwave"
+  },
+  {
+   "id": "gd_tidal_surge",
+   "name": "翻浪衝潮",
+   "category": "water",
+   "tags": [
+    "水",
+    "浪",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "翻浪衝潮(Breaking Tidal Surge):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_tidal_surge.webp",
+   "imagePng": "ext/00gamedevs/gd_tidal_surge.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_tidal_surge.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "tidal-surge"
+  },
+  {
+   "id": "gd_flame_surge",
+   "name": "翻湧炎潮",
+   "category": "fire",
+   "tags": [
+    "火",
+    "火潮",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "翻湧炎潮(Surging Flame Tide):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_flame_surge.webp",
+   "imagePng": "ext/00gamedevs/gd_flame_surge.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_flame_surge.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "flame-surge"
+  },
+  {
+   "id": "gd_healing_field",
+   "name": "療光法陣",
+   "category": "circle",
+   "tags": [
+    "治療",
+    "法陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "療光法陣(Healing Sigil):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。原本顏色偏淡,用的時候可以染成 #86e9b2。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_healing_field.webp",
+   "imagePng": "ext/00gamedevs/gd_healing_field.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_healing_field.webp",
+   "billboard": true,
+   "tint": "#86e9b2",
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "healing-field"
+  },
+  {
+   "id": "gd_burning_ground",
+   "name": "炎紋灼地",
+   "category": "fire",
+   "tags": [
+    "火",
+    "地面",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "炎紋灼地(Flame-Etched Ground):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。原本顏色偏淡,用的時候可以染成 #ff914a。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_burning_ground.webp",
+   "imagePng": "ext/00gamedevs/gd_burning_ground.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_burning_ground.webp",
+   "billboard": true,
+   "tint": "#ff914a",
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "burning-ground"
+  },
+  {
+   "id": "gd_frost_field",
+   "name": "六芒霜陣",
+   "category": "ice",
+   "tags": [
+    "冰",
+    "法陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "六芒霜陣(Sixfold Frost Sigil):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。原本顏色偏淡,用的時候可以染成 #9bdfff。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_frost_field.webp",
+   "imagePng": "ext/00gamedevs/gd_frost_field.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_frost_field.webp",
+   "billboard": true,
+   "tint": "#9bdfff",
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "frost-field"
+  },
+  {
+   "id": "gd_magic_barrier",
+   "name": "符網結界",
+   "category": "circle",
+   "tags": [
+    "結界",
+    "法陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "符網結界(Runic Mesh Barrier):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。原本顏色偏淡,用的時候可以染成 #bba3ff。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_magic_barrier.webp",
+   "imagePng": "ext/00gamedevs/gd_magic_barrier.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_magic_barrier.webp",
+   "billboard": true,
+   "tint": "#bba3ff",
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "magic-barrier"
+  },
+  {
+   "id": "gd_arcane_matrix",
+   "name": "浮符矩陣",
+   "category": "arcane",
+   "tags": [
+    "符文",
+    "矩陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "浮符矩陣(Floating Rune Matrix):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_arcane_matrix.webp",
+   "imagePng": "ext/00gamedevs/gd_arcane_matrix.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_arcane_matrix.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "arcane-matrix"
+  },
+  {
+   "id": "gd_binding_curse",
+   "name": "鉤咒縛陣",
+   "category": "dark",
+   "tags": [
+    "詛咒",
+    "束縛",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "鉤咒縛陣(Hooked Binding Sigil):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_binding_curse.webp",
+   "imagePng": "ext/00gamedevs/gd_binding_curse.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_binding_curse.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "binding-curse"
+  },
+  {
+   "id": "gd_thorn_crown",
+   "name": "棘蔓綻冠",
+   "category": "nature",
+   "tags": [
+    "荊棘",
+    "花",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "棘蔓綻冠(Thornvine Blossom Crown):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_thorn_crown.webp",
+   "imagePng": "ext/00gamedevs/gd_thorn_crown.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_thorn_crown.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "thorn-crown"
+  },
+  {
+   "id": "gd_quicksand_seal",
+   "name": "聚砂咒印",
+   "category": "earth",
+   "tags": [
+    "流沙",
+    "咒印",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "聚砂咒印(Sand-Gathering Sigil):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_quicksand_seal.webp",
+   "imagePng": "ext/00gamedevs/gd_quicksand_seal.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_quicksand_seal.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "quicksand-seal"
+  },
+  {
+   "id": "gd_venom_pool",
+   "name": "沸泡毒陣",
+   "category": "poison",
+   "tags": [
+    "毒",
+    "地面",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "沸泡毒陣(Bubbling Venom Sigil):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_venom_pool.webp",
+   "imagePng": "ext/00gamedevs/gd_venom_pool.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_venom_pool.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "venom-pool"
+  },
+  {
+   "id": "gd_wind_vortex",
+   "name": "捲葉風旋",
+   "category": "wind",
+   "tags": [
+    "風",
+    "旋風",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "捲葉風旋(Leaf-Swept Vortex):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_wind_vortex.webp",
+   "imagePng": "ext/00gamedevs/gd_wind_vortex.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_wind_vortex.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "wind-vortex"
+  },
+  {
+   "id": "gd_fire_vortex",
+   "name": "捲焰風旋",
+   "category": "fire",
+   "tags": [
+    "火",
+    "旋風",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "捲焰風旋(Flame-Swept Vortex):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_fire_vortex.webp",
+   "imagePng": "ext/00gamedevs/gd_fire_vortex.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_fire_vortex.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "fire-vortex"
+  },
+  {
+   "id": "gd_energy_vortex",
+   "name": "符環渦流",
+   "category": "arcane",
+   "tags": [
+    "渦流",
+    "符環",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "符環渦流(Runic Ring Vortex):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_energy_vortex.webp",
+   "imagePng": "ext/00gamedevs/gd_energy_vortex.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_energy_vortex.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "energy-vortex"
+  },
+  {
+   "id": "gd_dust_devil",
+   "name": "飛砂風旋",
+   "category": "earth",
+   "tags": [
+    "砂",
+    "旋風",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "飛砂風旋(Sand-Swept Vortex):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_dust_devil.webp",
+   "imagePng": "ext/00gamedevs/gd_dust_devil.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_dust_devil.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "dust-devil"
+  },
+  {
+   "id": "gd_smoke_puff",
+   "name": "驟散煙團",
+   "category": "smoke",
+   "tags": [
+    "煙",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "驟散煙團(Dispersing Smoke Puff):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_smoke_puff.webp",
+   "imagePng": "ext/00gamedevs/gd_smoke_puff.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_smoke_puff.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "smoke-puff"
+  },
+  {
+   "id": "gd_golden_chain_rain",
+   "name": "金鏈驟雨",
+   "category": "holy",
+   "tags": [
+    "鎖鏈",
+    "金",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "金鏈驟雨(Golden Chain Rain):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_golden_chain_rain.webp",
+   "imagePng": "ext/00gamedevs/gd_golden_chain_rain.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_golden_chain_rain.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "golden-chain-rain"
+  },
+  {
+   "id": "gd_darkchain_detonation",
+   "name": "闇鏈崩陣",
+   "category": "dark",
+   "tags": [
+    "鎖鏈",
+    "爆炸",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "闇鏈崩陣(Darkchain Sigil Rupture):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_darkchain_detonation.webp",
+   "imagePng": "ext/00gamedevs/gd_darkchain_detonation.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_darkchain_detonation.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "darkchain-detonation"
+  },
+  {
+   "id": "gd_sacred_relic_descent",
+   "name": "聖遺物・治癒降臨",
+   "category": "holy",
+   "tags": [
+    "聖",
+    "降臨",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "聖遺物・治癒降臨(Sacred Relic Descent):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_sacred_relic_descent.webp",
+   "imagePng": "ext/00gamedevs/gd_sacred_relic_descent.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_sacred_relic_descent.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "sacred-relic-descent"
   }
  ],
- "uses": "uses.json"
+ "uses": "uses.json",
+ "credits": [
+  {
+   "name": "00GameDevs VFX Library",
+   "license": "MIT",
+   "copyright": "Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "url": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "file": "ext/00gamedevs/LICENSE"
+  }
+ ]
 }

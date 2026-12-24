@@ -1,0 +1,603 @@
+{
+ "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+ "repo": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+ "license": "LICENSE",
+ "items": [
+  {
+   "id": "gd_fire_explosion",
+   "source": "fire-explosion",
+   "name": "白熱炎爆",
+   "en": "White-Hot Fireburst",
+   "category": "explosion",
+   "tags": [
+    "火",
+    "爆炸",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/fire-explosion/",
+   "school": [
+    "fire"
+   ]
+  },
+  {
+   "id": "gd_energy_burst",
+   "source": "energy-burst",
+   "name": "雷弧綻爆",
+   "en": "Lightning Arc Burst",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "爆炸",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/energy-burst/",
+   "school": [
+    "storm"
+   ]
+  },
+  {
+   "id": "gd_thunder_strike",
+   "source": "thunder-strike",
+   "name": "渦雷落擊",
+   "en": "Vortex Lightning Strike",
+   "category": "lightning",
+   "tags": [
+    "雷",
+    "落雷",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/thunder-strike/",
+   "school": [
+    "storm"
+   ]
+  },
+  {
+   "id": "gd_ice_shatter",
+   "source": "ice-shatter",
+   "name": "裂晶霜爆",
+   "en": "Shattering Frostburst",
+   "category": "ice",
+   "tags": [
+    "冰",
+    "碎裂",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/ice-shatter/",
+   "school": [
+    "ice"
+   ]
+  },
+  {
+   "id": "gd_revival_bloom",
+   "source": "revival-bloom",
+   "name": "生機光綻",
+   "en": "Vitality Blossom",
+   "category": "support",
+   "tags": [
+    "治療",
+    "花",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 44,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/revival-bloom/",
+   "school": [
+    "nature",
+    "light"
+   ]
+  },
+  {
+   "id": "gd_shockwave",
+   "source": "shockwave",
+   "name": "揚塵震波",
+   "en": "Dust-Raising Shockwave",
+   "category": "impact",
+   "tags": [
+    "震波",
+    "塵土",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/shockwave/",
+   "school": []
+  },
+  {
+   "id": "gd_tidal_surge",
+   "source": "tidal-surge",
+   "name": "翻浪衝潮",
+   "en": "Breaking Tidal Surge",
+   "category": "water",
+   "tags": [
+    "水",
+    "浪",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/tidal-surge/",
+   "school": [
+    "water"
+   ]
+  },
+  {
+   "id": "gd_flame_surge",
+   "source": "flame-surge",
+   "name": "翻湧炎潮",
+   "en": "Surging Flame Tide",
+   "category": "fire",
+   "tags": [
+    "火",
+    "火潮",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/flame-surge/",
+   "school": [
+    "fire"
+   ]
+  },
+  {
+   "id": "gd_healing_field",
+   "source": "healing-field",
+   "name": "療光法陣",
+   "en": "Healing Sigil",
+   "category": "circle",
+   "tags": [
+    "治療",
+    "法陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": "#86e9b2",
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/healing-field/",
+   "school": [
+    "light"
+   ]
+  },
+  {
+   "id": "gd_burning_ground",
+   "source": "burning-ground",
+   "name": "炎紋灼地",
+   "en": "Flame-Etched Ground",
+   "category": "fire",
+   "tags": [
+    "火",
+    "地面",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": "#ff914a",
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/burning-ground/",
+   "school": [
+    "fire"
+   ]
+  },
+  {
+   "id": "gd_frost_field",
+   "source": "frost-field",
+   "name": "六芒霜陣",
+   "en": "Sixfold Frost Sigil",
+   "category": "ice",
+   "tags": [
+    "冰",
+    "法陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": "#9bdfff",
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/frost-field/",
+   "school": [
+    "ice"
+   ]
+  },
+  {
+   "id": "gd_magic_barrier",
+   "source": "magic-barrier",
+   "name": "符網結界",
+   "en": "Runic Mesh Barrier",
+   "category": "circle",
+   "tags": [
+    "結界",
+    "法陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": "#bba3ff",
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/magic-barrier/",
+   "school": [
+    "arcane"
+   ]
+  },
+  {
+   "id": "gd_arcane_matrix",
+   "source": "arcane-matrix",
+   "name": "浮符矩陣",
+   "en": "Floating Rune Matrix",
+   "category": "arcane",
+   "tags": [
+    "符文",
+    "矩陣",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/arcane-matrix/",
+   "school": [
+    "arcane"
+   ]
+  },
+  {
+   "id": "gd_binding_curse",
+   "source": "binding-curse",
+   "name": "鉤咒縛陣",
+   "en": "Hooked Binding Sigil",
+   "category": "dark",
+   "tags": [
+    "詛咒",
+    "束縛",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/binding-curse/",
+   "school": [
+    "dark"
+   ]
+  },
+  {
+   "id": "gd_thorn_crown",
+   "source": "thorn-crown",
+   "name": "棘蔓綻冠",
+   "en": "Thornvine Blossom Crown",
+   "category": "nature",
+   "tags": [
+    "荊棘",
+    "花",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/thorn-crown/",
+   "school": [
+    "nature"
+   ]
+  },
+  {
+   "id": "gd_quicksand_seal",
+   "source": "quicksand-seal",
+   "name": "聚砂咒印",
+   "en": "Sand-Gathering Sigil",
+   "category": "earth",
+   "tags": [
+    "流沙",
+    "咒印",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/quicksand-seal/",
+   "school": [
+    "sand"
+   ]
+  },
+  {
+   "id": "gd_venom_pool",
+   "source": "venom-pool",
+   "name": "沸泡毒陣",
+   "en": "Bubbling Venom Sigil",
+   "category": "poison",
+   "tags": [
+    "毒",
+    "地面",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/venom-pool/",
+   "school": [
+    "poison"
+   ]
+  },
+  {
+   "id": "gd_wind_vortex",
+   "source": "wind-vortex",
+   "name": "捲葉風旋",
+   "en": "Leaf-Swept Vortex",
+   "category": "wind",
+   "tags": [
+    "風",
+    "旋風",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/wind-vortex/",
+   "school": [
+    "wind"
+   ]
+  },
+  {
+   "id": "gd_fire_vortex",
+   "source": "fire-vortex",
+   "name": "捲焰風旋",
+   "en": "Flame-Swept Vortex",
+   "category": "fire",
+   "tags": [
+    "火",
+    "旋風",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/fire-vortex/",
+   "school": [
+    "fire"
+   ]
+  },
+  {
+   "id": "gd_energy_vortex",
+   "source": "energy-vortex",
+   "name": "符環渦流",
+   "en": "Runic Ring Vortex",
+   "category": "arcane",
+   "tags": [
+    "渦流",
+    "符環",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/energy-vortex/",
+   "school": [
+    "arcane"
+   ]
+  },
+  {
+   "id": "gd_dust_devil",
+   "source": "dust-devil",
+   "name": "飛砂風旋",
+   "en": "Sand-Swept Vortex",
+   "category": "earth",
+   "tags": [
+    "砂",
+    "旋風",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/dust-devil/",
+   "school": [
+    "sand"
+   ]
+  },
+  {
+   "id": "gd_smoke_puff",
+   "source": "smoke-puff",
+   "name": "驟散煙團",
+   "en": "Dispersing Smoke Puff",
+   "category": "smoke",
+   "tags": [
+    "煙",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/smoke-puff/",
+   "school": []
+  },
+  {
+   "id": "gd_golden_chain_rain",
+   "source": "golden-chain-rain",
+   "name": "金鏈驟雨",
+   "en": "Golden Chain Rain",
+   "category": "holy",
+   "tags": [
+    "鎖鏈",
+    "金",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/golden-chain-rain/",
+   "school": [
+    "light"
+   ]
+  },
+  {
+   "id": "gd_darkchain_detonation",
+   "source": "darkchain-detonation",
+   "name": "闇鏈崩陣",
+   "en": "Darkchain Sigil Rupture",
+   "category": "dark",
+   "tags": [
+    "鎖鏈",
+    "爆炸",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/darkchain-detonation/",
+   "school": [
+    "dark"
+   ]
+  },
+  {
+   "id": "gd_sacred_relic_descent",
+   "source": "sacred-relic-descent",
+   "name": "聖遺物・治癒降臨",
+   "en": "Sacred Relic Descent",
+   "category": "holy",
+   "tags": [
+    "聖",
+    "降臨",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/sacred-relic-descent/",
+   "school": [
+    "light"
+   ]
+  }
+ ]
+}
