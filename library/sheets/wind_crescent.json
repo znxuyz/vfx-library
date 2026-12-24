@@ -1,0 +1,32 @@
+{
+ "id": "wind_crescent",
+ "name": "信使風刃",
+ "category": "wind",
+ "tags": [
+  "風",
+  "風刃",
+  "穿透",
+  "擊退",
+  "投射物",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一道淡綠色風刃往右推進:前緣一彎亮白的弧,弧後面捲著好幾道風絲往後拉,邊上幾片葉子跟著轉。平貼地上跟著投射物走、循環播,適合穿透擊退的風系飛行招。",
+ "frameWidth": 384,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/wind_crescent.webp",
+ "imagePng": "sheets/wind_crescent.png",
+ "imageHalf": "sheets/half/wind_crescent.webp",
+ "seed": 4402,
+ "bytes": 453694
+}

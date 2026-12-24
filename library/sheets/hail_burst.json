@@ -1,0 +1,30 @@
+{
+ "id": "hail_burst",
+ "name": "三段冰雹",
+ "category": "ice",
+ "tags": [
+  "冰",
+  "冰雹",
+  "三段",
+  "範圍",
+  "俯視"
+ ],
+ "description": "俯視的冰雹落點:地上先結一層霜圈,接著冰雹分三次砸下來,一次比一次大、每次在地上炸開一圈冰渣和碎冰,最後剩一圈霜慢慢淡掉。平貼地上播一次,三次砸落大約在 0.35、0.65、0.95 秒。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/hail_burst.webp",
+ "imagePng": "sheets/hail_burst.png",
+ "imageHalf": "sheets/half/hail_burst.webp",
+ "seed": 4401,
+ "bytes": 1212196
+}

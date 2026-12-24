@@ -1,0 +1,31 @@
+{
+ "id": "rune_wall",
+ "name": "保護符文牆",
+ "category": "light",
+ "tags": [
+  "盧恩",
+  "牆",
+  "擋子彈",
+  "防禦",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一道金色符文牆:長條形的光帶,上面一排盧恩符文一個接一個亮起,兩端各有一個發光的樁,光帶上有細細的光往兩頭流。平貼在牆的位置、沿著牆的方向循環播,適合擋子彈的護牆、結界。",
+ "frameWidth": 512,
+ "frameHeight": 128,
+ "frames": 30,
+ "cols": 5,
+ "rows": 6,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/rune_wall.webp",
+ "imagePng": "sheets/rune_wall.png",
+ "imageHalf": "sheets/half/rune_wall.webp",
+ "seed": 4403,
+ "bytes": 438744
+}

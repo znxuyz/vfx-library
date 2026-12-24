@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.38.0",
- "count": 489,
+ "version": "0.39.0",
+ "count": 492,
  "categories": {
   "fire": [
    "fire_burst",
@@ -50,6 +50,7 @@
    "ice_lance",
    "salt_crystal_ring",
    "frost_beam",
+   "hail_burst",
    "dg_alchemy_silver",
    "dg_alchemy_alElectrum",
    "dg_astro_pMercury",
@@ -147,6 +148,7 @@
    "wind_gust",
    "wind_barrier",
    "whirl_aura",
+   "wind_crescent",
    "dg_alchemy_separate",
    "dg_alchemy_sublime",
    "dg_alchemy_alAlbedo2",
@@ -502,7 +504,8 @@
    "dark_shield"
   ],
   "light": [
-   "qian_disc"
+   "qian_disc",
+   "rune_wall"
   ],
   "poison": [
    "marsh_bubbles"
@@ -8965,6 +8968,99 @@
    "imageHalf": "sheets/half/marsh_bubbles.webp",
    "seed": 4303,
    "bytes": 1390440
+  },
+  {
+   "id": "hail_burst",
+   "name": "三段冰雹",
+   "category": "ice",
+   "tags": [
+    "冰",
+    "冰雹",
+    "三段",
+    "範圍",
+    "俯視"
+   ],
+   "description": "俯視的冰雹落點:地上先結一層霜圈,接著冰雹分三次砸下來,一次比一次大、每次在地上炸開一圈冰渣和碎冰,最後剩一圈霜慢慢淡掉。平貼地上播一次,三次砸落大約在 0.35、0.65、0.95 秒。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 36,
+   "cols": 6,
+   "rows": 6,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/hail_burst.webp",
+   "imagePng": "sheets/hail_burst.png",
+   "imageHalf": "sheets/half/hail_burst.webp",
+   "seed": 4401,
+   "bytes": 1212196
+  },
+  {
+   "id": "wind_crescent",
+   "name": "信使風刃",
+   "category": "wind",
+   "tags": [
+    "風",
+    "風刃",
+    "穿透",
+    "擊退",
+    "投射物",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一道淡綠色風刃往右推進:前緣一彎亮白的弧,弧後面捲著好幾道風絲往後拉,邊上幾片葉子跟著轉。平貼地上跟著投射物走、循環播,適合穿透擊退的風系飛行招。",
+   "frameWidth": 384,
+   "frameHeight": 256,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/wind_crescent.webp",
+   "imagePng": "sheets/wind_crescent.png",
+   "imageHalf": "sheets/half/wind_crescent.webp",
+   "seed": 4402,
+   "bytes": 453694
+  },
+  {
+   "id": "rune_wall",
+   "name": "保護符文牆",
+   "category": "light",
+   "tags": [
+    "盧恩",
+    "牆",
+    "擋子彈",
+    "防禦",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一道金色符文牆:長條形的光帶,上面一排盧恩符文一個接一個亮起,兩端各有一個發光的樁,光帶上有細細的光往兩頭流。平貼在牆的位置、沿著牆的方向循環播,適合擋子彈的護牆、結界。",
+   "frameWidth": 512,
+   "frameHeight": 128,
+   "frames": 30,
+   "cols": 5,
+   "rows": 6,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/rune_wall.webp",
+   "imagePng": "sheets/rune_wall.png",
+   "imageHalf": "sheets/half/rune_wall.webp",
+   "seed": 4403,
+   "bytes": 438744
   },
   {
    "id": "dg_alchemy_sulfur",
