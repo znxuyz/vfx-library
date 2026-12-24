@@ -409,3 +409,44 @@ def shield_up(c, t, st):
     if t < 0.2:
         img = add(img, layer(hexc("#ffffff") * 1.2, smooth(0.4, 0.0, R) * (1 - t / 0.2)), 1.0)
     return img
+
+
+READY = ("#ffffff", "#fff8e8", "#ffd080", "#804010")
+
+
+# ===================================================================== ult ready (one-shot, side view)
+@fx("ult_ready", "大招就緒", "ultimate", frames=24, fps=30, loop=False, w=384, h=384, seed=5211, anchor=(0.5, 0.8),
+    tags=("大招", "能量", "就緒", "光環", "提示", "側視", "可染色"),
+    desc="能量集滿、可以放大招的那一下:腳下一圈金光往外一震,身體四周一道道細光條往上竄、像火苗一樣抖動,頭頂閃一下十字星,最後光條往上散成光點。顏色偏金,遊戲裡可染上流派色")
+def ult_ready(c, t, st):
+    img = c.blank()
+    X, Y = c.X, c.Y
+    base = -0.6
+    e = ease_out(min(1.0, t / 0.35))
+    fade = 1 - smooth(0.6, 1.0, t)
+    ell = np.hypot(X / 0.62, (Y - base) / 0.16)
+    img = add(img, hot(c, smooth(0.08, 0.0, np.abs(ell - (0.3 + 0.75 * e))) * (1 - smooth(0.3, 0.75, t)), READY, sig=4, a=1.0), 1.0)
+    img = add(img, hot(c, smooth(0.05, 0.0, np.abs(ell - 0.55)) * fade, READY, sig=3, a=0.6), 1.0)
+    rng = np.random.default_rng(5211)
+    for k in range(12):
+        a = k / 12 * math.tau + rng.uniform(-0.2, 0.2)
+        x0 = math.cos(a) * 0.38
+        front = math.sin(a) > 0
+        h = rng.uniform(0.6, 1.1) * e
+        y0 = base + (0.05 if front else -0.02)
+        wob = 0.025 * np.sin(Y * 18 + t * 40 + k)
+        streak = smooth(0.018, 0.0, np.abs(X - x0 - wob)) * smooth(y0 - 0.02, y0 + 0.08, Y) * smooth(y0 + h + 0.05, y0 + h - 0.25, Y)
+        img = add(img, hot(c, streak, READY, sig=3, a=(0.9 if front else 0.55) * fade), 1.0)
+    if 0.3 < t < 0.6:
+        k = 1 - abs(t - 0.42) / 0.18
+        sy = base + 1.25
+        star = smooth(0.012, 0.0, np.abs(X)) * smooth(0.3, 0.0, np.abs(Y - sy)) + smooth(0.012, 0.0, np.abs(Y - sy)) * smooth(0.3, 0.0, np.abs(X))
+        img = add(img, hot(c, star, READY, sig=3, a=k), 1.0)
+    for _ in range(16):
+        x0 = rng.uniform(-0.5, 0.5); off = rng.uniform(0.2, 0.6)
+        u = (t - off) / 0.4
+        if u <= 0 or u >= 1:
+            continue
+        y = base + 0.6 + 0.9 * u
+        img = add(img, layer(hexc("#fff0c0"), smooth(0.018, 0.0, np.hypot(X - x0, Y - y)) * (1 - u)), 1.0)
+    return img

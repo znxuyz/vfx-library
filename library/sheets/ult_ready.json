@@ -1,0 +1,32 @@
+{
+ "id": "ult_ready",
+ "name": "大招就緒",
+ "category": "ultimate",
+ "tags": [
+  "大招",
+  "能量",
+  "就緒",
+  "光環",
+  "提示",
+  "側視",
+  "可染色"
+ ],
+ "description": "能量集滿、可以放大招的那一下:腳下一圈金光往外一震,身體四周一道道細光條往上竄、像火苗一樣抖動,頭頂閃一下十字星,最後光條往上散成光點。顏色偏金,遊戲裡可染上流派色",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 24,
+ "cols": 6,
+ "rows": 4,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.8
+ ],
+ "blend": "normal",
+ "image": "sheets/ult_ready.webp",
+ "imagePng": "sheets/ult_ready.png",
+ "imageHalf": "sheets/half/ult_ready.webp",
+ "seed": 5211,
+ "bytes": 670254
+}
