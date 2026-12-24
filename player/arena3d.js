@@ -9,6 +9,11 @@
   var THREE = root.THREE;
 
   /* ── how an effect is placed, read from its manifest entry ── */
+  /* 00GameDevs 的飛彈圖畫成朝右飛:照鏡頭看到的飛行方向轉,跟遊戲裡一樣 */
+  function scrRot(C, ax, az, bx, bz) {
+    var p = new THREE.Vector3(ax, 1.1, az).project(C), q = new THREE.Vector3(bx, 1.1, bz).project(C);
+    return Math.atan2(q.y - p.y, (q.x - p.x) * (C.aspect || 1));
+  }
   function has(m, words) { var t = (m.tags || []).join(" ") + " " + (m.name || ""); return words.some(function (w) { return t.indexOf(w) >= 0; }); }
   function modeOf(m) {
     var asp = m.frameWidth / m.frameHeight;
@@ -199,6 +204,7 @@
         FS.forEach(function (f, i) { hits.push({ at: go + i * 0.12, fn: function () {
           var it = spawn("bill", hx, 1.1, hz, 1.4, { life: fly, loopFrames: true });
           it.from = { x: hx, z: hz }; it.to = f; it.travel = fly;
+          if (/^gd_/.test(m.id || "")) it.obj.material.rotation = scrRot(C, hx, hz, f.position ? f.position.x : f.x, f.position ? f.position.z : f.z);
           hits.push({ at: t + fly, fn: function () { hit(f, 0.2); } });
         } }); });
       } else if (mode === "line") {
@@ -350,11 +356,12 @@
         var hx = H.position.x, hz = H.position.z, hitAt = null;
         if (fi >= 0) {
           tx.offset.set((fi % m.cols) / m.cols, 1 - (Math.floor(fi / m.cols) + 1) / m.rows);
-          var put = function (o, x, y, z, sz) { sz *= 1.15; setMat(o, tx, add); var an = m.anchor || [0.5, 0.5]; o.center.set(an[0], 1 - an[1]); o.scale.set(sz * asp, sz, 1); o.position.set(x, y, z); o.visible = true; };
+          var put = function (o, x, y, z, sz) { sz *= 1.15; setMat(o, tx, add); var an = m.anchor || [0.5, 0.5]; o.center.set(an[0], 1 - an[1]); o.scale.set(sz * asp, sz, 1); o.position.set(x, y, z); o.material.rotation = 0; o.visible = true; };
           if (mode === "self") put(bill[0], hx, 0.9, hz, 2.6);
           else if (mode === "shot") {
             FS.forEach(function (f, i) { var k = Math.min(1, Math.max(0, (a - i * 0.12) / 0.5)); if (a - i * 0.12 < 0) return;
-              put(bill[i], hx + (f.userData.home[0] - hx) * k, 1.1, hz + (f.userData.home[1] - hz) * k, 1.4); });
+              put(bill[i], hx + (f.userData.home[0] - hx) * k, 1.1, hz + (f.userData.home[1] - hz) * k, 1.4);
+              bill[i].material.rotation = /^gd_/.test(m.id || "") ? scrRot(C, hx, hz, f.userData.home[0], f.userData.home[1]) : 0; });
             hitAt = go + 0.5;
           } else if (mode === "line" || mode === "ground") {
             setMat(flat, tx, add); flat.visible = true;
