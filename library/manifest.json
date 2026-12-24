@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.52.0",
- "count": 564,
+ "version": "0.53.0",
+ "count": 567,
  "categories": {
   "fire": [
    "fire_burst",
@@ -127,7 +127,8 @@
    "dg_tarot_tStarJudge",
    "gd_golden_chain_rain",
    "gd_sacred_relic_descent",
-   "gd_celestial_arrow_rain"
+   "gd_celestial_arrow_rain",
+   "gd_radiant_beam"
   ],
   "dark": [
    "void_vortex",
@@ -551,7 +552,8 @@
    "barrier_dome",
    "buff_arrows",
    "debuff_arrows",
-   "gd_revival_bloom"
+   "gd_revival_bloom",
+   "gd_prism_parry"
   ],
   "boss": [
    "boss_portal",
@@ -576,7 +578,8 @@
   "poison": [
    "marsh_bubbles",
    "acid_pool",
-   "gd_venom_pool"
+   "gd_venom_pool",
+   "gd_venom_stream"
   ],
   "thunder": [
    "storm_vortex"
@@ -25445,6 +25448,111 @@
    "licenseFile": "ext/00gamedevs/LICENSE",
    "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
    "sourceId": "electric-magic-arrow-strike"
+  },
+  {
+   "id": "gd_radiant_beam",
+   "name": "日輪輝柱",
+   "category": "holy",
+   "tags": [
+    "光束",
+    "聖光",
+    "直線",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "日輪輝柱(Solar Halo Beam):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_radiant_beam.webp",
+   "imagePng": "ext/00gamedevs/gd_radiant_beam.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_radiant_beam.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "radiant-beam"
+  },
+  {
+   "id": "gd_venom_stream",
+   "name": "濺蝕毒流",
+   "category": "poison",
+   "tags": [
+    "毒",
+    "噴流",
+    "直線",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "濺蝕毒流(Corrosive Venom Jet):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_venom_stream.webp",
+   "imagePng": "ext/00gamedevs/gd_venom_stream.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_venom_stream.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "venom-stream"
+  },
+  {
+   "id": "gd_prism_parry",
+   "name": "稜晶瞬擋",
+   "category": "support",
+   "tags": [
+    "格擋",
+    "水晶",
+    "護盾",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "稜晶瞬擋(Prismatic Crystal Block):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 11,
+   "cols": 4,
+   "rows": 3,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_prism_parry.webp",
+   "imagePng": "ext/00gamedevs/gd_prism_parry.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_prism_parry.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "prism-parry"
   }
  ],
  "uses": "uses.json",

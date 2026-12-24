@@ -1236,6 +1236,81 @@
    "school": [
     "storm"
    ]
+  },
+  {
+   "id": "gd_radiant_beam",
+   "source": "radiant-beam",
+   "name": "日輪輝柱",
+   "en": "Solar Halo Beam",
+   "category": "holy",
+   "tags": [
+    "光束",
+    "聖光",
+    "直線",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/radiant-beam/",
+   "school": [
+    "light"
+   ]
+  },
+  {
+   "id": "gd_venom_stream",
+   "source": "venom-stream",
+   "name": "濺蝕毒流",
+   "en": "Corrosive Venom Jet",
+   "category": "poison",
+   "tags": [
+    "毒",
+    "噴流",
+    "直線",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/venom-stream/",
+   "school": [
+    "poison"
+   ]
+  },
+  {
+   "id": "gd_prism_parry",
+   "source": "prism-parry",
+   "name": "稜晶瞬擋",
+   "en": "Prismatic Crystal Block",
+   "category": "support",
+   "tags": [
+    "格擋",
+    "水晶",
+    "護盾",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 11,
+   "cols": 4,
+   "rows": 3,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/prism-parry/",
+   "school": [
+    "light"
+   ]
   }
  ]
 }

@@ -33,6 +33,8 @@ PICK = {
  'rainbow-black-hole': ('arcane', ['黑洞', '彩虹', '吸入'], None),
  'plasma-bolt': ('projectile', ['雷', '投射物', '電漿'], None), 'arcane-missile': ('projectile', ['奧術', '投射物', '螺旋'], None),
  'electric-magic-arrow-strike': ('projectile', ['雷', '投射物', '箭'], None),
+ 'radiant-beam': ('holy', ['光束', '聖光', '直線'], None), 'venom-stream': ('poison', ['毒', '噴流', '直線'], None),
+ 'prism-parry': ('support', ['格擋', '水晶', '護盾'], None),
 }
 DIRS = {'lightning-fire-tornado': '/home/user/refbake/out30', 'colorful-big-explosion': '/home/user/refbake/out30',
         'thousand-slashes': '/home/user/refbake/out36b', 'energy-blade-flying-slash': '/home/user/refbake/out36b',
