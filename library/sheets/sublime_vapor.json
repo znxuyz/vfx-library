@@ -1,0 +1,30 @@
+{
+ "id": "sublime_vapor",
+ "name": "昇華白霧",
+ "category": "wind",
+ "tags": [
+  "瞬移",
+  "閃現",
+  "霧",
+  "風",
+  "俯視"
+ ],
+ "description": "俯視的昇華白霧:原地一聲輕響冒出一圈白色蒸氣往外散,霧團一團團往外翻滾變淡,中間留下幾點閃光和一圈淡淡的結晶紋。平貼地上播一次,適合閃現、瞬移後原地留下的一團霧。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 26,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/sublime_vapor.webp",
+ "imagePng": "sheets/sublime_vapor.png",
+ "imageHalf": "sheets/half/sublime_vapor.webp",
+ "seed": 4703,
+ "bytes": 452988
+}

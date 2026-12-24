@@ -1,0 +1,31 @@
+{
+ "id": "lead_orb",
+ "name": "鉛球",
+ "category": "earth",
+ "tags": [
+  "鉛",
+  "減速",
+  "重",
+  "投射物",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一顆沉重的鉛灰色球:球面有一圈慢慢轉的鉛符紋,邊上一層暗灰的重壓光暈,底下拖著一圈緩慢擴散的灰色波紋,看起來很重。平貼跟著投射物飛、循環播,適合緩慢、減速的重型飛行招。",
+ "frameWidth": 256,
+ "frameHeight": 256,
+ "frames": 24,
+ "cols": 10,
+ "rows": 3,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/lead_orb.webp",
+ "imagePng": "sheets/lead_orb.png",
+ "imageHalf": "sheets/half/lead_orb.webp",
+ "seed": 4702,
+ "bytes": 274414
+}

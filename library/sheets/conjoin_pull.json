@@ -1,0 +1,30 @@
+{
+ "id": "conjoin_pull",
+ "name": "結合金線",
+ "category": "light",
+ "tags": [
+  "吸入",
+  "拉怪",
+  "金",
+  "爆炸",
+  "俯視"
+ ],
+ "description": "俯視的結合一擊:外圈一圈金色光點同時拉出金線,沿著弧線往中心收,收到中心時亮起一團金光並炸開一圈光環。平貼地上播一次,適合把怪拉到一起再打的招。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 26,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/conjoin_pull.webp",
+ "imagePng": "sheets/conjoin_pull.png",
+ "imageHalf": "sheets/half/conjoin_pull.webp",
+ "seed": 4701,
+ "bytes": 608428
+}

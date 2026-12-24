@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.41.0",
- "count": 498,
+ "version": "0.42.0",
+ "count": 501,
  "categories": {
   "fire": [
    "fire_burst",
@@ -149,6 +149,7 @@
    "wind_barrier",
    "whirl_aura",
    "wind_crescent",
+   "sublime_vapor",
    "dg_alchemy_separate",
    "dg_alchemy_sublime",
    "dg_alchemy_alAlbedo2",
@@ -175,7 +176,8 @@
    "orbit_rocks",
    "knockup_spikes",
    "gravity_well",
-   "emperor_slam"
+   "emperor_slam",
+   "lead_orb"
   ],
   "water": [
    "water_splash",
@@ -509,7 +511,8 @@
    "rune_wall",
    "papal_seal",
    "justice_blade",
-   "amber_set"
+   "amber_set",
+   "conjoin_pull"
   ],
   "poison": [
    "marsh_bubbles",
@@ -9255,6 +9258,97 @@
    "imageHalf": "sheets/half/amber_set.webp",
    "seed": 4603,
    "bytes": 959122
+  },
+  {
+   "id": "conjoin_pull",
+   "name": "結合金線",
+   "category": "light",
+   "tags": [
+    "吸入",
+    "拉怪",
+    "金",
+    "爆炸",
+    "俯視"
+   ],
+   "description": "俯視的結合一擊:外圈一圈金色光點同時拉出金線,沿著弧線往中心收,收到中心時亮起一團金光並炸開一圈光環。平貼地上播一次,適合把怪拉到一起再打的招。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 26,
+   "cols": 6,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/conjoin_pull.webp",
+   "imagePng": "sheets/conjoin_pull.png",
+   "imageHalf": "sheets/half/conjoin_pull.webp",
+   "seed": 4701,
+   "bytes": 608428
+  },
+  {
+   "id": "lead_orb",
+   "name": "鉛球",
+   "category": "earth",
+   "tags": [
+    "鉛",
+    "減速",
+    "重",
+    "投射物",
+    "循環",
+    "俯視"
+   ],
+   "description": "俯視的一顆沉重的鉛灰色球:球面有一圈慢慢轉的鉛符紋,邊上一層暗灰的重壓光暈,底下拖著一圈緩慢擴散的灰色波紋,看起來很重。平貼跟著投射物飛、循環播,適合緩慢、減速的重型飛行招。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 24,
+   "cols": 10,
+   "rows": 3,
+   "fps": 30,
+   "loop": true,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/lead_orb.webp",
+   "imagePng": "sheets/lead_orb.png",
+   "imageHalf": "sheets/half/lead_orb.webp",
+   "seed": 4702,
+   "bytes": 274414
+  },
+  {
+   "id": "sublime_vapor",
+   "name": "昇華白霧",
+   "category": "wind",
+   "tags": [
+    "瞬移",
+    "閃現",
+    "霧",
+    "風",
+    "俯視"
+   ],
+   "description": "俯視的昇華白霧:原地一聲輕響冒出一圈白色蒸氣往外散,霧團一團團往外翻滾變淡,中間留下幾點閃光和一圈淡淡的結晶紋。平貼地上播一次,適合閃現、瞬移後原地留下的一團霧。",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 26,
+   "cols": 6,
+   "rows": 5,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/sublime_vapor.webp",
+   "imagePng": "sheets/sublime_vapor.png",
+   "imageHalf": "sheets/half/sublime_vapor.webp",
+   "seed": 4703,
+   "bytes": 452988
   },
   {
    "id": "dg_alchemy_sulfur",
