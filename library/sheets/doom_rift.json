@@ -1,0 +1,31 @@
+{
+ "id": "doom_rift",
+ "name": "末日裂隙",
+ "category": "dark",
+ "tags": [
+  "裂隙",
+  "空間",
+  "暗",
+  "處決",
+  "爆炸",
+  "俯視"
+ ],
+ "description": "俯視的末日裂隙:一道鋸齒狀的裂縫從中間撕開,裂縫邊緣燒著紫白色的光,裡面是一片黑色星空;撐開一會兒後猛地合上,合上的那一刻炸出一圈白光。平貼地上播一次,適合倒數後一起結算的大招。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 28,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/doom_rift.webp",
+ "imagePng": "sheets/doom_rift.png",
+ "imageHalf": "sheets/half/doom_rift.webp",
+ "seed": 5102,
+ "bytes": 550882
+}

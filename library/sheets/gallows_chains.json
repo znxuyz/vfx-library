@@ -1,0 +1,31 @@
+{
+ "id": "gallows_chains",
+ "name": "絞刑鎖鏈",
+ "category": "dark",
+ "tags": [
+  "鎖鏈",
+  "暈眩",
+  "處決",
+  "暗",
+  "範圍",
+  "俯視"
+ ],
+ "description": "俯視的絞刑台:八條紫金色鎖鏈從外圈一節一節往內落下圍成一圈,扣住時閃一下,接著四道十字刃光往外劈出,鎖鏈一起收緊、碎成光點。平貼地上、以角色為中心播一次,先暈眩、0.6 秒後處決的範圍招。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 28,
+ "cols": 6,
+ "rows": 5,
+ "fps": 30,
+ "loop": false,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/gallows_chains.webp",
+ "imagePng": "sheets/gallows_chains.png",
+ "imageHalf": "sheets/half/gallows_chains.webp",
+ "seed": 5101,
+ "bytes": 1007232
+}

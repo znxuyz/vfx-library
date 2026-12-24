@@ -1,0 +1,32 @@
+{
+ "id": "gravity_lens",
+ "name": "重力透鏡",
+ "category": "earth",
+ "tags": [
+  "黑洞",
+  "重力",
+  "減速",
+  "毒",
+  "地面",
+  "循環",
+  "俯視"
+ ],
+ "description": "俯視的一個小黑洞:地上一層淡綠色的方格線被往中心拉彎,越靠近中心彎得越厲害,中間一團全黑的核心,外面一圈綠白色的吸積光環慢慢轉,碎光被吸進去。平貼地上循環播,適合重力場、減速區。",
+ "frameWidth": 384,
+ "frameHeight": 384,
+ "frames": 36,
+ "cols": 6,
+ "rows": 6,
+ "fps": 30,
+ "loop": true,
+ "anchor": [
+  0.5,
+  0.5
+ ],
+ "blend": "normal",
+ "image": "sheets/gravity_lens.webp",
+ "imagePng": "sheets/gravity_lens.png",
+ "imageHalf": "sheets/half/gravity_lens.webp",
+ "seed": 5103,
+ "bytes": 903096
+}
