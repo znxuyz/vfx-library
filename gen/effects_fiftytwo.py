@@ -256,3 +256,49 @@ def wuxing_flow(c, t, st):
             img = add(img, hot(c, smooth(0.045 * (1 - u) + 0.01, 0.0, np.hypot(c.X - qx, c.Y - qy)), FLOW, sig=3, a=1.0 * (1 - u)), 1.0)
         img = add(img, hot(c, smooth(0.02, 0.0, np.abs(R - (rr + 0.35 * e))) * (1 - u), FLOW, sig=3, a=0.8), 1.0)
     return img
+
+
+CARD = ("#ffffff", "#fff6ff", "#e8d0ff", "#604878")
+
+
+# ===================================================================== fate slash (one-shot)
+@fx("fate_slash", "命運連斬", "arcane", frames=24, fps=30, loop=False, w=384, h=384, seed=5207, anchor=(0.5, 0.5),
+    tags=("塔羅", "多段", "爆擊", "斬擊", "命中", "可染色", "俯視"),
+    desc="俯視的塔羅多段爆擊:一張牌的光框在怪身上翻一下亮起,接著四道細斬光一道接一道斜斜劃過牌面,最後牌框碎成幾片光片往外飛,一下白閃。顏色偏白,遊戲裡染上淡紫金色")
+def fate_slash(c, t, st):
+    img = c.blank()
+    X, Y, R = c.X, c.Y, c.R
+    flip = abs(math.cos(min(1.0, t / 0.2) * math.pi * 0.5 + math.pi * 0.5)) if t < 0.2 else 1.0
+    w, h = 0.32 * max(0.15, flip if t < 0.2 else 1.0), 0.5
+    box = np.maximum(np.abs(X) - w, np.abs(Y) - h)
+    if t < 0.62:
+        a = smooth(0.0, 0.1, t) * (1 - smooth(0.5, 0.62, t))
+        img = add(img, hot(c, smooth(0.018, 0.0, np.abs(box)), CARD, sig=3, a=0.95 * a), 1.0)
+        img = add(img, layer(hexc("#e8d0ff"), smooth(0.0, -0.3, box) * 0.18 * a), 1.0)
+        img = add(img, hot(c, smooth(0.012, 0.0, np.abs(np.maximum(np.abs(X) - w * 0.75, np.abs(Y) - h * 0.85))), CARD, sig=2, a=0.5 * a), 1.0)
+    for k in range(4):
+        t0 = 0.18 + k * 0.08
+        if t0 <= t < t0 + 0.2:
+            u = (t - t0) / 0.2
+            ang = (0.6 if k % 2 == 0 else -0.6) + k * 0.15
+            ca, sa = math.cos(ang), math.sin(ang)
+            along = X * ca + Y * sa
+            across = -X * sa + Y * ca + (k - 1.5) * 0.12
+            head = -0.9 + 1.9 * ease_out(min(1.0, u * 1.6))
+            line = smooth(0.02, 0.0, np.abs(across)) * smooth(head + 0.02, head - 0.6, along) * smooth(-0.95, -0.7, along)
+            img = add(img, hot(c, line, CARD, sig=3, a=1.1 * (1 - smooth(0.6, 1.0, u))), 1.0)
+    u = np.clip((t - 0.55) / 0.45, 0, 1)
+    if u > 0:
+        e = ease_out(u)
+        img = add(img, layer(hexc("#ffffff") * 1.3, smooth(0.4, 0.0, R) * (1 - smooth(0.0, 0.3, u))), 1.0)
+        rng = np.random.default_rng(5207)
+        for _ in range(10):
+            a = rng.uniform(0, math.tau); s = rng.uniform(0.4, 1.0)
+            r = 0.2 + 0.6 * s * e
+            px, py = math.cos(a) * r, math.sin(a) * r
+            rot = a + 3 * u
+            dx, dy = X - px, Y - py
+            uu = dx * math.cos(rot) + dy * math.sin(rot); vv = -dx * math.sin(rot) + dy * math.cos(rot)
+            shard = smooth(0.01, 0.0, np.maximum(np.abs(uu) - 0.06 * (1 - u), np.abs(vv) - 0.015))
+            img = add(img, hot(c, shard, CARD, sig=2, a=0.9 * (1 - u)), 1.0)
+    return img

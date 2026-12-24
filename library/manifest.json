@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.58.0",
- "count": 576,
+ "version": "0.59.0",
+ "count": 577,
  "categories": {
   "fire": [
    "fire_burst",
@@ -455,6 +455,7 @@
    "teleport_in",
    "swap_portal",
    "hex_burst",
+   "fate_slash",
    "gd_arcane_matrix",
    "gd_energy_vortex",
    "gd_rainbow_black_hole"
@@ -9986,6 +9987,38 @@
    "imageHalf": "sheets/half/wuxing_flow.webp",
    "seed": 5206,
    "bytes": 413988
+  },
+  {
+   "id": "fate_slash",
+   "name": "命運連斬",
+   "category": "arcane",
+   "tags": [
+    "塔羅",
+    "多段",
+    "爆擊",
+    "斬擊",
+    "命中",
+    "可染色",
+    "俯視"
+   ],
+   "description": "俯視的塔羅多段爆擊:一張牌的光框在怪身上翻一下亮起,接著四道細斬光一道接一道斜斜劃過牌面,最後牌框碎成幾片光片往外飛,一下白閃。顏色偏白,遊戲裡染上淡紫金色",
+   "frameWidth": 384,
+   "frameHeight": 384,
+   "frames": 24,
+   "cols": 6,
+   "rows": 4,
+   "fps": 30,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "sheets/fate_slash.webp",
+   "imagePng": "sheets/fate_slash.png",
+   "imageHalf": "sheets/half/fate_slash.webp",
+   "seed": 5207,
+   "bytes": 288536
   },
   {
    "id": "dg_alchemy_sulfur",
