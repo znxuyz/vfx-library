@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.51.0",
- "count": 561,
+ "version": "0.52.0",
+ "count": 564,
  "categories": {
   "fire": [
    "fire_burst",
@@ -415,7 +415,10 @@
    "ricochet_bolt",
    "gd_frost_wheel",
    "gd_spiral_gale",
-   "gd_shadow_glaive"
+   "gd_shadow_glaive",
+   "gd_plasma_bolt",
+   "gd_arcane_missile",
+   "gd_electric_magic_arrow_strike"
   ],
   "ui": [
    "coin_pop",
@@ -25337,6 +25340,111 @@
    "licenseFile": "ext/00gamedevs/LICENSE",
    "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
    "sourceId": "rainbow-black-hole"
+  },
+  {
+   "id": "gd_plasma_bolt",
+   "name": "電漿尖矢",
+   "category": "projectile",
+   "tags": [
+    "雷",
+    "投射物",
+    "電漿",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "電漿尖矢(Plasma Dart):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_plasma_bolt.webp",
+   "imagePng": "ext/00gamedevs/gd_plasma_bolt.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_plasma_bolt.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "plasma-bolt"
+  },
+  {
+   "id": "gd_arcane_missile",
+   "name": "符晶飛彈",
+   "category": "projectile",
+   "tags": [
+    "奧術",
+    "投射物",
+    "螺旋",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "符晶飛彈(Runic Crystal Missiles):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_arcane_missile.webp",
+   "imagePng": "ext/00gamedevs/gd_arcane_missile.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_arcane_missile.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "arcane-missile"
+  },
+  {
+   "id": "gd_electric_magic_arrow_strike",
+   "name": "金刃雷矢",
+   "category": "projectile",
+   "tags": [
+    "雷",
+    "投射物",
+    "箭",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "金刃雷矢(Golden-Bladed Lightning Arrow):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_electric_magic_arrow_strike.webp",
+   "imagePng": "ext/00gamedevs/gd_electric_magic_arrow_strike.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_electric_magic_arrow_strike.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "electric-magic-arrow-strike"
   }
  ],
  "uses": "uses.json",

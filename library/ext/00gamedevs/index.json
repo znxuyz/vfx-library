@@ -1163,6 +1163,79 @@
    "school": [
     "astral"
    ]
+  },
+  {
+   "id": "gd_plasma_bolt",
+   "source": "plasma-bolt",
+   "name": "電漿尖矢",
+   "en": "Plasma Dart",
+   "category": "projectile",
+   "tags": [
+    "雷",
+    "投射物",
+    "電漿",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/plasma-bolt/",
+   "school": []
+  },
+  {
+   "id": "gd_arcane_missile",
+   "source": "arcane-missile",
+   "name": "符晶飛彈",
+   "en": "Runic Crystal Missiles",
+   "category": "projectile",
+   "tags": [
+    "奧術",
+    "投射物",
+    "螺旋",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/arcane-missile/",
+   "school": [
+    "arcane"
+   ]
+  },
+  {
+   "id": "gd_electric_magic_arrow_strike",
+   "source": "electric-magic-arrow-strike",
+   "name": "金刃雷矢",
+   "en": "Golden-Bladed Lightning Arrow",
+   "category": "projectile",
+   "tags": [
+    "雷",
+    "投射物",
+    "箭",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/electric-magic-arrow-strike/",
+   "school": [
+    "storm"
+   ]
   }
  ]
 }
