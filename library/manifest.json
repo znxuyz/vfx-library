@@ -7712,7 +7712,7 @@
    "imagePng": "sheets/slash_fire.png",
    "imageHalf": "sheets/half/slash_fire.webp",
    "seed": 3101,
-   "bytes": 221756
+   "bytes": 296498
   },
   {
    "id": "slash_ice",
@@ -7741,7 +7741,7 @@
    "imagePng": "sheets/slash_ice.png",
    "imageHalf": "sheets/half/slash_ice.webp",
    "seed": 3102,
-   "bytes": 191360
+   "bytes": 265806
   },
   {
    "id": "slash_thunder",
@@ -7770,7 +7770,7 @@
    "imagePng": "sheets/slash_thunder.png",
    "imageHalf": "sheets/half/slash_thunder.webp",
    "seed": 3103,
-   "bytes": 220820
+   "bytes": 289648
   },
   {
    "id": "slash_dark",
@@ -7799,7 +7799,7 @@
    "imagePng": "sheets/slash_dark.png",
    "imageHalf": "sheets/half/slash_dark.webp",
    "seed": 3104,
-   "bytes": 219490
+   "bytes": 293646
   },
   {
    "id": "sigil_rune",

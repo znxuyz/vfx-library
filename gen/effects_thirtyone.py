@@ -38,6 +38,19 @@ def _slash(eid, name, tags, desc, cols, glow, seed, extra):
         img = add(img, layer(hexc(glow), np.clip(blur(trail, 5) * 1.2, 0, 1) * 0.5), 1.0)
         img = add(img, layer(hexc(cols[2]), np.clip(blade * 2.0, 0, 1) * 0.85), 1.0)
         img = add(img, hot(c, blade, cols, sig=6, a=0.9, hdr=1.1), 1.0)
+        # 12/25 細緻化:刀刃內緣一條很細的白熱線、外側一道淡淡的殘影弧、刀路上的速度細線、命中瞬間的閃光與小衝擊環
+        edge, _, _, _, _ = _crescent(c, t, r=0.585, th=0.035)
+        img = add(img, layer(hexc("#ffffff"), np.clip(edge * 1.2, 0, 1) * 0.4), 1.0)
+        echo, _, _, _, _ = _crescent(c, max(0.0, t - 0.06), ang=0.66, span=2.5, r=0.7, th=0.06)
+        img = add(img, layer(hexc(cols[2]), np.clip(echo, 0, 1) * 0.35), 1.0)
+        rel = ((np.arctan2(c.Y, c.X) - 0.6 + math.pi) % TAU) - math.pi
+        for k, (dr, ph) in enumerate(((0.47, 0.0), (0.74, 0.7), (0.54, 1.9), (0.8, 2.6))):
+            streak = smooth(0.006, 0.0, np.abs(c.R - dr)) * (np.abs(rel) < 1.2) * smooth(0.0, 0.25, (rel + 1.2) / 2.4)
+            img = add(img, layer(hexc(cols[1]), streak * 0.7 * fade * (0.6 + 0.4 * math.sin(t * 20 + ph))), 1.0)
+        if 0.26 < t < 0.5:
+            k = 1 - abs(t - 0.33) / 0.17
+            fx_, fy_ = math.cos(0.6) * 0.62, math.sin(0.6) * 0.62
+            img = add(img, glint(c, fx_, fy_, 0.28 * max(k, 0), cols[1], a=0.9 * max(k, 0), rot=0.6), 1.0)
         if 0.05 < q < 1:
             img = add(img, glint(c, hx, hy, 0.18, cols[1], a=0.9, rot=0.4), 1.0)
         img = extra(c, t, st, img, (hx, hy), q, fade)
