@@ -1,7 +1,7 @@
 {
  "name": "vfx-library",
- "version": "0.47.0",
- "count": 538,
+ "version": "0.48.0",
+ "count": 547,
  "categories": {
   "fire": [
    "fire_burst",
@@ -43,7 +43,8 @@
    "dg_tarot_sun",
    "gd_flame_surge",
    "gd_burning_ground",
-   "gd_fire_vortex"
+   "gd_fire_vortex",
+   "gd_hellfire_pillar"
   ],
   "ice": [
    "ice_shatter",
@@ -64,7 +65,8 @@
    "dg_rune_isa",
    "dg_rune_absZero",
    "gd_ice_shatter",
-   "gd_frost_field"
+   "gd_frost_field",
+   "gd_ice_pillar_skill"
   ],
   "lightning": [
    "lightning_strike",
@@ -122,7 +124,8 @@
    "dg_tarot_tBalance",
    "dg_tarot_tStarJudge",
    "gd_golden_chain_rain",
-   "gd_sacred_relic_descent"
+   "gd_sacred_relic_descent",
+   "gd_celestial_arrow_rain"
   ],
   "dark": [
    "void_vortex",
@@ -153,7 +156,8 @@
    "dg_tarot_tReaper",
    "dg_tarot_tEclipse",
    "gd_binding_curse",
-   "gd_darkchain_detonation"
+   "gd_darkchain_detonation",
+   "gd_dark_pillar_burst"
   ],
   "wind": [
    "wind_slash",
@@ -299,7 +303,10 @@
    "explosion_toxic",
    "explosion_electric",
    "powder_mine",
-   "gd_fire_explosion"
+   "gd_fire_explosion",
+   "gd_meteor_strike",
+   "gd_starblade_explosion",
+   "gd_rolling_fireburst"
   ],
   "circle": [
    "circle_rune",
@@ -367,7 +374,8 @@
    "gem_sparkle",
    "xp_orbs",
    "medal_drop",
-   "fireworks"
+   "fireworks",
+   "gd_fireworks_bloom"
   ],
   "oriental": [
    "ink_slash",
@@ -514,7 +522,8 @@
    "dg_tarot_tKarma",
    "dg_tarot_tBabel",
    "dg_tarot_tSupernova",
-   "dg_tarot_tDoom"
+   "dg_tarot_tDoom",
+   "gd_precision_sword_rain"
   ],
   "support": [
    "revive_feathers",
@@ -24525,6 +24534,312 @@
    "licenseFile": "ext/00gamedevs/LICENSE",
    "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
    "sourceId": "sacred-relic-descent"
+  },
+  {
+   "id": "gd_meteor_strike",
+   "name": "流星墜擊",
+   "category": "explosion",
+   "tags": [
+    "隕石",
+    "火",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "流星墜擊(Meteor Strike):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_meteor_strike.webp",
+   "imagePng": "ext/00gamedevs/gd_meteor_strike.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_meteor_strike.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "meteor-strike"
+  },
+  {
+   "id": "gd_dark_pillar_burst",
+   "name": "黑暗光柱爆發",
+   "category": "dark",
+   "tags": [
+    "光柱",
+    "爆發",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "黑暗光柱爆發(Dark Pillar Burst):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_dark_pillar_burst.webp",
+   "imagePng": "ext/00gamedevs/gd_dark_pillar_burst.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_dark_pillar_burst.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "dark-pillar-burst"
+  },
+  {
+   "id": "gd_precision_sword_rain",
+   "name": "精準劍雨",
+   "category": "ultimate",
+   "tags": [
+    "劍雨",
+    "護盾",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "精準劍雨(Precision Sword Rain):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_precision_sword_rain.webp",
+   "imagePng": "ext/00gamedevs/gd_precision_sword_rain.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_precision_sword_rain.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "precision-sword-rain"
+  },
+  {
+   "id": "gd_starblade_explosion",
+   "name": "星焰爆破",
+   "category": "explosion",
+   "tags": [
+    "星",
+    "爆破",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "星焰爆破(Starfire Explosion):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 43,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_starblade_explosion.webp",
+   "imagePng": "ext/00gamedevs/gd_starblade_explosion.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_starblade_explosion.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "starblade-explosion"
+  },
+  {
+   "id": "gd_ice_pillar_skill",
+   "name": "冰柱突刺",
+   "category": "ice",
+   "tags": [
+    "冰柱",
+    "突刺",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "冰柱突刺(Ice Pillar Skill):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_ice_pillar_skill.webp",
+   "imagePng": "ext/00gamedevs/gd_ice_pillar_skill.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_ice_pillar_skill.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "ice-pillar-skill"
+  },
+  {
+   "id": "gd_hellfire_pillar",
+   "name": "獄炎火柱",
+   "category": "fire",
+   "tags": [
+    "火柱",
+    "獄炎",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "獄炎火柱(Hellfire Pillar):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_hellfire_pillar.webp",
+   "imagePng": "ext/00gamedevs/gd_hellfire_pillar.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_hellfire_pillar.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "hellfire-pillar"
+  },
+  {
+   "id": "gd_fireworks_bloom",
+   "name": "煙花綻放",
+   "category": "reward",
+   "tags": [
+    "煙火",
+    "慶祝",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "煙花綻放(Fireworks Bloom):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_fireworks_bloom.webp",
+   "imagePng": "ext/00gamedevs/gd_fireworks_bloom.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_fireworks_bloom.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "fireworks-bloom"
+  },
+  {
+   "id": "gd_celestial_arrow_rain",
+   "name": "星穹箭雨",
+   "category": "holy",
+   "tags": [
+    "箭雨",
+    "星",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "星穹箭雨(Celestial Arrow Rain):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_celestial_arrow_rain.webp",
+   "imagePng": "ext/00gamedevs/gd_celestial_arrow_rain.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_celestial_arrow_rain.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "celestial-arrow-rain"
+  },
+  {
+   "id": "gd_rolling_fireburst",
+   "name": "翻焰爆破",
+   "category": "explosion",
+   "tags": [
+    "火",
+    "翻滾",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "description": "翻焰爆破(Rolling Flame Burst):00GameDevs VFX Library 的立體特效,用遊戲鏡頭角度錄成序列圖,適合面向鏡頭的看板圖。授權 MIT,請保留版權聲明。",
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "frames": 43,
+   "cols": 7,
+   "rows": 7,
+   "fps": 20,
+   "loop": false,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "blend": "normal",
+   "image": "ext/00gamedevs/gd_rolling_fireburst.webp",
+   "imagePng": "ext/00gamedevs/gd_rolling_fireburst.webp",
+   "imageHalf": "ext/00gamedevs/half/gd_rolling_fireburst.webp",
+   "billboard": true,
+   "tint": null,
+   "credit": "00GameDevs VFX Library (MIT), Copyright (c) 2026 00GameDevs (@00vchannel)",
+   "license": "MIT",
+   "licenseFile": "ext/00gamedevs/LICENSE",
+   "source": "https://github.com/00vchannel/00GameDevs-VFX-Library",
+   "sourceId": "rolling-fireburst"
   }
  ],
  "uses": "uses.json",

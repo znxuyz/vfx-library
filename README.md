@@ -255,7 +255,7 @@ lib.setTier("low");                                                           //
 
 `library/changes.json` 列出最近一輪新做（`new`）和重做（`remade`）的特效 id；預覽頁的「這輪新做／重做」分類就是讀這個檔。
 
-共 538 款特效（275 款序列幀特效、25 款從 00GameDevs VFX Library 錄下來的立體特效、227 招地下城招式和 11 種地下城敵人的錄影）、28 個分類，6 個職業加 17 個非人物角色，合計 203 招（v0.47.0，全庫已套用華麗化處理，編輯器可改特效外觀）。
+共 547 款特效（275 款序列幀特效、34 款從 00GameDevs VFX Library 錄下來的立體特效、227 招地下城招式和 11 種地下城敵人的錄影）、28 個分類，6 個職業加 17 個非人物角色，合計 203 招（v0.48.0，全庫已套用華麗化處理，編輯器可改特效外觀）。
 
 - 第五十一批（組合技，俯視；點子參考 00GameDevs VFX Library 的鎖鏈雨、空間裂縫、黑洞，畫面自己重畫）：絞刑鎖鏈、末日裂隙、重力透鏡
 - 第五十批（俯視）：星星墜落、三足金烏、金星緞帶
@@ -346,7 +346,7 @@ lib.setTier("low");                                                           //
 
 ## 第三方素材與授權
 
-`library/ext/00gamedevs/` 的 25 款特效（id 開頭 `gd_`）來自 [00GameDevs VFX Library](https://github.com/00vchannel/00GameDevs-VFX-Library)，
+`library/ext/00gamedevs/` 的 34 款特效（id 開頭 `gd_`）來自 [00GameDevs VFX Library](https://github.com/00vchannel/00GameDevs-VFX-Library)，
 MIT 授權，Copyright (c) 2026 00GameDevs (@00vchannel)。原始程式是 Three.js r187 的立體特效，
 這裡用 `tools/ext-bake/refbake.mjs` 以遊戲鏡頭角度（仰角約 58°）錄成序列圖（黑白兩種底色各錄一次，算出準確的透明度）。
 授權全文在 `library/ext/00gamedevs/LICENSE`，使用或散布時請一起保留。這份授權不包含該網站的介面、商標與宣傳圖。

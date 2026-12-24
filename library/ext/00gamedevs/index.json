@@ -598,6 +598,227 @@
    "school": [
     "light"
    ]
+  },
+  {
+   "id": "gd_meteor_strike",
+   "source": "meteor-strike",
+   "name": "流星墜擊",
+   "en": "Meteor Strike",
+   "category": "explosion",
+   "tags": [
+    "隕石",
+    "火",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/meteor-strike/",
+   "school": [
+    "fire"
+   ]
+  },
+  {
+   "id": "gd_dark_pillar_burst",
+   "source": "dark-pillar-burst",
+   "name": "黑暗光柱爆發",
+   "en": "Dark Pillar Burst",
+   "category": "dark",
+   "tags": [
+    "光柱",
+    "爆發",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/dark-pillar-burst/",
+   "school": [
+    "dark"
+   ]
+  },
+  {
+   "id": "gd_precision_sword_rain",
+   "source": "precision-sword-rain",
+   "name": "精準劍雨",
+   "en": "Precision Sword Rain",
+   "category": "ultimate",
+   "tags": [
+    "劍雨",
+    "護盾",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/precision-sword-rain/",
+   "school": [
+    "arcane",
+    "light"
+   ]
+  },
+  {
+   "id": "gd_starblade_explosion",
+   "source": "starblade-explosion",
+   "name": "星焰爆破",
+   "en": "Starfire Explosion",
+   "category": "explosion",
+   "tags": [
+    "星",
+    "爆破",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 43,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/starblade-explosion/",
+   "school": [
+    "light",
+    "fire"
+   ]
+  },
+  {
+   "id": "gd_ice_pillar_skill",
+   "source": "ice-pillar-skill",
+   "name": "冰柱突刺",
+   "en": "Ice Pillar Skill",
+   "category": "ice",
+   "tags": [
+    "冰柱",
+    "突刺",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/ice-pillar-skill/",
+   "school": [
+    "ice"
+   ]
+  },
+  {
+   "id": "gd_hellfire_pillar",
+   "source": "hellfire-pillar",
+   "name": "獄炎火柱",
+   "en": "Hellfire Pillar",
+   "category": "fire",
+   "tags": [
+    "火柱",
+    "獄炎",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/hellfire-pillar/",
+   "school": [
+    "fire"
+   ]
+  },
+  {
+   "id": "gd_fireworks_bloom",
+   "source": "fireworks-bloom",
+   "name": "煙花綻放",
+   "en": "Fireworks Bloom",
+   "category": "reward",
+   "tags": [
+    "煙火",
+    "慶祝",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/fireworks-bloom/",
+   "school": [
+    "fire",
+    "light"
+   ]
+  },
+  {
+   "id": "gd_celestial_arrow_rain",
+   "source": "celestial-arrow-rain",
+   "name": "星穹箭雨",
+   "en": "Celestial Arrow Rain",
+   "category": "holy",
+   "tags": [
+    "箭雨",
+    "星",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 48,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/celestial-arrow-rain/",
+   "school": [
+    "light",
+    "arcane"
+   ]
+  },
+  {
+   "id": "gd_rolling_fireburst",
+   "source": "rolling-fireburst",
+   "name": "翻焰爆破",
+   "en": "Rolling Flame Burst",
+   "category": "explosion",
+   "tags": [
+    "火",
+    "翻滾",
+    "00GameDevs",
+    "立體錄製"
+   ],
+   "tint": null,
+   "frames": 43,
+   "cols": 7,
+   "rows": 7,
+   "frameWidth": 256,
+   "frameHeight": 256,
+   "fps": 20,
+   "page": "https://00gamedevs.com/zh-TW/effects/rolling-fireburst/",
+   "school": [
+    "fire",
+    "light"
+   ]
   }
  ]
 }

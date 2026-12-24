@@ -18,13 +18,21 @@ PICK = {
  'dust-devil': ('earth', ['砂', '旋風'], None), 'smoke-puff': ('smoke', ['煙'], None),
  'golden-chain-rain': ('holy', ['鎖鏈', '金'], None), 'darkchain-detonation': ('dark', ['鎖鏈', '爆炸'], None),
  'sacred-relic-descent': ('holy', ['聖', '降臨'], None),
+ 'meteor-strike': ('explosion', ['隕石', '火'], None), 'dark-pillar-burst': ('dark', ['光柱', '爆發'], None),
+ 'precision-sword-rain': ('ultimate', ['劍雨', '護盾'], None), 'starblade-explosion': ('explosion', ['星', '爆破'], None),
+ 'ice-pillar-skill': ('ice', ['冰柱', '突刺'], None), 'hellfire-pillar': ('fire', ['火柱', '獄炎'], None),
+ 'fireworks-bloom': ('reward', ['煙火', '慶祝'], None), 'celestial-arrow-rain': ('holy', ['箭雨', '星'], None),
+ 'rolling-fireburst': ('explosion', ['火', '翻滾'], None),
 }
+ALT = {'meteor-strike', 'dark-pillar-burst', 'precision-sword-rain', 'starblade-explosion', 'ice-pillar-skill', 'hellfire-pillar',
+       'fireworks-bloom', 'darkchain-detonation', 'golden-chain-rain', 'sacred-relic-descent'}
 items = []
 for gid, (ourcat, tags, tint) in PICK.items():
-    j = json.load(open(f'{SRC}/{gid}.json')); im = Image.open(f'{SRC}/{gid}.png').convert('RGBA')
+    sd = SRC + '36' if gid in ALT else SRC
+    j = json.load(open(f'{sd}/{gid}.json')); im = Image.open(f'{sd}/{gid}.png').convert('RGBA')
     c = cat[gid]; nid = 'gd_' + gid.replace('-', '_')
-    im.save(f'{DST}/{nid}.webp', 'WEBP', quality=80, method=6)
-    im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(f'{DST}/half/{nid}.webp', 'WEBP', quality=72, method=6)
+    im.save(f'{DST}/{nid}.webp', 'WEBP', quality=78, method=4)
+    im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(f'{DST}/half/{nid}.webp', 'WEBP', quality=70, method=4)
     items.append({'id': nid, 'source': gid, 'name': c['name']['zh'], 'en': c['name']['en'], 'category': ourcat,
                   'tags': tags + ['00GameDevs', '立體錄製'], 'tint': tint, 'frames': j['frames'], 'cols': j['cols'], 'rows': j['rows'],
                   'frameWidth': j['w'], 'frameHeight': j['h'], 'fps': j['fps'], 'page': c['pageUrls']['zh'], 'school': c.get('schools', [])})
