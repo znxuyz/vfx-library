@@ -233,6 +233,20 @@ def explosion_big(c, t, st):
         k = t / 0.25
         img = add(img, flash(c, 0.35 + 0.4 * k, "#fffbe8", (1 - k) ** 1.5), 1)
         img = add(img, layer(hexc("#ffe0a0"), ring(c, 0.2 + 0.75 * ease_out(k), 0.04 * (1 - k) + 0.004) * (1 - k)), 0.9)
+    # 12/26 細緻化:第二道熱浪細環、煙裡往上飄的火星、火球中心白熱
+    if 0.08 < t < 0.6:
+        k = (t - 0.08) / 0.52
+        img = add(img, layer(hexc("#ffb060"), ring(c, 0.15 + 0.9 * ease_out(k, 2), 0.012 * (1 - k) + 0.003) * (1 - k) * 0.7), 1.0)
+    if t < 0.4:
+        img = add(img, layer(hexc("#fff8e0") * 1.2, smooth(0.16 * (1 - t / 0.4) + 0.02, 0.0, R) * (1 - t / 0.4)), 1.0)
+    if "mo" not in st:
+        st["mo"] = [(rng.uniform(-0.45, 0.45), rng.uniform(-0.1, 0.2), rng.uniform(0.35, 0.65), rng.uniform(0.25, 0.55), rng.uniform(0, TAU)) for _ in range(22)]
+    for x0, y0, sp, dl, ph in st["mo"]:
+        qq = (t - dl) / 0.45
+        if 0 < qq < 1:
+            px = x0 + 0.05 * math.sin(ph + qq * 6); py = y0 + sp * qq
+            dot = smooth(0.02 * (1 - qq) + 0.007, 0.0, np.hypot(X - px, Y - py))
+            img = add(img, layer(hexc("#ffb04a") * 1.3, dot * math.sin(math.pi * qq)), 1.0)
     return bloom(img, (3, 10, 28), 0.55, 0.72)
 
 

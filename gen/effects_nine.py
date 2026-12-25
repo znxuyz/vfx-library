@@ -164,6 +164,19 @@ def defeat_poof(c, t, st):
     img = over(img, cv.layer())
     if t < 0.15:
         img = add(img, flash(c, 0.45, "#ffffff", 1 - t / 0.15), 1)
+    # 12/26 細緻化:一開始的細衝擊環、煙散時往上飄的小光點
+    if t < 0.4:
+        k = t / 0.4
+        img = add(img, layer(hexc("#fff4d0"), ring(c, 0.15 + 0.7 * ease_out(k, 2.5), 0.02 * (1 - k) + 0.003) * (1 - k)), 0.9)
+    if "mo" not in st:
+        r2 = np.random.default_rng(c.seed + 3)
+        st["mo"] = [(r2.uniform(-0.4, 0.4), r2.uniform(-0.1, 0.25), r2.uniform(0.3, 0.6), r2.uniform(0.2, 0.5), r2.uniform(0, TAU)) for _ in range(14)]
+    for x0, y0, sp, dl, ph in st["mo"]:
+        qq = (t - dl) / 0.5
+        if 0 < qq < 1:
+            px = x0 + 0.04 * math.sin(ph + qq * 7); py = y0 + sp * qq
+            dot = smooth(0.024 * (1 - qq) + 0.008, 0.0, np.hypot(c.X - px, c.Y - py))
+            img = add(img, layer(hexc("#fff2b0") * 1.2, dot * math.sin(math.pi * qq)), 1.0)
     return img
 
 

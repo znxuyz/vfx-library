@@ -1,6 +1,6 @@
 {
  "name": "vfx-library",
- "version": "0.64.0",
+ "version": "0.65.0",
  "count": 582,
  "categories": {
   "fire": [
@@ -2398,7 +2398,7 @@
    "imagePng": "sheets/explosion_big.png",
    "imageHalf": "sheets/half/explosion_big.webp",
    "seed": 111,
-   "bytes": 760580
+   "bytes": 862238
   },
   {
    "id": "explosion_arcane",
@@ -4233,7 +4233,7 @@
    "imagePng": "sheets/defeat_poof.png",
    "imageHalf": "sheets/half/defeat_poof.webp",
    "seed": 1105,
-   "bytes": 127052
+   "bytes": 158156
   },
   {
    "id": "loot_beam",
