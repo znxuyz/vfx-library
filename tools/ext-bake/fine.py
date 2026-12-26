@@ -371,10 +371,95 @@ def arcane_matrix(f, t, i, st):
             f.glow(sm(sz, 0.0, np.hypot(f.X - x, f.Y - y)) * math.sin(math.pi * q) * on, '#e8d8ff', 1.1)
 
 
+def top_fade(f, y0=0.35, y1=1.0):
+    k = np.where(f.Y > y0, sm(y1, y0, f.Y), 1.0)
+    f.a *= k
+    f.rgb *= k[..., None]
+
+
+def hellfire_pillar(f, t, i, st):
+    # 火柱頂端原本被畫框切平,改成往上淡出;火焰外面多一層紅橘光暈,往上竄的火星
+    edge_fade(f)
+    top_fade(f, 0.3, 0.74)
+    hot = bright(f, 0.45)
+    f.glow(blur(hot, 6) * 0.6, '#ff6a20', 1.0)
+    f.glow(blur(f.a, 10) * 0.25 * sm(0.3, 0.5, t), '#ff3a10', 0.8)
+    if 'em' not in st:
+        r = np.random.default_rng(151)
+        st['em'] = [(r.uniform(-0.4, 0.4), r.uniform(-0.5, 0.0), r.uniform(0.3, 0.9), r.uniform(0.6, 1.2), r.uniform(0.01, 0.018), r.uniform(0, math.tau)) for _ in range(30)]
+    for x0, y0, dl, sp, sz, ph in st['em']:
+        q = (t - dl) / 0.3
+        if 0 < q < 1:
+            x = x0 + 0.06 * math.sin(ph + q * 8); y = y0 + sp * q
+            f.glow(sm(sz, 0.0, np.hypot(f.X - x, f.Y - y)) * (1 - q), '#ffb040', 1.3)
+
+
+def frost_field(f, t, i, st):
+    # 冰霜法陣的線條多一層冷光、法陣上一閃一閃的冰晶亮點、貼地飄著一層冷霧
+    edge_fade(f)
+    on = sm(0.0, 0.1, t) * (1 - sm(0.88, 1.0, t))
+    line_glow(f, '#e8f8ff', '#6ac8ff', 0.6, 0.45, on)
+    if 'tw' not in st:
+        r = np.random.default_rng(161)
+        st['tw'] = [(r.uniform(0, math.tau), r.uniform(0.1, 0.85), r.uniform(0, math.tau), r.uniform(0.012, 0.02)) for _ in range(20)]
+    for a0, rr, ph, sz in st['tw']:
+        x, y = math.cos(a0) * rr, math.sin(a0) * rr * 0.85
+        k = max(0.0, math.sin(t * 14 + ph)) ** 3
+        d = np.hypot(f.X - x, f.Y - y)
+        cross = sm(0.005, 0.0, np.minimum(np.abs(f.X - x), np.abs(f.Y - y))) * sm(0.05, 0.0, d)
+        f.glow((sm(sz, 0.0, d) + cross) * k * on, '#ffffff', 1.1)
+    if 'n' not in st:
+        st['n'] = vnoise(f.R.shape[0], 7, 162)
+    mist = st['n'] * sm(0.95, 0.6, np.hypot(f.X, f.Y / 0.85)) * on * np.clip(blur(f.a, 12) * 4, 0, 1)
+    f.over(mist * 0.18, '#d0f0ff')
+
+
+def flame_surge(f, t, i, st):
+    # 火潮多一層亮邊與光暈、火面上流動的亮紋、往上飄的火星(原本的星點換成更亮)
+    edge_fade(f)
+    hot = bright(f, 0.5)
+    f.glow(blur(f.a, 7) * 0.35, '#ff7a20', 0.9)
+    f.glow(blur(hot, 2) * 0.5, '#fff0b0', 1.0)
+    flow = np.clip(np.sin(f.X * 14 - t * 20 + np.sin(f.Y * 9) * 1.5), 0, 1) ** 6
+    f.glow(flow * f.a * 0.35, '#ffe08a', 1.0)
+    if 'em' not in st:
+        r = np.random.default_rng(171)
+        st['em'] = [(r.uniform(-0.6, 0.6), r.uniform(-0.2, 0.1), r.uniform(0.05, 0.9), r.uniform(0.5, 0.9), r.uniform(0.01, 0.018)) for _ in range(28)]
+    for x0, y0, dl, sp, sz in st['em']:
+        q = (t - dl) / 0.3
+        if 0 < q < 1:
+            x = x0 + 0.04 * math.sin(q * 9 + x0 * 7); y = y0 + sp * q
+            f.glow(sm(sz, 0.0, np.hypot(f.X - x, f.Y - y)) * (1 - q), '#ffb040', 1.3)
+
+
+def sacred_relic_descent(f, t, i, st):
+    # 聖物落下時從上方照下一道光柱、法陣多一層金白光暈、落地時放射光芒與一圈亮環
+    edge_fade(f)
+    line_glow(f, '#fff6d8', '#ffd060', 0.7, 0.5)
+    cx, cy = 0.08, -0.42
+    X, Y = f.X - cx, f.Y - cy
+    R = np.hypot(X, Y * 1.15); A = np.arctan2(Y, X)
+    beam = sm(0.1, 0.0, np.abs(X)) * sm(0.0, 0.2, Y) * (0.4 + 0.6 * sm(1.4, 0.3, Y))
+    f.glow(beam * sm(0.25, 0.4, t) * (1 - sm(0.6, 0.8, t)) * 0.6, '#fff2c0', 1.0)
+    q = (t - 0.55) / 0.35
+    if 0 < q < 1:
+        rays = np.clip(np.cos(A * 12), 0, 1) ** 10 * sm(0.1, 0.2, R) * sm(0.2 + 0.45 * eo(q), 0.1, R)
+        f.glow(rays * (1 - q), '#fff0c0', 0.9)
+        f.glow(sm(0.015, 0.0, np.abs(R - (0.15 + 0.4 * eo(q, 2)))) * (1 - q), '#ffffff', 1.0)
+    if 'mo' not in st:
+        r = np.random.default_rng(181)
+        st['mo'] = [(r.uniform(-0.3, 0.45), r.uniform(-0.6, -0.3), r.uniform(0.5, 0.9), r.uniform(0.01, 0.016)) for _ in range(18)]
+    for x, y0, dl, sz in st['mo']:
+        q = (t - dl) / 0.3
+        if 0 < q < 1:
+            f.glow(sm(sz, 0.0, np.hypot(f.X - x, f.Y - (y0 + 0.4 * q))) * math.sin(math.pi * q), '#fff4d0', 1.2)
+
+
 FX = {'gd_shockwave': shockwave, 'gd_smoke_puff': smoke_puff, 'gd_magic_barrier': magic_barrier,
       'gd_fire_explosion': fire_explosion, 'gd_tidal_surge': tidal_surge, 'gd_fireworks_bloom': fireworks_bloom,
       'gd_wind_vortex': wind_vortex, 'gd_venom_pool': venom_pool, 'gd_ice_shatter': ice_shatter,
-      'gd_thunder_strike': thunder_strike, 'gd_energy_burst': energy_burst, 'gd_quicksand_seal': quicksand_seal, 'gd_arcane_matrix': arcane_matrix}
+      'gd_thunder_strike': thunder_strike, 'gd_energy_burst': energy_burst, 'gd_quicksand_seal': quicksand_seal, 'gd_arcane_matrix': arcane_matrix,
+      'gd_hellfire_pillar': hellfire_pillar, 'gd_frost_field': frost_field, 'gd_flame_surge': flame_surge, 'gd_sacred_relic_descent': sacred_relic_descent}
 FRAMES = {k: 48 for k in FX}
 
 
