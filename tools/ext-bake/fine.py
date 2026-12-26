@@ -238,8 +238,77 @@ def fireworks_bloom(f, t, i, st):
             f.glow((sm(0.014, 0.0, d) + cross * 0.8) * k, '#fff6e0', 1.2)
 
 
+def wind_vortex(f, t, i, st):
+    # 旋風外面多幾條繞著轉的細風痕,還有被捲起來繞圈的小葉片和塵點
+    edge_fade(f)
+    on = sm(0.0, 0.08, t) * (1 - sm(0.85, 1.0, t))
+    ang = np.arctan2(f.Y / 0.8, f.X)
+    Re = np.hypot(f.X, f.Y / 0.8)
+    for j, (r0, sp, w) in enumerate(((0.55, 9.0, 0.012), (0.72, 7.0, 0.009), (0.4, 12.0, 0.01))):
+        ph = ang + t * sp + j * 2.1
+        arc = np.clip(np.cos(ph), 0, 1) ** 3
+        f.glow(sm(w, 0.0, np.abs(Re - r0 - 0.04 * np.sin(ph * 2))) * arc * on * 0.8, '#e6fff6', 1.0)
+    if 'lf' not in st:
+        r = np.random.default_rng(81)
+        st['lf'] = [(r.uniform(0.3, 0.8), r.uniform(0, math.tau), r.uniform(5, 10), r.uniform(-0.3, 0.5), r.uniform(0.008, 0.016)) for _ in range(20)]
+    for rr, a0, sp, y0, sz in st['lf']:
+        a = a0 + t * sp
+        x, y = math.cos(a) * rr, math.sin(a) * rr * 0.55 + y0 * 0.4 + 0.3 * t
+        d = np.hypot(f.X - x, f.Y - y)
+        f.glow(sm(sz, 0.0, d) * on * (0.6 + 0.4 * math.sin(a * 3)), '#d0ffe8', 1.1)
+
+
+def venom_pool(f, t, i, st):
+    # 毒池多一層綠色光暈、表面一顆顆冒出又破掉的小泡泡、往上飄的毒氣
+    edge_fade(f)
+    on = sm(0.0, 0.1, t) * (1 - sm(0.9, 1.0, t))
+    f.glow(blur(f.a, 8) * 0.35 * on, '#9aff4a', 0.9)
+    if 'bb' not in st:
+        r = np.random.default_rng(91)
+        st['bb'] = [(r.uniform(-0.55, 0.55), r.uniform(-0.45, 0.4), r.uniform(0.1, 0.9), r.uniform(0.02, 0.04)) for _ in range(16)]
+    for x, y, dl, sz in st['bb']:
+        q = (t - dl) / 0.12
+        if 0 < q < 1:
+            d = np.hypot(f.X - x, f.Y - y)
+            rr = sz * (0.4 + 0.8 * q)
+            f.glow(sm(0.006, 0.0, np.abs(d - rr)) * (1 - q * 0.5) * on, '#eaffb0', 1.2)
+            if q > 0.8:
+                f.glow(sm(rr * 1.6, 0.0, d) * on * 0.6, '#f6ffd8', 1.0)
+    if 'fm' not in st:
+        r = np.random.default_rng(92)
+        st['fm'] = [(r.uniform(-0.5, 0.5), r.uniform(-0.3, 0.2), r.uniform(0.15, 0.85), r.uniform(0, math.tau)) for _ in range(14)]
+    for x0, y0, dl, ph in st['fm']:
+        q = (t - dl) / 0.35
+        if 0 < q < 1:
+            x = x0 + 0.05 * math.sin(ph + q * 6); y = y0 + 0.4 * q
+            d = np.hypot(f.X - x, f.Y - y)
+            f.over(sm(0.08 * (1 + q), 0.01, d) * math.sin(math.pi * q) * 0.25 * on, '#8adc5a')
+
+
+def ice_shatter(f, t, i, st):
+    # 碎裂瞬間白光一閃、冰片上一閃一閃的亮點、外圈一層冷霧、飛散的細冰屑
+    edge_fade(f)
+    if t < 0.1:
+        k = t / 0.1
+        f.glow(sm(0.4 * (1 - k) + 0.08, 0.0, f.R) * (1 - k), '#f0fbff', 1.2)
+    hl = bright(f, 0.55)
+    if 'tw' not in st:
+        r = np.random.default_rng(101)
+        st['tw'] = r.random(f.R.shape).astype(np.float32)
+    tw = st['tw']
+    spark = hl * (tw > 0.985) * (0.5 + 0.5 * np.sin(t * 50 + tw * 80))
+    f.glow(blur(spark.astype(np.float32), 1.5) * 4.0, '#ffffff', 1.0)
+    q = (t - 0.03) / 0.5
+    if 0 < q < 1:
+        f.glow(sm(0.015, 0.0, np.abs(f.R - (0.2 + 0.65 * eo(q, 2.2)))) * (1 - q), '#cfefff', 0.9)
+    mist = blur(f.a, 9) * sm(0.1, 0.4, t) * (1 - sm(0.7, 1.0, t))
+    f.over(mist * 0.2, '#d8f2ff')
+    sparks(f, st, 'sp', t, 30, 102, '#e8f8ff', speed=(0.4, 0.9), delay=(0.02, 0.1), life=0.5, grav=0.25, size=(0.012, 0.02))
+
+
 FX = {'gd_shockwave': shockwave, 'gd_smoke_puff': smoke_puff, 'gd_magic_barrier': magic_barrier,
-      'gd_fire_explosion': fire_explosion, 'gd_tidal_surge': tidal_surge, 'gd_fireworks_bloom': fireworks_bloom}
+      'gd_fire_explosion': fire_explosion, 'gd_tidal_surge': tidal_surge, 'gd_fireworks_bloom': fireworks_bloom,
+      'gd_wind_vortex': wind_vortex, 'gd_venom_pool': venom_pool, 'gd_ice_shatter': ice_shatter}
 FRAMES = {k: 48 for k in FX}
 
 
