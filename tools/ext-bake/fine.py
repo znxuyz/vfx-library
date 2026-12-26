@@ -159,8 +159,88 @@ def magic_barrier(f, t, i, st):
         f.glow(sm(0.015, 0.0, np.abs(f.R - (0.2 + 0.7 * eo(k, 2)))) * (1 - k), '#ffffff', 1.0)
 
 
-FX = {'gd_shockwave': shockwave, 'gd_smoke_puff': smoke_puff, 'gd_magic_barrier': magic_barrier}
-FRAMES = {'gd_shockwave': 48, 'gd_smoke_puff': 48, 'gd_magic_barrier': 48}
+def edge_fade(f, m=0.12):
+    """錄製時超出畫框的部分會被切成一條直線,這裡把畫框邊緣淡掉,看不出切口。"""
+    e = np.minimum(1 - np.abs(f.X), 1 - np.abs(f.Y))
+    k = sm(0.0, m, e)
+    f.a *= k
+    f.rgb *= k[..., None]
+
+
+def bright(f, lo=0.55):
+    lum = (f.rgb[..., 0] * 0.3 + f.rgb[..., 1] * 0.55 + f.rgb[..., 2] * 0.15)
+    return sm(lo, 1.0, lum)
+
+
+def sparks(f, st, key, t, n, seed, col, speed=(0.5, 1.0), delay=(0.0, 0.15), life=0.5, size=(0.008, 0.016), grav=0.0, origin=(0, 0), up=0.0):
+    if key not in st:
+        r = np.random.default_rng(seed)
+        st[key] = [(r.uniform(0, math.tau), r.uniform(*speed), r.uniform(*delay), r.uniform(*size)) for _ in range(n)]
+    for a0, sp, dl, sz in st[key]:
+        q = (t - dl) / life
+        if 0 < q < 1:
+            rr = sp * eo(q, 2.2)
+            x = origin[0] + math.cos(a0) * rr
+            y = origin[1] + math.sin(a0) * rr * 0.85 + up * q - grav * q * q
+            d = np.hypot(f.X - x, f.Y - y)
+            f.glow(sm(sz * (1 - 0.5 * q) + 0.004, 0.0, d) * (1 - q) ** 0.8, col, 1.3)
+
+
+def fire_explosion(f, t, i, st):
+    # 火光邊緣多一圈橘色光暈、炸開瞬間白光和熱浪環、火星往外噴再往上飄、黑煙裡留幾點餘燼
+    edge_fade(f)
+    hot = bright(f, 0.45)
+    f.glow(blur(hot, 6) * 0.7 * (1 - sm(0.3, 0.6, t)), '#ff8a2a', 1.0)
+    if t < 0.1:
+        k = t / 0.1
+        f.glow(sm(0.45 * (1 - k) + 0.1, 0.0, f.R) * (1 - k), '#fff4d8', 1.2)
+    q = (t - 0.02) / 0.35
+    if 0 < q < 1:
+        f.glow(sm(0.02 * (1 - q) + 0.005, 0.0, np.abs(f.R - (0.25 + 0.7 * eo(q, 2.3)))) * (1 - q), '#ffc070', 1.0)
+    sparks(f, st, 'sp', t, 30, 51, '#ffb040', speed=(0.5, 0.95), delay=(0.0, 0.08), life=0.45, grav=0.35, size=(0.014, 0.026))
+    sparks(f, st, 'em', t, 18, 52, '#ff7a20', speed=(0.1, 0.35), delay=(0.25, 0.6), life=0.4, up=0.45, size=(0.012, 0.02))
+
+
+def tidal_surge(f, t, i, st):
+    # 浪頭多一層亮邊與水光、浪前緣噴出細水花、浪上一閃一閃的反光、浪退時留一層薄霧
+    edge_fade(f)
+    hl = bright(f, 0.6)
+    f.glow(blur(hl, 2) * 0.5, '#e8fbff', 0.9)
+    f.glow(blur(f.a, 7) * 0.35 * (1 - sm(0.6, 1.0, t)), '#5ad0ff', 0.8)
+    if 'tw' not in st:
+        r = np.random.default_rng(61)
+        st['tw'] = r.random(f.R.shape).astype(np.float32)
+    tw = st['tw']
+    sparkle = (tw > 0.995) * f.a * (0.5 + 0.5 * np.sin(t * 40 + tw * 100))
+    f.glow(blur(sparkle.astype(np.float32), 1.2) * 3.0, '#ffffff', 1.0)
+    sparks(f, st, 'sp', t, 34, 62, '#d8f6ff', speed=(0.3, 0.8), delay=(0.1, 0.5), life=0.4, grav=0.5, origin=(0, -0.2), up=0.4, size=(0.007, 0.014))
+    mist = blur(f.a, 10) * sm(0.45, 0.8, t) * (1 - sm(0.85, 1.0, t))
+    f.over(mist * 0.25, '#bfe8ff')
+
+
+def fireworks_bloom(f, t, i, st):
+    # 煙火上緣原本被畫框切平,改成淡出;每朵煙火多一層柔光,空中多一些一閃一閃的小星點
+    edge_fade(f, 0.12)
+    k = sm(1.0, 0.5, f.Y) * 0.65 + 0.35
+    k = np.where(f.Y > 0.5, k, 1.0)
+    f.a *= k; f.rgb *= k[..., None]
+    hot = bright(f, 0.5)
+    f.glow(blur(hot, 4) * 0.6, '#ffd8f0', 0.9)
+    if 'tw' not in st:
+        r = np.random.default_rng(71)
+        st['tw'] = [(r.uniform(-0.8, 0.8), r.uniform(-0.3, 0.8), r.uniform(0.25, 0.9), r.uniform(0, math.tau)) for _ in range(22)]
+    for x, y, dl, ph in st['tw']:
+        q = (t - dl) / 0.25
+        if 0 < q < 1:
+            d = np.hypot(f.X - x, f.Y - y)
+            k = math.sin(math.pi * q) * (0.6 + 0.4 * math.sin(ph + t * 30))
+            cross = sm(0.006, 0.0, np.minimum(np.abs(f.X - x), np.abs(f.Y - y))) * sm(0.06, 0.0, d)
+            f.glow((sm(0.014, 0.0, d) + cross * 0.8) * k, '#fff6e0', 1.2)
+
+
+FX = {'gd_shockwave': shockwave, 'gd_smoke_puff': smoke_puff, 'gd_magic_barrier': magic_barrier,
+      'gd_fire_explosion': fire_explosion, 'gd_tidal_surge': tidal_surge, 'gd_fireworks_bloom': fireworks_bloom}
+FRAMES = {k: 48 for k in FX}
 
 
 def run(gid, cols=7, rows=7):
