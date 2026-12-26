@@ -67,10 +67,11 @@ import effects_fiftyone  # noqa: F401,E402
 import effects_fiftytwo  # noqa: F401,E402
 import effects_polish  # noqa: F401,E402  (polish rounds replace weak effects by id)
 import effects_polish2  # noqa: F401,E402
+import effects_fine  # noqa: F401,E402  (12/26 細緻化,疊在原本上面)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "library")
-LIB_VERSION = "0.65.0"
+LIB_VERSION = "0.66.0"
 
 
 def grid(n, fw, fh):

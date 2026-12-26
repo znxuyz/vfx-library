@@ -1,6 +1,6 @@
 {
  "name": "vfx-library",
- "version": "0.65.0",
+ "version": "0.66.0",
  "count": 582,
  "categories": {
   "fire": [
@@ -1992,7 +1992,7 @@
    "imagePng": "sheets/holy_burst.png",
    "imageHalf": "sheets/half/holy_burst.webp",
    "seed": 42,
-   "bytes": 648868
+   "bytes": 715354
   },
   {
    "id": "void_vortex",
@@ -2050,7 +2050,7 @@
    "imagePng": "sheets/dark_burst.png",
    "imageHalf": "sheets/half/dark_burst.webp",
    "seed": 52,
-   "bytes": 526842
+   "bytes": 601958
   },
   {
    "id": "wind_slash",
@@ -2340,7 +2340,7 @@
    "imagePng": "sheets/smoke_puff.png",
    "imageHalf": "sheets/half/smoke_puff.webp",
    "seed": 101,
-   "bytes": 151436
+   "bytes": 188328
   },
   {
    "id": "dust_ring",
