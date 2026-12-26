@@ -306,9 +306,75 @@ def ice_shatter(f, t, i, st):
     sparks(f, st, 'sp', t, 30, 102, '#e8f8ff', speed=(0.4, 0.9), delay=(0.02, 0.1), life=0.5, grav=0.25, size=(0.012, 0.02))
 
 
+def line_glow(f, c1, c2, k1=0.9, k2=0.6, on=1.0):
+    lines = f.a.copy()
+    f.glow(blur(lines, 2.5) * k1 * on, c1, 0.9)
+    f.glow(blur(lines, 8) * k2 * on, c2, 0.8)
+
+
+def thunder_strike(f, t, i, st):
+    # 雷電外面多一層藍白電光、落地點一圈焦痕與亮環、四濺的電火花、雷擊後地面殘留一下餘光
+    edge_fade(f)
+    line_glow(f, '#d8f4ff', '#4aa8ff', 1.0, 0.7)
+    if t < 0.08:
+        f.glow(sm(0.5, 0.0, f.R) * (1 - t / 0.08) * 0.3, '#e8f6ff', 1.0)
+    q = (t - 0.02) / 0.3
+    if 0 < q < 1:
+        f.glow(sm(0.02 * (1 - q) + 0.005, 0.0, np.abs(np.hypot(f.X, (f.Y + 0.25) * 1.6) - (0.15 + 0.6 * eo(q, 2.4)))) * (1 - q), '#bfe6ff', 1.0)
+    q = (t - 0.05) / 0.8
+    if 0 < q < 1:
+        f.over(sm(0.3, 0.05, np.hypot(f.X, (f.Y + 0.25) * 1.6)) * 0.3 * (1 - q), '#1a2a4a')
+    sparks(f, st, 'sp', t, 26, 111, '#e8f8ff', speed=(0.3, 0.8), delay=(0.02, 0.12), life=0.35, grav=0.4, origin=(0, -0.25), up=0.3, size=(0.01, 0.018))
+
+
+def energy_burst(f, t, i, st):
+    # 電光外面多一層光暈、中心先一團白光、一道往外推的電環、往外噴的電火花
+    edge_fade(f)
+    line_glow(f, '#e0f8ff', '#40b0ff', 0.9, 0.6)
+    if t < 0.12:
+        k = t / 0.12
+        f.glow(sm(0.35 * (1 - k) + 0.08, 0.0, f.R) * (1 - k), '#f0fbff', 1.2)
+    q = (t - 0.02) / 0.35
+    if 0 < q < 1:
+        f.glow(sm(0.016 * (1 - q) + 0.004, 0.0, np.abs(f.R - (0.15 + 0.8 * eo(q, 2.3)))) * (1 - q), '#c8ecff', 1.0)
+    sparks(f, st, 'sp', t, 30, 121, '#e8faff', speed=(0.5, 1.0), delay=(0.0, 0.1), life=0.4, grav=0.1, size=(0.01, 0.018))
+
+
+def quicksand_seal(f, t, i, st):
+    # 咒印邊緣原本被畫框切掉,改成淡出;金線多一層柔光,沙粒沿著咒印繞圈流動
+    edge_fade(f, 0.2)
+    on = sm(0.0, 0.08, t) * (1 - sm(0.88, 1.0, t))
+    line_glow(f, '#ffe8b0', '#d8a040', 0.25, 0.25, on)
+    if 'sd' not in st:
+        r = np.random.default_rng(131)
+        st['sd'] = [(r.uniform(0.15, 0.7), r.uniform(0, math.tau), r.uniform(2.0, 5.0), r.uniform(0.007, 0.013)) for _ in range(40)]
+    for rr, a0, sp, sz in st['sd']:
+        a = a0 + t * sp
+        x, y = math.cos(a) * rr, math.sin(a) * rr * 0.85
+        f.glow(sm(sz, 0.0, np.hypot(f.X - x, f.Y - y)) * on * 0.9, '#ffe2a0', 1.0)
+
+
+def arcane_matrix(f, t, i, st):
+    # 矩陣邊緣淡出、格線多一層紫光、一道掃過去的亮光、符文上方往上飄的小光點
+    edge_fade(f, 0.15)
+    on = sm(0.0, 0.08, t) * (1 - sm(0.88, 1.0, t))
+    line_glow(f, '#efe0ff', '#9a6aff', 0.4, 0.35, on)
+    band = sm(0.12, 0.0, np.abs(f.X + f.Y * 0.3 - (-1.2 + 2.6 * ((t * 1.6) % 1))))
+    f.glow(band * f.a * on * 1.2, '#ffffff', 1.0)
+    if 'mo' not in st:
+        r = np.random.default_rng(141)
+        st['mo'] = [(r.uniform(-0.7, 0.7), r.uniform(-0.7, 0.5), r.uniform(0.0, 0.85), r.uniform(0.008, 0.014)) for _ in range(24)]
+    for x, y0, dl, sz in st['mo']:
+        q = ((t - dl) / 0.3)
+        if 0 < q < 1:
+            y = y0 + 0.3 * q
+            f.glow(sm(sz, 0.0, np.hypot(f.X - x, f.Y - y)) * math.sin(math.pi * q) * on, '#e8d8ff', 1.1)
+
+
 FX = {'gd_shockwave': shockwave, 'gd_smoke_puff': smoke_puff, 'gd_magic_barrier': magic_barrier,
       'gd_fire_explosion': fire_explosion, 'gd_tidal_surge': tidal_surge, 'gd_fireworks_bloom': fireworks_bloom,
-      'gd_wind_vortex': wind_vortex, 'gd_venom_pool': venom_pool, 'gd_ice_shatter': ice_shatter}
+      'gd_wind_vortex': wind_vortex, 'gd_venom_pool': venom_pool, 'gd_ice_shatter': ice_shatter,
+      'gd_thunder_strike': thunder_strike, 'gd_energy_burst': energy_burst, 'gd_quicksand_seal': quicksand_seal, 'gd_arcane_matrix': arcane_matrix}
 FRAMES = {k: 48 for k in FX}
 
 
