@@ -455,12 +455,67 @@ def sacred_relic_descent(f, t, i, st):
             f.glow(sm(sz, 0.0, np.hypot(f.X - x, f.Y - (y0 + 0.4 * q))) * math.sin(math.pi * q), '#fff4d0', 1.2)
 
 
+def revival_bloom(f, t, i, st):
+    # 蓮花多一層粉金光暈、花瓣邊緣亮線、花心往上飄的光點與小花瓣
+    edge_fade(f)
+    f.glow(blur(f.a, 8) * 0.2 * (1 - sm(0.85, 1.0, t)), '#ffb8d8', 0.9)
+    edge = np.clip(f.a - blur(f.a, 1.5), 0, 1)
+    f.glow(edge * 0.5, '#fff0f6', 1.0)
+    if 'mo' not in st:
+        r = np.random.default_rng(191)
+        st['mo'] = [(r.uniform(-0.35, 0.35), r.uniform(-0.2, 0.1), r.uniform(0.3, 0.85), r.uniform(0.012, 0.02), r.uniform(0, math.tau)) for _ in range(22)]
+    for x0, y0, dl, sz, ph in st['mo']:
+        q = (t - dl) / 0.3
+        if 0 < q < 1:
+            x = x0 * (1 + 0.6 * q) + 0.05 * math.sin(ph + q * 6); y = y0 + 0.55 * q
+            f.glow(sm(sz, 0.0, np.hypot(f.X - x, f.Y - y)) * math.sin(math.pi * q), '#fff2d8' if ph < 3 else '#ffc0dc', 1.2)
+
+
+def healing_field(f, t, i, st):
+    # 治療法陣多一層綠光、地面往上冒的光點和小十字、一圈一圈往外擴的柔光環
+    edge_fade(f)
+    on = sm(0.0, 0.1, t) * (1 - sm(0.88, 1.0, t))
+    line_glow(f, '#eaffef', '#5ae08a', 0.6, 0.45, on)
+    for j in range(3):
+        q = ((t * 2.2 + j / 3) % 1)
+        f.glow(sm(0.012, 0.0, np.abs(np.hypot(f.X, f.Y / 0.85) - (0.2 + 0.7 * q))) * (1 - q) * on * 0.6, '#c8ffd8', 1.0)
+    if 'mo' not in st:
+        r = np.random.default_rng(201)
+        st['mo'] = [(r.uniform(-0.7, 0.7), r.uniform(-0.55, 0.45), r.uniform(0.0, 0.85), r.uniform(0.012, 0.02)) for _ in range(26)]
+    for x, y0, dl, sz in st['mo']:
+        q = (t - dl) / 0.25
+        if 0 < q < 1:
+            y = y0 + 0.3 * q
+            d = np.hypot(f.X - x, f.Y - y)
+            cross = (sm(0.006, 0.0, np.abs(f.X - x)) * sm(0.03, 0.025, np.abs(f.Y - y)) + sm(0.006, 0.0, np.abs(f.Y - y)) * sm(0.03, 0.025, np.abs(f.X - x)))
+            f.glow((sm(sz, 0.0, d) * 0.6 + cross) * math.sin(math.pi * q) * on, '#e0ffe8', 1.2)
+
+
+def steam_jet(f, t, i, st):
+    # 蒸氣外緣原本一塊塊的,改成一縷縷往上散:邊緣柔化、上緣淡出、加幾絲細蒸氣與水滴亮點
+    edge_fade(f, 0.15)
+    top_fade(f, 0.2, 0.95)
+    f.glow(blur(f.a, 6) * 0.25, '#e8f6ff', 0.8)
+    if 'w' not in st:
+        r = np.random.default_rng(211)
+        st['w'] = [(r.uniform(-0.3, 0.3), r.uniform(-0.6, -0.2), r.uniform(0.0, 0.8), r.uniform(0.6, 1.1), r.uniform(0, math.tau)) for _ in range(14)]
+    for x0, y0, dl, sp, ph in st['w']:
+        q = (t - dl) / 0.3
+        if 0 < q < 1:
+            x = x0 + 0.08 * math.sin(ph + q * 5); y = y0 + sp * q
+            d = np.hypot((f.X - x) * 1.6, f.Y - y)
+            f.over(sm(0.12, 0.02, d) * math.sin(math.pi * q) * 0.3, '#dcecf8')
+    sparks(f, st, 'sp', t, 18, 212, '#ffffff', speed=(0.2, 0.5), delay=(0.0, 0.7), life=0.3, grav=0.6, origin=(0, -0.5), up=0.6, size=(0.008, 0.013))
+
+
 FX = {'gd_shockwave': shockwave, 'gd_smoke_puff': smoke_puff, 'gd_magic_barrier': magic_barrier,
       'gd_fire_explosion': fire_explosion, 'gd_tidal_surge': tidal_surge, 'gd_fireworks_bloom': fireworks_bloom,
       'gd_wind_vortex': wind_vortex, 'gd_venom_pool': venom_pool, 'gd_ice_shatter': ice_shatter,
       'gd_thunder_strike': thunder_strike, 'gd_energy_burst': energy_burst, 'gd_quicksand_seal': quicksand_seal, 'gd_arcane_matrix': arcane_matrix,
-      'gd_hellfire_pillar': hellfire_pillar, 'gd_frost_field': frost_field, 'gd_flame_surge': flame_surge, 'gd_sacred_relic_descent': sacred_relic_descent}
+      'gd_hellfire_pillar': hellfire_pillar, 'gd_frost_field': frost_field, 'gd_flame_surge': flame_surge, 'gd_sacred_relic_descent': sacred_relic_descent,
+      'gd_revival_bloom': revival_bloom, 'gd_healing_field': healing_field, 'gd_steam_jet': steam_jet}
 FRAMES = {k: 48 for k in FX}
+FRAMES['gd_revival_bloom'] = 44
 
 
 def run(gid, cols=7, rows=7):
