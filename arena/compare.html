@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>秘儀地城 227 招 · 舊版新版並排比較</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0d0b16;color:#efeaff;font:15px/1.45 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#16131f;border-bottom:1px solid #2d2944}
+#bar h1{margin:0 6px 0 0;font-size:15px;white-space:nowrap}
+#bar a{color:#a9a2c4;font-size:13px;white-space:nowrap}
+.seg{display:flex;border:1px solid #3a3456;border-radius:9px;overflow:hidden;flex:none}
+.seg button{background:transparent;border:0;padding:0 9px;min-height:36px;font-size:13.5px}
+.seg button[aria-pressed=true]{background:#ffb020;color:#1b1306;font-weight:700}
+.btn{background:#2a2540;border:1px solid #3a3456;border-radius:9px;min-height:38px;padding:0 14px;flex:none}
+.btn.go{background:#ffb020;color:#1b1306;border-color:#ffb020;font-weight:700}
+.btn[aria-pressed=true]{background:#efeaff;color:#16131f}
+select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:38px;padding:0 8px;max-width:min(320px,60vw)}
+#panes{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#2d2944;min-height:0}
+#panes.stack{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.pane{position:relative;background:#0d0b16;min-height:0;overflow:hidden}
+.pane iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.tag{position:absolute;right:8px;top:6px;z-index:3;padding:2px 10px;border-radius:99px;font-weight:700;font-size:13px;pointer-events:none}
+.tag.old{background:#3a3456;color:#efeaff}.tag.new{background:#ffb020;color:#1b1306}
+#desc{grid-column:1/-1;font-size:12.5px;color:#a9a2c4;padding:0 4px;max-height:3.1em;overflow:hidden;width:100%}
+#wait{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#16131f;border:1px solid #3a3456;border-radius:12px;padding:12px 16px;z-index:9;color:#a9a2c4}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar">
+    <h1>舊版 ↔ 新版 並排</h1>
+    <div class="seg" id="tabs" role="group" aria-label="流派"></div>
+    <select id="pick" aria-label="招式"></select>
+    <button class="btn go" id="cast">兩邊一起放</button>
+    <button class="btn" id="auto" aria-pressed="false">自動連放</button>
+    <div class="seg" id="tier" role="group" aria-label="畫質"><button data-t="high">高</button><button data-t="mid">中</button><button data-t="low">低</button></div>
+    <div class="seg" id="slow" role="group" aria-label="速度"><button data-s="1">原速</button><button data-s="0.35">慢動作</button></div>
+    <div class="seg" id="lay" role="group" aria-label="怪物擺法"><button data-l="near">近距</button><button data-l="far">遠距</button><button data-l="crowd">群怪</button><button data-l="empty">空場</button><button data-l="wall">牆邊</button></div>
+    <div class="seg" id="split" role="group" aria-label="排法"><button data-p="auto">自動</button><button data-p="row">左右</button><button data-p="col">上下</button></div>
+    <a href="./">單畫面試招台</a>
+    <div id="desc" aria-live="polite"></div>
+  </div>
+  <div id="panes">
+    <div class="pane"><span class="tag old">舊版</span><iframe id="fOld" title="舊版特效"></iframe></div>
+    <div class="pane"><span class="tag new">新版</span><iframe id="fNew" title="新版特效"></iframe></div>
+  </div>
+</div>
+<div id="wait">兩邊的地下城都在開起來…</div>
+<script>
+(() => {
+  /* 兩個 iframe 各跑一份真的地下城引擎(一份導演層關、一份開);這頁只下指令:
+     同一招、同一個時間點、同一顆引擎亂數種子 —— 所以傷害、目標、段數兩邊一樣,只有長相不同 */
+  const Q = new URLSearchParams(location.search);
+  const $ = (id) => document.getElementById(id);
+  const S = { school: Q.get('s') || 'rune', id: Q.get('id') || null, tier: 'high', slow: 1, lay: 'near', split: 'auto', auto: false };
+  const SCH = [['rune', '盧恩'], ['tarot', '塔羅'], ['iching', '易經'], ['astro', '占星'], ['ganzhi', '干支'], ['alchemy', '煉金']];
+  let SK = [], ready = { 0: false, 1: false }, autoT = null;
+  const qs = (dir) => { const u = new URLSearchParams(); u.set('embed', '1'); u.set('dir', dir); u.set('s', S.school); if (Q.get('dg')) u.set('dg', Q.get('dg')); return 'index.html?' + u.toString(); };
+  $('fOld').src = qs(0); $('fNew').src = qs(1);
+  const send = (m) => [$('fOld'), $('fNew')].forEach(f => { try { f.contentWindow.postMessage(Object.assign({ t: 'arena-cmd', s: S.school, tier: S.tier, slow: S.slow, lay: S.lay }, m), location.origin); } catch (e) { } });
+  window.addEventListener('message', (ev) => {
+    const m = ev.data; if (!m || m.t !== 'arena' || (ev.source !== $('fOld').contentWindow && ev.source !== $('fNew').contentWindow)) return;
+    if (m.ev === 'ready') { ready[m.dir] = true; if (ready[0] && ready[1]) { const w = $('wait'); if (w) w.remove(); send({ cmd: 'lay' }); if (S.id) cast(); } }
+  });
+  function cast() {
+    if (!(ready[0] && ready[1]) || !S.id) return;
+    send({ cmd: 'cast', id: S.id, seed: (Math.random() * 1e9) | 0, at: Date.now() + 120 });
+  }
+  function fit() {
+    const p = $('panes'), wide = innerWidth >= innerHeight * 0.95;
+    p.classList.toggle('stack', S.split === 'col' || (S.split === 'auto' && !wide));
+  }
+  function paint() {
+    $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.school));
+    $('tier').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === S.tier));
+    $('slow').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === S.slow));
+    $('lay').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === S.lay));
+    $('split').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === S.split));
+    const sel = $('pick'); sel.innerHTML = '';
+    const mine = SK.filter(k => k.s === S.school);
+    if (!S.id || !mine.some(k => k.id === S.id)) S.id = mine.length ? mine[0].id : null;
+    [['card', '單卡'], ['combo', '組合技'], ['ult', '大招']].forEach(([kd, t]) => {
+      const g = document.createElement('optgroup'); g.label = t;
+      mine.filter(k => k.kind === kd).forEach(k => { const o = document.createElement('option'); o.value = k.id; o.textContent = k.name; if (k.id === S.id) o.selected = true; g.appendChild(o); });
+      sel.appendChild(g);
+    });
+    const it = SK.find(k => k.id === S.id);
+    $('desc').textContent = it ? '遊戲裡的效果:' + it.cur + '　這次的演出:' + it.art : '';
+    const u = new URL(location.href); u.searchParams.set('s', S.school); if (S.id) u.searchParams.set('id', S.id); history.replaceState(null, '', u.href);
+    fit();
+  }
+  SCH.forEach(([id, name]) => { const b = document.createElement('button'); b.dataset.s = id; b.textContent = name; b.onclick = () => { S.school = id; S.id = null; paint(); send({ cmd: 'lay' }); cast(); }; $('tabs').appendChild(b); });
+  const seg = (id, key, fn) => $(id).querySelectorAll('button').forEach(b => b.onclick = () => { fn(b.dataset[key]); paint(); });
+  seg('tier', 't', t => { S.tier = t; send({ cmd: 'tier' }); });
+  seg('slow', 's', s => { S.slow = +s; send({ cmd: 'slow' }); restartAuto(); });
+  seg('lay', 'l', l => { S.lay = l; send({ cmd: 'lay' }); });
+  seg('split', 'p', p => { S.split = p; });
+  $('pick').onchange = (e) => { S.id = e.target.value; paint(); cast(); };
+  $('cast').onclick = cast;
+  const restartAuto = () => { clearInterval(autoT); if (S.auto) autoT = setInterval(cast, 3600 / Math.max(0.35, S.slow)); };
+  $('auto').onclick = () => { S.auto = !S.auto; $('auto').setAttribute('aria-pressed', S.auto); restartAuto(); if (S.auto) cast(); };
+  addEventListener('resize', fit);
+  fetch('skills.json').then(r => r.json()).then(j => { SK = j; paint(); }).catch(() => { $('desc').textContent = '招式表載不到'; });
+})();
+</script>
+</body>
+</html>

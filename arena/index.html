@@ -40,6 +40,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #err{position:fixed;left:10px;bottom:10px;z-index:5002;background:#5a1020;padding:6px 10px;border-radius:8px;max-width:60vw;font-size:13px;display:none;white-space:pre-wrap}
 #loading{position:fixed;inset:0;right:360px;display:grid;place-items:center;font-size:16px;color:#a9a2c4;z-index:40}
 @media(max-width:820px){#loading{right:0;bottom:46vh}}
+/* 嵌在「並排比較」裡:只留遊戲畫面 */
+body.embed #panel{display:none}
+body.embed #host,body.embed #loading{right:0 !important;bottom:0 !important}
+body.embed #arcRoot.arc-root{right:0 !important;bottom:0 !important}
+body.embed #hud{left:8px;transform:none;top:6px;font-size:12px}
+body.embed #hud b{font-size:14px;margin-right:6px}
+body.embed .arc-hud,body.embed .arc-hand,body.embed .arc-touch{display:none !important}
 </style>
 </head>
 <body>
@@ -53,6 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p>這裡跑的是真的地下城引擎:傷害、範圍、段數都是遊戲本身算的,這頁只換特效的長相。</p>
   </div>
   <div class="tabs" id="tabs" role="group" aria-label="流派"></div>
+  <div class="row"><a class="btn" id="vs" href="compare.html" style="display:inline-flex;align-items:center;text-decoration:none;color:#ffd070;font-weight:700">↔ 舊版、新版並排比較</a></div>
   <div class="row">
     <button class="btn on" id="cast">放招</button>
     <button class="btn" id="auto" aria-pressed="false">自動連放</button>
@@ -72,6 +80,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 (() => {
   const Q = new URLSearchParams(location.search);
   const DIR = Q.get('dir') == null ? 1 : +Q.get('dir');
+  const EMBED = Q.get('embed') === '1';
+  if (EMBED) document.body.classList.add('embed');
   const SELF = new URL('.', location.href).href;                         // …/vfx-library/arena/
   const LIB = new URL('../live/arcade/', location.href).href;            // 導演層的程式
   const DG = Q.get('dg') || (location.hostname.endsWith('github.io') ? location.origin + '/ClassroomSystem-plus/' : 'https://znxuyz.github.io/ClassroomSystem-plus/');
@@ -121,6 +131,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       return up0(dt * state.slow);
     };
     window.__G = G;
+    if (EMBED) { embed(); hud(); return; }
     buildUI();
     setTimeout(() => { layout(); }, 300);
     hud();
@@ -215,6 +226,29 @@ button{font:inherit;color:inherit;cursor:pointer}
     const u = new URL(location.href); u.searchParams.set('s', state.school); if (state.id) u.searchParams.set('id', state.id); else u.searchParams.delete('id'); u.searchParams.set('dir', DIR); history.replaceState(null, '', u.href);
   }
 
+  /* 並排比較:父頁用 postMessage 下指令;兩邊在同一個時間點、用同一顆引擎亂數種子放同一招 */
+  function embed() {
+    const post = (m) => { try { parent.postMessage(Object.assign({ t: 'arena' }, m), location.origin); } catch (e) { } };
+    if (state.school !== 'rune') try { ArcGame.setSchool(state.school); } catch (e) { }
+    window.addEventListener('message', (ev) => {
+      const m = ev.data; if (!m || m.t !== 'arena-cmd' || ev.source !== parent || parent === window) return;
+      if (m.tier && m.tier !== state.tier) { state.tier = m.tier; try { ArcVfx.setTier(m.tier); } catch (e) { } }
+      if (m.slow != null) state.slow = +m.slow;
+      if (m.s && m.s !== state.school) { state.school = m.s; try { ArcGame.setSchool(m.s); } catch (e) { } }
+      if (m.lay) state.lay = m.lay;
+      if (m.cmd === 'lay') layout();
+      if (m.cmd === 'cast') {
+        state.id = m.id;
+        const go = () => { ArcGame._seed = m.seed | 0; layout(); setTimeout(cast, 60); };
+        const wait = Math.max(0, (m.at || 0) - Date.now()); setTimeout(go, wait);
+      }
+    });
+    try { ArcVfx.setTier(state.tier); } catch (e) { }
+    layout();
+    post({ ev: 'ready', dir: DIR });
+    window.__post = post;
+  }
+
   /* 幀時間:最近 2 秒的中位數與 95 百分位 */
   function hud() {
     const el = $('hud'); el.hidden = false;
@@ -224,6 +258,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       if (T.length % 15 === 0) {
         const s = T.slice().sort((a, b) => a - b);
         const tier = (window.ArcVfx && ArcVfx.tier) || '-';
+        const ms = [s[s.length >> 1], s[Math.floor(s.length * 0.95)]];
+        if (EMBED) { el.innerHTML = `<b>${DIR ? '新版' : '舊版'}</b>` + `畫質 ${{ high: '高', mid: '中', low: '低' }[tier] || tier} · 幀 ${ms[0].toFixed(1)} / ${ms[1].toFixed(1)} ms`; if (window.__post) window.__post({ ev: 'fps', med: ms[0], p95: ms[1], tier }); return requestAnimationFrame(f); }
         el.textContent = `${DIR ? '新版' : '舊版'} · 畫質 ${{ high: '高', mid: '中', low: '低' }[tier] || tier} · 幀時間 中位 ${s[s.length >> 1].toFixed(1)} ms / P95 ${s[Math.floor(s.length * 0.95)].toFixed(1)} ms`;
       }
       requestAnimationFrame(f);
