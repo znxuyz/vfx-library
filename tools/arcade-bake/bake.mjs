@@ -15,7 +15,8 @@ const live = arg('live', '');
 const out = arg('out', '/tmp/bake');
 const W = +arg('w', 960), H = +arg('h', 540);
 const NSHOW = +arg('frames', 8);
-const B = bootArcade({ root, live, W, H });
+const addF = arg('add', '') ? arg('add').split(',') : [];
+const B = bootArcade({ root, live, W, H, inject: addF.length || arg('pre-js') ? { after: arg('after', 'js/arcade/04s-vfx-foes.js'), files: addF, pre: arg('pre-js') ? arg('pre-js').split(',') : null } : null, only: arg('only-src') ? new RegExp(arg('only-src')) : null });
 if (B.loadErr.length) { console.error(B.loadErr); process.exit(1); }
 const { run, gl } = B;
 
@@ -44,7 +45,24 @@ await run(`(async () => {
   globalThis.__G = G;
 })()`);
 
-await new Promise(r => setTimeout(r, 800));   // let pictures (assets/vfx sheets) finish loading
+await new Promise(r => setTimeout(r, 800));
+/* --probe: record which effect calls and engine spawns each skill makes (no pictures) */
+const PROBE = has('probe');
+if (PROBE) run(`(() => {
+  const V = ArcVfx, G = __G; globalThis.__log = [];
+  const r2 = v => Math.round(v * 100) / 100;
+  const ex = (o) => { if (!o || typeof o !== 'object') return o; const r = {}; for (const k in o) { const v = o[k]; if (typeof v === 'number') r[k] = r2(v); else if (typeof v === 'string' || typeof v === 'boolean') r[k] = v; } return r; };
+  const rec = (k, a) => { if (__log.len > 400) return; __log.push([r2(G.time - (__log.t0 || 0)), k, V._cur, a]); };
+  ['castMark', 'shock', 'puff', 'spike', 'zap', 'slash', 'pillar', 'dome', 'circle', 'decal', 'aura', 'streak', 'glyph', 'light', 'sheetFx', 'sheetLink'].forEach(k => {
+    const f = V[k]; if (typeof f !== 'function') return;
+    V[k] = function () { const a = [...arguments].map(x => typeof x === 'number' ? r2(x) : (x && x.isVector3) ? 'v3' : (x && x.def) ? ('ctx:' + x.kind) : ex(x)); if (!V.__in) rec(k, a); V.__in = (V.__in || 0) + 1; try { return f.apply(this, arguments); } finally { V.__in--; } };
+  });
+  const fh = V.hit; V.hit = function (e, info) { rec('hit', [G.enemies.indexOf(e), info && info.amt, info && info.crit, info && info.elem]); return fh.apply(this, arguments); };
+  const fb = V.bullet; V.bullet = function (b) { rec('bullet', [ex(b), !!b.homing]); return fb.apply(this, arguments); };
+  const fe = V.bulletEnd; V.bulletEnd = function (b) { rec('bulletEnd', [r2(b.x), r2(b.z)]); return fe.apply(this, arguments); };
+  const fz = V.zoneLook; V.zoneLook = function (z) { rec('zone', [ex(z)]); return fz.apply(this, arguments); };
+  const sh = G.shield ? 1 : 0;
+})()`);   // let pictures (assets/vfx sheets) finish loading
 /* 60 fps steps: the game drops to half quality when frames average over 28 ms */
 if (arg('pre')) run(arg('pre'));   // e.g. --pre "ArcVfx.SIZE = 2.4" to try a setting
 const step = n => run(`(() => { const G = __G; for (let i = 0; i < ${n}; i++) { __now += 1000 / 60; try { G.update(1 / 60); } catch (e) { (globalThis.__e = globalThis.__e || []).push(e.message); }
@@ -73,7 +91,7 @@ for (const S of list.filter(x => schools.includes(x.s))) {
   mkdirSync(`${out}/${S.s}`, { recursive: true });
   for (const it of S.items) {
     if (only && !only.includes(it.id)) continue;
-    const secs = it.kind === 'ult' ? 3.2 : it.kind === 'combo' ? 2.2 : it.kind === 'relic' ? 2.0 : 1.6;
+    const secs = arg('secs') ? +arg('secs') : it.kind === 'ult' ? 3.2 : it.kind === 'combo' ? 2.2 : it.kind === 'relic' ? 2.0 : 1.6;
     const ok = run(`(() => { const G = __G; __seed(7);
       if (ArcUI.modalOpen()) ArcUI.closeModal();
       G.enemies.forEach(e => { try { G.removeMesh(e.mesh); G.removeMesh(e.tele); } catch (er) {} }); G.enemies.length = 0; G.boss = null;
@@ -91,15 +109,18 @@ for (const S of list.filter(x => schools.includes(x.s))) {
       ids.forEach((id, i) => { G.hand[i] = { id, t: 0 }; });
       G.sel = ids.map((_, i) => i);
       const r = G.recipe(); if (!r.ok) return 'no recipe ' + r.why;
-      G.aim = () => Math.PI; G.cast(); return 'ok:' + ArcVfx.q + ':' + (ArcVfx.ultGL ? !ArcVfx.ultGL.dead : 'x'); })()`);
+      if (globalThis.__log) { __log.length = 0; __log.t0 = G.time; } G.aim = () => Math.PI; G.cast(); return 'ok:' + ArcVfx.q + ':' + (ArcVfx.ultGL ? !ArcVfx.ultGL.dead : 'x'); })()`);
     if (!ok.startsWith('ok')) { console.log(S.s, it.id, ok); continue; }
     if (ok !== 'ok:1:true') console.log('\n  quality', it.id, ok);
     const nT = Math.round(secs * 60), every = 4, frames = [];
     if (it.relic) run(`__G.enemies.forEach((e, i) => { if (i < 3) e.hp = e.maxHp = 25; })`);   // let the card kill a few so on-kill relics fire
     for (let f = 0; f < nT; f += every) {
+      if (PROBE) { step(every); continue; }
       if (it.relic && f === 40) run(`(() => { const G = __G; try { G.p.hp = 60; G.hurt(12, { elem: 'fire' }); } catch (e) {} try { G.dash && G.dash(0, 2, 10); } catch (e) {} })()`);
       step(every); frames.push(draw());
     }
+    if (PROBE) { const st = JSON.parse(run(`JSON.stringify({ log: __log, p: { x: Math.round(__G.p.x*100)/100, z: Math.round(__G.p.z*100)/100, sh: __G.p.shield||0, buffs: (__G.p.buffs||[]).map(b=>b.id), decoys: __G.decoys.length, hp: __G.p.hp } })`));
+      index.push({ school: S.s, ...it, probe: st }); process.stdout.write('.'); continue; }
     /* contact strip: NSHOW evenly spaced frames, centre crop */
     const tw = FW, th = FH;
     const strip = createCanvas(tw * NSHOW, th), sg = strip.getContext('2d');

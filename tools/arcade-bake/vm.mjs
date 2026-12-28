@@ -9,7 +9,7 @@ import createGL from 'gl';
 /* Same fake browser as the dungeon's tests/arcade-vm.mjs, except canvases are real
    (@napi-rs/canvas) and three.js renders for real into a headless WebGL1 context.
    root = the dungeon repo; live = folder whose files replace js/arcade/<same name>. */
-export function bootArcade({ root, live, W = 960, H = 540 }) {
+export function bootArcade({ root, live, W = 960, H = 540, inject = null, only = null }) {
   const read = p => {
     const name = p.split('/').pop();
     if (live && p.startsWith('js/arcade/') && existsSync(live + '/' + name)) return readFileSync(live + '/' + name, 'utf8');
@@ -156,10 +156,16 @@ export function bootArcade({ root, live, W = 960, H = 540 }) {
 
   /* ── 1. index.html 載入的每一支程式都跑得起來 ── */
   const html = read('index.html');
-  const srcs = [...html.matchAll(/<script[^>]*src="([^"?]+)[^"]*"/g)].map(m => m[1]).filter(s => !s.startsWith('http'));
+  let srcs = [...html.matchAll(/<script[^>]*src="([^"?]+)[^"]*"/g)].map(m => m[1]).filter(s => !s.startsWith('http'));
+  if (only) srcs = srcs.filter(s => only.test(s));
   const loadErr = [];
+  /* inject: { after: 'js/arcade/04s-vfx-foes.js', files: [absolute paths] } — new files from live/ that index.html doesn't list yet */
+  if (inject && inject.pre) for (const x of inject.pre) { try { run(readFileSync(x, 'utf8'), x); } catch (e) { loadErr.push(x + ': ' + String(e && e.message || e)); } }
   for (const f of srcs) {
     try { run(read(f), f); } catch (e) { loadErr.push(f + ': ' + String(e && e.message || e)); }
+    if (inject && f === inject.after) for (const x of inject.files) {
+      try { run(readFileSync(x, 'utf8'), x); } catch (e) { loadErr.push(x + ': ' + String(e && e.message || e)); }
+    }
   }
   return { ctx, run, srcs, loadErr, errs, warns, read, gl, W, H };
 }

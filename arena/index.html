@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>秘儀地城 227 招特效重製 · 試招台</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0d0b16;color:#efeaff;font:15px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+#host{position:fixed;inset:0;right:360px}
+#panel{position:fixed;top:0;right:0;bottom:0;width:360px;background:#16131f;border-left:1px solid #2d2944;display:flex;flex-direction:column}
+@media(max-width:820px){#host{right:0;bottom:46vh}#panel{top:auto;left:0;width:auto;height:46vh;border-left:0;border-top:1px solid #2d2944}}
+.hd{padding:10px 12px 6px;border-bottom:1px solid #2d2944}
+.hd h1{margin:0;font-size:17px}
+.hd p{margin:2px 0 0;color:#a9a2c4;font-size:12.5px}
+.tabs{display:flex;gap:4px;padding:8px 10px;overflow-x:auto;flex:none}
+.tabs button{flex:none;border:1px solid #3a3456;background:#211d31;border-radius:999px;padding:0 11px;min-height:36px}
+.tabs button[aria-pressed=true]{background:#efeaff;color:#16131f}
+.row{display:flex;flex-wrap:wrap;gap:6px;padding:4px 10px;align-items:center}
+.seg{display:flex;border:1px solid #3a3456;border-radius:9px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:0 9px;min-height:34px;font-size:13.5px}
+.seg button[aria-pressed=true]{background:#ffb020;color:#1b1306;font-weight:700}
+.btn{background:#2a2540;border:1px solid #3a3456;border-radius:9px;min-height:36px;padding:0 12px}
+.btn.on{background:#ffb020;color:#1b1306;border-color:#ffb020;font-weight:700}
+#list{flex:1;overflow-y:auto;padding:4px 10px 10px}
+#list h3{margin:10px 0 4px;font-size:13px;color:#a9a2c4;font-weight:600}
+#list .sk{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:#1d1a2b;border:1px solid #2d2944;border-radius:9px;padding:6px 9px;margin:0 0 4px;min-height:40px}
+#list .sk[aria-current=true]{outline:2px solid #ffb020}
+#list .sk .st{margin-left:auto;font-size:11.5px;padding:1px 7px;border-radius:99px;background:#2a2540;color:#a9a2c4;flex:none}
+#list .sk .st.ok{background:#1f4a2c;color:#bff2c8}
+#info{padding:8px 12px;border-top:1px solid #2d2944;font-size:13px;max-height:34%;overflow-y:auto;flex:none}
+#info b{font-size:15px}
+#info .k{color:#a9a2c4}
+#arcRoot.arc-root{right:360px !important}
+@media(max-width:820px){#arcRoot.arc-root{right:0 !important;bottom:46vh !important}}
+#panel{z-index:5000}
+#hud{position:fixed;left:50%;transform:translateX(-50%);top:6px;z-index:5001;background:rgba(13,11,22,.75);padding:4px 10px;border-radius:8px;font-size:12.5px;pointer-events:none}
+#err{position:fixed;left:10px;bottom:10px;z-index:5002;background:#5a1020;padding:6px 10px;border-radius:8px;max-width:60vw;font-size:13px;display:none;white-space:pre-wrap}
+#loading{position:fixed;inset:0;right:360px;display:grid;place-items:center;font-size:16px;color:#a9a2c4;z-index:40}
+@media(max-width:820px){#loading{right:0;bottom:46vh}}
+</style>
+</head>
+<body>
+<div id="host"></div>
+<div id="loading">正在把真的地下城開起來…</div>
+<div id="hud" hidden></div>
+<div id="err"></div>
+<aside id="panel">
+  <div class="hd">
+    <h1>227 招特效重製 · 試招台</h1>
+    <p>這裡跑的是真的地下城引擎:傷害、範圍、段數都是遊戲本身算的,這頁只換特效的長相。</p>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="流派"></div>
+  <div class="row">
+    <button class="btn on" id="cast">放招</button>
+    <button class="btn" id="auto" aria-pressed="false">自動連放</button>
+    <div class="seg" id="ver" role="group" aria-label="新版或舊版"><button data-v="1">新版</button><button data-v="0">舊版</button></div>
+  </div>
+  <div class="row">
+    <div class="seg" id="tier" role="group" aria-label="畫質"><button data-t="high">高</button><button data-t="mid">中</button><button data-t="low">低</button></div>
+    <div class="seg" id="slow" role="group" aria-label="速度"><button data-s="1">原速</button><button data-s="0.35">慢動作</button></div>
+  </div>
+  <div class="row">
+    <div class="seg" id="lay" role="group" aria-label="怪物擺法"><button data-l="near">近距</button><button data-l="far">遠距</button><button data-l="crowd">群怪</button><button data-l="empty">空場</button><button data-l="wall">牆邊</button></div>
+  </div>
+  <div id="list"></div>
+  <div id="info" aria-live="polite"></div>
+</aside>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  const DIR = Q.get('dir') == null ? 1 : +Q.get('dir');
+  const SELF = new URL('.', location.href).href;                         // …/vfx-library/arena/
+  const LIB = new URL('../live/arcade/', location.href).href;            // 導演層的程式
+  const DG = Q.get('dg') || (location.hostname.endsWith('github.io') ? location.origin + '/ClassroomSystem-plus/' : 'https://znxuyz.github.io/ClassroomSystem-plus/');
+  const MINE = ['04t-vfx-director.js', '04t0-dir-props.js', '04t1-dir-rune.js', '04t2-dir-tarot.js', '04t3-dir-iching.js', '04t4-dir-astro.js', '04t5-dir-ganzhi.js', '04t6-dir-alchemy.js'];
+  const KEEP = /^(js\/01-constants|js\/feature-petroom|js\/arcade\/0[1-5]|js\/arcade\/08)/;
+  const $ = (id) => document.getElementById(id);
+  const err = (m) => { const e = $('err'); e.textContent = String(m); e.style.display = 'block'; };
+  window.addEventListener('error', (e) => { if (e && e.message && !/ResizeObserver/.test(e.message)) err('出錯了:' + e.message); });
+  const state = { school: Q.get('s') || 'rune', id: Q.get('id') || null, lay: 'near', auto: false, slow: 1, tier: 'high' };
+  let SK = [];
+  const load = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('載不到 ' + src)); document.head.appendChild(s); });
+
+  async function boot() {
+    SK = await (await fetch(SELF + 'skills.json')).json();
+    const html = await (await fetch(DG + 'index.html', { cache: 'no-cache' })).text();
+    const srcs = [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => m[1]).filter(s => !/^https?:/.test(s) && KEEP.test(s));
+    const base = document.createElement('base'); base.href = DG; document.head.prepend(base);
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = DG + 'css/arcade.css'; document.head.appendChild(css);   // 地下城裡的相對路徑(序列圖、3D 模型、three)都照它自己的網站
+    window.ARC_DIR_DEFAULT = !!DIR;
+    await load(DG + 'vendor/three/three.min.js');
+    await load(DG + 'vendor/three/GLTFLoader.js');
+    await load(SELF + 'stubs.js');
+    for (const s of srcs) {
+      await load(DG + s);
+      if (/feature-petroom/.test(s) && window.PetRoom) { PetRoom.THREE_SRC = DG + 'vendor/three/three.min.js'; PetRoom.GLTF_SRC = DG + 'vendor/three/GLTFLoader.js'; }
+      if (/04s-vfx-foes/.test(s)) for (const f of MINE) await load(LIB + f + '?v=' + Date.now().toString(36).slice(0, 6));
+    }
+    await start();
+  }
+
+  async function start() {
+    const G = ArcGame;
+    ArcMeta.data = ArcMeta.blank(); ArcMeta.data.schools = ARC_SCHOOLS.map(s => s.id); ArcMeta._key = { classId: null, uid: 'guest' };
+    ArcMeta.data.aimHint = false;
+    const opt = { stats: ArcMeta.startStats(), school: state.school, schools: ArcMeta.data.schools, picked: true, floor: 1, control: 'keys', onSave() { }, onFloorEnd: () => ({ dust: 0, got: [] }) };
+    const stage = ArcUI.mount();
+    await G.start(stage, opt);
+    try { ArcUI.refresh(); ArcUI.refreshHand(); } catch (e) { }
+    $('loading').remove();
+    /* 試招台:怪打不死、不會動、不會攻擊;主角不會死、能量用不完 */
+    const up0 = G.update.bind(G);
+    G.update = function (dt) {
+      try {
+        G.p.hp = Math.max(G.p.hp, 9999); G.p.energy = 999;
+        G.enemies.forEach(e => { e.speed = 0; e.cd = 999; if (e.hp < e.maxHp * 0.2) e.hp = e.maxHp; });
+      } catch (e) { }
+      return up0(dt * state.slow);
+    };
+    window.__G = G;
+    buildUI();
+    setTimeout(() => { layout(); }, 300);
+    hud();
+  }
+
+  /* 怪物擺法:近距(瞄準線上一群)、遠距、群怪(一大群)、空場、牆邊 */
+  const LAYS = {
+    near: [[0, -3], [-0.9, -4.1], [0.9, -4.1], [0, -5.2], [-2.3, -2.4], [2.3, -2.4]],
+    far: [[0, -8], [-1.2, -9], [1.2, -9]],
+    crowd: Array.from({ length: 12 }, (_, i) => [((i % 4) - 1.5) * 1.3, -3 - Math.floor(i / 4) * 1.3]),
+    empty: [],
+    wall: [[0, -3], [-1, -4], [1, -4]]
+  };
+  function layout() {
+    const G = ArcGame;
+    try { if (ArcUI.modalOpen && ArcUI.modalOpen()) ArcUI.closeModal(); } catch (e) { }
+    G.enemies.forEach(e => { try { G.removeMesh(e.mesh); G.removeMesh(e.tele); } catch (er) { } });
+    G.enemies.length = 0; G.boss = null;
+    let ox = 0, oz = 0;
+    if (state.lay === 'wall') { oz = -(G.H - 6.2); }
+    G.p.x = 0; G.p.z = state.lay === 'wall' ? -(G.H - 9.5) : 0; G.p.face = Math.PI; G.phase = 'fight';
+    const kinds = ['brute', 'caster', 'archer', 'shade', 'wisp', 'bomber'];
+    LAYS[state.lay].forEach(([x, z], i) => {
+      const e = G.spawnAt({ x: x + ox, z: z + G.p.z }, kinds[i % kinds.length], { delay: 0.01 });
+      e.hp = e.maxHp = 1e6; e.speed = 0; e.cd = 999;
+    });
+  }
+
+  function cast() {
+    const G = ArcGame, it = SK.find(k => k.id === state.id);
+    if (!it) return;
+    const D = arcDeck(state.school);
+    const card = D.cards.find(c => c.id === it.id), combo = D.combos.find(c => c.id === it.id);
+    const ids = card ? [card.id] : (combo.cards || D.cards.filter(r => r.cat === combo.need.cat).slice(0, combo.need.n).map(r => r.id));
+    while (G.hand.length < ids.length) G.hand.push({ id: null, t: 9 });
+    ids.forEach((id, i) => { G.hand[i] = { id, t: 0 }; });
+    G.sel = ids.map((_, i) => i);
+    const r = G.recipe();
+    if (!r.ok) { err('這一招現在放不出來:' + r.why); return; }
+    G.p.face = Math.PI;
+    const aim0 = G.aim; G.aim = () => Math.PI;
+    try { G.cast(); } finally { G.aim = aim0; }
+    $('err').style.display = 'none';
+  }
+
+  let autoT = null;
+  function buildUI() {
+    const tabs = $('tabs');
+    ARC_SCHOOLS.forEach(s => {
+      const b = document.createElement('button'); b.textContent = s.name; b.dataset.s = s.id;
+      b.onclick = () => { state.school = s.id; ArcGame.setSchool(s.id); state.id = null; paint(); };
+      tabs.appendChild(b);
+    });
+    const seg = (id, key, fn) => { $(id).querySelectorAll('button').forEach(b => b.onclick = () => { fn(b.dataset[key]); paint(); }); };
+    seg('ver', 'v', v => { if (+v !== DIR) { const u = new URL(location.href); u.searchParams.set('dir', v); u.searchParams.set('s', state.school); if (state.id) u.searchParams.set('id', state.id); location.href = u.href; } });
+    seg('tier', 't', t => { state.tier = t; try { ArcVfx.setTier(t); } catch (e) { } });
+    seg('slow', 's', s => { state.slow = +s; });
+    seg('lay', 'l', l => { state.lay = l; layout(); });
+    $('cast').onclick = () => { layout(); setTimeout(cast, 60); };
+    $('auto').onclick = () => {
+      state.auto = !state.auto; $('auto').setAttribute('aria-pressed', state.auto); $('auto').classList.toggle('on', state.auto);
+      clearInterval(autoT); if (state.auto) autoT = setInterval(() => { layout(); setTimeout(cast, 60); }, 3600 / Math.max(0.35, state.slow));
+    };
+    if (state.school !== 'rune') try { ArcGame.setSchool(state.school); } catch (e) { }
+    paint();
+    if (state.id) setTimeout(() => $('cast').onclick(), 400);
+  }
+
+  function paint() {
+    $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === state.school));
+    $('ver').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === DIR));
+    $('tier').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === state.tier));
+    $('slow').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === state.slow));
+    $('lay').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === state.lay));
+    const L = $('list'); L.innerHTML = '';
+    const mine = SK.filter(k => k.s === state.school);
+    [['card', '單卡'], ['combo', '組合技'], ['ult', '大招']].forEach(([kd, title]) => {
+      const h = document.createElement('h3'); h.textContent = title; L.appendChild(h);
+      mine.filter(k => k.kind === kd).forEach(k => {
+        const b = document.createElement('button'); b.className = 'sk';
+        const done = typeof ArcDirector !== 'undefined' && ArcDirector.S[k.id];
+        b.innerHTML = `<span></span><span class="st ${done ? 'ok' : ''}">${done ? '新版' : '還是舊版'}</span>`;
+        b.firstChild.textContent = k.name;
+        b.setAttribute('aria-current', k.id === state.id);
+        b.onclick = () => { state.id = k.id; paint(); layout(); setTimeout(cast, 60); };
+        L.appendChild(b);
+      });
+    });
+    const it = SK.find(k => k.id === state.id);
+    $('info').innerHTML = it ? `<b></b><div><span class="k">遊戲裡的效果:</span><span class="c"></span></div><div><span class="k">這次的演出:</span><span class="a"></span></div>` : '點一招來放。新版 / 舊版 切換會重新載入這一頁。';
+    if (it) { $('info').querySelector('b').textContent = it.name; $('info').querySelector('.c').textContent = it.cur; $('info').querySelector('.a').textContent = it.art; }
+    const u = new URL(location.href); u.searchParams.set('s', state.school); if (state.id) u.searchParams.set('id', state.id); else u.searchParams.delete('id'); u.searchParams.set('dir', DIR); history.replaceState(null, '', u.href);
+  }
+
+  /* 幀時間:最近 2 秒的中位數與 95 百分位 */
+  function hud() {
+    const el = $('hud'); el.hidden = false;
+    const T = []; let last = performance.now();
+    const f = (now) => {
+      T.push(now - last); last = now; if (T.length > 120) T.shift();
+      if (T.length % 15 === 0) {
+        const s = T.slice().sort((a, b) => a - b);
+        const tier = (window.ArcVfx && ArcVfx.tier) || '-';
+        el.textContent = `${DIR ? '新版' : '舊版'} · 畫質 ${{ high: '高', mid: '中', low: '低' }[tier] || tier} · 幀時間 中位 ${s[s.length >> 1].toFixed(1)} ms / P95 ${s[Math.floor(s.length * 0.95)].toFixed(1)} ms`;
+      }
+      requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  }
+
+  boot().catch(e => err('開不起來:' + (e && e.message || e) + '\n地下城網站:' + DG));
+})();
+</script>
+</body>
+</html>
