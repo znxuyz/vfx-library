@@ -20,7 +20,7 @@
    不畫次要的粒子。每個入口都包 try/catch,特效出錯不會讓遊戲停下來。
 ============================================ */
 
-const ArcDirector = { on: false, S: {}, art: {}, ver: '0.80.0' };
+const ArcDirector = { on: false, S: {}, art: {}, ver: '0.80.1' };
 
 (() => {
   if (typeof ArcVfx === 'undefined') return;

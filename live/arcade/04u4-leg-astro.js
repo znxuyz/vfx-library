@@ -22,7 +22,7 @@
     fragmentShader: `uniform vec3 uC, uE; uniform float uI, uA, uT, uR0; varying vec2 vUv;
       ${NOISE}
       void main(){
-        vec2 p = (vUv - .5) * 2.; float r = length(p), an = atan(p.y, p.x);
+        vec2 p = (vUv - .5) * 2.; float r = length(p), an = atan(p.y, p.x + 1e-5);
         if (r > 1. || r < uR0) discard;
         float k = (r - uR0) / (1. - uR0);
         float bands = .55 + .45 * sin(k * 46. + fbm(vec2(k * 9., 0.)) * 6.);

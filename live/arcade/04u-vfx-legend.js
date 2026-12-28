@@ -77,7 +77,7 @@
     float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
       return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
     float fbm(vec2 p){ return vn(p) * 0.5 + vn(p * 2.03 + 3.7) * 0.27 + vn(p * 4.07 + 1.3) * 0.15 + vn(p * 8.1 - 2.1) * 0.08; }
-    float rdg(vec2 p){ return 1.0 - abs(fbm(p) * 2.0 - 1.0); }`;
+    float rdg(vec2 p){ return clamp(1.0 - abs(fbm(p) * 2.0 - 1.0), 0.0, 1.0); }`;
   const VS_Q = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy * 2., 0., 1.); }`;
 
   /* ═════════════════ HDR 後製 ═════════════════ */
@@ -101,7 +101,11 @@
     const mk = (fs, uni, o) => Object.assign(new THREE.ShaderMaterial({ uniforms: uni, vertexShader: VS_Q, fragmentShader: fs, depthTest: false, depthWrite: false }), o || {});
     const V2 = () => ({ value: new THREE.Vector2() });
     LP.pre = mk(`uniform sampler2D tS; uniform vec2 uTx; uniform float uTh, uKn; varying vec2 vUv;
-      vec3 q(vec2 o){ vec3 c = texture2D(tS, vUv + uTx * o).rgb; float b = max(c.r, max(c.g, c.b));
+      vec3 q(vec2 o){ vec3 c = texture2D(tS, vUv + uTx * o).rgb;
+        /* 壞掉的像素(NaN、無限大)不能進泛光:一顆就會被模糊擴成一大塊方框 */
+        if (!(c.r < 1e4) || !(c.g < 1e4) || !(c.b < 1e4) || !(c.r > -1.) || !(c.g > -1.) || !(c.b > -1.)) c = vec3(0.);
+        c = min(c, vec3(64.));
+        float b = max(c.r, max(c.g, c.b));
         float s = clamp(b - uTh + uKn, 0., 2. * uKn); s = s * s / (4. * uKn + 1e-4);
         float w = max(s, b - uTh) / max(b, 1e-4); return c * w / (1. + max(b - 6., 0.) * .25); }
       void main(){ vec3 a = q(vec2(-1., -1.)), b = q(vec2(1., -1.)), c = q(vec2(-1., 1.)), d = q(vec2(1., 1.));
@@ -127,7 +131,7 @@
       float hh(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
       void main(){
         vec2 off = vec2(0.); float ca = uCA;
-        if (uUseD > .5) { vec2 d = texture2D(tD, vUv).xy; off += d; ca += length(d) * 18.; }
+        if (uUseD > .5) { vec2 d = texture2D(tD, vUv).xy; if (!(abs(d.x) < 1.) || !(abs(d.y) < 1.)) d = vec2(0.); d = clamp(d, vec2(-.05), vec2(.05)); off += d; ca += length(d) * 18.; }
         for (int i = 0; i < 4; i++) { vec4 w = uW[i]; if (w.w > 0.) {
           vec2 d = vUv - w.xy; d.x *= uAsp; float r = length(d);
           float band = .03 + w.z * .18; float x = (r - w.z) / band; float s = x * exp(-x * x);
@@ -136,6 +140,9 @@
         vec2 u = clamp(vUv + off, vec2(.001), vec2(.999)), dir = (u - .5) * ca * .012;
         vec3 c = vec3(texture2D(tS, u + dir).r, texture2D(tS, u).g, texture2D(tS, u - dir).b);
         vec3 bl = texture2D(tB, u).rgb;
+        if (!(c.r < 1e4) || !(c.g < 1e4) || !(c.b < 1e4) || !(c.r > -1.) || !(c.g > -1.) || !(c.b > -1.)) c = vec3(0.);
+        if (!(bl.r < 1e4) || !(bl.g < 1e4) || !(bl.b < 1e4) || !(bl.r > -1.) || !(bl.g > -1.) || !(bl.b > -1.)) bl = vec3(0.);
+        c = min(c, vec3(64.));
         float mx = max(c.r, max(c.g, c.b)), keep = smoothstep(.45, .92, mx);
         c *= mix(1. - uDim, 1., keep);
         c += bl * uBl;
@@ -342,6 +349,7 @@
       transparent: true, depthWrite: false, depthTest: true, blending: THREE.CustomBlending,
       blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor
     });
+    safe(mat);
     PS.mat = mat;
     PS.mesh = new THREE.Mesh(g, mat);
     PS.mesh.frustumCulled = false; PS.mesh.renderOrder = 40;
@@ -470,8 +478,10 @@
   };
 
   /* ═════════════════ 材質 ═════════════════ */
-  const add = (m) => { m.transparent = true; m.depthWrite = false; m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; return m; };
-  const pre = (m) => { m.transparent = true; m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; return m; };
+  /* 每支典藏層的著色器最後都把輸出夾在 0~64:手機 GPU 算出的壞值(NaN、無限大)不會流進泛光 */
+  const safe = (m) => { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace(/\}\s*$/, '  gl_FragColor = clamp(gl_FragColor, vec4(0.), vec4(64.));\n}'); }; return m; };
+  const add = (m) => { safe(m); m.transparent = true; m.depthWrite = false; m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneFactor; return m; };
+  const pre = (m) => { safe(m); m.transparent = true; m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.OneFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; return m; };
   const col = (c) => new THREE.Color(c == null ? 0xffffff : c);
   X.col = col;
   const VS_N = `varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec2 vUv; varying vec3 vW;
@@ -489,7 +499,7 @@
         ${NOISE}
         void main(){
           vec3 n = normalize(vN), v = normalize(vV);
-          float fr = pow(1. - abs(dot(n, v)), uRim);
+          float fr = pow(max(1. - abs(dot(n, v)), 1e-4), uRim);
           vec2 p = vL.xy * uNs + vec2(vL.z * uNs * .7, -uT * uFlow);
           float g = fbm(p), g2 = rdg(p * 1.7 + vec2(uT * uFlow * .3, 0.));
           float body = fr * (.65 + .7 * g) + uCore * (.4 + .9 * g2 * g2);
@@ -515,14 +525,14 @@
         void main(){
           vec3 n = normalize(vN), v = normalize(vV), l = normalize(vec3(-.35, .85, .45));
           if (!gl_FrontFacing) n = -n;
-          float ndl = clamp(dot(n, l), 0., 1.), fr = pow(1. - clamp(dot(n, v), 0., 1.), 2.6);
+          float ndl = clamp(dot(n, l), 0., 1.), fr = pow(max(1. - clamp(dot(n, v), 0., 1.), 1e-4), 2.6);
           vec3 h = normalize(v + l);
-          float sp = pow(clamp(dot(n, h), 0., 1.), mix(10., 70., uMetal)) * (.2 + uMetal * 1.6);
+          float sp = pow(max(clamp(dot(n, h), 0., 1.), 1e-4), mix(10., 70., uMetal)) * (.2 + uMetal * 1.6);
           /* 金屬:假環境反射(上亮下暗的漸層) */
           vec3 r = reflect(-v, n); float env = smoothstep(-.2, .9, r.y);
           vec3 base = uC * (.3 + .7 * ndl) * mix(1., .35 + env * 1.1, uMetal);
           float vein = 0.;
-          if (uVein > 0.) { float q = rdg(vL.xy * uNs + vec2(vL.z * uNs, -uT * .8)); vein = pow(q, 6.) * uVein; }
+          if (uVein > 0.) { float q = rdg(vL.xy * uNs + vec2(vL.z * uNs, -uT * .8)); vein = pow(max(max(q, 0.), 1e-4), 6.) * uVein; }
           float ful = 0.;
           if (uFulI > 0.) { float fx = exp(-sq(vL.x / uFul)); float run = .55 + .45 * sin(vL.y * 7. - uT * 14.); ful = fx * run * uFulI * (.6 + .4 * fbm(vec2(vL.y * 3. - uT * 4., 0.))); }
           vec3 c = base + uH * sp * uI + uE * (fr * uRimK + uGl + vein + ful) * uI;
@@ -552,7 +562,7 @@
           float n = fbm(vec2(x * uNs - uT * uFlow, y * 2.5 + uT * .3)), n2 = rdg(vec2(x * uNs * 2.1 - uT * uFlow * 1.6, y * 4.));
           float core = exp(-cy * cy * uCw) * (1. - x * .6);
           float edge = (1. - smoothstep(1. - uSoft, 1., cy)) * (.35 + .9 * n) * (1. - x);
-          float streak = pow(n2, 5.) * (1. - x) * 1.4;
+          float streak = pow(max(max(n2, 0.), 1e-4), 5.) * (1. - x) * 1.4;
           float a = ((edge * .8 + core) * uFill + streak) * smoothstep(0., .05, x) * (1. - smoothstep(.75, 1., x)) * uA * vK;
           if (uEdge > 0.) { float eg = exp(-sq((1. - y) * 14.)) * uEdge * (1. - x) * smoothstep(0., .04, x); a += eg; }
           if (uDis > 0.) { float d = fbm(vec2(x * 3., y * 3.) + 9.); a *= smoothstep(uDis - .05, uDis + .1, d + (1. - x) * .2); }
@@ -590,7 +600,7 @@
             off = rn * s * .03 * uS * (1. - uK);
           } else {
             vec3 n = normalize(vN), v = normalize(vV);
-            float fr = pow(1. - abs(dot(n, v)), 1.5);
+            float fr = pow(max(1. - abs(dot(n, v)), 1e-4), 1.5);
             off = -rn * fr * .025 * uS + vec2(fbm(vUv * 8. + uT) - .5) * .006 * uS;
           }
           gl_FragColor = vec4(off * .5, 0., 0.);
@@ -647,7 +657,7 @@
         ${NOISE}
         float ln(float d, float w){ return exp(-d * d / (w * w)); }
         void main(){
-          vec2 p = (vUv - .5) * 2.; float r = length(p), an = atan(p.y, p.x);
+          vec2 p = (vUv - .5) * 2.; float r = length(p), an = atan(p.y, p.x + 1e-5);
           if (r > 1.02) discard;
           float a0 = an + uT * uSpin, a1 = an - uT * uSpin * 1.7, a2 = an + uT * uSpin * .6;
           float L = 0.;
@@ -824,26 +834,26 @@
           if (edge <= 0.) discard;
           vec3 c = vec3(0.); float a = 0.;
           if (uS < .5) {                    // 焦土:黑色焦痕 + 會冷卻的紅熱裂紋
-            float cr = pow(rdg(p * 3.2 + uSeed), 8.) + pow(rdg(p * 6.5 + uSeed * 2.), 10.) * .6;
+            float cr = pow(max(rdg(p * 3.2 + uSeed), 1e-4), 8.) + pow(max(rdg(p * 6.5 + uSeed * 2.), 1e-4), 10.) * .6;
             float heat = 1. - uK;
             c = uD * (.5 + .5 * fbm(p * 5.)) + mix(uC, uE, cr) * cr * uI * (.3 + heat * 2.2);
             a = edge * (.75 + cr * .25);
           } else if (uS < 1.5) {            // 冰霜:結晶脈 + 白霜
-            float cr = pow(rdg(p * 2.6 + uSeed), 6.), fr = fbm(p * 9. + uSeed);
+            float cr = pow(max(rdg(p * 2.6 + uSeed), 1e-4), 6.), fr = fbm(p * 9. + uSeed);
             float sp = step(.985, h21(floor((p + 2.) * 60.))) * (.5 + .5 * sin(uT * 6. + h21(floor((p + 2.) * 60.)) * 40.));
             c = uD * fr * .6 + uC * cr * uI * .9 + uE * sp * uI * 2.;
             a = edge * (.45 + fr * .3 + cr * .3);
           } else if (uS < 2.5) {            // 熔金
-            float v = rdg(p * 2.2 + vec2(uT * .15, uSeed)); float v2 = pow(v, 5.);
+            float v = rdg(p * 2.2 + vec2(uT * .15, uSeed)); float v2 = pow(max(max(v, 0.), 1e-4), 5.);
             c = uD * .6 + mix(uC, uE, v2) * (v2 * 1.6 + .25) * uI;
             a = edge * (.55 + v2 * .45);
           } else if (uS < 3.5) {            // 水紋:同心漣漪 + 焦散
-            float rp = sin(r * 26. - uT * 7.) * .5 + .5, ca = pow(rdg(p * 4. + vec2(uT * .3, -uT * .2)), 7.);
+            float rp = sin(r * 26. - uT * 7.) * .5 + .5, ca = pow(max(rdg(p * 4. + vec2(uT * .3, -uT * .2)), 1e-4), 7.);
             c = uD * .4 + uC * rp * .35 * uI + uE * ca * uI * 1.6;
             a = edge * (.3 + rp * .2 + ca * .4);
           } else if (uS < 4.5) {            // 虛空:暗紫漩渦
-            float an = atan(p.y, p.x); float sw = fbm(vec2(an * 2. + r * 4. - uT * 1.2, r * 3.));
-            c = uD * .2 + uC * pow(sw, 3.) * uI + uE * exp(-sq((r - .9) * 8.)) * uI;
+            float an = atan(p.y, p.x + 1e-5); float sw = fbm(vec2(an * 2. + r * 4. - uT * 1.2, r * 3.));
+            c = uD * .2 + uC * pow(max(max(sw, 0.), 1e-4), 3.) * uI + uE * exp(-sq((r - .9) * 8.)) * uI;
             a = edge * (.55 + sw * .4);
           } else {                          // 星塵
             float st = step(.975, h21(floor((p + 2.) * 45.))) * (.5 + .5 * sin(uT * 4. + h21(floor((p + 2.) * 45.)) * 50.));
@@ -879,7 +889,7 @@
     fragmentShader: `uniform vec3 uC, uE; uniform float uI, uK, uT, uW, uA, uNs; varying vec2 vUv;
       ${NOISE}
       void main(){
-        vec2 p = (vUv - .5) * 2.; float r = length(p), an = atan(p.y, p.x);
+        vec2 p = (vUv - .5) * 2.; float r = length(p), an = atan(p.y, p.x + 1e-5);
         float w = uW * (1. - uK * .5);
         float x = (r - (.15 + .85 * uK)) / w;
         float band = exp(-x * x) ;
@@ -932,7 +942,7 @@
       void main(){
         vec4 tx = texture2D(uMap, vUv);
         float n = fbm(vUv * vec2(3., 8.) + vec2(0., -uT * 1.5));
-        vec3 c = mix(uC, uE, pow(vUv.y, 1.4)) * uI * (.55 + .7 * n);
+        vec3 c = mix(uC, uE, pow(max(clamp(vUv.y, 0., 1.), 1e-4), 1.4)) * uI * (.55 + .7 * n);
         float a = tx.a * uA;
         if (uDis > 0.) { float d = fbm(vUv * vec2(4., 10.) + 2.); a *= smoothstep(uDis - .05, uDis + .1, d); c += uE * exp(-sq((d - uDis) * 18.)) * uI * 2.; }
         gl_FragColor = vec4(c * a, 0.);
