@@ -20,7 +20,7 @@
    不畫次要的粒子。每個入口都包 try/catch,特效出錯不會讓遊戲停下來。
 ============================================ */
 
-const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
+const ArcDirector = { on: false, S: {}, art: {}, ver: '0.80.0' };
 
 (() => {
   if (typeof ArcVfx === 'undefined') return;
@@ -46,7 +46,9 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
   D.own = (k) => D.on && D.sys === 0 && k != null && !!D.S[k];
   /* 檢查用(特效庫錄招):D.hideSys = true 時流派機制的畫面也藏起來,才看得清楚招式本身 */
   D.hideSys = typeof ARC_DIR_HIDESYS !== 'undefined' && !!ARC_DIR_HIDESYS;
-  D.gate = () => D.on && D.dr === 0 && (D.sys === 0 ? (V._cur != null && !!D.S[V._cur] && !(V.G && V.G._inRelic)) : D.hideSys);
+  /* 疊加模式(典藏版用):D.keep[招] = true 的招,舊層照畫,導演的東西疊在上面(不取代、不簡化原本的特效) */
+  D.keep = {};
+  D.gate = () => D.on && D.dr === 0 && (D.sys === 0 ? (V._cur != null && !!D.S[V._cur] && !D.keep[V._cur] && !(V.G && V.G._inRelic)) : D.hideSys);
   D.errs = [];
   D.draw = (fn) => { D.dr++; try { return fn(); } catch (e) { if (D.errs.length < 20) D.errs.push((V._cur || '?') + ': ' + String(e && e.stack || e).slice(0, 400)); if (!D._warned) { D._warned = 1; console.warn('director', e); } } finally { D.dr--; } };
   D.run = (key, ev, args) => {
@@ -74,6 +76,7 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
         const st = D.state(k); if (st.t0 == null) st.t0 = G.time; st.made = made; st.ctx = ctx;
         D.last = { k, t: G.time };
         D.run(k, 'cast', [G, ctx, made || {}]);
+        if (D.keep[k] && D._old[k]) return D._old[k].apply(this, arguments);
         /* 出手當下就有的地形、子彈,有自己的事件會處理;這裡只補做 dash / 增益這類沒有事件的 */
       };
     });
@@ -107,6 +110,7 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
         const key = pick.apply(this, arguments);
         if (D.own(key) && !(V.G && V.G._inRelic) && D.dr === 0) {
           const r = D.run(key, ev || name, [...arguments]);
+          if (D.keep[key]) return f0.apply(this, arguments);
           return r;
         }
         return f0.apply(this, arguments);
@@ -117,20 +121,21 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
     const cm0 = V.castMark;
     V.castMark = function (G, ctx) {
       const key = ctx && ctx.def && V.keyOf(ctx.def);
-      if (D.own(key) && D.dr === 0) { D.st[key] = { t0: G.time, ctx, n: 0 }; return D.run(key, 'mark', [G, ctx]); }
+      if (D.own(key) && D.dr === 0) { D.st[key] = { t0: G.time, ctx, n: 0 }; const r = D.run(key, 'mark', [G, ctx]); return D.keep[key] ? cm0.apply(this, arguments) : r; }
       return cm0.apply(this, arguments);
     };
     wrap('shock', cur); wrap('puff', cur); wrap('zap', cur); wrap('slash', cur);
     /* 地刺:導演畫了就回 true(引擎就藏起共用錐子) */
     const sp0 = V.spike;
     V.spike = function (x, z, c) {
-      if (D.own(V._cur) && D.dr === 0 && !(V.G && V.G._inRelic)) { const r = D.run(V._cur, 'spike', [x, z, c]); return r !== false; }
+      if (D.own(V._cur) && D.dr === 0 && !(V.G && V.G._inRelic)) { const r = D.run(V._cur, 'spike', [x, z, c]); return D.keep[V._cur] ? sp0.apply(this, arguments) : r !== false; }
       return sp0.apply(this, arguments);
     };
     const hit0 = V.hit;
     V.hit = function (e, info) {
       const key = V._cur;
       if (info && info.src !== 'relic' && D.own(key) && D.dr === 0) {
+        if (D.keep[key]) { if (++D._fh <= 14) D.run(key, 'hit', [e, info]); return hit0.apply(this, arguments); }
         if (++D._fh > 14) return;
         return D.run(key, 'hit', [e, info]);
       }
@@ -139,6 +144,7 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
     /* 子彈:引擎做的光球藏起來,換成這一招的主體 */
     const b0 = V.bullet, tr0 = V.trail, be0 = V.bulletEnd;
     V.bullet = function (b) {
+      if (b && D.own(b.cx) && D.keep[b.cx]) { b._lk = true; D.run(b.cx, 'bullet', [b]); return b0.apply(this, arguments); }
       if (b && D.own(b.cx)) {
         b._dir = true; b.mesh.children.forEach(c => { c.visible = false; });
         b._flare = null;
@@ -147,6 +153,7 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
       return b0.apply(this, arguments);
     };
     V.trail = function (b, dt) {
+      if (b && b._lk) { D.run(b.cx, 'trail', [b, dt]); return tr0.apply(this, arguments); }
       if (b && b._dir) {
         if (b._body) b._body.rotation.y = (b._yaw != null ? b._yaw : Math.atan2(b.vx, b.vz)) - b.mesh.rotation.y;
         return D.run(b.cx, 'trail', [b, dt]);
@@ -154,12 +161,18 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
       return tr0.apply(this, arguments);
     };
     V.bulletEnd = function (b) {
+      if (b && b._lk && !b._lkEnd) { b._lkEnd = 1; D.run(b.cx, 'end', [b]); return be0.apply(this, arguments); }
       if (b && b._dir) { b.dead = true; return D.run(b.cx, 'end', [b]); }
       return be0.apply(this, arguments);
     };
     /* 地形:地上的平面換成這一招自己的材質(或藏起來,由導演畫);每一跳通知導演 */
     const zl0 = V.zoneLook, zt0 = V.zoneTick;
     V.zoneLook = function (z) {
+      if (z && !z.relic && D.own(z.cx) && D.keep[z.cx]) {
+        const m = zl0.apply(this, arguments); z._lk = true;
+        V.later(0, () => { if (z.mesh) D.run(z.cx, 'zone', [z]); });
+        return m;
+      }
       if (z && !z.relic && D.own(z.cx)) {
         z._dir = true;
         const mat = D.run(z.cx, 'zoneMat', [z]) || K.invisible();
@@ -169,6 +182,11 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
       return zl0.apply(this, arguments);
     };
     V.zoneTick = function (z, dt) {
+      if (z && z._lk) {
+        if (z._tt != null && z.tt > z._tt + 1e-6) D.run(z.cx, 'tick', [z]);
+        z._tt = z.tt; D.run(z.cx, 'zoneTick', [z, dt]);
+        return zt0.apply(this, arguments);
+      }
       if (z && z._dir) {
         if (z.mesh && z.mesh.material && z.mesh.material.uniforms && z.mesh.material.uniforms.uOp) {
           const U = z.mesh.material.uniforms; U.uOp.value = z.mesh.material.opacity; if (U.uT) U.uT.value += dt; if (U.uK) U.uK.value = 1 - Math.max(0, z.life) / (z.max || 1);
@@ -186,7 +204,7 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
       G[n] = function () {
         const key = V._cur;
         const g = f0.apply(this, arguments);
-        if (D.own(key) && D.S[key][n] && D.dr === 0) { if (g) g.visible = false; D.run(key, n, [...arguments]); }
+        if (D.own(key) && D.S[key][n] && D.dr === 0) { if (g && !D.keep[key]) g.visible = false; D.run(key, n, [...arguments]); }
         return g;
       };
     });
@@ -196,6 +214,7 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.79.1' };
     G.castFx = function (fx, ctx) {
       const key = V.keyOf && ctx && ctx.def ? (V.keyOf(ctx.def) || fx) : fx;
       if (!D.own(key)) return cf0.apply(this, arguments);
+      if (D.keep[key]) { D.st[key] = { t0: this.time, ctx, n: 0, fxRan: 1 }; return cf0.apply(this, arguments); }
       /* 每一次真的出手都從新的狀態開始(命運之杯這種「招裡再放一招」也一樣) */
       const o0 = D.st[key];
       if (!o0 || o0.ctx !== ctx || o0.fxRan) D.st[key] = { t0: this.time, ctx, n: 0 };
