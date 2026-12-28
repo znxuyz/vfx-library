@@ -1306,4 +1306,6 @@
     puff() { }
   };
 
+  /* 給其他流派共用的小工具(貼圖、地上符記、找怪…) */
+  Object.assign(F, { runeTex, canvasTex, iconTex, sigil, zoneAlive, enemyAt, stoneMat, jitter, rootCrown, horseRun, featherGeo, coinGeo, cupGeo, wheelGeo, footTex, hoofTex });
 })();
