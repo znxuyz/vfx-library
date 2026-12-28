@@ -357,3 +357,192 @@
     k.spray(x, y, z, Object.assign({ n: 8, cell: 'shard', color: 0xffffff, color1: 0x8080ff, speed: 5, size: 0.4, size1: 0.15, life: 0.5, grav: -10, spin: 10, blend: 1, up: 0.6 }, o || {}));
   };
 })();
+
+/* ═════════ 共用演出段落 · 二(0.74):跟隨、地刺、冰殼、頭頂圖記、閃電、繩索、地面波 ═════════
+   這些是「零件」,每一招自己決定用哪幾個、怎麼排拍子、配什麼主體形狀;不是一個萬用特效。 */
+(() => {
+  if (typeof ArcDirector === 'undefined') return;
+  const D = ArcDirector, P = D.P, F = D.F;
+  const K = () => D.K;
+  const TAU = Math.PI * 2;
+
+  /* 跟著位置走:pos() 回 {x,z}(或 null 代表目標沒了,0.25 秒內收掉)。upd(k,dt,it,obj,t,fade) */
+  F.follow = (obj, life, pos, upd, out) => {
+    const k = K(); let gone = null;
+    const p0 = pos(); if (p0) { obj.position.x = p0.x; obj.position.z = p0.z; }
+    return k.put(obj, life, (kk, dt, it, o, t) => {
+      const p = gone == null ? pos() : null;
+      if (p) { obj.position.x = p.x; obj.position.z = p.z; } else if (gone == null) gone = t;
+      const f = gone == null ? 1 : 1 - (t - gone) / (out || 0.25);
+      if (f <= 0) { it.dead = true; return; }
+      if (upd) upd(kk, dt, it, o, t, f);
+    });
+  };
+  F.heroPos = () => { const G = K().G(); return G ? { x: G.p.x, z: G.p.z } : null; };
+
+  /* ── 地刺的形狀(四種,各自有輪廓) ── */
+  const jit = (g, amt, seed) => {
+    const P0 = g.attributes.position; let s = seed * 9301 + 49297;
+    const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+    const map = new Map();
+    for (let i = 0; i < P0.count; i++) {
+      const key = P0.getX(i).toFixed(3) + P0.getY(i).toFixed(3) + P0.getZ(i).toFixed(3);
+      let d = map.get(key); if (!d) { d = [(rnd() - 0.5) * amt, (rnd() - 0.5) * amt * 0.5, (rnd() - 0.5) * amt]; map.set(key, d); }
+      if (P0.getY(i) > 0.01) P0.setXYZ(i, P0.getX(i) + d[0], P0.getY(i) + d[1], P0.getZ(i) + d[2]);
+    }
+    g.computeVertexNormals(); return g;
+  };
+  P.spikeGeo = (kind, v) => K().geo('spk:' + kind + ':' + (v || 0), () => {
+    const T = THREE; v = v || 0;
+    if (kind === 'ice') {            // 六角冰棱柱 + 尖頭(稍微歪)
+      const a = new T.CylinderGeometry(0.22, 0.3, 1.0, 6, 1); a.translate(0, 0.5, 0);
+      const b = new T.ConeGeometry(0.22, 0.8, 6, 1); b.translate(0, 1.4, 0);
+      const g = K().merge([a, b]); g.rotateZ((v - 1) * 0.08); return jit(g, 0.06, v + 3);
+    }
+    if (kind === 'stele') {          // 石碑:方柱、頂端斜切
+      const g = new T.BoxGeometry(0.62, 2.0, 0.32, 1, 3, 1); g.translate(0, 1.0, 0);
+      const P0 = g.attributes.position; for (let i = 0; i < P0.count; i++) if (P0.getY(i) > 1.9) P0.setY(i, P0.getY(i) + P0.getX(i) * 0.35);
+      return jit(g, 0.05, v + 7);
+    }
+    if (kind === 'rune') {           // 符文尖碑:四稜尖柱,細長
+      const g = new T.ConeGeometry(0.28, 2.2, 4, 3); g.translate(0, 1.1, 0); g.rotateY(Math.PI / 4);
+      return jit(g, 0.08, v + 11);
+    }
+    const g = new T.ConeGeometry(0.34, 1.5, 7, 3); g.translate(0, 0.75, 0);   // 岩刺:不規則、粗糙
+    return jit(g, 0.22, v + 1);
+  });
+  const SPK = {
+    rock: { c: 0xa08c74, e: 0xffd090, h: 0xffffff, rim: 0.7, ns: 4 },
+    ice: { c: 0x8ec8f0, e: 0xe8fbff, h: 0xffffff, rim: 1.4, ns: 2, ov: 0.85, metal: 0.6 },
+    stele: { c: 0x8a867e, e: 0xffc860, h: 0xffffff, rim: 0.6, ns: 3 },
+    rune: { c: 0x6c58a0, e: 0xe0c8ff, h: 0xf0e8ff, rim: 1.3, ns: 3 }
+  };
+  /* 一根地刺:破土(0.09 秒彈出)、停、縮回並溶解。o: kind, s, c, e, glow, hold, tilt, rune(刻在正面的符文) */
+  F.spike = (x, z, o) => {
+    o = o || {};
+    const k = K(), kind = o.kind || 'rock', base = SPK[kind];
+    const g = k.group(); g.position.set(x, 0, z);
+    const mat = k.solid(Object.assign({}, base, { c: o.c || base.c, e: o.e || base.e, glow: o.glow || 0 }));
+    const m = k.mesh(P.spikeGeo(kind, Math.floor(Math.random() * 3)), mat);
+    m.rotation.order = 'YXZ'; m.rotation.set(o.tilt == null ? (Math.random() - 0.5) * 0.35 : o.tilt, o.ry != null ? o.ry : Math.random() * TAU, (Math.random() - 0.5) * 0.25);
+    g.add(m);
+    if (o.rune) {
+      const r = k.mesh(P.runeGeo(o.rune, 0.12, 0.06), k.solid({ c: 0x201810, e: o.re || 0xffc860, glow: 1.2, rim: 0 }), { s: 0.42 });
+      r.position.set(0, kind === 'stele' ? 1.05 : 0.9, kind === 'stele' ? 0.17 : 0.2); m.add(r);
+    }
+    const S0 = o.s || 1, hold = o.hold == null ? 0.35 : o.hold, life = 0.09 + hold + 0.35;
+    m.scale.set(S0, 0.01, S0);
+    k.put(g, life, (kk, dt, it, obj, t) => {
+      const up = k.clamp(t / 0.09, 0, 1), down = k.clamp((t - 0.09 - hold) / 0.35, 0, 1);
+      m.scale.set(S0 * (1 - down * 0.3), S0 * Math.max(0.01, k.ease.back(up) * (1 - down * 0.6)), S0 * (1 - down * 0.3));
+      m.position.y = -down * 0.9 * S0;
+      k.U(m, 'uDis', down * 0.9);
+      if (o.glowT) k.U(m, 'uGlow', (o.glow || 0) + Math.max(0, 1 - t / 0.25) * o.glowT);
+    });
+    /* 破土:碎石往外、一小團塵 */
+    if (!o.quiet) {
+      k.spray(x, 0.15, z, { n: o.dn || 5, cell: kind === 'ice' ? 'shard' : 'shard', color: kind === 'ice' ? 0xe8f8ff : 0x9a8468, color1: kind === 'ice' ? 0x80b8e0 : 0x4a3a2a, speed: 3.5, size: 0.22, size1: 0.08, life: 0.45, grav: -12, spin: 9, blend: 1, up: 0.9 });
+      k.p({ x, y: 0.2, z, vx: 0, vy: 0.4, vz: 0, cell: 'smoke', color: kind === 'ice' ? 0xd8ecf8 : 0x8a7a64, size: 0.8 * S0, size1: 1.6 * S0, life: 0.6, alpha: 0.4, blend: 1, fadeIn: 0.05 });
+    }
+    return m;
+  };
+
+  /* 冰殼(或任何殼):包住一隻怪、跟著牠,dur 秒後碎掉。o: c, e, a, dur, shatter(碎時回呼) */
+  P.shellGeo2 = () => K().geo('shell2', () => { const g = new THREE.IcosahedronGeometry(1, 1); return jit(g, 0.25, 5); });
+  F.shell = (e, o) => {
+    o = o || {};
+    const k = K(), r = (e.r || 0.5) * (o.s || 1.35);
+    const g = k.group();
+    const m = k.mesh(P.shellGeo2(), k.solid({ c: o.c || 0x9fd4f4, e: o.e || 0xf0ffff, h: 0xffffff, rim: 1.6, ov: o.ov == null ? 0.55 : o.ov, a: o.a == null ? 0.8 : o.a, metal: 0.7, ns: 1.5, depth: false }), { y: k.eh(e) * 0.8, ro: 8 });
+    m.scale.set(r, r * 1.15, r); g.add(m);
+    const dur = o.dur || 2;
+    F.follow(g, dur + 0.05, k.trackE(e), (kk, dt, it, obj, t, f) => {
+      const inK = k.clamp(t / 0.12, 0, 1);
+      k.U(m, 'uDis', (1 - inK) * 0.8 + (1 - f) * 0.9);
+      m.scale.set(r * (0.6 + 0.4 * k.ease.back(inK)), r * 1.15 * (0.6 + 0.4 * k.ease.back(inK)), r * (0.6 + 0.4 * k.ease.back(inK)));
+      if (kk >= 0.98 && !it._sh) { it._sh = 1; F.shards(obj.position.x, k.eh(e), obj.position.z, { n: 9, color: o.e || 0xf0ffff, color1: o.c || 0x80c0f0, speed: 4.5 }); if (o.shatter) o.shatter(obj.position); }
+    });
+    return g;
+  };
+
+  /* 頭頂圖記:怪頭上的小圖(發呆、致盲、弱攻、易傷…),跟著同一隻怪,dur 秒 */
+  F.icon = (e, map, o) => {
+    o = o || {};
+    const k = K(), b = k.board(map, { c: o.c || 0xffffff, e: o.e || 0xffffff, ov: o.ov == null ? 0.8 : o.ov, ro: 14, w: o.w || 0.8, h: o.w || 0.8 });
+    const g = k.group(); g.add(b);
+    const y0 = k.eh(e) + (o.y || 1.0);
+    F.follow(g, o.dur || 1.5, k.trackE(e), (kk, dt, it, obj, t, f) => {
+      k.face(b);
+      const inK = k.ease.back(k.clamp(t / 0.18, 0, 1)), outK = k.seg(kk, 0.85, 1);
+      b.position.y = y0 + Math.sin(t * (o.bob || 4)) * 0.06;
+      const s = (o.w || 0.8) * inK * (1 - outK * 0.5);
+      b.scale.set(s, s, 1); if (o.spin) b.rotateZ(t * o.spin);
+      k.alpha(b, f * (1 - outK));
+    });
+    return b;
+  };
+
+  /* 閃電(有粗細的鋸齒管):w 粗細、fork 分岔數、life 存在時間、jag 抖動 */
+  F.bolt = (x1, y1, z1, x2, y2, z2, o) => {
+    o = o || {};
+    const k = K(), T = THREE;
+    const mk = (ax, ay, az, bx, by, bz, w, jag) => {
+      const L = Math.hypot(bx - ax, by - ay, bz - az), n = Math.max(3, Math.round(L * 2.2));
+      const pts = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, j = (i === 0 || i === n) ? 0 : jag;
+        pts.push(new T.Vector3(ax + (bx - ax) * t + (Math.random() - 0.5) * j, ay + (by - ay) * t + (Math.random() - 0.5) * j * 0.6, az + (bz - az) * t + (Math.random() - 0.5) * j));
+      }
+      return { geo: k.taper(pts, w, w * 0.45, n * 2, 5), pts };
+    };
+    const g = k.group();
+    const mat = k.glow({ c: o.c || 0x6080ff, e: o.e || 0xf0f4ff, a: 1, ov: 0.15, core: 1 });
+    const main = mk(x1, y1, z1, x2, y2, z2, o.w || 0.08, o.jag == null ? 0.5 : o.jag);
+    g.add(k.mesh(main.geo, mat, { ro: 15 }));
+    for (let f = 0; f < (o.fork || 0); f++) {
+      const p = main.pts[1 + Math.floor(Math.random() * (main.pts.length - 2))];
+      const a = Math.random() * TAU, L = 0.8 + Math.random() * 1.4;
+      g.add(k.mesh(mk(p.x, p.y, p.z, p.x + Math.sin(a) * L, p.y - Math.random() * 0.8, p.z + Math.cos(a) * L, (o.w || 0.08) * 0.5, 0.35).geo, mat, { ro: 15 }));
+    }
+    k.put(g, o.life || 0.22, (kk) => { k.alpha(g, (1 - kk) * (0.65 + Math.random() * 0.35)); });
+    return g;
+  };
+
+  /* 繩索/鏈:每格從 a() 拉到 b() 的一根圓管(勾索、鎖鏈、絲線) */
+  F.rope = (a, b, o) => {
+    o = o || {};
+    const k = K(), T = THREE;
+    const geo = k.geo('ropeUnit', () => { const g = new T.CylinderGeometry(1, 1, 1, 6, 1, true); g.translate(0, 0.5, 0); g.rotateX(Math.PI / 2); return g; });
+    const m = k.mesh(geo, o.mat || k.solid({ c: o.c || 0xc8a060, e: o.e || 0xffe0a0, glow: o.glow || 0.3, rim: 0.8, stripe: o.stripe || 0 }), { ro: 9 });
+    const v = new T.Vector3();
+    k.put(m, o.life || 0.5, (kk, dt, it, obj, t) => {
+      const A = a(t, kk), B = b(t, kk);
+      if (!A || !B) { it.dead = true; return; }
+      m.position.set(A.x, A.y, A.z); v.set(B.x, B.y, B.z); m.lookAt(v);
+      const L = Math.hypot(B.x - A.x, B.y - A.y, B.z - A.z), w = (o.w || 0.05) * (o.wk ? o.wk(t, kk) : 1);
+      m.scale.set(w, w, Math.max(0.01, L));
+      if (o.upd) o.upd(t, kk, m);
+    });
+    return m;
+  };
+
+  /* 地面往外的一圈波(一律有明確的內外邊,用來對齊真實半徑) */
+  F.ring = (x, z, r, o) => {
+    o = o || {};
+    const k = K(), d = k.decal(o.map || k.ringTex(), x, z, { r: 1, c: o.c || 0xffffff, e: o.e || 0xffffff, a: 1, ov: o.ov == null ? 0.3 : o.ov, y: o.y || 0.08, rot: o.rot || 0 });
+    const r0 = o.r0 == null ? r * 0.3 : o.r0;
+    k.put(d, o.life || 0.4, (kk) => { const s = r0 + (r - r0) * k.ease.out(kk); d.scale.set(s * 2, 1, s * 2); k.alpha(d, (o.a || 1) * (1 - k.ease.in(kk))); });
+    return d;
+  };
+
+  /* 引擎的繞身物(orbitAdd)長相藏起來,交給導演畫:回傳這一招的那幾顆 */
+  F.orbits = (G, key) => (G.orbit || []).filter(o => o.cx === key && !o._dirSeen && (o._dirSeen = 1)).map(o => { if (o.mesh) o.mesh.visible = false; return o; });
+  /* 分身(decoy)也一樣 */
+  F.decoys = (G, made) => ((made && made.decoys) || []).map(d => { if (d.mesh) d.mesh.visible = false; return d; });
+  /* 符文刻條變成會發光的物件 */
+  F.rune = (name, o) => {
+    o = o || {};
+    const k = K();
+    return k.mesh(P.runeGeo(name, o.w || 0.12, o.d || 0.08), k.solid({ c: o.c || 0x2a2018, e: o.e || 0xffc860, glow: o.glow == null ? 1 : o.glow, rim: o.rim == null ? 0.6 : o.rim, dis: o.dis || 0 }), { s: o.s || 1, ro: o.ro });
+  };
+})();

@@ -20,7 +20,7 @@
    不畫次要的粒子。每個入口都包 try/catch,特效出錯不會讓遊戲停下來。
 ============================================ */
 
-const ArcDirector = { on: false, S: {}, art: {}, ver: '0.73.0' };
+const ArcDirector = { on: false, S: {}, art: {}, ver: '0.74.0' };
 
 (() => {
   if (typeof ArcVfx === 'undefined') return;
@@ -42,10 +42,13 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.73.0' };
 
   /* ═════════ 開門 / 關門 ═════════ */
   D.dr = 0;                                    // > 0:導演自己在畫,閘門打開
-  D.own = (k) => D.on && k != null && !!D.S[k];
-  D.gate = () => D.on && D.dr === 0 && V._cur != null && !!D.S[V._cur] && !(V.G && V.G._inRelic);
+  D.sys = 0;                                   // > 0:流派機制(擊破、爻、熱度追擊、DoT 引爆…)在畫,照舊不攔
+  D.own = (k) => D.on && D.sys === 0 && k != null && !!D.S[k];
+  /* 檢查用(特效庫錄招):D.hideSys = true 時流派機制的畫面也藏起來,才看得清楚招式本身 */
+  D.hideSys = typeof ARC_DIR_HIDESYS !== 'undefined' && !!ARC_DIR_HIDESYS;
+  D.gate = () => D.on && D.dr === 0 && (D.sys === 0 ? (V._cur != null && !!D.S[V._cur] && !(V.G && V.G._inRelic)) : D.hideSys);
   D.errs = [];
-  D.draw = (fn) => { D.dr++; try { return fn(); } catch (e) { if (D.errs.length < 20) D.errs.push(String(e && e.stack || e).slice(0, 300)); if (!D._warned) { D._warned = 1; console.warn('director', e); } } finally { D.dr--; } };
+  D.draw = (fn) => { D.dr++; try { return fn(); } catch (e) { if (D.errs.length < 20) D.errs.push((V._cur || '?') + ': ' + String(e && e.stack || e).slice(0, 400)); if (!D._warned) { D._warned = 1; console.warn('director', e); } } finally { D.dr--; } };
   D.run = (key, ev, args) => {
     const S = D.S[key];
     if (!S || !S[ev]) return undefined;
@@ -69,6 +72,7 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.73.0' };
       D._old[k] = ArcVfxSkill[k];
       ArcVfxSkill[k] = function (G, ctx, made) {
         const st = D.state(k); if (st.t0 == null) st.t0 = G.time; st.made = made; st.ctx = ctx;
+        D.last = { k, t: G.time };
         D.run(k, 'cast', [G, ctx, made || {}]);
         /* 出手當下就有的地形、子彈,有自己的事件會處理;這裡只補做 dash / 增益這類沒有事件的 */
       };
@@ -86,7 +90,7 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.73.0' };
     V.light = function () { if (D.gate()) return; return light0.apply(this, arguments); };
     ['sheetFx', 'sheetLink', 'screen', 'letterbox', 'speedLines', 'banner', 'push', 'ultCine', 'hitstop'].forEach(n => {
       const f = V[n]; if (typeof f !== 'function') return;
-      V[n] = function () { if (D.gate()) return false; return f.apply(this, arguments); };
+      V[n] = function () { if (D.gate() || (D.hideSys && (n === 'sheetFx' || n === 'sheetLink'))) return false; return f.apply(this, arguments); };
     });
     /* V.later 記住是哪一招叫的(延遲的東西也走同一招的閘門) */
     const later0 = V.later;
@@ -192,9 +196,28 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.73.0' };
     G.castFx = function (fx, ctx) {
       const key = V.keyOf && ctx && ctx.def ? (V.keyOf(ctx.def) || fx) : fx;
       if (!D.own(key)) return cf0.apply(this, arguments);
+      /* 每一次真的出手都從新的狀態開始(命運之杯這種「招裡再放一招」也一樣) */
+      const o0 = D.st[key];
+      if (!o0 || o0.ctx !== ctx || o0.fxRan) D.st[key] = { t0: this.time, ctx, n: 0 };
+      D.st[key].fxRan = 1;
       const g0 = V.gpuOn; V.gpuOn = false;
       try { return cf0.apply(this, arguments); } finally { V.gpuOn = g0; }
     };
+    /* 流派機制(ArcCombat:擊破、超擊破、爻與卦、熱度追擊、DoT 引爆、塔羅分段)是全派共用的系統回饋,
+       不是哪一招的主體:它們自己的畫面照舊(連它們排的延遲動作也一樣) */
+    if (typeof ArcCombat !== 'undefined') Object.keys(ArcCombat).forEach(n => {
+      const f = ArcCombat[n];
+      if (typeof f !== 'function' || n === 'reset') return;
+      ArcCombat[n] = function (Gm) {
+        const L = Gm && Gm.later, n0 = L ? L.length : 0;
+        D.sys++;
+        try { return f.apply(this, arguments); }
+        finally {
+          D.sys--;
+          if (L) for (let i = n0; i < L.length; i++) { const l = L[i]; if (l && !l._sys) { const fn = l.fn; l._sys = 1; l.fn = function () { D.sys++; try { return fn.apply(this, arguments); } finally { D.sys--; } }; } }
+        }
+      };
+    });
     const up0 = V.update;
     V.update = function (dt) { D._fh = 0; return up0.apply(this, arguments); };
     const rs0 = V.reset;
