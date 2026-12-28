@@ -35,7 +35,7 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
 <div id="app">
   <div id="bar">
     <h1>舊版 ↔ 新版 並排</h1>
-    <div class="seg" id="set" role="group" aria-label="比哪一版"><button data-v="leg">典藏版 18 招</button><button data-v="dir">0.79 版 227 招</button></div>
+    <div class="seg" id="set" role="group" aria-label="比哪一版"><button data-v="leg">典藏版</button><button data-v="dir">0.79 版 227 招</button></div>
     <div class="seg" id="tabs" role="group" aria-label="流派"></div>
     <select id="pick" aria-label="招式"></select>
     <button class="btn go" id="cast">兩邊一起放</button>
@@ -44,7 +44,7 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
     <div class="seg" id="slow" role="group" aria-label="速度"><button data-s="1">原速</button><button data-s="0.35">慢動作</button></div>
     <div class="seg" id="lay" role="group" aria-label="怪物擺法"><button data-l="near">近距</button><button data-l="far">遠距</button><button data-l="crowd">群怪</button><button data-l="empty">空場</button><button data-l="wall">牆邊</button></div>
     <div class="seg" id="split" role="group" aria-label="排法"><button data-p="auto">自動</button><button data-p="row">左右</button><button data-p="col">上下</button></div>
-    <a href="./">單畫面試招台</a>
+    <a href="./">單畫面試招台</a> <a href="checklist.html">227 招驗收清單</a>
     <div id="desc" aria-live="polite"></div>
   </div>
   <div id="panes">
@@ -63,8 +63,10 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
   /* 典藏版:六大流派各挑單卡、組合技、大招各一招 */
   const LEG = { rune: ['tiwaz', 'absZero', 'ragnarok'], tarot: ['death', 'tStarJudge', 'tSupernova'], iching: ['zhen', 'iSteam', 'iThunder'],
     astro: ['pSaturn', 'aTide', 'aMoonTide'], ganzhi: ['dragon', 'gzDragonRooster', 'gzSanFire'], alchemy: ['quick', 'alMidas', 'alRubedo3'] };
+  const STN = { bench: '標竿 18 招', up: '已升級典藏', todo: '還沒升級(目前是原本特效 + 0.79 主體)' };
+  const mk = (id) => { const a = ACC[id], st = a ? a.st : (LEG[(SK.find(k => k.id === id) || {}).s] || []).indexOf(id) >= 0 ? 'bench' : 'todo'; return st === 'bench' ? '★ ' : st === 'up' ? '✓ ' : '○ '; };
   const SCH = [['rune', '盧恩'], ['tarot', '塔羅'], ['iching', '易經'], ['astro', '占星'], ['ganzhi', '干支'], ['alchemy', '煉金']];
-  let SK = [], ready = { 0: false, 1: false }, autoT = null;
+  let SK = [], ACC = {}, ready = { 0: false, 1: false }, autoT = null;
   const qs = (dir, leg) => { const u = new URLSearchParams(); u.set('embed', '1'); u.set('dir', dir); if (leg) u.set('leg', '1'); u.set('s', S.school); if (Q.get('dg')) u.set('dg', Q.get('dg')); return 'index.html?' + u.toString(); };
   const newSrc = () => (S.set === 'leg' ? qs(0, 1) : qs(1, 0));
   $('fOld').src = qs(0, 0); $('fNew').src = newSrc();
@@ -90,15 +92,15 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
     $('lay').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === S.lay));
     $('split').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === S.split));
     const sel = $('pick'); sel.innerHTML = '';
-    const mine = SK.filter(k => k.s === S.school && (S.set !== 'leg' || LEG[S.school].indexOf(k.id) >= 0));
+    const mine = SK.filter(k => k.s === S.school);
     if (!S.id || !mine.some(k => k.id === S.id)) S.id = mine.length ? mine[0].id : null;
     [['card', '單卡'], ['combo', '組合技'], ['ult', '大招']].forEach(([kd, t]) => {
       const g = document.createElement('optgroup'); g.label = t;
-      mine.filter(k => k.kind === kd).forEach(k => { const o = document.createElement('option'); o.value = k.id; o.textContent = k.name; if (k.id === S.id) o.selected = true; g.appendChild(o); });
+      mine.filter(k => k.kind === kd).forEach(k => { const o = document.createElement('option'); o.value = k.id; o.textContent = (S.set === 'leg' ? mk(k.id) : '') + k.name; if (k.id === S.id) o.selected = true; g.appendChild(o); });
       sel.appendChild(g);
     });
-    const it = SK.find(k => k.id === S.id);
-    $('desc').textContent = it ? '遊戲裡的效果:' + it.cur + '　這次的演出:' + it.art : '';
+    const it = SK.find(k => k.id === S.id), ac = ACC[S.id];
+    $('desc').textContent = it ? (S.set === 'leg' && ac ? '【' + (STN[ac.st] || ac.st) + '】' + (ac.note ? ac.note + '　' : '') : '') + '遊戲裡的效果:' + it.cur + '　這次的演出:' + it.art : '';
     const u = new URL(location.href); u.searchParams.set('s', S.school); u.searchParams.set('set', S.set); if (S.id) u.searchParams.set('id', S.id); history.replaceState(null, '', u.href);
     fit();
   }
@@ -114,6 +116,7 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
   const restartAuto = () => { clearInterval(autoT); if (S.auto) autoT = setInterval(cast, 3600 / Math.max(0.35, S.slow)); };
   $('auto').onclick = () => { S.auto = !S.auto; $('auto').setAttribute('aria-pressed', S.auto); restartAuto(); if (S.auto) cast(); };
   addEventListener('resize', fit);
+  fetch('acceptance.json?v=' + Date.now().toString(36)).then(r => r.json()).then(j => { ACC = j.skills || {}; if (SK.length) paint(); }).catch(() => { });
   fetch('skills.json').then(r => r.json()).then(j => { SK = j; paint(); if (ready[0] && ready[1]) { send({ cmd: 'lay' }); cast(); } }).catch(() => { $('desc').textContent = '招式表載不到'; });
 })();
 </script>

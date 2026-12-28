@@ -64,6 +64,16 @@ if (PROBE) run(`(() => {
   const sh = G.shield ? 1 : 0;
 })()`);   // let pictures (assets/vfx sheets) finish loading
 /* 60 fps steps: the game drops to half quality when frames average over 28 ms */
+if (has('timing')) run(`(() => { const G = __G; globalThis.__tl = { dmg: [], fx: [], t0: 0 };
+  const rel = () => Math.round((G.time - __tl.t0) * 1000) / 1000;
+  const d0 = G.damage; G.damage = function (e, d, o) { if (!o || o.src !== 'dot') __tl.dmg.push(rel()); return d0.apply(this, arguments); };
+  const X = typeof ArcDirector !== 'undefined' && ArcDirector.X;
+  if (X && X.on) {
+    const w = (k, f) => { const o = X[k]; X[k] = function () { const v = f.apply(null, arguments); if (v) __tl.fx.push([rel(), k, v]); return o.apply(this, arguments); }; };
+    w('shock', (x, z, r) => (r >= 1.5 ? Math.round(r * 10) / 10 : 0));
+    w('wave', () => 1); w('shake', (s) => (s >= 0.15 ? s : 0)); w('flash', () => 1);
+  }
+})()`);
 if (arg('pre')) run(arg('pre'));   // e.g. --pre "ArcVfx.SIZE = 2.4" to try a setting
 const step = n => run(`(() => { const G = __G; for (let i = 0; i < ${n}; i++) { __now += 1000 / 60; try { G.update(1 / 60); } catch (e) { (globalThis.__e = globalThis.__e || []).push(e.message); }
   const due = __timers.filter(x => x.t <= __now); __timers = __timers.filter(x => x.t > __now); due.forEach(x => { try { x.fn(); } catch (e) {} }); } })()`);
@@ -95,6 +105,7 @@ for (const S of list.filter(x => schools.includes(x.s))) {
     const ok = run(`(() => { const G = __G; __seed(7);
       if (ArcUI.modalOpen()) ArcUI.closeModal();
       G.enemies.forEach(e => { try { G.removeMesh(e.mesh); G.removeMesh(e.tele); } catch (er) {} }); G.enemies.length = 0; G.boss = null;
+      try { if (typeof ArcDirector !== 'undefined' && ArcDirector.X && ArcDirector.X.clear) ArcDirector.X.clear(); } catch (er) {}
       G.p.x = 0; G.p.z = 0; G.p.face = Math.PI; G.p.hp = 9999; G.p.energy = 999; G.phase = 'fight';
       /* a cluster right in the aim line (so single-target shots hit) plus two at the sides (for area moves) */
       const spots = [[0, -3], [-0.9, -4.1], [0.9, -4.1], [0, -5.2], [-2.3, -2.4], [2.3, -2.4]];
@@ -109,7 +120,7 @@ for (const S of list.filter(x => schools.includes(x.s))) {
       ids.forEach((id, i) => { G.hand[i] = { id, t: 0 }; });
       G.sel = ids.map((_, i) => i);
       const r = G.recipe(); if (!r.ok) return 'no recipe ' + r.why;
-      if (globalThis.__log) { __log.length = 0; __log.t0 = G.time; } G.aim = () => Math.PI; G.cast(); return 'ok:' + ArcVfx.q + ':' + (ArcVfx.ultGL ? !ArcVfx.ultGL.dead : 'x'); })()`);
+      if (globalThis.__log) { __log.length = 0; __log.t0 = G.time; } if (globalThis.__tl) { __tl.dmg = []; __tl.fx = []; __tl.t0 = G.time; } G.aim = () => Math.PI; G.cast(); return 'ok:' + ArcVfx.q + ':' + (ArcVfx.ultGL ? !ArcVfx.ultGL.dead : 'x'); })()`);
     if (!ok.startsWith('ok')) { console.log(S.s, it.id, ok); continue; }
     if (ok !== 'ok:1:true') console.log('\n  quality', it.id, ok);
     const nT = Math.round(secs * 60), every = 4, frames = [];
@@ -121,6 +132,7 @@ for (const S of list.filter(x => schools.includes(x.s))) {
     }
     if (PROBE) { const st = JSON.parse(run(`JSON.stringify({ log: __log, p: { x: Math.round(__G.p.x*100)/100, z: Math.round(__G.p.z*100)/100, sh: __G.p.shield||0, buffs: (__G.p.buffs||[]).map(b=>b.id), decoys: __G.decoys.length, hp: __G.p.hp } })`));
       index.push({ school: S.s, ...it, probe: st }); process.stdout.write('.'); continue; }
+    const TL = has('timing') ? JSON.parse(run('JSON.stringify(globalThis.__tl || null)')) : null;
     /* contact strip: NSHOW evenly spaced frames, centre crop */
     const tw = FW, th = FH;
     const strip = createCanvas(tw * NSHOW, th), sg = strip.getContext('2d');
@@ -140,7 +152,7 @@ for (const S of list.filter(x => schools.includes(x.s))) {
         frameWidth: fw, frameHeight: fh, frames: keep.length, cols, rows, fps: 15, loop: false }));
     }
 
-    index.push({ school: S.s, ...it, frames: frames.length });
+    index.push({ school: S.s, ...it, frames: frames.length, ...(TL ? { timing: TL } : {}) });
     process.stdout.write(`${S.s}/${it.id} `);
   }
 }

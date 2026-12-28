@@ -45,16 +45,49 @@
     for (const s in ARC_DECKS) { const d = ARC_DECKS[s]; for (const l of [d.cards, d.combos, d.ults]) for (const c of (l || [])) if (c && c.id === id) return c; }
     return null;
   };
+  /* 疊加註冊:典藏層 18 招用典藏版;其餘的招先接 0.7x 導演層的主體(照牌名做的造型),
+     再疊上 X.aug 的典藏加強。全部用「原本的 keyOf」掛,原本的特效一層都不會被換掉。
+     好幾張牌共用同一個 fx 時,用 router 依出手那張牌分派。 */
+  X.aug = {};
+  const merge = (h, a) => {
+    if (!a) return h;
+    const o = {};
+    new Set([...Object.keys(h || {}), ...Object.keys(a)]).forEach(e => { if (typeof (a[e] || (h && h[e])) !== 'function') return;
+      o[e] = function () { let r; if (h && h[e]) r = h[e].apply(h, arguments); if (a[e]) { const pk = X._ak; X._ak = a.k || X.augK; let r2; try { r2 = a[e].apply(a, arguments); } finally { X._ak = pk; } if (r === undefined) r = r2; } return r; };
+    });
+    return o;
+  };
+  const router = (m) => {
+    const R = {}, ids = Object.keys(m); let cur = ids[0];
+    const evs = new Set(); ids.forEach(id => Object.keys(m[id]).forEach(e => evs.add(e)));
+    evs.forEach(e => { R[e] = function () { const c = arguments[1]; if ((e === 'mark' || e === 'cast') && c && c.def && m[c.def.id]) cur = c.def.id; const h = m[cur]; return h && h[e] ? h[e].apply(h, arguments) : undefined; }; });
+    R._ids = ids;
+    return R;
+  };
   const init0 = V.init;
   V.init = function () {
     if (!X._reg) {
       X._reg = true;
+      const orig = Object.assign({}, D.S);
       Object.keys(D.S).forEach(k => { delete D.S[k]; });
-      Object.keys(X.defs).forEach(id => {
-        const def = defOf(id);
-        const key = def && V.keyOf ? (V.keyOf(def) || def.fx) : id;
-        D.S[key] = X.defs[id]; D.keep[key] = !(typeof ARC_LEG_SOLO !== 'undefined' && ARC_LEG_SOLO); X.ids[key] = id;
+      const by = {}, solo = typeof ARC_LEG_SOLO !== 'undefined' && ARC_LEG_SOLO, only = typeof ARC_LEG_ONLY !== 'undefined' ? ARC_LEG_ONLY : null;
+      if (typeof ARC_DECKS !== 'undefined') for (const s in ARC_DECKS) { const dk = ARC_DECKS[s]; for (const l of [dk.cards, dk.combos]) for (const def of (l || [])) {
+        if (!def || !def.id) continue;
+        if (only && !only[def.id]) continue;
+        const h = merge(X.defs[def.id] || orig[def.id], X.defs[def.id] ? null : X.aug[def.id]);
+        if (!h || !Object.keys(h).length) continue;
+        const key = (V.keyOf && V.keyOf(def)) || def.fx;
+        (by[key] = by[key] || {})[def.id] = h;
+      } }
+      Object.keys(by).forEach(key => {
+        const ids = Object.keys(by[key]);
+        D.S[key] = ids.length === 1 ? by[key][ids[0]] : router(by[key]);
+        D.keep[key] = !solo; X.ids[key] = ids.join(',');
       });
+      /* 導演層裡互相呼叫的(例如 S.tDoom.burst)還要找得到:沒被拿去當事件鍵的原名照樣放回 */
+      Object.keys(orig).forEach(k => { if (!(k in D.S)) Object.defineProperty(D.S, k, { value: orig[k], enumerable: false, writable: true, configurable: true }); });   // 不可列舉:不會被當成招牌登記進 ArcVfxSkill(那會改掉 keyOf)
+      /* 放回去的原名只給互相呼叫用,不算「導演層接手」:不然那個鍵的原本特效會被藏掉 */
+      const own0 = D.own; D.own = (k) => own0(k) && X.ids[k] != null;
     }
     return init0.apply(this, arguments);
   };
@@ -126,7 +159,13 @@
            + texture2D(tS, vUv + uTx * vec2(-1., 1.)).rgb + texture2D(tS, vUv + uTx * vec2(1., 1.)).rgb;
         gl_FragColor = vec4(c / 16. * uK, 1.); }`, { tS: { value: null }, uTx: V2(), uK: { value: 1 } },
       { blending: THREE.AdditiveBlending, transparent: true });
-    LP.comp = mk(`uniform sampler2D tS, tB, tD; uniform float uBl, uCA, uVig, uAsp, uDim, uUseD, uT, uHdr; uniform vec3 uFl; uniform vec4 uW[4];
+    /* 曝光適應(像眼睛):量畫面上超亮的部分有多大一片,平滑跟隨;整片爆白時自動收光,小亮點不受影響 */
+    LP.adm = mk(`uniform sampler2D tL, tP; uniform float uK; varying vec2 vUv;
+      void main(){ float L = 0.;
+        for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) { vec3 c = texture2D(tL, vec2(.2 + .3 * float(i), .2 + .3 * float(j))).rgb; if (!(c.r < 1e4) || !(c.g < 1e4) || !(c.b < 1e4)) c = vec3(0.); L += max(c.r, max(c.g, c.b)); }
+        L /= 9.; float p = texture2D(tP, vec2(.5)).r; if (!(p < 1e4) || !(p >= 0.)) p = 0.;
+        gl_FragColor = vec4(mix(p, L, uK), 0., 0., 1.); }`, { tL: { value: null }, tP: { value: null }, uK: { value: 0.2 } });
+    LP.comp = mk(`uniform sampler2D tS, tB, tD, tA; uniform float uBl, uCA, uVig, uAsp, uDim, uUseD, uT, uHdr, uAT, uAK, uAM; uniform vec3 uFl; uniform vec4 uW[4];
       varying vec2 vUv;
       float hh(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
       void main(){
@@ -147,6 +186,7 @@
         c *= mix(1. - uDim, 1., keep);
         c += bl * uBl;
         c += uFl;
+        { float L = texture2D(tA, vec2(.5)).r; if (!(L < 1e4) || !(L >= 0.)) L = 0.; c *= max(uAM, 1. / (1. + max(0., L - uAT) * uAK)); }
         vec2 q = vUv - .5; q.x *= uAsp * .8;
         c *= 1. - uVig * smoothstep(.15, .75, length(q));
         /* 肩部:和原本畫面一樣每個通道各自往 1 收(火焰疊亮會變黃白,這是原本的味道),
@@ -154,7 +194,7 @@
         vec3 e = max(c - .8, 0.); c = min(c, vec3(.8)) + (1. - exp(-e * 2.2)) * .2;
         c += (hh(gl_FragCoord.xy + uT) - .5) / 255.;
         gl_FragColor = vec4(c, 1.); }`,
-      { tS: { value: null }, tB: { value: null }, tD: { value: null }, uBl: { value: 0 }, uCA: { value: 0 }, uVig: { value: 0 }, uAsp: { value: 1 },
+      { tS: { value: null }, tB: { value: null }, tD: { value: null }, tA: { value: null }, uAT: { value: 0.025 }, uAK: { value: 9 }, uAM: { value: 0.42 }, uBl: { value: 0 }, uCA: { value: 0 }, uVig: { value: 0 }, uAsp: { value: 1 },
         uDim: { value: 0 }, uUseD: { value: 0 }, uT: { value: 0 }, uHdr: { value: 1 }, uFl: { value: new THREE.Vector3() },
         uW: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) } });
     LP.qs = new THREE.Scene(); LP.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -179,6 +219,7 @@
     let mw = w >> 1, mh = h >> 1;
     if (!(tier === 'high' && lv === 0)) { mw >>= 1; mh >>= 1; }
     for (let i = 0; i < nl; i++) { LP.mips.push(new THREE.WebGLRenderTarget(Math.max(2, mw), Math.max(2, mh), opt)); mw >>= 1; mh >>= 1; }
+    if (!LP.ad) LP.ad = [0, 1].map(() => new THREE.WebGLRenderTarget(1, 1, { type: ty, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false }));
     LP.w = w; LP.h = h;
   };
   const pass = (R, mat, target) => { LP.quad.material = mat; R.setRenderTarget(target); R.render(LP.qs, LP.cam); };
@@ -219,10 +260,15 @@
     R.autoClear = false;
     for (let i = m.length - 1; i > 0; i--) { Up.tS.value = m[i].texture; Up.uTx.value.set(1 / m[i].width, 1 / m[i].height); Up.uK.value = 0.85; pass(R, LP.upm, m[i - 1]); }
     R.autoClear = true;
+    /* 3b 曝光適應:最小一層泛光(還沒被往上疊)就是「亮的部分有多大一片」 */
+    { const Am = LP.adm.uniforms, a0 = LP.ad[LP.adi = (LP.adi ? 0 : 1)], a1 = LP.ad[LP.adi ? 0 : 1];
+      Am.tL.value = m[m.length - 1].texture; Am.tP.value = a1.texture; Am.uK.value = Math.min(1, 1 - Math.exp(-(LP.dt0 || 1 / 60) * 9));
+      pass(R, LP.adm, a0); LP.comp.uniforms.tA.value = a0.texture; }
     /* 4 合成 → 螢幕 */
     const U = V.ultGL || {}, C = LP.comp.uniforms;
     C.tS.value = LP.rt.texture; C.tB.value = m[0].texture; C.tD.value = useD ? LP.dt.texture : m[0].texture; C.uUseD.value = useD;
     C.uBl.value = 0.26 + Math.min(0.3, (U.bloomK || 0) * 0.4); C.uCA.value = U.ca || 0; C.uVig.value = Math.max(0.08, U.vig || 0); C.uDim.value = U.dim || 0;
+    if (typeof ARC_ADP !== 'undefined' && ARC_ADP) { C.uAT.value = ARC_ADP[0]; C.uAK.value = ARC_ADP[1]; C.uAM.value = ARC_ADP[2]; }
     C.uAsp.value = LP.w / LP.h; C.uT.value = (X.now * 60) % 97; C.uHdr.value = 1;
     const fk = U.flashK || 0, fl = U.flash || [0, 0, 0];
     C.uFl.value.set(fl[0] * fk, fl[1] * fk, fl[2] * fk);
@@ -366,7 +412,7 @@
     A.A.array.set([o.x || 0, o.y || 0, o.z || 0, X.now + (o.delay || 0)], s4);
     A.B.array.set([o.vx || 0, o.vy || 0, o.vz || 0, o.life || 0.6], s4);
     C3.set(o.c == null ? 0xffffff : o.c);
-    A.C.array.set([C3.r, C3.g, C3.b, o.I == null ? 2 : o.I], s4);
+    A.C.array.set([C3.r, C3.g, C3.b, (o.I == null ? 2 : o.I) * (X._ak || 1)], s4);
     C3.set(o.c1 == null ? (o.c == null ? 0xffffff : o.c) : o.c1);
     A.Dd.array.set([C3.r, C3.g, C3.b, typeof o.shape === 'string' ? SHAPE[o.shape] : (o.shape || 0)], s4);
     A.E.array.set([o.size == null ? 0.15 : o.size, o.size1 == null ? (o.size == null ? 0.15 : o.size) * 0.3 : o.size1, o.drag || 0, o.grav || 0], s4);
@@ -435,7 +481,7 @@
     const dist = !!o.dist && !!LP.dscene;
     if (o.dist && !dist) return { dead: true };
     (dist ? LP.dscene : root).add(obj);
-    const it = { obj, life, t: 0, upd, dist, end: o.end };
+    const it = { obj, life, t: 0, upd, dist, end: o.end, ak: X._ak };
     if (it.dist) LP.dist++;
     obj.traverse(c => { c.frustumCulled = false; });
     items.push(it);
@@ -451,19 +497,19 @@
       if (c.material) [].concat(c.material).forEach(m => { if (!(m.userData && m.userData.shared)) m.dispose(); });
     });
   };
-  X.later = (t, fn) => { X.timers.push({ t: X.now + t, fn }); };
+  X.later = (t, fn) => { X.timers.push({ t: X.now + t, fn, ak: X._ak }); };
   X.timers = [];
   function tick(dt) {
     if (PS.mat) PS.mat.uniforms.uNow.value = X.now;
     for (let i = X.timers.length - 1; i >= 0; i--) {
       const tm = X.timers[i];
-      if (X.now >= tm.t) { X.timers.splice(i, 1); try { D.draw(tm.fn); } catch (e) { } }
+      if (X.now >= tm.t) { X.timers.splice(i, 1); const pk = X._ak; X._ak = tm.ak; try { D.draw(tm.fn); } catch (e) { } X._ak = pk; }
     }
     for (let i = items.length - 1; i >= 0; i--) {
       const it = items[i];
       it.t += dt;
       const k = Math.min(1, it.t / it.life);
-      if (it.upd && it.t <= it.life) { try { it.upd(k, it.t, dt, it); } catch (e) { it.t = it.life + 1; if (D.errs.length < 20) D.errs.push('legend: ' + String(e && e.stack || e).slice(0, 300)); } }
+      if (it.upd && it.t <= it.life) { const pk = X._ak; X._ak = it.ak; try { it.upd(k, it.t, dt, it); } catch (e) { it.t = it.life + 1; if (D.errs.length < 20) D.errs.push('legend: ' + String(e && e.stack || e).slice(0, 300)); } finally { X._ak = pk; } }
       if (it.obj.traverse) it.obj.traverse(c => { const m = c.material; if (m && m.uniforms && m.uniforms.uT) m.uniforms.uT.value = it.t; });
       if (it.t > it.life) { items.splice(i, 1); drop(it); }
     }
@@ -471,11 +517,11 @@
     perf(dt);
   }
   const rs0 = V.reset;
-  V.reset = function () {
+  X.clear = () => {
     items.splice(0).forEach(drop); X.timers.length = 0;
     if (PS.a) { for (let i = 0; i < PS.N; i++) PS.a.B.array[i * 4 + 3] = -1; PS.a.B.needsUpdate = true; }
-    return rs0.apply(this, arguments);
   };
+  V.reset = function () { X.clear(); return rs0.apply(this, arguments); };
 
   /* ═════════════════ 材質 ═════════════════ */
   /* 每支典藏層的著色器最後都把輸出夾在 0~64:手機 GPU 算出的壞值(NaN、無限大)不會流進泛光 */
@@ -871,7 +917,7 @@
   X.ground = (x, z, r, style, o) => {
     o = o || {};
     const m = X.groundMat(style, o), mesh = new THREE.Mesh(plane(), m);
-    mesh.position.set(x, o.y == null ? 0.045 : o.y, z); mesh.scale.set(r * 2, 1, (o.h || r * 2)); mesh.renderOrder = o.ro || 5;
+    mesh.position.set(x, o.y == null ? 0.045 : o.y, z); mesh.scale.set(r * 2, 1, (o.h || r * 2)); mesh.renderOrder = o.ro || 5; if (o.rot) mesh.rotation.y = o.rot;
     if (o.rot) mesh.rotation.y = o.rot;
     const life = o.life || 2, fi = o.fadeIn || 0.12;
     const it = X.put(mesh, life, (k, t) => {
@@ -1060,5 +1106,120 @@
   X.bloom = (k) => { const U = V.ultGL; if (U) U.bloomK = Math.max(U.bloomK || 0, k); };
   X.shake = (s) => { const G = V.G; if (G) G.shake = Math.max(G.shake || 0, s); };
   X.light = (x, z, c, i, d) => V.light && D.draw(() => V.light(x, z, c, i == null ? 1.6 : i, d == null ? 0.3 : d));
+
+  /* ═════════════════ 加強用的高階組件(其餘 209 招共用底層,演出各自組) ═════════════════ */
+  const camQ = () => V.G && V.G.camera ? V.G.camera.quaternion : null;
+  /* 浮在空中的發光字(符文、卦、星座、干支、煉金符號):放大進場、上浮、淡出 */
+  X.sigil = (ch, x, y, z, o) => {
+    o = o || {};
+    const m = X.glyphMat(ch, { c: o.c, e: o.e, I: o.I == null ? 1.8 : o.I }), g = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m), life = o.life || 0.8, S0 = o.s || 1.2;
+    X.put(g, life, (k, t) => {
+      const f = o.follow ? o.follow() : null;
+      g.position.set(f ? f.x : x, y + (o.rise == null ? 0.6 : o.rise) * X.ease.out(k), f ? f.z : z);
+      const q = camQ(); if (q) g.quaternion.copy(q);
+      g.scale.setScalar(S0 * (0.6 + 0.4 * X.ease.back(X.seg(t, 0, 0.18))) * (1 + (o.grow || 0) * k));
+      m.uniforms.uA.value = Math.min(1, t / 0.08) * (1 - X.ease.inQ(X.seg(k, 0.55, 1)));
+    });
+    return g;
+  };
+  /* 地上的發光字印:燒進地面再淡掉 */
+  X.stamp = (ch, x, z, r, o) => {
+    o = o || {};
+    const m = X.glyphMat(ch, { c: o.c, e: o.e, I: o.I == null ? 1.6 : o.I }), g = new THREE.Mesh(X.plane(), m);
+    g.position.set(x, 0.09, z); g.rotation.y = o.rot || 0; g.renderOrder = 9;
+    X.put(g, o.life || 1, (k, t) => { const s = r * 2 * (0.7 + 0.3 * X.ease.out(X.seg(t, 0, 0.15)) + (o.grow || 0.15) * k); g.scale.set(s, 1, s); m.uniforms.uA.value = (1 - X.ease.inQ(k)); });
+  };
+  /* 能量球(子彈主體):Fresnel 外殼 + 亮核 + 拖尾;follow() 給位置,回傳 null 就收 */
+  X.orb = (follow, o) => {
+    o = o || {};
+    const g = new THREE.Group(), r = o.r || 0.3;
+    const shell = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), X.energy({ c: o.c, e: o.e, I: o.I == null ? 1.3 : o.I, rim: 1.4, core: 0.4, flow: o.flow || 4, ns: 3, band: o.band || 0 }));
+    const core = new THREE.Mesh(new THREE.SphereGeometry(r * 0.45, 12, 8), X.energy({ c: o.e, e: 0xffffff, I: (o.I || 1.3) * 1.6, rim: 0.6, core: 1.2 }));
+    g.add(shell, core);
+    let gone = 0;
+    X.put(g, o.life || 2, (k, t) => {
+      const p = follow(t); if (!p) { if (!gone) { gone = t; } g.visible = false; return; }
+      g.position.copy(p); shell.rotation.y = t * 4; const pul = 1 + 0.12 * Math.sin(t * 22); shell.scale.setScalar(pul);
+      if (o.spark && Math.random() < o.spark * X.q()) X.p({ x: p.x, y: p.y, z: p.z, vx: (Math.random() - 0.5) * 1.2, vy: (Math.random() - 0.3) * 1.2, vz: (Math.random() - 0.5) * 1.2, life: 0.4, c: o.e, c1: o.c, I: 2.4, size: o.sparkS || 0.06, shape: o.sparkShape || 'spark', stretch: 0.8, drag: 1.5 });
+    });
+    if (o.trail !== false) X.trail((t) => { const p = follow(t); return p ? p.clone() : null; }, { w: o.tw || r * 0.9, c: o.c, core: o.e, I: o.tI || 1.6, dur: o.dur || 0.22, life: o.life || 2, cw: 7, fill: 0.65, ns: 4, flow: 6, n: 18 });
+    return g;
+  };
+  /* 跟著子彈:回傳一個 follow 函式(子彈結束就回 null) */
+  X.ofB = (b, y) => () => (b && !b.dead ? new THREE.Vector3(b.x, y == null ? 0.9 : y, b.z) : null);
+  /* 英雄身上的增益光環:能量殼 + 環繞軌道 + 往上飄的粒子;life 秒,跟著英雄 */
+  X.aura = (o) => {
+    o = o || {};
+    const life = o.life || 3, g = new THREE.Group();
+    const shM = X.energy({ c: o.c, e: o.e, I: o.I == null ? 0.7 : o.I, rim: 1.8, core: 0.05, flow: o.flow || 2, ns: 2.5, band: o.band || 0.4 });
+    const sh = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), shM); sh.scale.set(o.r || 0.9, (o.r || 0.9) * 1.25, o.r || 0.9); sh.position.y = 0.9;
+    if (o.shell !== false) g.add(sh);
+    X.put(g, life, (k, t) => {
+      const h = X.hero(); g.position.set(h.x, 0, h.z);
+      shM.uniforms.uA.value = Math.min(1, t / 0.2) * (1 - X.seg(t, life - 0.4, life)) * (0.75 + 0.25 * Math.sin(t * 4));
+      if (o.rise && Math.random() < o.rise * X.q()) { const an = Math.random() * TAU, r = (o.r || 0.9) * (0.6 + Math.random() * 0.5); X.p({ x: h.x + Math.sin(an) * r, y: 0.1 + Math.random() * 0.4, z: h.z + Math.cos(an) * r, vx: 0, vy: o.up || 1.6, vz: 0, life: 0.8, c: o.e, c1: o.c, I: o.pI || 2.2, size: o.ps || 0.06, shape: o.shape || 'star', turb: 0.2 }); }
+      if (o.upd) o.upd(k, t, h);
+    });
+    if (o.orbit !== false) X.orbits(0, o.oy || 1.0, 0, { n: o.on || 2, r: o.or || (o.r || 0.9) * 1.25, c: o.c, e: o.e, I: o.oI || 1.6, life, grow: 0.25, spark: o.spark == null ? 0.3 : o.spark, sp: o.osp || 2.4, tilts: o.tilts, follow: () => X.hero() });
+    return g;
+  };
+  /* 一圈往外的花瓣/羽毛/碎片爆:shape 決定材質感 */
+  X.ring = (x, y, z, o) => {
+    const n = X.n(o.n || 16);
+    for (let i = 0; i < n; i++) { const an = i / n * TAU + Math.random() * 0.2, sp = (o.speed || 4) * (0.8 + Math.random() * 0.4);
+      X.p(Object.assign({}, o, { x, y, z, vx: Math.sin(an) * sp, vy: o.vy == null ? 0.6 : o.vy, vz: Math.cos(an) * sp, life: (o.life || 0.6) * (0.8 + Math.random() * 0.4) })); }
+  };
+  /* 敵人身上的狀態圖記(暈、發呆、易傷、弱攻、致盲…):頭頂浮一個字,慢慢轉 */
+  X.mark = (e, ch, o) => {
+    o = o || {};
+    const m = X.glyphMat(ch, { c: o.c, e: o.e, I: o.I == null ? 1.6 : o.I }), g = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m), life = o.life || 1.5;
+    X.put(g, life, (k, t) => {
+      if (e.hp > 0) g.position.set(e.x, X.eh(e) + 0.9 + 0.08 * Math.sin(t * 5), e.z);
+      const q = camQ(); if (q) g.quaternion.copy(q);
+      g.scale.setScalar((o.s || 0.6) * X.ease.back(X.seg(t, 0, 0.2)));
+      m.uniforms.uA.value = Math.min(1, t / 0.1) * (1 - X.seg(t, life - 0.3, life)) * (e.hp > 0 ? 1 : 0);
+    });
+  };
+  /* 一條實體鏈條(勾索、枷鎖):環節沿線排,材質金屬 */
+  X.chain = (from, to, o) => {
+    o = o || {};
+    const n = o.n || 14, g = new THREE.Group(), mat = X.solid({ c: o.c || 0x6a6a78, e: o.e || 0xffc060, h: 0xffffff, metal: 0.95, rimK: 1.4, I: 1.2, glow: o.glow || 0.1 });
+    const geo = new THREE.TorusGeometry(o.lr || 0.13, (o.lr || 0.13) * 0.28, 6, 12);
+    const links = []; for (let i = 0; i < n; i++) { const l = new THREE.Mesh(geo, mat); g.add(l); links.push(l); }
+    const A = new THREE.Vector3(), B = new THREE.Vector3();
+    X.put(g, o.life || 0.6, (k, t) => {
+      A.copy(from(t)); B.copy(to(t)); const sag = o.sag == null ? 0.25 : o.sag;
+      links.forEach((l, i) => { const f = i / (n - 1); l.position.copy(A).lerp(B, f); l.position.y -= Math.sin(f * Math.PI) * sag; l.lookAt(B); l.rotation.z = i % 2 ? Math.PI / 2 : 0; });
+      mat.uniforms.uA.value = 1 - X.seg(k, 0.8, 1);
+    });
+    return g;
+  };
+  /* 地刺(岩、冰、晶、荊棘):一排或一圈尖錐從地裡頂出、停一下、縮回 */
+  X.spikes = (pts, o) => {
+    o = o || {};
+    const g = new THREE.Group(), mat = o.mat || X.solid({ c: o.c || 0x5a5048, e: o.e || 0xffa040, h: 0xfff0d0, metal: o.metal == null ? 0.2 : o.metal, rimK: 1.4, I: 1.1, vein: o.vein == null ? 0.8 : o.vein, ns: 4 });
+    const list = pts.map((p, i) => { const h = (o.h || 1.1) * (p.h || (0.7 + Math.random() * 0.6)), m = new THREE.Mesh(new THREE.ConeGeometry((o.r || 0.18) * (p.s || 1), h, o.sides || 5), mat); m.geometry.translate(0, h / 2, 0); m.position.set(p.x, 0, p.z); m.rotation.set((Math.random() - 0.5) * 0.4, Math.random() * TAU, (Math.random() - 0.5) * 0.4); m.scale.setScalar(0.01); g.add(m); return { m, d: p.d || i * (o.step || 0.03) }; });
+    const life = o.life || 1.2;
+    X.put(g, life, (k, t) => { list.forEach(L => { const up = X.ease.back(X.seg(t, L.d, L.d + 0.1)), dn = X.seg(t, life - 0.35, life); L.m.scale.set(1, Math.max(0.01, up * (1 - dn)), 1); }); });
+    list.forEach(L => X.later(L.d, () => { X.burst(L.m.position.x, 0.1, L.m.position.z, { n: 5, speed: 2.5, el: 1, c: o.dust || 0xa08a70, c1: 0x2a2018, I: 0.9, size: 0.08, shape: 'shard', life: 0.5, grav: -9, drag: 0.6 }); }));
+    return g;
+  };
+  X.line = (x0, z0, a, L, n) => { const out = []; for (let i = 0; i < n; i++) { const d = (i + 0.5) / n * L; out.push(Object.assign(X.at(x0, z0, a, d), { d: i * 0.025 })); } return out; };
+  X.circlePts = (x, z, r, n, ph) => { const out = []; for (let i = 0; i < n; i++) { const an = (ph || 0) + i / n * TAU; out.push({ x: x + Math.sin(an) * r, z: z + Math.cos(an) * r }); } return out; };
+  /* 治癒、護盾、能量回流:光點從某處飛回英雄身上 */
+  X.toHero = (x, y, z, o) => {
+    const n = X.n(o.n || 10);
+    for (let i = 0; i < n; i++) X.later(Math.random() * (o.spread || 0.2), () => {
+      const s = new THREE.Vector3(x + (Math.random() - 0.5) * (o.jit || 1), y + Math.random() * 0.5, z + (Math.random() - 0.5) * (o.jit || 1)), dur = o.dur || 0.45, ph = Math.random() * TAU;
+      X.trail((t) => { if (t > dur) return null; const h = X.hero(), k = X.ease.inOut(t / dur); return new THREE.Vector3(s.x + (h.x - s.x) * k + Math.sin(ph + t * 9) * 0.3 * (1 - k), s.y + (1.0 - s.y) * k + Math.sin(k * Math.PI) * 0.8, s.z + (h.z - s.z) * k + Math.cos(ph + t * 9) * 0.3 * (1 - k)); },
+        { w: o.w || 0.06, c: o.c, core: o.e, I: o.I || 2, dur: 0.18, life: dur + 0.25, cw: 10, fill: 0.8, n: 12 });
+    });
+  };
+  /* 英雄當下的瞄準方向與前方點 */
+  X.front = (G, ctx, d) => { const h = X.hero(), a = X.aim(G, ctx); return Object.assign(X.at(h.x, h.z, a, d || 3), { a, hx: h.x, hz: h.z }); };
+  X.nearest = (x, z, n, r) => { const G = V.G; return (G && G.enemies || []).filter(e => e.hp > 0 && (r == null || Math.hypot(e.x - x, e.z - z) < r)).sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z)).slice(0, n || 99); };
+  /* 加強層的亮度:疊在原本特效上面時整體壓低,保住層次不刷白(首批 18 招不受影響) */
+  X.augK = 0.62;
+  ['energy', 'ribbonMat', 'circleMat', 'groundMat', 'glyphMat', 'ringMat', 'featherMat'].forEach(nm => { const f = X[nm]; if (!f) return; X[nm] = function () { const m = f.apply(this, arguments); if (X._ak && m && m.uniforms && m.uniforms.uI) m.uniforms.uI.value *= X._ak; return m; }; });
   X.add = add; X.pre = pre;
 })();
