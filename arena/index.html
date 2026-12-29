@@ -36,6 +36,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 #arcRoot.arc-root{right:360px !important}
 @media(max-width:820px){#arcRoot.arc-root{right:0 !important;bottom:46vh !important}}
 #panel{z-index:5000}
+#insp{border-top:1px solid #2d2944;padding:4px 0}
+#insp .lbl{font-size:12px;color:#a9a2c4;padding:2px 10px 0}
+#scrub{flex:1;min-width:120px}
+#tcur{font-variant-numeric:tabular-nums;font-size:12.5px;color:#ffd070;min-width:44px}
+#dirs button{padding:0 7px}
 #hud{position:fixed;left:50%;transform:translateX(-50%);top:6px;z-index:5001;background:rgba(13,11,22,.75);padding:4px 10px;border-radius:8px;font-size:12.5px;pointer-events:none}
 #err{position:fixed;left:10px;bottom:10px;z-index:5002;background:#5a1020;padding:6px 10px;border-radius:8px;max-width:60vw;font-size:13px;display:none;white-space:pre-wrap}
 #loading{position:fixed;inset:0;right:360px;display:grid;place-items:center;font-size:16px;color:#a9a2c4;z-index:40}
@@ -73,6 +78,21 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   <div class="row">
     <div class="seg" id="lay" role="group" aria-label="怪物擺法"><button data-l="near">近距</button><button data-l="far">遠距</button><button data-l="crowd">群怪</button><button data-l="empty">空場</button><button data-l="wall">牆邊</button></div>
   </div>
+  <div id="insp">
+    <div class="lbl">模型驗收</div>
+    <div class="row">
+      <button class="btn" id="pure" aria-pressed="false">純模型</button>
+      <button class="btn" id="dbg" aria-pressed="false">方向與座標軸</button>
+    </div>
+    <div class="row"><div class="seg" id="view" role="group" aria-label="鏡頭"><button data-w="game">遊戲</button><button data-w="front">正面</button><button data-w="side">側面</button><button data-w="back">背面</button><button data-w="top">俯視</button><button data-w="orbit">360°</button></div></div>
+    <div class="row"><div class="seg" id="dirs" role="group" aria-label="施法方向"><button data-a="180">↑</button><button data-a="135">↗</button><button data-a="90">→</button><button data-a="45">↘</button><button data-a="0">↓</button><button data-a="315">↙</button><button data-a="270">←</button><button data-a="225">↖</button></div></div>
+    <div class="row">
+      <button class="btn" id="pause" aria-pressed="false">暫停</button>
+      <button class="btn" id="stepB">◀ 一格</button>
+      <button class="btn" id="stepF">一格 ▶</button>
+    </div>
+    <div class="row"><input type="range" id="scrub" min="0" max="4" step="0.0167" value="0" aria-label="時間軸"><span id="tcur">0.00s</span></div>
+  </div>
   <div id="list"></div>
   <div id="info" aria-live="polite"></div>
 </aside>
@@ -88,12 +108,13 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   const LIB = new URL('../live/arcade/', location.href).href;            // 導演層的程式
   const DG = Q.get('dg') || (location.hostname.endsWith('github.io') ? location.origin + '/ClassroomSystem-plus/' : 'https://znxuyz.github.io/ClassroomSystem-plus/');
   const MINE = ['04t-vfx-director.js', '04t0-dir-props.js', '04t1-dir-rune.js', '04t2-dir-tarot.js', '04t3-dir-iching.js', '04t4-dir-astro.js', '04t5-dir-ganzhi.js', '04t6-dir-alchemy.js', '04t9-dir-registry.js'];
-  const LEGF = ['04u-vfx-legend.js', '04u1-leg-rune.js', '04u2-leg-tarot.js', '04u3-leg-iching.js', '04u4-leg-astro.js', '04u5-leg-ganzhi.js', '04u6-leg-alchemy.js', '04u7-aug-rune.js', '04u7a-aug2-kit.js', '04u7b-aug-rune2.js', '04u8-aug-tarot.js', '04u8b-aug-tarot2.js', '04u9-aug-iching.js', '04u9b-aug-iching2.js', '04uA-aug-astro.js', '04uAb-aug-astro2.js', '04uB-aug-ganzhi.js', '04uBb-aug-ganzhi2.js', '04uC-aug-alchemy.js', '04uCb-aug-alchemy2.js', '04uD-aug-finish.js'];
+  const LEGF = ['04u-vfx-legend.js', '04u1-leg-rune.js', '04u2-leg-tarot.js', '04u3-leg-iching.js', '04u4-leg-astro.js', '04u5-leg-ganzhi.js', '04u6-leg-alchemy.js', '04u7-aug-rune.js', '04u7a-aug2-kit.js', '04u7b-aug-rune2.js', '04u7c-creature-kit.js', '04u8-aug-tarot.js', '04u8b-aug-tarot2.js', '04u9-aug-iching.js', '04u9b-aug-iching2.js', '04uA-aug-astro.js', '04uAb-aug-astro2.js', '04uB-aug-ganzhi.js', '04uBb-aug-ganzhi2.js', '04uC-aug-alchemy.js', '04uCb-aug-alchemy2.js', '04uCm-aug-models.js', '04uD-aug-finish.js', '04uZ-inspect.js'];
   const KEEP = /^(js\/01-constants|js\/feature-petroom|js\/arcade\/0[1-5]|js\/arcade\/08)/;
   const $ = (id) => document.getElementById(id);
   const err = (m) => { const e = $('err'); e.textContent = String(m); e.style.display = 'block'; };
   window.addEventListener('error', (e) => { if (e && e.message && !/ResizeObserver/.test(e.message)) err('出錯了:' + e.message); });
-  const state = { school: Q.get('s') || 'rune', id: Q.get('id') || null, lay: 'near', auto: false, slow: 1, tier: 'high' };
+  const state = { school: Q.get('s') || 'rune', id: Q.get('id') || null, lay: 'near', auto: false, slow: 1, tier: 'high', aim: 180, paused: false, stepN: 0, tc: 0, seed: 1, pure: false, dbg: false, view: 'game' };
+  const aimR = () => state.aim * Math.PI / 180;
   let SK = [];
   const load = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('載不到 ' + src)); document.head.appendChild(s); });
 
@@ -131,8 +152,11 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
         G.p.hp = Math.max(G.p.hp, 9999); G.p.energy = 999;
         G.enemies.forEach(e => { e.speed = 0; e.cd = 999; if (e.hp < e.maxHp * 0.2) e.hp = e.maxHp; });
       } catch (e) { }
-      return up0(dt * state.slow);
+      if (state.paused) { if (state.stepN > 0) { state.stepN--; state.tc += 1 / 60; return up0(1 / 60); } return up0(0); }
+      state.tc += dt * state.slow;
+      const r = up0(dt * state.slow); showT(); return r;
     };
+    window.__up0 = up0;
     window.__G = G;
     if (EMBED) { embed(); hud(); return; }
     buildUI();
@@ -155,10 +179,11 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     G.enemies.length = 0; G.boss = null;
     let ox = 0, oz = 0;
     if (state.lay === 'wall') { oz = -(G.H - 6.2); }
-    G.p.x = 0; G.p.z = state.lay === 'wall' ? -(G.H - 9.5) : 0; G.p.face = Math.PI; G.phase = 'fight';
+    G.p.x = 0; G.p.z = state.lay === 'wall' ? -(G.H - 9.5) : 0; G.p.face = aimR(); G.phase = 'fight';
     const kinds = ['brute', 'caster', 'archer', 'shade', 'wisp', 'bomber'];
     LAYS[state.lay].forEach(([x, z], i) => {
-      const e = G.spawnAt({ x: x + ox, z: z + G.p.z }, kinds[i % kinds.length], { delay: 0.01 });
+      const ca = Math.cos(aimR() - Math.PI), sa = Math.sin(aimR() - Math.PI), rx = x * ca + z * sa, rz = -x * sa + z * ca;
+      const e = G.spawnAt({ x: rx + ox, z: rz + G.p.z }, kinds[i % kinds.length], { delay: 0.01 });
       e.hp = e.maxHp = 1e6; e.speed = 0; e.cd = 999;
     });
   }
@@ -174,11 +199,44 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     G.sel = ids.map((_, i) => i);
     const r = G.recipe();
     if (!r.ok) { err('這一招現在放不出來:' + r.why); return; }
-    G.p.face = Math.PI;
-    const aim0 = G.aim; G.aim = () => Math.PI;
+    G.p.face = aimR();
+    const aim0 = G.aim, a = aimR(); G.aim = () => a;
+    state.tc = 0; insp({ clearHits: true });
     try { G.cast(); } finally { G.aim = aim0; }
     $('err').style.display = 'none';
   }
+
+  /* 模型驗收:純模型、鏡頭、方向標記,交給 04uZ-inspect.js */
+  function insp(extra) { try { if (window.ArcInspect) ArcInspect.set(Object.assign({ pure: state.pure, debug: state.dbg, view: state.view, aim: aimR(), t0: performance.now() }, extra || {})); } catch (e) { } }
+  function showT() { const t = $('tcur'), r = $('scrub'); if (!t) return; t.textContent = state.tc.toFixed(2) + 's'; if (r && document.activeElement !== r) r.value = Math.min(4, state.tc); }
+  /* 時間軸拖曳:用同一顆亂數種子重放這一招,快轉到那個時間點再停住 */
+  function seek(T) {
+    if (!state.id) return;
+    const G = ArcGame; G._seed = state.seed; layout();
+    for (let i = 0; i < 12; i++) window.__up0(1 / 60);
+    cast(); const n = Math.round(Math.max(0, T) * 60);
+    for (let i = 0; i < n; i++) window.__up0(1 / 60);
+    state.tc = n / 60; state.paused = true; paintInsp(); showT();
+  }
+  function paintInsp() {
+    const P = (id, v) => { const b = $(id); if (b) { b.setAttribute('aria-pressed', v); b.classList.toggle('on', v); } };
+    P('pure', state.pure); P('dbg', state.dbg); P('pause', state.paused);
+    $('view') && $('view').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === state.view));
+    $('dirs') && $('dirs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.a === state.aim));
+    insp();
+  }
+  function inspUI(fire) {
+    $('pure').onclick = () => { state.pure = !state.pure; paintInsp(); fire && fire(); };
+    $('dbg').onclick = () => { state.dbg = !state.dbg; paintInsp(); fire && fire(); };
+    $('view').querySelectorAll('button').forEach(b => b.onclick = () => { state.view = b.dataset.w; paintInsp(); fire && fire(); });
+    $('dirs').querySelectorAll('button').forEach(b => b.onclick = () => { state.aim = +b.dataset.a; paintInsp(); layout(); setTimeout(() => { state.seed = (Math.random() * 1e9) | 0; ArcGame._seed = state.seed; cast(); }, 60); });
+    $('pause').onclick = () => { state.paused = !state.paused; paintInsp(); };
+    $('stepF').onclick = () => { if (!state.paused) state.paused = true; state.stepN++; paintInsp(); };
+    $('stepB').onclick = () => { seek(Math.max(0, state.tc - 1 / 60)); };
+    $('scrub').oninput = (e) => seek(+e.target.value);
+    paintInsp();
+  }
+  window.__seek = seek;
 
   let autoT = null;
   function buildUI() {
@@ -193,7 +251,8 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     seg('tier', 't', t => { state.tier = t; try { ArcVfx.setTier(t); } catch (e) { } });
     seg('slow', 's', s => { state.slow = +s; });
     seg('lay', 'l', l => { state.lay = l; layout(); });
-    $('cast').onclick = () => { layout(); setTimeout(cast, 60); };
+    $('cast').onclick = () => { state.paused = false; paintInsp(); layout(); setTimeout(() => { state.seed = (Math.random() * 1e9) | 0; ArcGame._seed = state.seed; cast(); }, 60); };
+    inspUI();
     $('auto').onclick = () => {
       state.auto = !state.auto; $('auto').setAttribute('aria-pressed', state.auto); $('auto').classList.toggle('on', state.auto);
       clearInterval(autoT); if (state.auto) autoT = setInterval(() => { layout(); setTimeout(cast, 60); }, 3600 / Math.max(0.35, state.slow));
@@ -240,9 +299,12 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
       if (m.s && m.s !== state.school) { state.school = m.s; try { ArcGame.setSchool(m.s); } catch (e) { } }
       if (m.lay) state.lay = m.lay;
       if (m.cmd === 'lay') layout();
+      if (m.insp) { Object.assign(state, m.insp); if (m.insp.paused === false) state.stepN = 0; insp(); }
+      if (m.cmd === 'step') { state.paused = true; state.stepN++; }
+      if (m.cmd === 'seek') { state.seed = m.seed | 0; state.id = m.id || state.id; seek(+m.t || 0); }
       if (m.cmd === 'cast') {
         state.id = m.id;
-        const go = () => { ArcGame._seed = m.seed | 0; layout(); setTimeout(cast, 60); };
+        const go = () => { state.seed = m.seed | 0; ArcGame._seed = state.seed; state.paused = false; layout(); setTimeout(cast, 60); };
         const wait = Math.max(0, (m.at || 0) - Date.now()); setTimeout(go, wait);
       }
     });

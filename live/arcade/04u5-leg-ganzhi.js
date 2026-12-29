@@ -63,7 +63,8 @@
       const body = tube(N, 10, X.solid({ c: 0x0c2a70, e: 0x3ab0ff, h: 0xc8f0ff, metal: 0.8, rimK: 2.6, I: 1.0, vein: 1.0, ns: 6, glow: 0.05 }));
       const mane = tube(N, 8, X.energy({ c: 0x2a9aff, e: 0xe0f8ff, I: 0.85, rim: 2.0, core: 0.05, flow: 9, ns: 5, band: 0.6, side: THREE.BackSide }));
       const headM = X.solid({ c: 0x123a90, e: 0x5ac8ff, h: 0xffffff, metal: 0.7, rimK: 2.4, I: 1.1, glow: 0.08 });
-      const head = dragonHead(headM, 0xffe070);
+      /* 0.86:龍頭改用建模的蒼龍頭(長吻、上下顎、牙、鹿角、鬚、鬃),朝 +z,lookAt 會讓吻朝前進方向 */
+      const head = X.creature ? (() => { const g = new THREE.Group(), c = X.creature('dragonHead', { pal: { base: 0x1a50b0, scale: 0x0e2a70, belly: 0xd8ecff, horn: 0xf0d890, mane: 0x80d0ff, whisker: 0xd0f0ff }, mat: { rim: 0x9ae0ff, rimK: 0.9 } }); c.scale.setScalar(0.55); g.add(c); return g; })() : dragonHead(headM, 0xffe070);
       const g = new THREE.Group(); g.add(body, mane, head);
       const hist = [];
       let ph = 0;

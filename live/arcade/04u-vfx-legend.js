@@ -64,6 +64,18 @@
     R._ids = ids;
     return R;
   };
+  /* 0.86:X.noSolid 裡的招,導演層(0.79)的實體主體不畫,它的光效照舊 */
+  /* 導演層的實心物件:有新模型取代的招,建立時就藏起來(D.K 在導演 setup 後才有,所以每次呼叫前補掛一次) */
+  const dirPatch = () => {
+    const K = D.K; if (K && K.solid && !K._hs) { const s0 = K.solid; K.solid = function () { const m = s0.apply(this, arguments); if (D._hideSolid) m.visible = false; return m; }; K._hs = true; }
+    /* 導演層用 K.mesh 直接做的實心物(石拳、方塊獸身)一樣藏起來;發光的加算材質不動 */
+    if (K && K.mesh && !K._hm) { const m0 = K.mesh; K.mesh = function (g, mat) { const r = m0.apply(this, arguments); if (D._hideSolid && r && r.material && r.material.blending !== THREE.AdditiveBlending) r.visible = false; return r; }; K._hm = true; }
+  };
+  const dirWrap = (id, h) => {
+    if (!h) return h;
+    const o = {}; Object.keys(h).forEach(e => { const f = h[e]; o[e] = typeof f !== 'function' ? f : function () { dirPatch(); const p = D._hideSolid; if (X.noSolid && X.noSolid[id]) D._hideSolid = true; try { return f.apply(h, arguments); } finally { D._hideSolid = p; } }; });
+    return o;
+  };
   const init0 = V.init;
   V.init = function () {
     if (!X._reg) {
@@ -74,7 +86,7 @@
       if (typeof ARC_DECKS !== 'undefined') for (const s in ARC_DECKS) { const dk = ARC_DECKS[s]; for (const l of [dk.cards, dk.combos]) for (const def of (l || [])) {
         if (!def || !def.id) continue;
         if (only && !only[def.id]) continue;
-        const h = merge(X.defs[def.id] || orig[def.id], X.defs[def.id] ? null : X.aug[def.id]);
+        const h = merge(X.defs[def.id] || dirWrap(def.id, orig[def.id]), X.defs[def.id] ? null : X.aug[def.id]);
         if (!h || !Object.keys(h).length) continue;
         const key = (V.keyOf && V.keyOf(def)) || def.fx;
         (by[key] = by[key] || {})[def.id] = h;

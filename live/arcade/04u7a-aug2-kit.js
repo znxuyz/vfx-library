@@ -10,11 +10,26 @@
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, A = X.aug, V = ArcVfx, TAU = Math.PI * 2;
   X.faceCam = (g) => { const c = V.G && V.G.camera; if (c) g.quaternion.copy(c.quaternion); return g; };
-  X.add2 = (id, h) => {
-    const a = A[id] || {}, o = Object.assign({}, a);
-    Object.keys(h).forEach(e => { const f0 = a[e], f1 = h[e]; o[e] = f0 ? function () { const r = f0.apply(this, arguments); f1.apply(this, arguments); return r; } : f1; });
-    if (a.k) o.k = a.k; A[id] = o;
+  /* 0.86:每招的加強層記成一串;X.swap2 可以把前面幾輪的加強層關掉,換成新的(模型重做用),第一輪的基礎層不動 */
+  X._a2 = {};
+  /* 0.86:模型重做過的招,前幾輪用基本幾何體拼的實體主體(X.solid / 導演層 K.solid)在這幾招裡不畫,光效、粒子照舊 */
+  X.noSolid = {}; X.noEnergy = {};
+  const energy0 = X.energy; X.energy = function () { const m = energy0.apply(this, arguments); if (X._hideEnergy) m.visible = false; return m; };
+  const solid0 = X.solid; X.solid = function (o) {
+    /* 加強層的石材、金屬紋路(vein)原本太粗,近看像豹紋:紋路調細、調淡(典藏 18 招不經過這裡) */
+    if (X._ak && o && o.vein) o = Object.assign({}, o, { vein: o.vein * 0.3, ns: (o.ns || 3) * 2.2 });
+    const m = solid0.call(this, o); if (X._hideSolid) m.visible = false; return m; };
+  const rebuild = (id) => {
+    const L = X._a2[id], o = Object.assign({}, L.base), evs = new Set(Object.keys(L.base));
+    L.list.forEach(x => Object.keys(x.h).forEach(e => evs.add(e)));
+    evs.forEach(e => {
+      if (typeof L.base[e] !== 'function' && !L.list.some(x => typeof x.h[e] === 'function')) return;
+      o[e] = function () { let r; const f0 = L.base[e]; if (typeof f0 === 'function') { const hs = X._hideSolid; const he = X._hideEnergy; if (X.noSolid[id]) X._hideSolid = true; if (X.noEnergy[id]) X._hideEnergy = true; try { r = f0.apply(this, arguments); } finally { X._hideSolid = hs; X._hideEnergy = he; } } for (const x of L.list) if (!x.off && typeof x.h[e] === 'function') { const r2 = x.h[e].apply(this, arguments); if (r === undefined) r = r2; } return r; };
+    });
+    const k = (A[id] && A[id].k) || L.base.k; if (k) o.k = k; A[id] = o;
   };
+  X.add2 = (id, h) => { if (!X._a2[id]) X._a2[id] = { base: Object.assign({}, A[id] || {}), list: [] }; X._a2[id].list.push({ h, off: false }); rebuild(id); };
+  X.swap2 = (id, h, keep) => { const L = X._a2[id]; if (L) L.list.forEach(x => { if (!keep || !Object.keys(x.h).every(e => keep.indexOf(e) >= 0)) x.off = true; }); X.add2(id, h); };
   const S = (o) => X.solid(o);
   X.M = {
     gold: (o) => S(Object.assign({ c: 0xd0a030, e: 0xffd070, h: 0xfff8e0, metal: 0.55, rimK: 1.7, I: 1.25, glow: 0.22 }, o || {})),
@@ -34,7 +49,7 @@
     const run = () => X.put(g, life, (k, t) => {
       if (upd) upd(t, k, g);
       const sc = s * (tin > 0 ? X.ease.back(X.seg(t, 0, tin)) : 1) + 0.001; g.scale.setScalar(sc);
-      const dis = X.seg(t, life - tout, life); mats.forEach(m => { m.uniforms.uDis.value = dis; });
+      const dis = X.seg(t, life - tout, life); mats.forEach(m => { m.uniforms.uDis.value = dis; }); if (g.userData && g.userData.mats) g.userData.mats.forEach(m => { m.opacity = 1 - dis; m.depthWrite = dis < 0.4; });
     });
     if (o.d) X.later(o.d, run); else run();
     return g;

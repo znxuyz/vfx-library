@@ -45,6 +45,16 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
     <div class="seg" id="lay" role="group" aria-label="怪物擺法"><button data-l="near">近距</button><button data-l="far">遠距</button><button data-l="crowd">群怪</button><button data-l="empty">空場</button><button data-l="wall">牆邊</button></div>
     <div class="seg" id="split" role="group" aria-label="排法"><button data-p="auto">自動</button><button data-p="row">左右</button><button data-p="col">上下</button></div>
     <a href="./">單畫面試招台</a> <a href="checklist.html">227 招驗收清單</a>
+    <button class="btn" id="inspT" aria-pressed="false">模型驗收工具</button>
+    <div id="insp" hidden style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%">
+      <button class="btn" id="pure" aria-pressed="false">純模型</button>
+      <button class="btn" id="dbg" aria-pressed="false">方向與座標軸</button>
+      <div class="seg" id="view" role="group" aria-label="鏡頭"><button data-w="game">遊戲</button><button data-w="front">正面</button><button data-w="side">側面</button><button data-w="back">背面</button><button data-w="top">俯視</button><button data-w="orbit">360°</button></div>
+      <div class="seg" id="dirs" role="group" aria-label="施法方向"><button data-a="180">↑</button><button data-a="135">↗</button><button data-a="90">→</button><button data-a="45">↘</button><button data-a="0">↓</button><button data-a="315">↙</button><button data-a="270">←</button><button data-a="225">↖</button></div>
+      <button class="btn" id="pause" aria-pressed="false">暫停</button>
+      <button class="btn" id="stepB">◀ 一格</button><button class="btn" id="stepF">一格 ▶</button>
+      <input type="range" id="scrub" min="0" max="4" step="0.0167" value="0" aria-label="時間軸" style="flex:1;min-width:140px"><span id="tcur" style="font-size:12.5px;color:#ffd070;min-width:44px">0.00s</span>
+    </div>
     <div id="desc" aria-live="polite"></div>
   </div>
   <div id="panes">
@@ -59,6 +69,7 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
      同一招、同一個時間點、同一顆引擎亂數種子 —— 所以傷害、目標、段數兩邊一樣,只有長相不同 */
   const Q = new URLSearchParams(location.search);
   const $ = (id) => document.getElementById(id);
+  const IN = { pure: false, dbg: false, view: 'game', aim: 180, paused: false }; let seed = 1, tc = 0, tcAt = 0;
   const S = { school: Q.get('s') || 'rune', id: Q.get('id') || null, tier: 'high', slow: 1, lay: 'near', split: 'auto', auto: false, set: Q.get('set') === 'dir' ? 'dir' : 'leg' };
   /* 典藏版:六大流派各挑單卡、組合技、大招各一招 */
   const LEG = { rune: ['tiwaz', 'absZero', 'ragnarok'], tarot: ['death', 'tStarJudge', 'tSupernova'], iching: ['zhen', 'iSteam', 'iThunder'],
@@ -77,7 +88,8 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
   });
   function cast() {
     if (!(ready[0] && ready[1]) || !S.id) return;
-    send({ cmd: 'cast', id: S.id, seed: (Math.random() * 1e9) | 0, at: Date.now() + 120 });
+    seed = (Math.random() * 1e9) | 0; IN.paused = false; tcAt = Date.now() + 180; paintI();
+    send({ cmd: 'cast', id: S.id, seed, at: Date.now() + 120, insp: Object.assign({}, IN) });
   }
   function fit() {
     const p = $('panes'), wide = innerWidth >= innerHeight * 0.95;
@@ -104,6 +116,25 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
     const u = new URL(location.href); u.searchParams.set('s', S.school); u.searchParams.set('set', S.set); if (S.id) u.searchParams.set('id', S.id); history.replaceState(null, '', u.href);
     fit();
   }
+  /* 模型驗收:兩邊同一個鏡頭、同一個方向、同一顆種子,時間軸拖到同一格 */
+  const sendI = (extra) => send(Object.assign({ cmd: 'insp', insp: Object.assign({}, IN) }, extra || {}));
+  function paintI() {
+    const P = (id, v) => $(id).setAttribute('aria-pressed', v);
+    P('pure', IN.pure); P('dbg', IN.dbg); P('pause', IN.paused);
+    $('view').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === IN.view));
+    $('dirs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.a === IN.aim));
+  }
+  const seekTo = (t) => { tc = t; $('tcur').textContent = t.toFixed(2) + 's'; IN.paused = true; paintI(); send({ cmd: 'seek', id: S.id, seed, t, insp: Object.assign({}, IN) }); };
+  $('inspT').onclick = () => { const h = $('insp').hidden = !$('insp').hidden; $('inspT').setAttribute('aria-pressed', !h); };
+  $('pure').onclick = () => { IN.pure = !IN.pure; paintI(); sendI(); };
+  $('dbg').onclick = () => { IN.dbg = !IN.dbg; paintI(); sendI(); };
+  $('view').querySelectorAll('button').forEach(b => b.onclick = () => { IN.view = b.dataset.w; paintI(); sendI(); });
+  $('dirs').querySelectorAll('button').forEach(b => b.onclick = () => { IN.aim = +b.dataset.a; paintI(); sendI(); send({ cmd: 'lay', insp: Object.assign({}, IN) }); cast(); });
+  $('pause').onclick = () => { IN.paused = !IN.paused; if (IN.paused) tc = Math.max(0, (Date.now() - tcAt) / 1000 * S.slow); else tcAt = Date.now() - tc * 1000 / S.slow; paintI(); sendI(); };
+  $('stepF').onclick = () => { if (!IN.paused) { IN.paused = true; tc = Math.max(0, (Date.now() - tcAt) / 1000 * S.slow); paintI(); sendI(); } tc += 1 / 60; $('tcur').textContent = tc.toFixed(2) + 's'; send({ cmd: 'step' }); };
+  $('stepB').onclick = () => seekTo(Math.max(0, tc - 1 / 60));
+  $('scrub').oninput = (e) => seekTo(+e.target.value);
+  paintI();
   SCH.forEach(([id, name]) => { const b = document.createElement('button'); b.dataset.s = id; b.textContent = name; b.onclick = () => { S.school = id; S.id = null; paint(); send({ cmd: 'lay' }); cast(); }; $('tabs').appendChild(b); });
   const seg = (id, key, fn) => $(id).querySelectorAll('button').forEach(b => b.onclick = () => { fn(b.dataset[key]); paint(); });
   seg('tier', 't', t => { S.tier = t; send({ cmd: 'tier' }); });
