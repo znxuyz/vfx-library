@@ -137,7 +137,7 @@
       X.put(g, 3, (k, t) => { const h = X.hero(); g.position.set(h.x, 1.25, h.z + 1.2); faceCam(g); g.rotateZ(-t * 9); g.scale.setScalar(X.ease.back(X.seg(t, 0, 0.2)) * (1 - X.seg(t, 2.7, 3))); }); } });
 
   /* ᚷ 禮物:鏈條環節放大,目標身上交叉的雙金環也放大 */
-  add2('gebo', { zap(x1, y1, z1, x2, y2, z2) { const e = X.nearest(x2, z2, 1, 1.5)[0]; X.chain(() => { const h = X.hero(); return V3(h.x, 1.1, h.z); }, () => (e && e.hp > 0 ? V3(e.x, X.eh(e), e.z) : V3(x2, 0.9, z2)), { life: 0.6, n: 12, c: 0xa08050, e: GOLD, sag: 0.2, lr: 0.3 }); } });
+  add2('gebo', { zap(x1, y1, z1, x2, y2, z2) { const e = X.nearest(x2, z2, 1, 1.5)[0]; X.chain(() => { const h = X.hero(); return V3(h.x, 1.1, h.z); }, () => (e && e.hp > 0 ? V3(e.x, X.eh(e), e.z) : V3(x2, 0.9, z2)), { life: 0.6, n: 12, c: 0xa08050, e: GOLD, sag: 0.2, lr: 0.42 }); } });
 
   /* ᚹ 快樂:頭頂一面飄動的大三角旗(喜悅符文的原形),旗面 ᚹ */
   add2('wunjo', { slash() { const h = X.hero(), g = new THREE.Group(), pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2, 8), X.solid({ c: 0x8a6030, e: GOLD, metal: 0.8, I: 1.2 })); pole.position.y = 1; g.add(pole);
@@ -223,9 +223,11 @@
     X.pop(g, 2.2, (t) => { const h = X.hero(); g.position.set(h.x + Math.sin(h.a) * 0.9, 1.4, h.z + Math.cos(h.a) * 0.9); X.faceCam(g); }, { s: 1.1 }); } });
 
   /* 風之軌跡:腳下一對 2 格展翼的青綠風翼靴翼(赫爾墨斯式),跑動時拍動 */
-  add2('windTrail', { cast() { const w = X.wings({ span: 3.2, c: 0x40c0a0, e: 0xe0fff8, I: 0.9, n: 9 }); X.pop(w, 4, (t) => { const h = X.hero(); w.position.set(h.x, 0.9, h.z + 0.3); w.rotation.set(-1.1, h.a + Math.PI, 0, 'YXZ'); w.flap(Math.sin(t * 12) * 0.4, 0); }, { s: 1 }); } });
+  add2('windTrail', { cast() { const w = X.wings({ span: 3.8, c: 0x30a888, e: 0xe0fff8, I: 1.25, n: 10 }); X.pop(w, 4, (t) => { const h = X.hero(); w.position.set(h.x, 0.9, h.z + 0.3); w.rotation.set(-1.1, h.a + Math.PI, 0, 'YXZ'); w.flap(Math.sin(t * 12) * 0.4, 0); }, { s: 1 }); } });
 
   /* 連鎖風暴交響曲:頭頂一座 3 格的雷神之錘(石柄 + 錘頭刻 ᚦ),每一道落雷錘子往下揮 */
   add2('stormSym', { cast() { const g = new THREE.Group(), m = X.M.stone({ c: 0x8a8a98, e: 0x80c0ff, vein: 1.6 }); const sh = X.G.rod(1.8, 0.1, X.M.wood({ c: 0x5a3a20, e: 0x80c0ff })); sh.position.y = -0.9; g.add(sh); const hd = X.G.box(1.3, 0.75, 0.75, m); g.add(hd); [-1, 1].forEach(sd => { const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), X.glyphMat('ᚦ', { c: 0x1a3a80, e: 0xe0f0ff, I: 1.7 })); gl.position.z = sd * 0.38; if (sd < 0) gl.rotation.y = Math.PI; g.add(gl); });
     X.pop(g, 1.6, (t) => { const h = X.hero(), ph = [0, 0.3, 0.6].reduce((a, s0) => a + Math.max(0, 1 - Math.abs(t - s0 - 0.02) / 0.1), 0); g.position.set(h.x, 3.2, h.z - 0.8); g.rotation.set(0, 0, -0.4 + 1.0 * Math.min(1, ph)); }, { s: 1.4 }); } });
+  /* 烈焰戰車:第一輪加強層的火柱太亮、蓋住車身(12-29 看圖),把這招的加強層亮度再壓低 */
+  if (X.aug.fireChariot) X.aug.fireChariot.k = 0.3;
 })();

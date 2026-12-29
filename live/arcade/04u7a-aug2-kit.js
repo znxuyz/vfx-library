@@ -39,6 +39,39 @@
     if (o.d) X.later(o.d, run); else run();
     return g;
   };
+
+  /* 原本那層壓暗(使用者 12-29 同意,只限 X.DIM 列的招):這幾招出手後一段時間內,舊特效系統新產生的
+     粒子透明度、特效物件的透明度、打光強度乘上係數;造型、層數、時間都不變。 */
+  X.DIM = { fireChariot: 0.4, aSunThrone: 0.4, calcine: 0.45, kenaz: 0.45 };
+  const dimS = { until: -1, k: 1 };
+  const now = () => (V.G && V.G.time) || 0;
+  const dimK = () => (now() <= dimS.until ? dimS.k : 1);
+  if (V.castMark && !V._dimWrapped) {
+    V._dimWrapped = true;
+    const cm = V.castMark;
+    /* 大招的 GL 層(04q)自己管物件:在它的物件清單上掛同樣的透明度係數 */
+    const dimUlt = () => { const U = V.ultGL; if (!U || !U.items || U.items._dimP) return; const arr = U.items, push0 = arr.push; arr._dimP = true;
+      arr.push = function (it) { const k = dimK(); if (k < 1 && it && it.obj) { const mats = []; it.obj.traverse(c => { const m = c.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(q => { if (q.uniforms && q.uniforms.uA && mats.indexOf(q) < 0) mats.push(q); }); }); const up0 = it.upd; it.upd = function () { const r = up0 ? up0.apply(this, arguments) : undefined; mats.forEach(m => { m.uniforms.uA.value *= k; }); return r; }; } return push0.apply(this, arguments); }; };
+    V.castMark = function (G, ctx) { const id = ctx && ctx.def && ctx.def.id; if (id && X.DIM[id]) { dimS.k = X.DIM[id]; dimS.until = ((G && G.time) || now()) + 2.6; dimUlt(); } return cm.apply(this, arguments); };
+    const em = V.emit;
+    V.emit = function (o) { const k = dimK(); if (k < 1 && o) o = Object.assign({}, o, { alpha: (o.alpha == null ? 1 : o.alpha) * k }); return em.call(this, o); };
+    const li = V.light;
+    if (li) V.light = function (x, z, c, inten, dur, y) { return li.call(this, x, z, c, inten * dimK(), dur, y); };
+    const ad = V.add;
+    const OP = ['uA', 'uOpacity', 'uAlpha', 'opacity'];
+    V.add = function (mesh, life, update, o) {
+      const k = dimK();
+      if (k < 1 && mesh) {
+        const mats = []; mesh.traverse(c => { const m = c.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(q => { if (mats.indexOf(q) < 0) mats.push(q); }); });
+        const get = () => mats.map(m => { const u = m.uniforms && OP.map(n => m.uniforms[n]).find(v => v && typeof v.value === 'number'); return u ? u.value : (typeof m.opacity === 'number' ? m.opacity : null); });
+        const set = (vals, mul) => mats.forEach((m, i) => { if (vals[i] == null) return; const u = m.uniforms && OP.map(n => m.uniforms[n]).find(v => v && typeof v.value === 'number'); if (u) u.value = vals[i] * mul; else { m.opacity = vals[i] * mul; m.transparent = true; } });
+        let base = get(); set(base, k);
+        const up0 = update;
+        update = function () { set(base, 1); const r = up0 ? up0.apply(this, arguments) : undefined; base = get(); set(base, k); return r; };
+      }
+      return ad.call(this, mesh, life, update, o);
+    };
+  }
   /* 常用造型 */
   X.G = {
     disc: (r, th, m, seg) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(r, r, th, seg || 40), m); q.rotation.x = Math.PI / 2; return q; },

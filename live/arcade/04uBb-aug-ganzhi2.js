@@ -55,7 +55,7 @@
   const bigTree = (h, m, lm) => { const g = new THREE.Group(), t = new THREE.Mesh(new THREE.CylinderGeometry(h * 0.08, h * 0.13, h, 10), m); t.geometry.translate(0, h / 2, 0); g.add(t); for (let i = 0; i < 9; i++) { const k = i / 9, b = new THREE.Mesh(new THREE.CylinderGeometry(h * 0.02, h * 0.04, h * 0.35, 6), m); b.geometry.translate(0, h * 0.175, 0); b.position.y = h * (0.35 + k * 0.6); b.rotation.set(1.0 - k * 0.4, i * 2.4, 0, 'YXZ'); g.add(b); const lf = Gm.ball(h * 0.09, lm); lf.position.set(Math.sin(i * 2.4) * h * 0.28, h * (0.45 + k * 0.65), Math.cos(i * 2.4) * h * 0.28); lf.scale.set(1, 0.55, 1); g.add(lf); } return g; };
 
   /* 甲 建木:前方竄出一棵 4 格高的通天神木(實體樹幹 + 九枝 + 葉團) */
-  add2('jia', { cast(G, ctx) { const f = X.front(G, ctx, 2.6), t = bigTree(4, woodM({ c: 0x5a3a20 }), jadeM({ c: 0x4a9a40, e: 0xd0ffa0, glow: 0.2 })); X.pop(t, 1.4, (tt) => { t.position.set(f.x, 0, f.z); t.scale.y = 1; t.position.y = -4 * (1 - X.ease.out(X.seg(tt, 0, 0.35))); }, { s: 1, in: 0 }); } });
+  add2('jia', { cast(G, ctx) { const f = X.front(G, ctx, 2.6), t = bigTree(5, woodM({ c: 0x5a3a20 }), jadeM({ c: 0x4a9a40, e: 0xd0ffa0, glow: 0.2 })); X.pop(t, 1.4, (tt) => { t.position.set(f.x, 0, f.z); t.scale.y = 1; t.position.y = -4 * (1 - X.ease.out(X.seg(tt, 0, 0.35))); }, { s: 1, in: 0 }); } });
 
   /* 乙 纏龍藤:鎖定處一條 2.6 格高、像龍一樣盤上去的實體青藤(螺旋粗藤 + 葉片 + 藤首) */
   add2('yi', { zone(z) { if (!once('yi', 1)) return; const life = Math.min(3, z.life || 3), pts = []; for (let i = 0; i <= 40; i++) { const k = i / 40; pts.push(V3(Math.cos(k * TAU * 2.5) * (0.9 - k * 0.4), k * 2.6, Math.sin(k * TAU * 2.5) * (0.9 - k * 0.4))); } const g = new THREE.Group(), m = jadeM({ c: 0x3a8a30 }); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.17, 6, false), m));
@@ -109,11 +109,11 @@
   /* 未 祥羊:身邊一頭 1.8 格的白瓷祥羊(金捲角),背上一枚如意 */
   add2('goat', { cast() { const h = H(); stand('goat', 1.6, 1.8, () => { const q = H(); return { x: q.x + 1.3, z: q.z - 0.2, a: -Math.PI / 2 }; }); } });
   /* 申 靈猴:分身旁立起一根 3.2 格的如意金箍棒,仙桃是實體大桃 */
-  add2('monkey', { cast() { const h = H(), g = new THREE.Group(), r = Gm.rod(3.2, 0.09, lacq({ c: 0xb02010 })); r.position.y = 1.6; g.add(r); [0.15, 3.05].forEach(y => { const c = Gm.rod(0.35, 0.12, gilt()); c.position.y = y; g.add(c); }); X.pop(g, 3, () => { g.position.set(h.x + 0.7, 0, h.z); g.rotation.z = -0.15; }, { s: 1, in: 0.2 }); },
+  add2('monkey', { cast() { const h = H(), g = new THREE.Group(), r = Gm.rod(3.2, 0.15, lacq({ c: 0xc02818, glow: 0.25 })); r.position.y = 1.6; g.add(r); [0.15, 3.05].forEach(y => { const c = Gm.rod(0.35, 0.12, gilt()); c.position.y = y; g.add(c); }); X.pop(g, 3, () => { g.position.set(h.x + 0.9, 0, h.z); g.rotation.z = -0.15; }, { s: 1.3, in: 0.2 }); },
     bullet(b) { const f = X.ofB(b, 1.0), g = new THREE.Group(), pe = Gm.ball(0.32, M.red({ c: 0xf8a0a0, e: 0xfff0d0, glow: 0.2 })); pe.scale.y = 1.1; g.add(pe); const lf = Gm.ball(0.12, jadeM()); lf.scale.set(1.6, 0.3, 0.8); lf.position.set(0.15, 0.32, 0); g.add(lf); X.put(g, 2, (k, t) => { const p = f(); if (!p) { g.visible = false; return; } g.position.copy(p); g.rotation.set(t * 6, t * 4, 0); g.scale.setScalar(1.6); }); } });
   /* 酉 金雞:頭頂一隻 1.8 格的金雞(紅冠、長尾羽)展翅報曉 */
   add2('rooster', { cast() { const g = bird({ m: gilt({ c: 0xe0a030 }), comb: 1, span: 2.4, wc: 0xffb040, we: 0xfff0c0, tm: lacq({ c: 0x2a8050, e: 0xa0ffc0 }) }); X.pop(g, 1.2, (t) => { const h = H(); g.position.set(h.x, 2.6, h.z - 0.3); g.rotation.set(-0.5, Math.PI, 0); g.userData.w.flap(0.6 + Math.sin(t * 10) * 0.3, 0); }, { s: 1.3 }); } });
-  add2('dog', { bullet(b) { ride(b, 'dog', 1.5, 0); } });
+  add2('dog', { bullet(b) { ride(b, 'dog', 2.2, 0); } });
   /* 亥 福豬:身邊一頭 1.8 格的粉瓷福豬,額頭一枚金錢 */
   add2('pig', { cast() { const a = stand('pig', 4, 1.6, () => { const q = H(); return { x: q.x - 1.3, z: q.z - 0.1, a: Math.PI / 2 }; }); const coin = Gm.disc(0.2, 0.05, gilt({ glow: 0.5 })); coin.position.set(0, 1.4, 1.1); a.add(coin); } });
 
@@ -126,9 +126,9 @@
   add2('gzHeWater', { slash() { if (!once('gzHeWater', 0.8)) return; const h = H(), a = h.a, g = new THREE.Group(); for (let i = -3; i <= 3; i++) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.28, 8, 14, Math.PI * 1.2), waterM()); w.rotation.set(0, Math.PI / 2, 0); w.position.set(i * 0.6, 0.6, 0); g.add(w); const foam = Gm.ball(0.22, porc({ c: 0xffffff })); foam.position.set(i * 0.6, 1.4, 0.4); g.add(foam); }
     X.pop(g, 0.9, (t) => { const k = X.ease.out(X.seg(t, 0, 0.5)); g.position.set(h.x + Math.sin(a) * (1 + 3 * k), 0, h.z + Math.cos(a) * (1 + 3 * k)); g.rotation.y = a; }, { s: 1.2 }); } });
   /* 丁壬合‧萬木森羅:最後中排末端長出一棵 3.5 格的神木 */
-  add2('gzHeWood', { spike(x, z) { const s = D.state('aug2:heWood'); s.n = X.now - (s.t || -9) < 0.6 ? (s.n || 0) + 1 : 0; s.t = X.now; if (s.n !== 14) return; const t = bigTree(3.5, woodM(), jadeM({ c: 0x4a9a40, glow: 0.2 })); X.pop(t, 1.2, (tt) => { t.position.set(x, -3.5 * (1 - X.ease.out(X.seg(tt, 0, 0.3))), z); }, { s: 1, in: 0 }); } });
+  add2('gzHeWood', { cast(G, ctx) { const f = X.front(G, ctx, 3.6), t = bigTree(4.2, woodM(), jadeM({ c: 0x4a9a40, glow: 0.25 })); X.pop(t, 1.8, (tt) => { t.position.set(f.x, -4.2 * (1 - X.ease.out(X.seg(tt, 0.5, 0.85))), f.z); }, { s: 1, in: 0 }); } });
   /* 戊癸合‧天火流星:鎖定處砸下一顆 1.6 格的燃燒隕石(岩殼 + 熔岩紋) */
-  add2('gzHeFire', { zone(z) { if (!once('gzHeFire', 1)) return; const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.8, 1), rockM({ c: 0x4a2a20, e: 0xff5010, vein: 2.2 })); X.pop(r, 0.5, (t) => { const q = Math.min(1, t / 0.3); r.position.set(z.x + 2.5 * (1 - q), 0.6 + 6 * (1 - q), z.z - 1.5 * (1 - q)); r.rotation.set(t * 6, t * 4, 0); }, { s: 1.2, in: 0.02, out: 0.15 }); } });
+  add2('gzHeFire', { zone(z) { if (!once('gzHeFire', 1)) return; const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.8, 1), rockM({ c: 0x4a2a20, e: 0xff5010, vein: 2.2 })); X.pop(r, 0.5, (t) => { const q = Math.min(1, t / 0.3); r.position.set(z.x + 2.5 * (1 - q), 0.8 + 6 * (1 - q), z.z - 1.5 * (1 - q)); r.rotation.set(t * 6, t * 4, 0); }, { s: 2.0, in: 0.02, out: 0.15 }); } });
   /* 子丑合‧鼠牛奔金:鐵牛塑像背上坐著一隻靈鼠 */
   add2('gzRatOx', { cast(G, ctx) { const a = X.aim(G, ctx), ox = stand('ox', 0.9, 2.1, () => { const h = H(); return { x: h.x, z: h.z, a }; }, (t, o) => o.run(t, 20)), rat = ANIM.rat(); rat.position.set(0, 1.3, -0.1); rat.scale.setScalar(0.7); ox.add(rat); } });
   /* 寅亥合‧虎嘯山林:身邊左虎右豬兩尊塑像 */
@@ -137,8 +137,8 @@
   add2('gzRabbitDog', { cast() { const h = H(); stand('rabbit', 3, 1.5, () => ({ x: h.x, z: h.z, a: Math.PI })); const moon = Gm.disc(1.1, 0.1, M.silver({ c: 0xe0e8f8, glow: 0.35 })); X.pop(moon, 3, () => { moon.position.set(h.x, 2.4, h.z - 0.8); fc(moon); moon.rotateX(Math.PI / 2); }, { s: 1, in: 0.3 }); },
     bullet(b) { ride(b, 'dog', 1.3, 0); } });
   /* 巳申合‧毒瘴幻身:分身旁的金箍棒 + 一條盤起的青蛇 */
-  add2('gzSnakeMonkey', { cast() { const h = H(), g = new THREE.Group(), r = Gm.rod(3.2, 0.09, lacq({ c: 0xb02010 })); r.position.y = 1.6; g.add(r); const pts = []; for (let i = 0; i <= 30; i++) { const k = i / 30; pts.push(V3(Math.cos(k * TAU * 2) * 0.35, 0.4 + k * 2.2, Math.sin(k * TAU * 2) * 0.35)); } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.09, 6, false), jadeM({ c: 0x50a040, e: 0xd0ff80 })));
-    X.pop(g, 3, () => { g.position.set(h.x + 0.8, 0, h.z); }, { s: 1, in: 0.25 }); } });
+  add2('gzSnakeMonkey', { cast() { const h = H(), g = new THREE.Group(), r = Gm.rod(3.2, 0.09, lacq({ c: 0xb02010 })); r.position.y = 1.6; g.add(r); const pts = []; for (let i = 0; i <= 30; i++) { const k = i / 30; pts.push(V3(Math.cos(k * TAU * 2) * 0.35, 0.4 + k * 2.2, Math.sin(k * TAU * 2) * 0.35)); } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.16, 6, false), jadeM({ c: 0x50a040, e: 0xd0ff80, glow: 0.25 })));
+    X.pop(g, 3, () => { g.position.set(h.x + 0.9, 0, h.z); }, { s: 1.35, in: 0.25 }); } });
   /* 午未合‧日月交輝:頭頂並排一輪金日、一輪銀月,各 2 格 */
   add2('gzHorseGoat', { cast() { const s = Gm.disc(0.9, 0.12, gilt({ glow: 0.4 })), m = Gm.crescent(0.9, 0.1, 0.14, M.silver({ glow: 0.3 })); X.pop(s, 1.4, () => { const h = H(); s.position.set(h.x - 1.1, 2.6, h.z - 0.5); fc(s); s.rotateX(Math.PI / 2); }, { s: 1 }); X.pop(m, 1.4, () => { const h = H(); m.position.set(h.x + 1.1, 2.6, h.z - 0.5); fc(m); }, { s: 1.1 }); } });
   /* 申子辰‧北冥大潮:一條 6 格長的巨鯤繞全場游 */

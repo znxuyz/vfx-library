@@ -83,7 +83,7 @@
 
   /* ☿ 水星:閃現起點留下一根 2.6 格的雙蛇杖(杖身 + 兩條纏繞的蛇 + 頂端雙翼) */
   const caduceus = () => { const g = new THREE.Group(), m = brass(); const r = Gm.rod(2.4, 0.06, m); r.position.y = 1.2; g.add(r); const top = Gm.ball(0.13, m); top.position.y = 2.45; g.add(top); [0, Math.PI].forEach((ph, i) => { const pts = []; for (let j = 0; j <= 30; j++) { const k = j / 30; pts.push(V3(Math.sin(k * TAU * 2 + ph) * 0.22, 0.2 + k * 1.9, Math.cos(k * TAU * 2 + ph) * 0.08)); } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.045, 6, false), i ? M.jade() : M.silver())); }); const w = X.wings({ span: 1.4, c: 0xc0d0ff, e: 0xffffff, I: 0.9, n: 6 }); w.position.y = 2.35; g.add(w); return g; };
-  add2('pMercury', { cast() { const h = H(), g = caduceus(); X.pop(g, 1.2, () => { g.position.set(h.x, 0, h.z); }, { s: 1.2, in: 0.15 }); } });
+  add2('pMercury', { cast() { const h = H(), g = caduceus(); X.pop(g, 1.2, () => { g.position.set(h.x, 0, h.z); }, { s: 1.8, in: 0.15 }); } });
 
   /* ♀ 金星:頭頂一面 2.2 格的金星手鏡(鏡框 + 十字柄 + 粉晶鏡面) */
   add2('pVenus', { cast() { const g = new THREE.Group(), m = M.gold({ c: 0xe0a070 }); g.add(Gm.ring(0.6, 0.09, m)); g.add(Gm.disc(0.55, 0.05, M.glass({ c: 0xffa0c8, e: 0xfff0f8, a: 0.7 }))); const s = Gm.box(0.12, 0.9, 0.1, m); s.position.y = -1.05; g.add(s); const c = Gm.box(0.6, 0.12, 0.1, m); c.position.y = -1.05; g.add(c);
@@ -102,11 +102,11 @@
     X.pop(p, life, (t) => { p.position.set(z.x, 2.6, z.z + 0.4); p.rotation.set(0.2, t * 0.8, 0); }, { s: 1.2, in: 0.3 }); } });
 
   /* ♆ 海王星:巨浪前方舉起一把 3.2 格的金三叉戟,隨浪往前刺 */
-  const trident = (m) => { const g = new THREE.Group(), sh = Gm.rod(3.0, 0.06, m); sh.position.y = 1.5; g.add(sh); const bar = Gm.box(0.7, 0.08, 0.08, m); bar.position.y = 3.0; g.add(bar); [-0.33, 0, 0.33].forEach(x => { const p = Gm.cone(0.07, x ? 0.45 : 0.6, m, 4); p.position.set(x, x ? 3.25 : 3.32, 0); g.add(p); }); return g; };
-  add2('pNeptune', { cast(G, ctx) { const a = X.aim(G, ctx), g = trident(brass({ e: 0x90e0ff })); X.pop(g, 0.9, (t) => { const h = H(), k = X.ease.out(X.seg(t, 0.05, 0.35)); g.position.set(h.x + Math.sin(a) * (0.6 + 1.2 * k), 1.8, h.z + Math.cos(a) * (0.6 + 1.2 * k) + 0.8); g.rotation.set(Math.PI / 2 - 0.5, a, 0, 'YXZ'); }, { s: 1.5 }); } });
+  const trident = (m) => { const g = new THREE.Group(), sh = Gm.rod(3.0, 0.11, m); sh.position.y = 1.5; g.add(sh); const bar = Gm.box(0.9, 0.14, 0.14, m); bar.position.y = 3.0; g.add(bar); [-0.4, 0, 0.4].forEach(x => { const p = Gm.cone(0.13, x ? 0.6 : 0.8, m, 4); p.position.set(x, x ? 3.25 : 3.32, 0); g.add(p); }); return g; };
+  add2('pNeptune', { cast(G, ctx) { const a = X.aim(G, ctx), g = trident(brass({ e: 0x90e0ff })); X.pop(g, 0.9, (t) => { const h = H(), k = X.ease.out(X.seg(t, 0.05, 0.35)); g.position.set(h.x + Math.sin(a) * (0.6 + 1.2 * k), 1.8, h.z + Math.cos(a) * (0.6 + 1.2 * k) + 0.8); g.rotation.set(Math.PI / 2 - 0.5, a, 0, 'YXZ'); }, { s: 1.9 }); } });
 
   /* ♇ 冥王星:冥王印上方一把 2.8 格的黑鐵雙叉戟(冥王的權杖)倒插下去 */
-  add2('pPluto', { zone(z) { if (!once('pPluto', 1)) return; const g = new THREE.Group(), m = M.dark({ c: 0x2a1a30, e: 0xc060ff }); const sh = Gm.rod(2.6, 0.06, m); sh.position.y = 1.3; g.add(sh); const bar = Gm.box(0.5, 0.08, 0.08, m); bar.position.y = 2.6; g.add(bar); [-0.22, 0.22].forEach(x => { const p = Gm.cone(0.07, 0.5, m, 4); p.position.set(x, 2.85, 0); g.add(p); });
+  add2('pPluto', { zone(z) { if (!once('pPluto', 1)) return; const g = new THREE.Group(), m = M.dark({ c: 0x4a2a60, e: 0xd080ff, glow: 0.2, rimK: 2.8 }); const sh = Gm.rod(2.6, 0.11, m); sh.position.y = 1.3; g.add(sh); const bar = Gm.box(0.6, 0.14, 0.14, m); bar.position.y = 2.6; g.add(bar); [-0.22, 0.22].forEach(x => { const p = Gm.cone(0.13, 0.65, m, 4); p.position.set(x, 2.85, 0); g.add(p); });
     X.pop(g, 1.6, (t) => { g.position.set(z.x, 3.3 + 2 * (1 - X.ease.in(X.seg(t, 0, 0.2))), z.z + 1.0); g.rotation.set(Math.PI, 0, 0.15); }, { s: 1.6, in: 0.02 }); } });
 
   /* 星象共鳴四式:場中立起一座 2.6 格的黃銅渾天儀,中間嵌著該元素的煉金三角(火▲ 水▼ 風△橫 土▽橫) */
@@ -116,7 +116,7 @@
   resonance('aResFire', 'zone', 0, fireM({ glow: 0.7 }));
   resonance('aResWater', 'cast', Math.PI, waterM({ glow: 0.5 }));
   resonance('aResAir', 'cast', 0, M.jade({ c: 0x80e0c0, glow: 0.6 }));
-  resonance('aResEarth', 'zone', Math.PI, rockM({ glow: 0.4, e: 0xffd080 }));
+  resonance('aResEarth', 'cast', Math.PI, rockM({ glow: 0.4, e: 0xffd080 }));
 
   /* 熔岩煉獄:場中升起一座 3.2 格高的火山(岩錐 + 發光熔岩紋 + 火口) */
   add2('aRealmFire', { zone(z) { if (!once('aRealmFire', 3)) return; const life = Math.min(5, z.life || 5), g = new THREE.Group(), m = rockM({ c: 0x4a3028, e: 0xff5010, vein: 2.4, ns: 3 }); const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 2.4, 2.6, 14, 1, true), M.stone({ c: 0x4a3028, e: 0xff5010, vein: 2.4, ns: 3, side: THREE.DoubleSide })); cone.position.y = 1.3; g.add(cone); const lava = Gm.disc(0.58, 0.05, fireM({ glow: 1.2 })); lava.rotation.x = 0; lava.position.y = 2.5; lava.rotation.x = Math.PI / 2 * 0 + 0; const lv = new THREE.Mesh(new THREE.CircleGeometry(0.58, 20), fireM({ glow: 1.2 })); lv.rotation.x = -Math.PI / 2; lv.position.y = 2.45; g.add(lv);

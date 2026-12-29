@@ -91,7 +91,7 @@
 
   /* XII 倒吊人:身後立起 3 格高的 T 字木架,掛著倒吊的光環 */
   add2('hanged', { cast() { const life = 1.7, h = H(), g = new THREE.Group(), w = M.wood({ c: 0x5a3a20, e: 0xc0a0ff }); const p = Gm.rod(3, 0.12, w); p.position.y = 1.5; g.add(p); const bar = Gm.box(1.8, 0.2, 0.2, w); bar.position.y = 2.95; g.add(bar); const halo = Gm.ring(0.4, 0.05, M.gold({ glow: 0.6 })); halo.position.set(0, 1.4, 0.3); g.add(halo);
-    X.pop(g, life, (t) => { g.position.set(h.x, 0, h.z - 0.5); halo.rotation.y = t * 2; }, { in: 0.3, s: 1.35 }); } });
+    X.pop(g, life, (t) => { g.position.set(h.x, 0, h.z - 0.5); halo.rotation.y = t * 2; }, { in: 0.3, s: 1.75 }); } });
 
   /* XIV 節制:左右兩只 1.3 格的金、銀聖杯,中間一道水流從一杯倒進另一杯 */
   add2('temperance', { cast() { const life = 1.5, gc = Gm.cup(0.42, 0.7, M.gold({ side: THREE.DoubleSide })), sc = Gm.cup(0.42, 0.7, M.silver({ side: THREE.DoubleSide }));
@@ -156,7 +156,7 @@
 
   /* 三位一體‧聖王加冕:2.4 格的金王冠(冠圈 + 八根冠尖 + 紅寶石)從天降下戴到頭上 */
   const crown = (r) => { const g = new THREE.Group(), gm = M.gold(); const band = new THREE.Mesh(new THREE.CylinderGeometry(r, r, r * 0.35, 28, 1, true), M.gold({ side: THREE.DoubleSide })); g.add(band); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, c = Gm.cone(r * 0.12, r * 0.6, gm, 5); c.position.set(Math.cos(a) * r, r * 0.45, Math.sin(a) * r); g.add(c); const gem = Gm.ball(r * 0.08, M.red({ glow: 0.8 })); gem.position.set(Math.cos(a) * r * 1.02, 0, Math.sin(a) * r * 1.02); g.add(gem); } return g; };
-  add2('tCrown', { cast() { const c = crown(1.4); X.pop(c, 2.0, (t) => { const h = H(), q = X.ease.out(X.seg(t, 0, 0.5)); c.position.set(h.x, 2.4 + 3 * (1 - q), h.z - 0.6); c.rotation.set(0.5, t * 0.8, 0); }, { s: 1.2 }); } });
+  add2('tCrown', { cast() { const c = crown(1.4); c.traverse(q => { if (q.material && q.material.uniforms && q.material.uniforms.uC && !q.geometry.type.startsWith('Sphere')) { q.material = M.gold({ c: 0xa86010, e: 0xff9030, glow: 0.05, rimK: 2.4, side: THREE.DoubleSide }); } }); X.pop(c, 2.0, (t) => { const h = H(), q = X.ease.out(X.seg(t, 0, 0.5)); c.position.set(h.x, 3.4 + 3 * (1 - q), h.z - 1.0); c.rotation.set(0.5, t * 0.8, 0); }, { s: 1.2 }); } });
 
   /* 鋼鐵戰車:鐵甲戰車(鐵板車廂、車輪外加刀輪)放大 2.3 倍衝過整排 */
   add2('tIron', { cast(G, ctx) { const a = X.aim(G, ctx), c = Gm.chariot(M.silver({ c: 0x707888, e: 0xff9040 }), M.silver({ c: 0x8a8a98 })); c.userData.wheels.forEach(w => { for (let i = 0; i < 6; i++) { const b = Gm.cone(0.08, 0.5, M.silver(), 4), an = i / 6 * TAU; b.position.set(Math.cos(an) * 0.72, Math.sin(an) * 0.72, 0); b.rotation.z = an - Math.PI / 2; w.add(b); } });
@@ -180,7 +180,7 @@
 
   /* 靈魂死神:飛出去的鐮刀換成 2.2 格的實體黑鐵鐮刀(長柄 + 彎刃)迴旋 */
   const scy = () => { const g = new THREE.Group(), b = Gm.scythe(1.0, M.silver({ c: 0xb0b0c8, e: 0xd0a0ff, glow: 0.3 })); b.position.set(0, 1.0, -0.03); g.add(b); const sh = Gm.rod(2.2, 0.05, M.wood({ c: 0x3a2420, e: 0xc080ff })); sh.position.y = 0; g.add(sh); return g; };
-  add2('tReaper', { bullet(b) { const f = X.ofB(b, 1.2), s = scy(); X.put(s, 2.2, (k, t) => { const p = f(); if (!p) { s.visible = false; return; } s.position.copy(p); s.rotation.set(-Math.PI / 2 + 0.5, -t * 14, 0, 'XYZ'); s.scale.setScalar(1.7); }); } });
+  add2('tReaper', { bullet(b) { const f = X.ofB(b, 1.2), s = scy(); X.put(s, 2.2, (k, t) => { const p = f(); if (!p) { s.visible = false; return; } s.position.copy(p); s.position.y = 1.6; fc(s); s.rotateZ(-t * 14); s.scale.setScalar(2.3); }); } });
 
   /* 節制天平之塔:天平 + 塔:一座 3 格石塔頂上架著小天平,雷從天平中央劈下 */
   add2('tBalance', { cast() { const life = 1.5, h = H(), g = new THREE.Group(), sm = M.stone({ c: 0x8a8078, e: 0xfff0a0 }); const body = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.6, 2.6, 10), sm); body.position.y = 1.3; g.add(body);
@@ -205,5 +205,5 @@
 
   /* 末日審判‧月蝕:時停時,場中上空一輪 4 格大的血月(紅黑球 + 裂紋),引爆時碎成月片 */
   add2('tDoom', { zone(z) { const s = D.state('aug2:doom'); if (s.t != null && X.now - s.t < 1) return; s.t = X.now; const life = 2.2, m = new THREE.Mesh(new THREE.SphereGeometry(1.6, 28, 20), M.dark({ c: 0x501020, e: 0xff3040, vein: 2.2, ns: 3, rimK: 2.6 }));
-    const h = H(); X.pop(m, life, (t) => { m.position.set(h.x, 4.2, h.z - 2.5); m.rotation.y = t * 0.3; }, { s: 1, in: 0.5, out: 0.35 }); } });
+    const h = H(); X.pop(m, life, (t) => { m.position.set(h.x + 3.2, 3.4, h.z - 1.6); m.rotation.y = t * 0.3; }, { s: 0.75, in: 0.5, out: 0.35 }); } });
 })();
