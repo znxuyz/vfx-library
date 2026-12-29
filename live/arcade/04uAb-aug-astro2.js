@@ -3,7 +3,7 @@
    每招一個 2~4 格大的實體主角:黃道十二宮各自的獸形(羊角、獅頭、弓箭、蟹殼、蠍尾、雙魚、天秤、水瓶、牛頭、麥束、山羊角),
    行星用實體星球(木星條紋、土星星環、天王星直立環),組合技與大招用渾天儀、火山、漩渦、王座、九星連線。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on || !ArcDirector.X.pop) return;
   const D = ArcDirector, X = D.X, V = ArcVfx, M = X.M, Gm = X.G, add2 = X.add2, TAU = Math.PI * 2;
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -171,4 +171,4 @@
     P.forEach(([r, c, ring], i) => { const p = planet(r, c, 0xfff0d0, { ring: ring ? 2.0 : 0, vein: 0.6 }); if (p.userData.ring) p.userData.ring.rotation.x = Math.PI / 2 - 0.4; const d = 1.0 + i * 0.9;
       X.pop(p, life, (t) => { p.position.set(h.x + Math.sin(a) * d, 2.4, h.z + Math.cos(a) * d); p.rotation.y = t * (0.5 + i * 0.1); }, { s: 1.3, d: i * 0.05, in: 0.25 }); }); } });
   if (X.aug.aSunThrone) X.aug.aSunThrone.k = 0.32;
-})();
+});

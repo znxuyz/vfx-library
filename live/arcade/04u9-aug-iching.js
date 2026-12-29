@@ -3,7 +3,7 @@
    共同語彙:水墨(黑白雙色、墨滴、宣紙地紋)、卦象實爻/斷爻、玉色與金線。
    每招主角不同:掌影、土牆、火柱、水鞭、旋風、懸石、澤囊、雙魚、天門、巨山…
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, A = X.aug, TAU = Math.PI * 2, V = ArcVfx;
   const st = (k) => D.state('aug:' + k);
@@ -274,4 +274,4 @@
 
   const K = { iSwamp: 0.55, iShift: 0.6, iTaishan: 0.6, iLiangyi: 0.6, iFengyu: 0.6 };
   Object.keys(K).forEach(id => { if (A[id]) A[id].k = K[id]; });
-})();
+});

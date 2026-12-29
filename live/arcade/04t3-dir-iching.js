@@ -4,7 +4,7 @@
    材質語言:黑白墨、水、玉、石、實爻 / 斷爻;動作:陰陽相合、掌勁、地形元素變化。
    用真正的卦象(P.TRI:陽爻一條、陰爻斷成兩段),同為陽爻的乾、離、震、艮也各自不同。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined') return;
   const D = ArcDirector, S = D.S;
   const TAU = Math.PI * 2;
@@ -559,4 +559,4 @@
     puff(x, z) { splash(x, 0.2, z, 3); }
   };
 
-})();
+});

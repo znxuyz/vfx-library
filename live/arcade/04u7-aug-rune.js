@@ -3,7 +3,7 @@
    每一招:原本的特效 + 0.7x 依牌名做的主體(照畫)+ 這裡疊上的典藏層。
    共用的是底層(材質、粒子、後製),每招的主體、節奏、爆發方式各自不同。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, A = X.aug, TAU = Math.PI * 2;
   const st = (k) => D.state('aug:' + k);
@@ -517,4 +517,4 @@
     hit(e) { X.pillar(e.x, e.z, 0.35, 5, { c: 0xa0d040, e: 0xfffff0, I: 1.1, life: 0.6, rim: 1.2, core: 0.6, flow: -4, grow: 0.08 }); X.ring(e.x, 1.5, e.z, { n: 8, speed: 1.4, c: 0xf0ffc0, c1: 0x6ab030, I: 2, size: 0.1, shape: 'feather', life: 0.9, vy: -0.4, turb: 0.5 }); }
   };
   Object.keys(K).forEach(id => { if (A[id]) A[id].k = K[id]; });
-})();
+});

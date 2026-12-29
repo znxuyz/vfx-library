@@ -2,7 +2,7 @@
    秘儀地城 · 典藏層:干支(04u5)
    辰 蒼龍(單卡)、龍吟鳳鳴(組合技)、寅午戌 十金烏(大招)
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, TAU = Math.PI * 2;
   const st = (k) => D.state(k);
@@ -207,4 +207,4 @@
     },
     hit(e) { }
   });
-})();
+});

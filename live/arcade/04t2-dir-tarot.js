@@ -4,7 +4,7 @@
    材質語言:金箔牌緣、權杖、聖杯、月輪、號角;動作:翻牌、揭示、舞台式落擊。
    段數、運氣、時間操控要看得出來;沒有逆位牌(使用者 12/15)。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined') return;
   const D = ArcDirector, S = D.S;
   const TAU = Math.PI * 2;
@@ -875,4 +875,4 @@
     hit(e) { const K = D.K; K.p({ x: e.x, y: K.eh(e), z: e.z, cell: 'flare', color: 0xfff0c0, size: 1.5, size1: 0.3, life: 0.14 }); K.spray(e.x, K.eh(e), e.z, { n: 4, cell: 'star', color: 0xffffff, color1: 0xffc060, speed: 3, size: 0.25, size1: 0.05, life: 0.4 }); }
   };
 
-})();
+});

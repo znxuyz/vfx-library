@@ -2,7 +2,7 @@
    秘儀地城 · 典藏層:占星(04u4)
    ♄ 土星(單卡)、潮汐死光破(組合技)、滿月潮汐‧月神降臨(大招)
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, TAU = Math.PI * 2;
   const st = (k) => D.state(k);
@@ -221,4 +221,4 @@
     },
     hit(e) { }
   });
-})();
+});

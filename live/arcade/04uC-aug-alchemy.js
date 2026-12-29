@@ -3,7 +3,7 @@
    共同語彙:玻璃器皿(燒瓶、坩堝、蒸餾管)、液態金屬(汞、鉛、金、銀、銅)、鍊金符號 🜍☿♄♃♂♀☽☉、四階色(黑白黃紅)。
    每一招主角不同:硫瓶、汞珠、鹽晶殼、鉛球、錫箔、鐵屑、銅紋、月銀棱晶、金光尺、坩堝環、王水池…
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, A = X.aug, TAU = Math.PI * 2, V = ArcVfx;
   const st = (k) => D.state('aug:' + k);
@@ -218,4 +218,4 @@
 
   const K = { alStone: 0.55, alNigredo3: 0.55, alAlbedo3: 0.55, alCitrin3: 0.6, alOpus: 0.55, alWedding: 0.6 };
   Object.keys(K).forEach(id => { if (A[id]) A[id].k = K[id]; });
-})();
+});

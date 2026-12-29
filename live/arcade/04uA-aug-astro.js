@@ -3,7 +3,7 @@
    共同語彙:星座連線(亮星 + 細線)、黃道符號、實體行星(有雲帶/坑紋的球)、星塵。
    每一招主角不同:羊角、獅鬃、半人馬弓、蟹殼、蠍尾、雙魚、秤盤、水瓶、牛角、麥穗、山羊角、九大行星…
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, A = X.aug, TAU = Math.PI * 2, V = ArcVfx;
   const st = (k) => D.state('aug:' + k);
@@ -320,4 +320,4 @@
 
   const K = { aRealmFire: 0.55, aRealmWater: 0.55, aRealmAir: 0.55, aRealmEarth: 0.55, aSunThrone: 0.55, aNova: 0.55, aNine: 0.6, aGreatConj: 0.6 };
   Object.keys(K).forEach(id => { if (A[id]) A[id].k = K[id]; });
-})();
+});

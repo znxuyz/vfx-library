@@ -3,7 +3,7 @@
    十天干用山海經的神物(建木、纏龍藤、金烏、燭龍、不周山、息壤、干將、莫邪、北冥之鯤、甘霖淨瓶),
    十二生肖做成 2 格上下的實體塑像(青銅、玉、瓷、漆金),組合技與大招把這些主角組起來。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on || !ArcDirector.X.pop) return;
   const D = ArcDirector, X = D.X, V = ArcVfx, M = X.M, Gm = X.G, add2 = X.add2, TAU = Math.PI * 2;
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -176,4 +176,4 @@
     X.later(0.8, () => { const p = bird({ slim: 1, m: M.silver({ c: 0x4a6a90, e: 0xb0e0ff, glow: 0.15 }), span: 5, wc: 0x6090d0, we: 0xe0f0ff }); X.pop(p, 1.4, (t) => { const q = H(); p.position.set(q.x, 3.2, q.z - 1.5); p.rotation.set(-0.9, Math.PI, 0); p.userData.w.flap(Math.sin(t * 6) * 0.5 + 0.3, 0); }, { s: 1.3 }); }); },
     bullet(b) { const f = X.ofB(b, 1.0), s = sword(1.6, M.silver({ c: 0xd0d8e8, e: 0xa0d0ff, glow: 0.2 }), gilt()); X.put(s, 2.4, (k, t) => { const p = f(); if (!p) { s.visible = false; return; } s.position.copy(p); s.rotation.set(Math.PI / 2, 0, 0); s.rotation.order = 'YXZ'; s.rotation.y = Math.atan2(b.vx || 0, b.vz || -1); s.scale.setScalar(1.1); }); } });
   if (X.aug.gzTigerPig) X.aug.gzTigerPig.k = 0.35;
-})();
+});

@@ -22,7 +22,7 @@
 
    特效庫試招台 ?leg=1、錄招時 ARC_LEGEND 開;正式遊戲 3.68.0 起由 04s2-vfx-v2.js 決定(預設開,設定可換回原本的)。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || typeof ArcVfx === 'undefined') return;
   const D = ArcDirector, V = ArcVfx;
   let on = false;
@@ -1244,4 +1244,4 @@
   X.augK = 0.62;
   ['energy', 'ribbonMat', 'circleMat', 'groundMat', 'glyphMat', 'ringMat', 'featherMat'].forEach(nm => { const f = X[nm]; if (!f) return; X[nm] = function () { const m = f.apply(this, arguments); if (X._ak && m && m.uniforms && m.uniforms.uI) m.uniforms.uI.value *= X._ak; return m; }; });
   X.add = add; X.pre = pre;
-})();
+});

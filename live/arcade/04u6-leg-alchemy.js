@@ -2,7 +2,7 @@
    秘儀地城 · 典藏層:煉金(04u6)
    ☿ 流銀(單卡)、點石成金(組合技)、紅化大成‧不死鳥(大招)
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, TAU = Math.PI * 2;
   const st = (k) => D.state(k);
@@ -162,4 +162,4 @@
       X.burst(e.x, y, e.z, { n: 8, speed: 4, c: 0xffe0a0, c1: 0xff3000, I: 2.6, size: 0.05, shape: 'spark', stretch: 1.3, life: 0.3, drag: 2 });
     }
   });
-})();
+});

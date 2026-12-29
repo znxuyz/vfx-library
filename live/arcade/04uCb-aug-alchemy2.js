@@ -4,7 +4,7 @@
    硫磺晶簇、汞珠、鹽晶方塊、鉛球、錫盾、鐵釘、赤銅鏡、月銀、金錠、坩堝、燒瓶、蒸餾器、鐘罩、研缽、酒桶、琥珀晶塊、
    鋼針、青銅巨人、汞齊、渡鴉、白鴿、黃金螺旋、紅丹、賢者之石、煉金爐、日王月后。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on || !ArcDirector.X.pop) return;
   const D = ArcDirector, X = D.X, V = ArcVfx, M = X.M, Gm = X.G, add2 = X.add2, TAU = Math.PI * 2;
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -171,4 +171,4 @@
   /* 化學婚禮:日王(金日輪)與月后(銀新月)沿 8 字形交錯飛,各 2 格 */
   add2('alWedding', { zone(z) { if (!once('alWedding', 3)) return; const life = Math.min(6, z.life || 6), sun = sunDisc(0.6, goldM({ glow: 0.35 })), moon = Gm.crescent(0.9, 0.1, 0.16, chrome({ c: 0xd8e0f0 }));
     [[sun, 0], [moon, Math.PI]].forEach(([o, ph]) => X.pop(o, life, (t) => { const h = H(), a = t * 1.6 + ph; o.position.set(h.x + Math.sin(a) * 2.6, 1.8 + 0.3 * Math.sin(t * 3 + ph), h.z + Math.sin(a * 2) * 1.2); fc(o); o.rotateZ(t * (ph ? -1 : 1)); }, { s: 1.2, in: 0.3 })); } });
-})();
+});

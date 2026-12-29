@@ -3,7 +3,7 @@
    共同語彙:翻轉的實體塔羅牌(金邊牌框 + 牌面符號 + 羅馬數字)、星座線、金色聖光。
    每一招的主角各自不同(權杖、聖杯、天秤、鎖鏈、高塔、月輪、日輪…),節奏跟著真的傷害事件。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, A = X.aug, TAU = Math.PI * 2;
   const st = (k) => D.state('aug:' + k);
@@ -412,4 +412,4 @@
 
   const K = { tBabel: 0.5, tDoom: 0.55, tKarma: 0.55, tGenesis: 0.55, world: 0.55, tReverse: 0.55, tCrown: 0.55 };
   Object.keys(K).forEach(id => { if (A[id]) A[id].k = K[id]; });
-})();
+});

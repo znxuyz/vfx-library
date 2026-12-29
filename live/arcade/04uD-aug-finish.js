@@ -6,7 +6,7 @@
    - 碎片形狀照流派(盧恩石屑、塔羅卡片、易經爻條、占星星點、干支墨點、煉金液滴),
    - 規模照單卡/組合技/大招放大。
    典藏 18 招本身不加。每招每 0.45 秒最多一次;低畫質只留餘印和一半的碎片。 */
-(function () {
+arcVfx2Defer(function () {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, TAU = Math.PI * 2;
   const PAL = [
@@ -78,4 +78,4 @@
   };
   const init0 = ArcVfx.init;
   ArcVfx.init = function () { try { build(); } catch (er) { console.warn('finish', er); } return init0.apply(this, arguments); };
-})();
+});

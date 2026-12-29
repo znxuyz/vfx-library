@@ -7,7 +7,7 @@
    - 會動的部位(腿、翅膀、尾巴、下顎、尾節)是獨立網格,掛在關節上:X.creature() 回傳的群組有 userData.anim(t, 速度)。
    - 同一種生物的網格只算一次(快取),之後每次出招只複製。低畫質時網格解析度降一半。
    - 材質:MeshStandardMaterial + 頂點色 + 邊緣光(Fresnel)。純模型檢視時照樣看得到。 */
-(function () {
+arcVfx2Defer(function () {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on || typeof THREE === 'undefined') return;
   const X = ArcDirector.X, V = ArcVfx, TAU = Math.PI * 2;
   /* ───────── SDF 基本形 ───────── */
@@ -683,4 +683,4 @@
      第一次放招就不用當場建模。之後新增生物時清單沒有也沒關係,只是第一次放會當場算。 */
   X.PREWARM = [["bird",{"beakL":0.66,"wing":{"c":16777215,"c2":15660287,"e":11587839,"eI":0.3}}],["bird",{"hook":1,"wing":{"c":1578527,"c2":2302252,"e":1714708,"eI":0.25}}],["bird",{"slim":false,"legs3":false,"crest":true,"wattle":true,"tail":"sickle","wing":{"c":16756800,"c2":14721072,"e":16773312,"eI":0.35}}],["bird",{"slim":true,"legs3":false,"crest":false,"wattle":false,"tail":"fan","wing":{"c":6328528,"c2":4876944,"e":14741759,"eI":0.35}}],["bird",{"slim":true,"legs3":true,"crest":false,"wattle":false,"tail":"long","wing":{"c":16748576,"c2":15245344,"e":16769184,"eI":0.35}}],["bull",null],["bull",{"gait":"charge"}],["bull",{"hump":1,"gait":"charge"}],["capricorn",null],["cat",{"gait":"pounce"}],["cat",{"lion":1,"gait":"pounce"}],["cat",{"lion":1,"gait":"walk"}],["cloud",{"n":3}],["cloud",{"n":4}],["cloud",{"n":5}],["conch",{}],["crab",null],["dog",null],["dragonHead",null],["fish",{"koi":1,"barbel":1,"len":1}],["fish",{"scales":1,"len":1}],["fish",{"whale":1,"len":2}],["giftBox",{}],["golem",null],["hammer",{"len":1.1,"head":0.5}],["hammer",{"len":1.15,"head":0.5}],["hammer",{"len":1.5,"head":0.55}],["hand",null],["horse",null],["human",{"hair":1}],["human",{"robe":1,"crown":1,"hair":1,"long":1}],["human",{"robe":1,"crown":1,"hair":1}],["human",{"robe":1,"hair":1,"long":1}],["monkey",null],["mountain",{}],["pig",null],["polearm",{"kind":"spear"}],["polearm",{"kind":"three"}],["polearm",{"kind":"two"}],["rabbit",null],["ram",{"gait":"charge"}],["ram",{"goat":1,"gait":"walk"}],["rat",null],["scorpTail",null],["snakeHead",null],["sphinx",null],["throne",{}],["wheat",{}]];
   if (typeof setTimeout !== 'undefined') setTimeout(() => { try { X.prewarm(X.PREWARM); } catch (e) { } }, 2000);
-})();
+});

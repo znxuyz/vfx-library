@@ -4,7 +4,7 @@
    用實體造型(打光的石、金屬、木、冰)做出輪廓,尺寸 1.5~3 格,跟首批 18 招的劍、鐮刀同一個量級。
    和第一輪的同名事件一起跑(先第一輪、再這裡)。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, A = X.aug, TAU = Math.PI * 2, V = ArcVfx;
   const st = (k) => D.state('aug2:' + k);
@@ -230,4 +230,4 @@
     X.pop(g, 1.6, (t) => { const h = X.hero(), ph = [0, 0.3, 0.6].reduce((a, s0) => a + Math.max(0, 1 - Math.abs(t - s0 - 0.02) / 0.1), 0); g.position.set(h.x, 3.2, h.z - 0.8); g.rotation.set(0, 0, -0.4 + 1.0 * Math.min(1, ph)); }, { s: 1.4 }); } });
   /* 烈焰戰車:第一輪加強層的火柱太亮、蓋住車身(12-29 看圖),把這招的加強層亮度再壓低 */
   if (X.aug.fireChariot) X.aug.fireChariot.k = 0.3;
-})();
+});

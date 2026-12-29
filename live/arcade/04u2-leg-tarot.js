@@ -2,7 +2,7 @@
    秘儀地城 · 典藏層:塔羅(04u2)
    XIII 死神(單卡)、星光審判(組合技)、宇宙超新星大爆炸(大招)
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, TAU = Math.PI * 2;
   const st = (k) => D.state(k);
@@ -215,4 +215,4 @@
       X.p({ x: e.x, y, z: e.z, life: 0.16, c: 0xffffff, c1: 0x9a70ff, I: 2.2, size: 0.9, size1: 0.2, shape: 'star' });
     }
   });
-})();
+});

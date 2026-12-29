@@ -4,7 +4,7 @@
    這裡用 04u7c 的建模工具重做,並用 X.swap2 換掉那幾招前幾輪的主體(第一輪的光效、粒子、地面圈全部保留)。
    方向規範:模型臉朝 +Z;出場時 rotation.y = 施法方向(或飛行方向),所以衝鋒、飛行、攻擊都朝真正的目標。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on || !ArcDirector.X.beast) return;
   const D = ArcDirector, X = D.X, V = ArcVfx, M = X.M, Gm = X.G, TAU = Math.PI * 2, sw = X.swap2;
   const H = () => X.hero(), fc = X.faceCam, B = X.beast;
@@ -161,4 +161,4 @@
     [[1, { skin: 0xf0c8a0, cloth: 0xb02818, trim: 0xf0c040, hair: 0x6a3a10, crown: 0xf0c040 }, {}, 0xffc040], [-1, { skin: 0xf0dccc, cloth: 0x3a5ab0, trim: 0xd0d8e8, hair: 0x2a2a3a, crown: 0xd8e0f0 }, { long: 1 }, 0xc0d8ff]].forEach(([sd, pal, o2, rc]) => {
       const g = X.creature('human', { pal, opt: Object.assign({ robe: 1, crown: 1, hair: 1 }, o2), mat: { rim: rc, rimK: 0.8 } }); const disc = sd > 0 ? Gm.disc(0.62, 0.06, M.gold({ c: 0xf0b030, glow: 0.5 })) : Gm.crescent(0.62, 0.08, 0.12, M.silver({ c: 0xd8e0f0, glow: 0.4 })); disc.position.set(0, 1.8, -0.22); g.add(disc);   /* 日輪像光環一樣立在國王頭後(面朝前),月牙立在王后頭後 */
       X.showCreature(g, life, (t) => { const h = H(); g.position.set(h.x + sd * 1.5, 0, h.z - 0.4); g.rotation.y = -sd * 0.35; if (sd < 0) disc.rotation.z = 0.3 * Math.sin(t * 0.8); }, { s: 1.1, in: 0.4 }); }); } });
-})();
+});

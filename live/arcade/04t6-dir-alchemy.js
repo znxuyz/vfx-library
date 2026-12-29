@@ -4,7 +4,7 @@
    材質語言:玻璃瓶、液態金屬、晶析、坩堝;動作:加熱、溶解、分離、相變、催化。
    黑化 / 白化 / 黃化 / 紅化是不同的物態與過程,不只是換色。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined') return;
   const D = ArcDirector, S = D.S;
   const TAU = Math.PI * 2;
@@ -490,4 +490,4 @@
     zone() { }, shock() { }, hit() { }
   };
 
-})();
+});

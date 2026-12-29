@@ -3,7 +3,7 @@
    戰神(單卡)、絕對零度(組合技)、諸神黃昏‧曜日斬(大招)
    原本的特效全部保留,這裡疊上的是每張牌自己的主體與演出。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, TAU = Math.PI * 2;
   const T = () => THREE;
@@ -264,4 +264,4 @@
       X.p({ x: e.x, y: X.eh(e), z: e.z, life: 0.2, c: 0xffffff, c1: 0x80d0ff, I: 2.4, size: 0.9, size1: 0.3, shape: 'star' });
     }
   });
-})();
+});

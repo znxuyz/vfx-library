@@ -20,9 +20,27 @@
    不畫次要的粒子。每個入口都包 try/catch,特效出錯不會讓遊戲停下來。
 ============================================ */
 
-const ArcDirector = { on: false, S: {}, art: {}, ver: '0.86.1' };
+/* 3.68.1:正式網站的 three.js 是進遊戲才載的(PetRoom.loadThree),網頁剛打開時還沒有 THREE。
+   04t / 04u 每一支都包在 arcVfx2Defer(...) 裡:已經有 THREE(特效庫、測試)就馬上裝;
+   還沒有就排隊,等 ArcGame.buildScene 在 ArcVfx.init 之前叫 arcVfx2Defer.flush() 才照原本順序裝上。
+   裝的時候出錯記在 arcVfx2Defer.errs(04uY 看到就換回原本的特效)。 */
+var arcVfx2Defer = (() => {
+  const q = [];
+  const runOne = f => { try { f(); } catch (e) { d.errs.push(String((e && e.message) || e)); } };
+  const d = f => { if (typeof THREE !== 'undefined' && !q.length) runOne(f); else q.push(f); };
+  d.errs = [];
+  d.pending = () => q.length;
+  d.flush = () => {
+    if (typeof THREE === 'undefined') return false;
+    while (q.length) runOne(q.shift());
+    return true;
+  };
+  return d;
+})();
 
-(() => {
+const ArcDirector = { on: false, S: {}, art: {}, ver: '0.86.2' };
+
+arcVfx2Defer(() => {
   if (typeof ArcVfx === 'undefined') return;
   const V = ArcVfx, D = ArcDirector;
   try {
@@ -566,4 +584,4 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.86.1' };
     K.hero = () => { const G = V.G; return G ? { x: G.p.x, z: G.p.z, a: G.p.face } : { x: 0, z: 0, a: 0 }; };
     return K;
   }
-})();
+});

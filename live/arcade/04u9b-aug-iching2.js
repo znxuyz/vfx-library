@@ -4,7 +4,7 @@
    八卦掌的青銅巨掌、坤的黃土城牆、離的青銅鼎、坎的水龍、巽的摺扇、艮的山石、兌的玉葫蘆、太極的陰陽盤……
    陰陽記號照舊在怪身上(第一輪);這一層只負責「看得見的主角」,不加額外大爆光。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on || !ArcDirector.X.pop) return;
   const D = ArcDirector, X = D.X, V = ArcVfx, M = X.M, Gm = X.G, add2 = X.add2, TAU = Math.PI * 2;
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -133,4 +133,4 @@
       X.pop(g, life, (t) => { const q = H(); g.position.set(q.x + (p.x - h.x), 0, q.z + (p.z - h.z)); g.rotation.y = t * 0.3 + i; for (let j = 0; j < P.count; j++) { const x = P0[j * 3]; P.array[j * 3 + 2] = Math.sin(x * 4 - t * 12 + i) * 0.18 * (x + 0.7); } P.needsUpdate = true; }, { s: 1 }); });
     const cloud = new THREE.Group(), cm = M.stone({ c: 0x4a5060, e: 0x80c0ff, vein: 0.3, metal: 0 }); for (let i = 0; i < 9; i++) { const b = Gm.ball(0.6 + (i % 3) * 0.2, cm), a = i / 9 * TAU; b.position.set(Math.cos(a) * 1.4, (i % 2) * 0.2, Math.sin(a) * 0.8); cloud.add(b); }
     X.pop(cloud, life, (t) => { const q = H(); cloud.position.set(q.x, 4.4, q.z - 1.2); cloud.rotation.y = t * 0.4; }, { s: 1.1, in: 0.5 }); } });
-})();
+});

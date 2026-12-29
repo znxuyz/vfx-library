@@ -4,7 +4,7 @@
    愚者的骰子、魔術師的權杖與無限符號、女祭司的雙柱與新月冠、皇后的向日葵、皇帝的權杖、教皇的交叉鑰匙……
    造型都照牌面的符號;機制(段數、時停、反彈…)用造型的動作表現,不加額外大爆光。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on || !ArcDirector.X.pop) return;
   const D = ArcDirector, X = D.X, V = ArcVfx, M = X.M, Gm = X.G, add2 = X.add2, TAU = Math.PI * 2;
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -209,4 +209,4 @@
   /* 末日審判‧月蝕:時停時,場中上空一輪 4 格大的血月(紅黑球 + 裂紋),引爆時碎成月片 */
   add2('tDoom', { zone(z) { const s = D.state('aug2:doom'); if (s.t != null && X.now - s.t < 1) return; s.t = X.now; const life = 2.2, m = new THREE.Mesh(new THREE.SphereGeometry(1.6, 28, 20), M.dark({ c: 0x501020, e: 0xff3040, vein: 2.2, ns: 3, rimK: 2.6 }));
     const h = H(); X.pop(m, life, (t) => { m.position.set(h.x + 3.2, 3.4, h.z - 1.6); m.rotation.y = t * 0.3; }, { s: 0.75, in: 0.5, out: 0.35 }); } });
-})();
+});

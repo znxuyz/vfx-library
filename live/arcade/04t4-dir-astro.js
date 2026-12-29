@@ -4,7 +4,7 @@
    材質語言:準確的星座連線、刻紋行星、流線光軌;動作:追蹤、星軌、熱度收放、引力。
    同一個 fx(aFire / aWater / aAir / aEarth)的不同星座各有自己的主體,不只是同一個元素色。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined') return;
   const D = ArcDirector, S = D.S;
   const TAU = Math.PI * 2;
@@ -816,4 +816,4 @@
     hit(e) { if (!throttle(e, '_n9', 0.4)) return; const K = D.K; K.p({ x: e.x, y: K.eh(e), z: e.z, cell: 'flare', color: 0xfff0b0, size: 1.1, size1: 0.2, life: 0.12 }); K.spray(e.x, K.eh(e), e.z, { n: 4, cell: 'twinkle', color: 0xffffff, color1: 0xffc040, speed: 3, size: 0.25, size1: 0.03, life: 0.3 }); }
   };
 
-})();
+});

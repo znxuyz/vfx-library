@@ -5,7 +5,7 @@
    這一層把它們換成建模工具做的道具(雲、山、海螺、王座、長柄兵器、麥束、禮盒、戰鎚),光效照舊。
    每個道具都回答:它是什麼、為什麼在這招、玩家能不能一眼認出來。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on || !ArcDirector.X.creature || !ArcDirector.X.swap2) return;
   const D = ArcDirector, X = D.X, V = ArcVfx, M = X.M, Gm = X.G, TAU = Math.PI * 2, sw = X.swap2;
   const H = () => X.hero();
@@ -114,4 +114,4 @@
   sw('alPewter', { cast(G, ctx) { const a = aimOf(G, ctx), g = new THREE.Group(), c = P('hammer', { head: 0x9a9ea8, band: 0x6a6e78, wood: 0x4a3020, grip: 0x2a1a12 }, { len: 1.5, head: 0.55 }, { rim: 0xc0d0ff, metal: 0.65, rough: 0.35 });
     c.position.y = 1.1; g.add(c); g.userData.mats = c.userData.mats;
     X.showCreature(g, 1.0, (t) => { const h = H(), s = t < 0.45 ? -0.6 * X.ease.out(t / 0.45) : -0.6 + 2.2 * X.ease.in(X.seg(t, 0.45, 0.55)); g.position.set(h.x, 0.2, h.z); g.rotation.set(s, a, 0, 'YXZ'); }, { s: 1.25, in: 0.05 }); } });
-})();
+});

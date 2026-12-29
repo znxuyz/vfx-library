@@ -7,7 +7,7 @@
    ArcDirector.P.xxx(o) 回傳一個 THREE.Group(或材質、貼圖),由各流派的導演放進場景。
 ============================================ */
 
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined') return;
   const D = ArcDirector, P = D.P = {};
   const K = () => D.K;
@@ -292,10 +292,10 @@
     g.computeVertexNormals(); return g;
   });
   P.leafGeo = () => K().geo('goldleaf', () => K().extrude([[0, 0], [0.12, 0.03], [0.16, 0.14], [0.05, 0.2], [-0.06, 0.13]], 0.01, 0));
-})();
+});
 
 /* ═════════ 共用的演出段落(各派拿來組合,不是通用層) ═════════ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined') return;
   const D = ArcDirector, P = D.P, F = D.F = {};
   const K = () => D.K;
@@ -356,11 +356,11 @@
     const k = K();
     k.spray(x, y, z, Object.assign({ n: 8, cell: 'shard', color: 0xffffff, color1: 0x8080ff, speed: 5, size: 0.4, size1: 0.15, life: 0.5, grav: -10, spin: 10, blend: 1, up: 0.6 }, o || {}));
   };
-})();
+});
 
 /* ═════════ 共用演出段落 · 二(0.74):跟隨、地刺、冰殼、頭頂圖記、閃電、繩索、地面波 ═════════
    這些是「零件」,每一招自己決定用哪幾個、怎麼排拍子、配什麼主體形狀;不是一個萬用特效。 */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined') return;
   const D = ArcDirector, P = D.P, F = D.F;
   const K = () => D.K;
@@ -545,4 +545,4 @@
     const k = K();
     return k.mesh(P.runeGeo(name, o.w || 0.12, o.d || 0.08), k.solid({ c: o.c || 0x2a2018, e: o.e || 0xffc860, glow: o.glow == null ? 1 : o.glow, rim: o.rim == null ? 0.6 : o.rim, dis: o.dis || 0 }), { s: o.s || 1, ro: o.ro });
   };
-})();
+});

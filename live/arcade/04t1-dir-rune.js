@@ -4,7 +4,7 @@
    材質語言:凹刻符石、鍛造青銅、北地木紋;動作:重斬、根脈、符文鑄造。
    每一招都用自己那個符文的刻痕(P.RUNES),不用同一個圓陣代表所有符文。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined') return;
   const D = ArcDirector, S = D.S, F = D.F;
   const TAU = Math.PI * 2;
@@ -1308,4 +1308,4 @@
 
   /* 給其他流派共用的小工具(貼圖、地上符記、找怪…) */
   Object.assign(F, { runeTex, canvasTex, iconTex, sigil, zoneAlive, enemyAt, stoneMat, jitter, rootCrown, horseRun, featherGeo, coinGeo, cupGeo, wheelGeo, footTex, hoofTex });
-})();
+});

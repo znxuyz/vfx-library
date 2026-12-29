@@ -4,7 +4,7 @@
    材質語言:青銅、玉石、雲紋、神獸、神兵;動作:動物步態 / 翼展、五行嬗變、神話場面。
    金烏三足、燭龍龍首、干將 / 莫邪劍這些主體要清楚。
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined') return;
   const D = ArcDirector, S = D.S;
   const TAU = Math.PI * 2;
@@ -647,4 +647,4 @@
     hit(e) { if (e.st && e.st.slow && e.st.slow.t > 0 && throttle(e, '_qeV', 0.95)) vineCoil(e, 0.9, 0x4a3018); }
   };
 
-})();
+});

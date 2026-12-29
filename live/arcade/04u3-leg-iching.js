@@ -2,7 +2,7 @@
    秘儀地城 · 典藏層:易經(04u3)
    ☳ 震(單卡)、蒸汽大爆炸(組合技)、九天玄雷巨捲風(大招)
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, TAU = Math.PI * 2;
   const st = (k) => D.state(k);
@@ -173,4 +173,4 @@
       X.p({ x: e.x, y: X.eh(e), z: e.z, life: 0.1, c: 0xffffff, c1: 0x7a90ff, I: 1.8, size: 0.6, size1: 0.2, shape: 'star' });
     }
   });
-})();
+});

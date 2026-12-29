@@ -3,7 +3,7 @@
    共同語彙:青銅與玉(實體金屬、玉環)、天干地支篆字、祥雲、五行色(木青、火赤、土黃、金白、水玄)。
    每一招主角不同:建木、藤龍、金烏、燭龍、天柱、神土、干將莫邪、北冥鯤、甘霖、十二生肖…
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, A = X.aug, TAU = Math.PI * 2, V = ArcVfx;
   const st = (k) => D.state('aug:' + k);
@@ -259,4 +259,4 @@
 
   const K = { gzSanWater: 0.55, gzSanWood: 0.55, gzSanMetal: 0.6, gzQiHeaven: 0.45, gzQiEarth: 0.55, gzQiHuman: 0.55 };
   Object.keys(K).forEach(id => { if (A[id]) A[id].k = K[id]; });
-})();
+});

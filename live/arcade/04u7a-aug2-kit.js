@@ -6,7 +6,7 @@
    X.faceCam(g)                     讓平面主體正對鏡頭(遊戲鏡頭是後上方 58 度)
    X.add2(id, h)                    在第一輪加強層後面再接一層(同名事件都跑)
 ============================================ */
-(() => {
+arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, A = X.aug, V = ArcVfx, TAU = Math.PI * 2;
   X.faceCam = (g) => { const c = V.G && V.G.camera; if (c) g.quaternion.copy(c.quaternion); return g; };
@@ -106,4 +106,4 @@
     /* 戰車:車廂 + 兩輪,車頭朝 +z */
     chariot: (mb, mw) => { const g = new THREE.Group(); const box = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.8, 18, 1, true, -Math.PI / 2, Math.PI), mb); box.position.y = 0.75; g.add(box); const floor = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.1, 0.9), mb); floor.position.set(0, 0.38, -0.3); g.add(floor); const wh = [-1, 1].map(sd => { const w = new THREE.Group(); w.add(new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.08, 8, 28), mw)); for (let i = 0; i < 6; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.2, 0.05), mw); sp.rotation.z = i * Math.PI / 6; w.add(sp); } w.position.set(sd * 0.95, 0.62, -0.2); w.rotation.y = Math.PI / 2; g.add(w); return w; }); g.userData.wheels = wh; return g; }
   };
-})();
+});
