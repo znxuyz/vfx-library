@@ -56,7 +56,7 @@ p.lead{color:#a9a2c4;font-size:13.5px;margin:0 0 10px}
       const ln = el('a', '', '並排看 ›'); ln.href = 'compare.html?set=leg&s=' + k.s + '&id=' + encodeURIComponent(k.id); top.append(ln);
       r.append(top);
       const c = el('div', 'cells');
-      [['批次', a.batch], ['畫面驗收', a.vis], ['對照 18 招', a.cmp], ['音效與傷害時間點', a.tim], ['低畫質', a.low]].forEach(([h, v]) => { const s = el('span'); s.append(el('b', '', h + ':')); s.append(' ' + (v || '—')); c.append(s); });
+      [['批次', a.batch], ['畫面驗收', a.vis], ['對照 18 招', a.cmp], ['命中收尾', a.fin], ['音效與傷害時間點', a.tim], ['低畫質', a.low]].forEach(([h, v]) => { const s = el('span'); s.append(el('b', '', h + ':')); s.append(' ' + (v || '—')); c.append(s); });
       r.append(c);
       if (a.note) r.append(el('div', 'note', a.note));
       L.append(r);
