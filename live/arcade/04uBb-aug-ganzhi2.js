@@ -58,9 +58,9 @@
   add2('jia', { cast(G, ctx) { const f = X.front(G, ctx, 2.6), t = bigTree(5, woodM({ c: 0x5a3a20 }), jadeM({ c: 0x4a9a40, e: 0xd0ffa0, glow: 0.2 })); X.pop(t, 1.4, (tt) => { t.position.set(f.x, 0, f.z); t.scale.y = 1; t.position.y = -4 * (1 - X.ease.out(X.seg(tt, 0, 0.35))); }, { s: 1, in: 0 }); } });
 
   /* 乙 纏龍藤:鎖定處一條 2.6 格高、像龍一樣盤上去的實體青藤(螺旋粗藤 + 葉片 + 藤首) */
-  add2('yi', { zone(z) { if (!once('yi', 1)) return; const life = Math.min(3, z.life || 3), pts = []; for (let i = 0; i <= 40; i++) { const k = i / 40; pts.push(V3(Math.cos(k * TAU * 2.5) * (0.9 - k * 0.4), k * 2.6, Math.sin(k * TAU * 2.5) * (0.9 - k * 0.4))); } const g = new THREE.Group(), m = jadeM({ c: 0x3a8a30 }); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.17, 6, false), m));
+  add2('yi', { zone(z) { if (!once('yi', 1)) return; const life = Math.min(3, z.life || 3), pts = []; for (let i = 0; i <= 40; i++) { const k = i / 40; pts.push(V3(Math.cos(k * TAU * 2.5) * (0.9 - k * 0.4), k * 2.6, Math.sin(k * TAU * 2.5) * (0.9 - k * 0.4))); } const g = new THREE.Group(), m = woodM({ c: 0x4a3a1a, e: 0xc0ff80, vein: 1.4 }); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.17, 6, false), m));
     for (let i = 0; i < 8; i++) { const p = pts[i * 5], l = Gm.ball(0.18, jadeM({ c: 0x6ac040 })); l.scale.set(1.4, 0.3, 0.7); l.position.copy(p); l.rotation.y = i; g.add(l); } const hd = Gm.ball(0.16, m); hd.position.copy(pts[40]); g.add(hd);
-    X.pop(g, life, (t) => { g.position.set(z.x, 0, z.z); g.rotation.y = t * 0.5; g.scale.set(1.4, 1.4 * (X.ease.out(X.seg(t, 0, 0.4)) + 0.001), 1.4); }, { s: 1, in: 0 }); } });
+    X.pop(g, life, (t) => { g.position.set(z.x, 0, z.z); g.rotation.y = t * 0.5; g.scale.set(1.9, 1.9 * (X.ease.out(X.seg(t, 0, 0.4)) + 0.001), 1.9); }, { s: 1, in: 0 }); } });
 
   /* 丙 金烏:追蹤火球是一隻 2 格展翼的實體三足金烏 */
   add2('bing', { bullet(b) { if ((b.r || 0.4) < 0.3) return; const f = X.ofB(b, 1.2), g = bird({ m: gilt({ c: 0xe8a020 }), legs: 3, span: 2.6, wc: 0xff9020, we: 0xffe0a0 });
@@ -103,7 +103,9 @@
   /* 卯 月兔:替身是一隻 1.6 格的白玉月兔(長耳)捧著玉杵,身後一輪銀月 */
   add2('rabbit', { cast() { const h = H(), life = 2.5; stand('rabbit', life, 1.7, () => ({ x: h.x, z: h.z, a: Math.PI })); const moon = Gm.disc(1.1, 0.1, M.silver({ c: 0xe0e8f8, glow: 0.35 })); X.pop(moon, life, () => { moon.position.set(h.x, 2.4, h.z - 0.8); fc(moon); moon.rotateX(Math.PI / 2); }, { s: 1, in: 0.3 }); } });
   /* 巳 騰蛇:追蹤騰蛇是一條 3 格長的實體赤鱗蛇(蛇頭 + 七節身) */
-  add2('snake', { bullet(b) { const f = X.ofB(b, 0.6), g = new THREE.Group(), m = lacq({ c: 0xc03020, e: 0xffd070 }), hd = Gm.ball(0.28, m); hd.scale.set(0.9, 0.7, 1.4); g.add(hd); const segs = []; for (let i = 0; i < 8; i++) { const s = Gm.ball(0.22 - i * 0.018, m); g.add(s); segs.push(s); } const hist = [];
+  add2('snake', { cast() { const h = H(), pts = []; for (let i = 0; i <= 40; i++) { const k = i / 40; pts.push(V3(Math.cos(k * TAU * 2.2) * 0.55 * (1 - k * 0.4), 0.2 + k * 2.4, Math.sin(k * TAU * 2.2) * 0.55 * (1 - k * 0.4))); } const g = new THREE.Group(), m = lacq({ c: 0xc03020, e: 0xffd070, glow: 0.2 }); g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.15, 8, false), m)); const hd = Gm.ball(0.26, m); hd.scale.set(1, 0.7, 1.5); hd.position.copy(pts[40]); hd.position.y += 0.1; g.add(hd);
+    X.pop(g, 0.9, (t) => { g.position.set(h.x - 0.9, 0, h.z - 0.3); g.rotation.y = t * 2; }, { s: 1.2, in: 0.15 }); },
+    bullet(b) { const f = X.ofB(b, 0.6), g = new THREE.Group(), m = lacq({ c: 0xc03020, e: 0xffd070 }), hd = Gm.ball(0.28, m); hd.scale.set(0.9, 0.7, 1.4); g.add(hd); const segs = []; for (let i = 0; i < 8; i++) { const s = Gm.ball(0.22 - i * 0.018, m); g.add(s); segs.push(s); } const hist = [];
     X.put(g, 2, (k, t) => { const p = f(); if (!p) { g.visible = false; return; } hist.unshift(p.clone()); if (hist.length > 40) hist.pop(); hd.position.copy(p); hd.rotation.y = Math.atan2(b.vx || 0, b.vz || -1); segs.forEach((s, i) => { const q = hist[Math.min(hist.length - 1, (i + 1) * 2)]; s.position.copy(q); s.position.x += Math.sin(t * 14 + i) * 0.12; }); g.scale.setScalar(1); hd.scale.set(1.8, 1.4, 2.8); segs.forEach((q, i) => q.scale.setScalar(1.8)); }); } });
   add2('horse', { cast(G, ctx) { const a = X.aim(G, ctx), h = H(), e = X.at(h.x, h.z, a, 4.5); stand('horse', 0.55, 1.8, (t) => { const k = Math.min(1, t / 0.45); return { x: h.x + (e.x - h.x) * k, z: h.z + (e.z - h.z) * k, a }; }, (t, o) => o.run(t, 22)); } });
   /* 未 祥羊:身邊一頭 1.8 格的白瓷祥羊(金捲角),背上一枚如意 */
@@ -126,9 +128,9 @@
   add2('gzHeWater', { slash() { if (!once('gzHeWater', 0.8)) return; const h = H(), a = h.a, g = new THREE.Group(); for (let i = -3; i <= 3; i++) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.28, 8, 14, Math.PI * 1.2), waterM()); w.rotation.set(0, Math.PI / 2, 0); w.position.set(i * 0.6, 0.6, 0); g.add(w); const foam = Gm.ball(0.22, porc({ c: 0xffffff })); foam.position.set(i * 0.6, 1.4, 0.4); g.add(foam); }
     X.pop(g, 0.9, (t) => { const k = X.ease.out(X.seg(t, 0, 0.5)); g.position.set(h.x + Math.sin(a) * (1 + 3 * k), 0, h.z + Math.cos(a) * (1 + 3 * k)); g.rotation.y = a; }, { s: 1.2 }); } });
   /* 丁壬合‧萬木森羅:最後中排末端長出一棵 3.5 格的神木 */
-  add2('gzHeWood', { cast(G, ctx) { const f = X.front(G, ctx, 3.6), t = bigTree(4.2, woodM(), jadeM({ c: 0x4a9a40, glow: 0.25 })); X.pop(t, 1.8, (tt) => { t.position.set(f.x, -4.2 * (1 - X.ease.out(X.seg(tt, 0.5, 0.85))), f.z); }, { s: 1, in: 0 }); } });
+  add2('gzHeWood', { cast(G, ctx) { const f = X.front(G, ctx, 3.6), t = bigTree(5.2, woodM({ c: 0x6a4020, e: 0xffd080 }), jadeM({ c: 0x8ad040, e: 0xf0ffb0, glow: 0.35 })); X.pop(t, 1.8, (tt) => { t.position.set(f.x, -4.2 * (1 - X.ease.out(X.seg(tt, 0.03, 0.3))), f.z); }, { s: 1.15, in: 0 }); } });
   /* 戊癸合‧天火流星:鎖定處砸下一顆 1.6 格的燃燒隕石(岩殼 + 熔岩紋) */
-  add2('gzHeFire', { zone(z) { if (!once('gzHeFire', 1)) return; const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.8, 1), rockM({ c: 0x4a2a20, e: 0xff5010, vein: 2.2 })); X.pop(r, 0.5, (t) => { const q = Math.min(1, t / 0.3); r.position.set(z.x + 2.5 * (1 - q), 0.8 + 6 * (1 - q), z.z - 1.5 * (1 - q)); r.rotation.set(t * 6, t * 4, 0); }, { s: 2.0, in: 0.02, out: 0.15 }); } });
+  add2('gzHeFire', { zone(z) { if (!once('gzHeFire', 1)) return; const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.8, 1), rockM({ c: 0x4a2a20, e: 0xff5010, vein: 2.2 })); X.pop(r, 1.1, (t) => { const q = Math.min(1, t / 0.3); r.position.set(z.x + 2.5 * (1 - q), 0.6 + 6 * (1 - q), z.z - 1.5 * (1 - q)); r.rotation.set(Math.min(t, 0.3) * 6, Math.min(t, 0.3) * 4, 0); }, { s: 2.0, in: 0.02, out: 0.35 }); } });
   /* 子丑合‧鼠牛奔金:鐵牛塑像背上坐著一隻靈鼠 */
   add2('gzRatOx', { cast(G, ctx) { const a = X.aim(G, ctx), ox = stand('ox', 0.9, 2.1, () => { const h = H(); return { x: h.x, z: h.z, a }; }, (t, o) => o.run(t, 20)), rat = ANIM.rat(); rat.position.set(0, 1.3, -0.1); rat.scale.setScalar(0.7); ox.add(rat); } });
   /* 寅亥合‧虎嘯山林:身邊左虎右豬兩尊塑像 */

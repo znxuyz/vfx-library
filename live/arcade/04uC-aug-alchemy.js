@@ -39,7 +39,7 @@
       X.spikes(X.circlePts(z.x, z.z, (z.r || 2) * 0.95, 12, 0.1), { mat: X.solid({ c: 0xe0e8f0, e: 0xffffff, metal: 0.3, rimK: 2, I: 1.1, a: 0.85 }), h: 0.35, r: 0.08, sides: 6, life, step: 0.015, dust: 0xffffff }); } };
 
   /* ♄ 鉛:慢重大鉛球(暗灰鏡面 + 重影),碰撞時沉塵 */
-  A.lead = { bullet(b) { const f = X.ofB(b, 0.8), ball = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.35, (b.r || 0.6) * 0.75), 20, 14), metal(0x4a4a58, 0xa8b0c8, { metal: 0.9, vein: 0.3 }));
+  A.lead = { bullet(b) { const f = X.ofB(b, 0.8), ball = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.35, (b.r || 0.6) * 0.75), 20, 14), metal(0x6a6e7a, 0xc0c8e0, { metal: 0.45, vein: 0.3 }));
       X.put(ball, 2.5, (k, t) => { const p = f(); if (!p) { ball.visible = false; return; } ball.position.copy(p); ball.rotation.x -= 0.15; });
       X.trail(() => f(), { w: 0.4, c: 0x3a3a48, core: 0xa0a8c0, I: 0.7, dur: 0.25, life: 2.5, cw: 4, fill: 0.5, n: 14 }); },
     hit(e) { X.burst(e.x, 0.3, e.z, { n: 10, speed: 2, el: 0.4, c: 0x8a8890, c1: 0x2a2a30, I: 0.6, size: 0.3, size1: 0.7, shape: 'smoke', life: 0.7, drag: 1.4 }); X.mark(e, '♄', { c: 0x8890a8, e: 0xffffff, life: 3, s: 0.38 }); } };
@@ -69,7 +69,7 @@
   /* 煅燒:紅熱坩堝環在腳下燃燒(實體鐵環燒紅),第二拍灰環擴開 */
   A.calcine = { cast() { const h = X.hero(), ring = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.12, 8, 40), metal(0x5a2a1a, 0xff6020, { vein: 1.2, ns: 4 }));
       ring.rotation.x = Math.PI / 2; X.put(ring, 0.9, (k, t) => { ring.position.set(h.x, 0.12, h.z); ring.scale.setScalar(X.ease.back(X.seg(t, 0, 0.15)) * (1 - X.seg(t, 0.7, 0.9))); });
-      X.ground(h.x, h.z, 2.4, 0, { c: FIRE, e: 0xffc060, d: 0x120402, I: 1, life: 1, hold: 0.4 });
+      X.ground(h.x, h.z, 2.4, 0, { c: FIRE, e: 0xffc060, d: 0x120402, I: 0.5, life: 1, hold: 0.4 });
       X.later(0.47, () => { X.shock(h.x, h.z, 3.4, { c: 0x8a8070, e: 0xe0d8c8, I: 0.8, life: 0.4, w: 0.07, dist: true }); X.ring(h.x, 0.4, h.z, { n: 24, speed: 5, c: 0xc8c0b0, c1: 0x3a3430, I: 0.6, size: 0.3, size1: 0.7, shape: 'smoke', life: 0.7 }); }); } };
 
   /* 溶解:瓶中酸液落地形成有液面張力的王水池,只有受傷時氣泡破 */

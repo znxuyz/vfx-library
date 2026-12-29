@@ -385,7 +385,7 @@
   A.fireChariot = {
     cast(G, ctx) {
       const s = st('fireChariot'), h = X.hero(), a = X.aim(G, ctx); s.sx = h.x; s.sz = h.z; s.a = a;
-      const wheelM = X.energy({ c: FIRE, e: 0xffd090, I: 1.5, rim: 0.9, core: 0.9, flow: 5 });
+      const wheelM = X.energy({ c: FIRE, e: 0xffd090, I: 0.7, rim: 0.9, core: 0.5, flow: 5 });
       const wheels = [-1, 1].map(sd => { const w = new THREE.Group(); const rim = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.06, 6, 24), wheelM); w.add(rim); for (let i = 0; i < 4; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.8, 0.04), wheelM); sp.rotation.z = i * Math.PI / 4; w.add(sp); } w.userData.sd = sd; return w; });
       const g = new THREE.Group(); wheels.forEach(w => g.add(w));
       X.put(g, 0.7, (k, t) => { const p = X.hero(); g.position.set(p.x, 0, p.z); wheels.forEach(w => { w.position.set(Math.cos(a) * w.userData.sd * 0.7, 0.45, -Math.sin(a) * w.userData.sd * 0.7); w.rotation.set(-t * 25, a + Math.PI / 2, 0, 'YXZ'); w.rotation.order = 'YXZ'; }); wheelM.uniforms.uA.value = 1 - X.seg(k, 0.7, 1); });
@@ -394,7 +394,7 @@
     },
     zone(z) {
       const s = st('fireChariot'), a = s.a || 0;
-      for (const sd of [-1, 1]) X.ground(z.x + Math.cos(a) * sd * 0.7, z.z - Math.sin(a) * sd * 0.7, 0.28, 0, { h: 1.8, rot: a, c: FIRE, e: HOT, d: 0x120402, I: 1.6, life: z.life || 3, hold: 0.7 });
+      for (const sd of [-1, 1]) X.ground(z.x + Math.cos(a) * sd * 0.7, z.z - Math.sin(a) * sd * 0.7, 0.28, 0, { h: 0.55, rot: a, c: FIRE, e: HOT, d: 0x120402, I: 0.85, life: z.life || 3, hold: 0.7 });
     },
     zoneTick(z) { if (Math.random() < 0.3 * X.q()) X.p({ x: z.x + (Math.random() - 0.5), y: 0.1, z: z.z + (Math.random() - 0.5), vx: 0, vy: 1.3, vz: 0, life: 0.6, c: 0xffd080, c1: FIRE, I: 2.2, size: 0.06, shape: 'ember', turb: 0.3 }); },
     hit(e) { X.burst(e.x, X.eh(e), e.z, { n: 12, speed: 4, c: HOT, c1: FIRE, I: 2.6, size: 0.05, shape: 'ember', life: 0.4, drag: 1.5 }); }

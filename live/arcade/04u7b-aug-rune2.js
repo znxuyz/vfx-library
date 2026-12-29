@@ -191,7 +191,7 @@
 
   /* 烈火戰車:雙輪放大到 0.8 格,中間加一個戰車車身(青銅車廂) */
   add2('fireChariot', { cast(G, ctx) { const a = X.aim(G, ctx), car = new THREE.Group(), m = X.solid({ c: 0x8a5a20, e: 0xff8040, metal: 0.9, rimK: 1.4, I: 1.25 }), box = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.7, 16, 1, true, -Math.PI / 2, Math.PI), m); box.position.y = 0.7; car.add(box);
-      const wm = X.energy({ c: FIRE, e: 0xffd090, I: 1.2, rim: 0.9, core: 0.9, flow: 5 }); const wh = [-1, 1].map(sd => { const w = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.1, 8, 28), wm); w.position.set(sd * 0.85, 0.8, 0); w.rotation.y = Math.PI / 2; car.add(w); return w; });
+      const wm = X.solid({ c: 0x5a3a20, e: 0xff8a30, metal: 0.6, rimK: 1.6, I: 1.15, glow: 0.1 }); const wh = [-1, 1].map(sd => { const w = new THREE.Group(); w.add(new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.1, 8, 28), wm)); for (let i = 0; i < 6; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.55, 0.06), wm); sp.rotation.z = i * Math.PI / 6; w.add(sp); } w.position.set(sd * 0.85, 0.8, 0); w.rotation.y = Math.PI / 2; car.add(w); return w; });
       X.put(car, 0.7, (k, t) => { const p = X.hero(); car.position.set(p.x, 0, p.z); car.rotation.y = a; wh.forEach(w => { w.rotation.x = -t * 20; }); car.scale.setScalar(1.6 * (1 - X.seg(k, 0.75, 1))); }); } });
 
   /* 戰神狂暴:背後浮出兩把交叉的大戰斧(實體鐵斧) */

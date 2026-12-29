@@ -66,8 +66,8 @@
   add2('taurus', { cast(G, ctx) { const f = X.front(G, ctx, 0), g = bullHead(brass({ c: 0xa07030 }), M.silver({ c: 0xe8e0d0 })); X.pop(g, 1.0, (t) => { const h = H(); g.position.set(h.x, 2.2 - 0.8 * X.ease.in(X.seg(t, 0.3, 0.5)), h.z - 0.6); fc(g); g.rotateX(0.5 * X.seg(t, 0.3, 0.5)); }, { s: 1.4 }); } });
 
   /* ♍ 處女:晶田中央立起一束 2.4 格高的金麥束(一把實體麥稈 + 麥穗 + 紅繩) */
-  add2('virgo', { zone(z) { if (!once('virgo', 1)) return; const life = Math.min(3.2, z.life || 3), g = new THREE.Group(), m = M.gold({ c: 0xd8b050, e: 0xffe090, metal: 0.2, glow: 0.25 });
-    for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, st = Gm.rod(2.2, 0.035, m); st.position.set(Math.cos(a) * 0.1, 1.1, Math.sin(a) * 0.1); st.rotation.set(Math.sin(a) * 0.18, 0, Math.cos(a) * 0.18); g.add(st); const ear = Gm.ball(0.12, m); ear.scale.set(0.8, 2.8, 0.8); ear.position.set(Math.cos(a) * 0.32, 2.3, Math.sin(a) * 0.32); ear.rotation.set(Math.sin(a) * 0.3, 0, Math.cos(a) * 0.3); g.add(ear); } const rope = Gm.ring(0.16, 0.04, M.red()); rope.rotation.x = Math.PI / 2; rope.position.y = 0.9; g.add(rope);
+  add2('virgo', { zone(z) { if (!once('virgo', 1)) return; const life = Math.min(3.2, z.life || 3), g = new THREE.Group(), m = M.gold({ c: 0xb08020, e: 0xffd060, metal: 0.2, glow: 0.12, rimK: 2.2 });
+    for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, st = Gm.rod(2.2, 0.07, m); st.position.set(Math.cos(a) * 0.1, 1.1, Math.sin(a) * 0.1); st.rotation.set(Math.sin(a) * 0.18, 0, Math.cos(a) * 0.18); g.add(st); const ear = Gm.ball(0.12, m); ear.scale.set(0.8, 2.8, 0.8); ear.position.set(Math.cos(a) * 0.32, 2.3, Math.sin(a) * 0.32); ear.rotation.set(Math.sin(a) * 0.3, 0, Math.cos(a) * 0.3); g.add(ear); } const rope = Gm.ring(0.16, 0.04, M.red()); rope.rotation.x = Math.PI / 2; rope.position.y = 0.9; g.add(rope);
     X.pop(g, life, () => { g.position.set(z.x, 0, z.z + 0.6); }, { s: 1.8, in: 0.35 }); } });
 
   /* ♑ 摩羯:陷阱觸發時,地面頂出一對 2 格高的石山羊角(往後彎) */
@@ -125,7 +125,7 @@
   /* 深海漩渦:場中三圈逆旋的實體浪環(彎曲浪片),中心一顆巨大海螺 */
   add2('aRealmWater', { zone(z) { if (!once('aRealmWater', 3)) return; const life = Math.min(5, z.life || 5), g = new THREE.Group(), rings = [2.6, 1.8, 1.0].map((r, i) => { const rg = new THREE.Group(); for (let j = 0; j < 8; j++) { const w = new THREE.Mesh(new THREE.TorusGeometry(r, 0.12 + i * 0.03, 6, 10, TAU / 10), waterM()); w.rotation.set(Math.PI / 2, 0, j / 8 * TAU); w.position.y = 0.2 + i * 0.15; rg.add(w); } g.add(rg); return rg; });
     const shell = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.4, 14), M.silver({ c: 0xf0d0c0, e: 0xffe0f0, metal: 0.1 })); shell.position.y = 1.2; shell.rotation.z = 0.6; g.add(shell); const h = H();
-    X.pop(g, life, (t) => { g.position.set(h.x, 0.6, h.z - 2.2); rings.forEach((r, i) => { r.rotation.y = t * (i % 2 ? -1.5 : 1.2); }); shell.rotation.y = t; }, { s: 1, in: 0.5 }); } });
+    X.pop(g, life, (t) => { g.position.set(h.x + 2.6, 0.6, h.z - 0.6); rings.forEach((r, i) => { r.rotation.y = t * (i % 2 ? -1.5 : 1.2); }); shell.rotation.y = t; }, { s: 1.4, in: 0.5 }); } });
 
   /* 天穹風暴:頭頂一座 3 格的黃銅風向儀(箭頭 + 四方位字 + 旋轉風杯),周圍一圈烏雲 */
   add2('aRealmAir', { zone(z) { if (!once('aRealmAir', 3)) return; const life = Math.min(5, z.life || 5), g = new THREE.Group(), m = brass(); const post = Gm.rod(2.4, 0.06, m); post.position.y = 1.2; g.add(post); const arrow = new THREE.Group(), sh = Gm.box(2.2, 0.08, 0.08, m); arrow.add(sh); const tip = Gm.cone(0.16, 0.4, m, 4); tip.rotation.z = -Math.PI / 2; tip.position.x = 1.2; arrow.add(tip); const tl = Gm.box(0.02, 0.4, 0.45, m); tl.position.x = -1.05; arrow.add(tl); arrow.position.y = 2.5; g.add(arrow);

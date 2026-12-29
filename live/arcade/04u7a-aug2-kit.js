@@ -42,7 +42,7 @@
 
   /* 原本那層壓暗(使用者 12-29 同意,只限 X.DIM 列的招):這幾招出手後一段時間內,舊特效系統新產生的
      粒子透明度、特效物件的透明度、打光強度乘上係數;造型、層數、時間都不變。 */
-  X.DIM = { fireChariot: 0.4, aSunThrone: 0.4, calcine: 0.45, kenaz: 0.45 };
+  X.DIM = { fireChariot: 0.4, aSunThrone: 0.4, calcine: 0.45, kenaz: 0.45, iron: 0.6, alSteel: 0.6, sublime: 0.65, conjoin: 0.55 };
   const dimS = { until: -1, k: 1 };
   const now = () => (V.G && V.G.time) || 0;
   const dimK = () => (now() <= dimS.until ? dimS.k : 1);

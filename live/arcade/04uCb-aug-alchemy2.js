@@ -37,7 +37,8 @@
   add2('salt', { zone(z) { if (!once('salt', 1)) return; const life = Math.min(3.2, z.life || 3); X.circlePts(z.x, z.z, 2.0, 8).forEach((p, i) => { const c = Gm.box(0.6, 0.6, 0.6, M.silver({ c: 0xf4f2ee, e: 0xd0f0ff, metal: 0.1, rimK: 2.4, glow: 0.1 })); X.pop(c, life, (t) => { c.position.set(p.x, 0.5 + 0.1 * Math.sin(t * 3 + i), p.z); c.rotation.set(0.6, t * 0.8 + i, 0.6); }, { s: 1.2, d: i * 0.03 }); }); } });
 
   /* ♄ 鉛:慢速鉛球是一顆 1.4 格的暗灰鉛球(刻 ♄) */
-  add2('lead', { bullet(b) { const g = new THREE.Group(); g.add(Gm.ball(0.7, lead({ c: 0x6a6e78, glow: 0.12, metal: 0.4 }))); const s = sigilM('♄', 0.8, 0x303040, 0xc0c8ff); s.position.z = 0.72; g.add(s); follow(b, 0.8, g, (t) => { g.rotation.set(-t * 5, Math.atan2(b.vx || 0, b.vz || -1), 0, 'YXZ'); }, 4); } });
+  add2('lead', { cast() { const g = new THREE.Group(); g.add(Gm.ball(0.8, lead({ c: 0x50545e, glow: 0.08, metal: 0.35, rimK: 2.8 }))); const s0 = sigilM('♄', 0.9, 0x202030, 0xe0e8ff); s0.position.z = 0.82; g.add(s0); X.pop(g, 0.5, (t) => { const h = H(); g.position.set(h.x, 2.6 - 1.4 * X.ease.in(X.seg(t, 0.15, 0.5)), h.z - 0.5); fc(s0); }, { s: 1.5, in: 0.12, out: 0.1 }); },
+    bullet(b) { const g = new THREE.Group(); g.add(Gm.ball(0.75, lead({ c: 0x7a7e88, glow: 0.2, metal: 0.35, rimK: 2.6 }))); const s = sigilM('♄', 0.8, 0x303040, 0xc0c8ff); s.position.z = 0.72; g.add(s); follow(b, 0.8, g, (t) => { g.rotation.set(-t * 5, Math.atan2(b.vx || 0, b.vz || -1), 0, 'YXZ'); }, 4); } });
 
   /* ♃ 錫:身前一面 2 格的圓形錫盾(盾面 ♃、鉚釘一圈) */
   add2('tin', { cast() { const g = new THREE.Group(), m = M.silver({ c: 0xb8bcc4, e: 0xe0f0ff, metal: 0.7 }); g.add(Gm.disc(0.95, 0.12, m)); g.add(Gm.ring(0.95, 0.07, m)); for (let i = 0; i < 12; i++) { const r = Gm.ball(0.05, m), a = i / 12 * TAU; r.position.set(Math.cos(a) * 0.82, Math.sin(a) * 0.82, 0.08); g.add(r); } const s = sigilM('♃', 0.9, 0x404858, 0xe0f0ff); s.position.z = 0.08; g.add(s);
@@ -54,12 +55,16 @@
   add2('silver', { hit(e) { if (!once('silver', 0.5)) return; const g = new THREE.Group(); g.add(Gm.crescent(0.6, 0.1, 0.12, chrome())); for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), M.ice()), a = i / 6 * TAU; c.scale.set(0.6, 1.8, 0.6); c.position.set(Math.cos(a) * 0.9, Math.sin(a) * 0.9, 0); c.rotation.z = a - Math.PI / 2; g.add(c); }
     X.pop(g, 1.5, (t) => { g.position.set(e.x, 1.6, e.z + 0.4); fc(g); g.rotateZ(t * 0.6); }, { s: 1.2 }); } });
 
+  add2('iron', { cast(G, ctx) { const a = X.aim(G, ctx), g = new THREE.Group(), m = M.silver({ c: 0x4a3a34, e: 0xff7030, metal: 0.4, glow: 0.05, rimK: 2.6 }); for (let i = 0; i < 7; i++) { const n = new THREE.Group(), sp = Gm.cone(0.09, 1.3, m, 4); sp.rotation.x = Math.PI / 2; n.add(sp); const hd = Gm.disc(0.18, 0.07, m); hd.rotation.x = 0; hd.position.z = -0.65; n.add(hd); n.rotation.y = (i - 3) * 0.16; n.position.set(Math.sin((i - 3) * 0.16) * 0.6, 0, Math.cos((i - 3) * 0.16) * 0.6); g.add(n); }
+    X.pop(g, 0.45, (t) => { const h = H(); g.position.set(h.x + Math.sin(a) * (1.4 + 2 * t) + 1.2, 1.8, h.z + Math.cos(a) * (1.4 + 2 * t) + 0.8); g.rotation.y = a; }, { s: 2.0, in: 0.06, out: 0.15 }); } });
+
   /* ☉ 金:穿透金光的前端是一塊 1.2 格的金錠翻轉著飛 */
-  add2('gold', { bullet(b) { const g = ingot(goldM()); follow(b, 1.0, g, (t) => { g.rotation.set(t * 8, Math.atan2(b.vx || 0, b.vz || -1), 0, 'YXZ'); g.scale.setScalar(2.2); }, 1.6); } });
+  add2('gold', { cast(G, ctx) { const a = X.aim(G, ctx), ig = ingot(goldM({ glow: 0.4 })); X.pop(ig, 0.55, (t) => { const h = H(), k = X.ease.in(X.seg(t, 0.15, 0.5)); ig.position.set(h.x + Math.sin(a) * 3 * k, 2.2 - 1.2 * k, h.z + Math.cos(a) * 3 * k); ig.rotation.set(t * 3, a, 0, 'YXZ'); }, { s: 2.4, in: 0.1, out: 0.1 }); },
+    bullet(b) { const g = ingot(goldM()); follow(b, 1.0, g, (t) => { g.rotation.set(t * 8, Math.atan2(b.vx || 0, b.vz || -1), 0, 'YXZ'); g.scale.setScalar(2.2); }, 1.6); } });
 
   /* 煅燒:腳下架起一只 1.8 格的陶土坩堝(三足、坩堝內燒紅) */
   add2('calcine', { cast() { const h = H(), g = new THREE.Group(), cer = ceramic(); const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.4, 0.9, 20, 1, true), M.stone({ c: 0xc0a080, e: 0xffa060, vein: 0.3, metal: 0, side: THREE.DoubleSide })); pot.position.y = 1.0; g.add(pot); const hot = new THREE.Mesh(new THREE.CircleGeometry(0.62, 20), M.red({ c: 0xff5010, e: 0xffd060, glow: 1.2 })); hot.rotation.x = -Math.PI / 2; hot.position.y = 1.3; g.add(hot); [0, 1, 2].forEach(i => { const a = i / 3 * TAU, l = Gm.rod(0.6, 0.06, lead()); l.position.set(Math.cos(a) * 0.45, 0.3, Math.sin(a) * 0.45); g.add(l); });
-    X.pop(g, 1.0, () => { g.position.set(h.x, 0, h.z - 0.2); }, { s: 1.3, in: 0.12 }); } });
+    X.pop(g, 1.0, () => { g.position.set(h.x + 1.6, 0, h.z - 0.6); }, { s: 1.8, in: 0.12 }); } });
 
   /* 溶解:王水池上方一只 1.8 格的圓底燒瓶翻倒,綠色王水往下倒 */
   add2('dissolve', { zone(z) { if (!once('dissolve', 1)) return; const f = flask(0.6, 0.7, liquid(0x40c040, 0xd0ff80)); X.pop(f, Math.min(3.2, z.life || 3), (t) => { f.position.set(z.x - 0.5, 2.6, z.z + 0.6); f.rotation.z = -2.2 * X.ease.inOut(X.seg(t, 0, 0.5)); }, { s: 1.4 }); } });
@@ -76,11 +81,11 @@
 
   /* 昇華:閃現起點罩下一個 2 格高的玻璃鐘罩,裡面的人影化成煙 */
   add2('sublime', { cast() { const h = H(), g = new THREE.Group(); const bell = new THREE.Mesh(new THREE.SphereGeometry(0.8, 20, 12, 0, TAU, 0, Math.PI / 2), glassM(0xa0c8f0, 0xffffff, { a: 0.6, rimK: 3 })); bell.scale.y = 1.8; g.add(bell); const knob = Gm.ball(0.12, brass()); knob.position.y = 1.5; g.add(knob); const base = Gm.disc(0.9, 0.1, brass()); base.rotation.x = Math.PI / 2; g.add(base);
-    X.pop(g, 1.1, () => { g.position.set(h.x, 0, h.z); }, { s: 1.3, in: 0.1 }); } });
+    X.pop(g, 1.1, () => { g.position.set(h.x, 0, h.z); }, { s: 1.9, in: 0.1 }); } });
 
   /* 結合:鎖定處一只 1.6 格的石研缽 + 杵,把怪「搗」在一起 */
-  add2('conjoin', { cast(G, ctx) { const f = X.front(G, ctx, 3), e = X.nearest(f.x, f.z, 1, 4)[0], p = e ? e : f, g = new THREE.Group(), m = M.stone({ c: 0x9a9088, e: 0xd0a0ff, vein: 0.5 }); const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.8, 18, 10, 0, TAU, Math.PI / 2, Math.PI / 2), M.stone({ c: 0x9a9088, e: 0xd0a0ff, vein: 0.5, side: THREE.DoubleSide })); bowl.position.y = 0.8; g.add(bowl); const pe = Gm.rod(1.4, 0.13, m); g.add(pe);
-    X.pop(g, 1.0, (t) => { g.position.set(p.x, 0, p.z + 0.5); pe.position.set(0.2, 1.3 - 0.4 * Math.abs(Math.sin(t * 12)), 0); pe.rotation.z = 0.4; }, { s: 1.9 }); } });
+  add2('conjoin', { cast(G, ctx) { const f = X.front(G, ctx, 3), e = X.nearest(f.x, f.z, 1, 4)[0], p = e ? e : f, g = new THREE.Group(), m = M.stone({ c: 0xb8b0a8, e: 0xd0a0ff, vein: 0.5, glow: 0.12, rimK: 2 }); const bowl = new THREE.Mesh(new THREE.SphereGeometry(0.8, 18, 10, 0, TAU, Math.PI / 2, Math.PI / 2), M.stone({ c: 0xc8c0b8, e: 0xd0a0ff, vein: 0.5, glow: 0.15, rimK: 2, side: THREE.DoubleSide })); bowl.position.y = 0.8; g.add(bowl); const lip = Gm.ring(0.8, 0.09, m); lip.rotation.x = Math.PI / 2; lip.position.y = 0.8; g.add(lip); const mix = new THREE.Mesh(new THREE.CircleGeometry(0.7, 28), X.energy({ c: 0xa040ff, e: 0xffc0ff, I: 1.1, flow: 3 })); mix.rotation.x = -Math.PI / 2; mix.position.y = 0.55; g.add(mix); const pe = Gm.rod(1.4, 0.13, m); g.add(pe);
+    X.pop(g, 1.0, (t) => { g.position.set(p.x, 0, p.z + 1.3); mix.rotation.z = t * 4; pe.position.set(0.2, 1.3 - 0.4 * Math.abs(Math.sin(t * 12)), 0); pe.rotation.z = 0.4; }, { s: 1.9 }); } });
 
   /* 發酵:鎖定處一只 1.6 格的木酒桶越脹越大,桶箍繃緊 */
   add2('ferment', { zone(z) { if (!once('ferment', 1)) return; const life = Math.min(3.2, z.life || 3), g = new THREE.Group(), w = M.wood({ c: 0x8a5a30, e: 0xd0ff80 }); const body = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 1.1, 18), w); body.position.y = 0.6; g.add(body); const belly = Gm.ball(0.66, w); belly.scale.y = 0.75; belly.position.y = 0.6; g.add(belly); [0.15, 0.6, 1.05].forEach(y => { const r = Gm.ring(y === 0.6 ? 0.68 : 0.57, 0.04, lead()); r.rotation.x = Math.PI / 2; r.position.y = y; g.add(r); });
@@ -95,17 +100,22 @@
     const ring = Gm.ring(2.4, 0.06, M.silver({ c: 0x6a6a70, metal: 0.8 })); X.pop(ring, 2.0, () => { ring.position.set(h.x, 1.5, h.z); ring.rotation.x = Math.PI / 2; }, { s: 1, d: 0.15 }); } });
 
   /* 增殖:紅丹是一顆 1 格的紅寶石色丹珠(多面體),裂開後每顆小丹也是實體 */
-  add2('multiply', { bullet(b) { const big = (b.r || 0.3) > 0.25, g = new THREE.Mesh(new THREE.IcosahedronGeometry(big ? 0.62 : 0.42, 0), rubyM()); follow(b, 1.0, g, (t) => { g.rotation.set(t * 5, t * 3, 0); }); } });
+  add2('multiply', { cast() { const g = new THREE.Mesh(new THREE.IcosahedronGeometry(0.6, 0), rubyM({ glow: 0.6 })); X.pop(g, 0.5, (t) => { const h = H(); g.position.set(h.x, 2.4, h.z - 0.5); g.rotation.set(t * 4, t * 5, 0); }, { s: 1.8, in: 0.1, out: 0.12 }); },
+    bullet(b) { const big = (b.r || 0.3) > 0.25, g = new THREE.Mesh(new THREE.IcosahedronGeometry(big ? 0.62 : 0.42, 0), rubyM()); follow(b, 1.0, g, (t) => { g.rotation.set(t * 5, t * 3, 0); }); } });
 
   /* 投射:紅色酊劑是一支 1.2 格的封蠟小瓶(紅液 + 金蓋)旋轉飛出 */
-  add2('project', { bullet(b) { const g = new THREE.Group(); const v = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.7, 14), glassM(0xffd0d0, 0xffffff, { a: 0.55 })); g.add(v); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.5, 14), liquid(0xd01020, 0xff8080)); l.position.y = -0.08; g.add(l); const cap = Gm.rod(0.15, 0.2, goldM()); cap.position.y = 0.42; g.add(cap); follow(b, 1.0, g, (t) => { g.rotation.set(Math.PI / 2, Math.atan2(b.vx || 0, b.vz || -1), t * 10, 'YXZ'); g.scale.setScalar(2.2); }); } });
+  add2('project', { cast(G, ctx) { const a = X.aim(G, ctx), g = new THREE.Group(); const v = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.85, 14), glassM(0xffc0c0, 0xffffff, { a: 0.6 })); g.add(v); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.6, 14), liquid(0xd01020, 0xff8080)); l.position.y = -0.1; g.add(l); const cap = Gm.rod(0.18, 0.24, goldM()); cap.position.y = 0.5; g.add(cap);
+    X.pop(g, 0.5, (t) => { const h = H(), k = X.seg(t, 0.1, 0.45); g.position.set(h.x + Math.sin(a) * 2.5 * k, 1.8 + Math.sin(k * Math.PI) * 1.2, h.z + Math.cos(a) * 2.5 * k); g.rotation.set(t * 10, a, 0, 'YXZ'); }, { s: 2.2, in: 0.06, out: 0.1 }); },
+    bullet(b) { const g = new THREE.Group(); const v = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.7, 14), glassM(0xffd0d0, 0xffffff, { a: 0.55 })); g.add(v); const l = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.5, 14), liquid(0xd01020, 0xff8080)); l.position.y = -0.08; g.add(l); const cap = Gm.rod(0.15, 0.2, goldM()); cap.position.y = 0.42; g.add(cap); follow(b, 1.0, g, (t) => { g.rotation.set(Math.PI / 2, Math.atan2(b.vx || 0, b.vz || -1), t * 10, 'YXZ'); g.scale.setScalar(2.2); }); } });
 
   /* 鉛錫嬗變‧灰錫重錘:一柄 3 格長的灰錫大錘(錘頭 ♄♃)舉起、0.45 秒砸下 */
   add2('alPewter', { cast(G, ctx) { const a = X.aim(G, ctx), g = new THREE.Group(), m = M.silver({ c: 0x8a8e98, e: 0xc0d0ff, metal: 0.7 }); const sh = Gm.rod(2.6, 0.08, M.wood({ c: 0x4a3020 })); sh.position.y = 1.3; g.add(sh); const hd = Gm.box(1.2, 0.7, 0.7, m); hd.position.y = 2.7; g.add(hd); [-1, 1].forEach(sd => { const s = sigilM(sd < 0 ? '♄' : '♃', 0.5, 0x303040, 0xe0f0ff); s.position.set(0, 2.7, sd * 0.36); if (sd < 0) s.rotation.y = Math.PI; g.add(s); });
     X.pop(g, 1.0, (t) => { const h = H(), sw = t < 0.45 ? -0.6 * X.ease.out(t / 0.45) : -0.6 + 2.2 * X.ease.in(X.seg(t, 0.45, 0.55)); g.position.set(h.x, 0.2, h.z); g.rotation.set(sw, a, 0, 'YXZ'); }, { s: 1.1 }); } });
 
   /* 錫鐵嬗變‧百煉鋼:每一發是一根 1.2 格的亮鋼長針 */
-  add2('alSteel', { bullet(b) { const g = Gm.cone(0.05, 1.2, chrome({ e: 0xa0d0ff }), 4); follow(b, 0.9, g, () => { g.rotation.set(Math.PI / 2, Math.atan2(b.vx || 0, b.vz || -1), 0, 'YXZ'); g.scale.setScalar(2.2); }, 1.5); } });
+  add2('alSteel', { cast(G, ctx) { const a = X.aim(G, ctx), g = new THREE.Group(), m = chrome({ c: 0x6a7288, e: 0x70a8ff, glow: 0.08 }); for (let i = 0; i < 12; i++) { const n = Gm.cone(0.07, 1.6, m, 4); n.rotation.x = Math.PI / 2; const an = (i - 5.5) * 0.09; n.position.set(Math.sin(an) * 0.8, (i % 3) * 0.15, Math.cos(an) * 0.8); n.rotation.y = an; g.add(n); }
+    X.pop(g, 0.45, (t) => { const h = H(); g.position.set(h.x + Math.sin(a) * (1.2 + 2.5 * t) - 1.2, 1.8, h.z + Math.cos(a) * (1.2 + 2.5 * t) + 0.8); g.rotation.y = a; }, { s: 2.1, in: 0.05, out: 0.12 }); },
+    bullet(b) { const g = Gm.cone(0.05, 1.2, chrome({ e: 0xa0d0ff }), 4); follow(b, 0.9, g, () => { g.rotation.set(Math.PI / 2, Math.atan2(b.vx || 0, b.vz || -1), 0, 'YXZ'); g.scale.setScalar(2.2); }, 1.5); } });
 
   /* 鐵銅嬗變‧青銅巨人:身後立起一尊 3.2 格高的青銅巨人上半身(胸甲、頭盔、雙臂) */
   add2('alBronze', { cast() { const life = 5, g = new THREE.Group(), m = M.gold({ c: 0x8a6a38, e: 0xffc080, metal: 0.7, glow: 0.08, vein: 0.6 }); const chest = Gm.box(1.6, 1.4, 0.9, m); chest.position.y = 1.9; g.add(chest); const helm = Gm.ball(0.45, m); helm.position.y = 2.95; g.add(helm); const vis = Gm.box(0.6, 0.12, 0.1, M.red({ c: 0xff8040, glow: 1 })); vis.position.set(0, 2.95, 0.42); g.add(vis);
@@ -120,11 +130,12 @@
     X.pop(g, 1.6, (t) => { const h = H(); g.position.set(h.x, 2.7, h.z - 0.5); fc(g); g.rotateZ(t * 0.5); }, { s: 1.1 }); } });
 
   /* 銀金嬗變‧琥珀金:頭頂一面 3 格的琥珀金圓盤(半金半銀)跟著雙光束轉 */
-  add2('alElectrum', { zone(z) { if (!once('alElectrum', 3)) return; const life = Math.min(4, z.life || 4), g = new THREE.Group(); [[goldM(), 0], [chrome(), Math.PI]].forEach(([m, r]) => { const half = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.14, 32, 1, false, r, Math.PI), m); half.rotation.x = Math.PI / 2; g.add(half); }); g.add(Gm.ring(1.32, 0.06, brass()));
-    X.pop(g, life, (t) => { const h = H(); g.position.set(h.x, 2.6, h.z - 0.6); fc(g); g.rotateZ(t * 1.6); }, { s: 1.1 }); } });
+  add2('alElectrum', { zone(z) { if (!once('alElectrum', 3)) return; const life = Math.min(4, z.life || 4), g = new THREE.Group(); [[goldM(), 0], [chrome(), Math.PI]].forEach(([m, r]) => { const half = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.14, 32, 1, false, r, Math.PI), m); half.rotation.x = Math.PI / 2; g.add(half); }); g.add(Gm.ring(1.32, 0.06, brass())); g.add(Gm.ring(0.85, 0.04, brass())); const ln = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.06, 0.2), brass()); g.add(ln); for (let i = 0; i < 16; i++) { const st = Gm.ball(0.07, brass({ glow: 0.4 })), an = i / 16 * TAU; st.position.set(Math.cos(an) * 1.32, Math.sin(an) * 1.32, 0.06); g.add(st); }
+    const su = sigilM('☉', 0.9, 0x6a4a00, 0xfff0a0), mo = sigilM('☽', 0.9, 0x303848, 0xe0f0ff); su.position.set(0, 0.55, 0.09); mo.position.set(0, -0.55, 0.09); g.add(su, mo);
+    X.pop(g, life, (t) => { const h = H(); g.position.set(h.x, 2.6, h.z - 0.6); fc(g); g.rotateZ(t * 1.6); }, { s: 1.15 }); } });
 
   /* 黑化反應‧腐土:腐土堆上站著一隻 1.6 格的黑渡鴉,有怪踩到就飛起 */
-  add2('alNigredo2', { zone(z) { if (!once('alNigredo2', 2)) return; const life = Math.min(8, z.life || 8), g = bird(M.dark({ c: 0x18141c, e: 0x90ff60, glow: 0 }), 0x201828, 0xa0ff80, 2.0); X.pop(g, life, (t) => { g.position.set(z.x, 0.9, z.z); g.rotation.y = Math.PI + 0.3 * Math.sin(t); g.userData.w.flap(0.1 + 0.08 * Math.sin(t * 3), 0.8); }, { s: 1.9 }); } });
+  add2('alNigredo2', { zone(z) { if (!once('alNigredo2', 2)) return; const life = Math.min(8, z.life || 8), g = bird(M.dark({ c: 0x2a2434, e: 0x90ff60, glow: 0.12, rimK: 2.6 }), 0x302840, 0xb0ff90, 2.4); X.pop(g, life, (t) => { g.position.set(z.x, 0.9, z.z); g.rotation.y = Math.PI + 0.3 * Math.sin(t); g.userData.w.flap(0.1 + 0.08 * Math.sin(t * 3), 0.8); }, { s: 1.9 }); } });
 
   /* 白化反應‧淨化:頭頂一隻 2 格展翼的白鴿 */
   add2('alAlbedo2', { cast() { const g = bird(M.silver({ c: 0xf8f8f4, e: 0xd0e8ff, metal: 0.05, glow: 0.15 }), 0xffffff, 0xd0e8ff, 2.6); X.pop(g, 1.3, (t) => { const h = H(); g.position.set(h.x, 2.6, h.z - 0.4); g.rotation.set(-0.8, Math.PI, 0); g.userData.w.flap(Math.sin(t * 10) * 0.5 + 0.2, 0); }, { s: 1.3 }); } });
@@ -134,7 +145,8 @@
     X.pop(g, 1.2, (t) => { g.position.set(f.x, 2.3, f.z + 0.6); fc(g); g.rotateZ(-t * 3); }, { s: 1.1 }); } });
 
   /* 紅化反應‧硃砂:六顆紅丹各是一顆實體硃砂丹珠 */
-  add2('alRubedo2', { bullet(b) { const g = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0), rubyM()); follow(b, 1.0, g, (t) => { g.rotation.set(t * 5, t * 3, 0); g.scale.setScalar(1.6); }); } });
+  add2('alRubedo2', { cast() { for (let i = 0; i < 6; i++) { const g = new THREE.Mesh(new THREE.IcosahedronGeometry(0.45, 0), rubyM({ glow: 0.6 })), a0 = i / 6 * TAU; X.pop(g, 0.5, (t) => { const h = H(), a = a0 + t * 6; g.position.set(h.x + Math.sin(a) * 1.4, 1.5, h.z + Math.cos(a) * 1.4); g.rotation.set(t * 5, t * 3, 0); }, { s: 1.4, in: 0.08, out: 0.12 }); } },
+    bullet(b) { const g = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0), rubyM()); follow(b, 1.0, g, (t) => { g.rotation.set(t * 5, t * 3, 0); g.scale.setScalar(1.6); }); } });
 
   /* 賢者之石:頭頂一顆 1.6 格的紅寶賢者之石,外框是煉金「化圓為方」符(圓 + 方 + 三角 + 大圓) */
   add2('alStone', { cast() { const g = new THREE.Group(), m = brass({ glow: 0.4 }); g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 1), rubyM({ glow: 0.7 }))); g.add(Gm.ring(0.75, 0.04, m)); const sq = new THREE.Group(); [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(([x, y]) => { const b = Gm.box(x ? 0.05 : 2.1, x ? 2.1 : 0.05, 0.05, m); b.position.set(x * 1.05, y * 1.05, 0); sq.add(b); }); g.add(sq); const tri = new THREE.Group(); for (let i = 0; i < 3; i++) { const a0 = i / 3 * TAU + Math.PI / 2, a1 = (i + 1) / 3 * TAU + Math.PI / 2, p0 = [Math.cos(a0) * 1.5, Math.sin(a0) * 1.5], p1 = [Math.cos(a1) * 1.5, Math.sin(a1) * 1.5], L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), b = Gm.box(L, 0.05, 0.05, m); b.position.set((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 0); b.rotation.z = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]); tri.add(b); } g.add(tri); g.add(Gm.ring(1.6, 0.05, m));
