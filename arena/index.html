@@ -88,7 +88,7 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   const LIB = new URL('../live/arcade/', location.href).href;            // 導演層的程式
   const DG = Q.get('dg') || (location.hostname.endsWith('github.io') ? location.origin + '/ClassroomSystem-plus/' : 'https://znxuyz.github.io/ClassroomSystem-plus/');
   const MINE = ['04t-vfx-director.js', '04t0-dir-props.js', '04t1-dir-rune.js', '04t2-dir-tarot.js', '04t3-dir-iching.js', '04t4-dir-astro.js', '04t5-dir-ganzhi.js', '04t6-dir-alchemy.js', '04t9-dir-registry.js'];
-  const LEGF = ['04u-vfx-legend.js', '04u1-leg-rune.js', '04u2-leg-tarot.js', '04u3-leg-iching.js', '04u4-leg-astro.js', '04u5-leg-ganzhi.js', '04u6-leg-alchemy.js', '04u7-aug-rune.js', '04u8-aug-tarot.js', '04u9-aug-iching.js', '04uA-aug-astro.js', '04uB-aug-ganzhi.js', '04uC-aug-alchemy.js'];
+  const LEGF = ['04u-vfx-legend.js', '04u1-leg-rune.js', '04u2-leg-tarot.js', '04u3-leg-iching.js', '04u4-leg-astro.js', '04u5-leg-ganzhi.js', '04u6-leg-alchemy.js', '04u7-aug-rune.js', '04u7a-aug2-kit.js', '04u7b-aug-rune2.js', '04u8-aug-tarot.js', '04u8b-aug-tarot2.js', '04u9-aug-iching.js', '04u9b-aug-iching2.js', '04uA-aug-astro.js', '04uAb-aug-astro2.js', '04uB-aug-ganzhi.js', '04uBb-aug-ganzhi2.js', '04uC-aug-alchemy.js', '04uCb-aug-alchemy2.js'];
   const KEEP = /^(js\/01-constants|js\/feature-petroom|js\/arcade\/0[1-5]|js\/arcade\/08)/;
   const $ = (id) => document.getElementById(id);
   const err = (m) => { const e = $('err'); e.textContent = String(m); e.style.display = 'block'; };
