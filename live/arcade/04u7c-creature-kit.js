@@ -16,110 +16,141 @@
   const cone = (a, b, r1, r2, o) => Object.assign({ t: 'c', a, b, r1, r2 }, o || {});
   /* 圓角方塊(槌頭、王座、箱子等硬物件):中心 c、半邊長 H、圓角 rr */
   const box = (x, y, z, hx, hy, hz, rr, o) => Object.assign({ t: 'b', c: [x, y, z], H: [hx, hy, hz], rr: rr || 0.02 }, o || {});
-  const smin = (a, b, k) => { if (k <= 0) return Math.min(a, b); const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
-  const smax = (a, b, k) => -smin(-a, -b, k);
-  const dPrim = (q, x, y, z) => {
-    if (q.t === 's') { const dx = x - q.c[0], dy = y - q.c[1], dz = z - q.c[2]; return Math.sqrt(dx * dx + dy * dy + dz * dz) - q.r; }
-    if (q.t === 'b') { const qx = Math.abs(x - q.c[0]) - q.H[0] + q.rr, qy = Math.abs(y - q.c[1]) - q.H[1] + q.rr, qz = Math.abs(z - q.c[2]) - q.H[2] + q.rr;
-      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), oz = Math.max(qz, 0); return Math.sqrt(ox * ox + oy * oy + oz * oz) + Math.min(Math.max(qx, qy, qz), 0) - q.rr; }
-    if (q.t === 'e') {
-      const px = (x - q.c[0]) / q.R[0], py = (y - q.c[1]) / q.R[1], pz = (z - q.c[2]) / q.R[2];
-      const k0 = Math.sqrt(px * px + py * py + pz * pz);
-      const qx = px / q.R[0], qy = py / q.R[1], qz = pz / q.R[2], k1 = Math.sqrt(qx * qx + qy * qy + qz * qz);
-      return k1 < 1e-9 ? -Math.min(q.R[0], q.R[1], q.R[2]) : k0 * (k0 - 1) / k1;
-    }
-    /* 圓錐膠囊(兩端半徑不同),Inigo Quilez 的公式 */
-    const a = q.a, b = q.b, r1 = q.r1, r2 = q.r2;
-    const bx = b[0] - a[0], by = b[1] - a[1], bz = b[2] - a[2], l2 = bx * bx + by * by + bz * bz;
-    const rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1 / l2;
-    const pax = x - a[0], pay = y - a[1], paz = z - a[2];
-    const yy = pax * bx + pay * by + paz * bz, zz = yy - l2;
-    const xvx = pax * l2 - bx * yy, xvy = pay * l2 - by * yy, xvz = paz * l2 - bz * yy, x2 = xvx * xvx + xvy * xvy + xvz * xvz;
-    const y2 = yy * yy * l2, z2 = zz * zz * l2, k = Math.sign(rr) * rr * rr * x2;
-    if (Math.sign(zz) * a2 * z2 > k) return Math.sqrt(x2 + z2) * il2 - r2;
-    if (Math.sign(yy) * a2 * y2 < k) return Math.sqrt(x2 + y2) * il2 - r1;
-    return (Math.sqrt(x2 * a2 * il2) + yy * rr) * il2 - r1;
-  };
-  const field = (P) => (x, y, z) => {
-    let d = 1e9;
-    for (let i = 0; i < P.length; i++) { const q = P[i]; if (q.neg) continue; d = smin(d, dPrim(q, x, y, z), q.k == null ? 0.06 : q.k); }
-    for (let i = 0; i < P.length; i++) { const q = P[i]; if (!q.neg) continue; d = smax(d, -dPrim(q, x, y, z), q.k == null ? 0.03 : q.k); }
-    return d;
-  };
-  const bbox = (P) => {
-    const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
-    const add = (c, r) => { for (let i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], c[i] - r); mx[i] = Math.max(mx[i], c[i] + r); } };
-    P.forEach(q => { if (q.neg) return; const pad = (q.k || 0.06) + 0.02; if (q.t === 's') add(q.c, q.r + pad); else if (q.t === 'e') add(q.c, Math.max(...q.R) + pad); else if (q.t === 'b') add(q.c, Math.max(...q.H) + pad); else { add(q.a, q.r1 + pad); add(q.b, q.r2 + pad); } });
-    return { mn, mx };
-  };
-  /* ───────── surface nets:距離場 → 網格 ───────── */
-  const EDG = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
-  const nets = (P, cell, colorOf) => {
-    const f = field(P), B = bbox(P), x0 = B.mn[0], y0 = B.mn[1], z0 = B.mn[2];
-    const nx = Math.ceil((B.mx[0] - x0) / cell) + 2, ny = Math.ceil((B.mx[1] - y0) / cell) + 2, nz = Math.ceil((B.mx[2] - z0) / cell) + 2;
-    const F = new Float32Array(nx * ny * nz), I = (i, j, k) => i + nx * (j + ny * k);
-    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) F[I(i, j, k)] = f(x0 + i * cell, y0 + j * cell, z0 + k * cell);
-    const cx = nx - 1, cy = ny - 1, CI = (i, j, k) => i + cx * (j + cy * k), cv = new Int32Array(cx * cy * (nz - 1)).fill(-1);
-    const pos = [], val = new Float32Array(8);
-    for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-      let neg = 0;
-      for (let c = 0; c < 8; c++) { const v = F[I(i + (c & 1), j + ((c >> 1) & 1), k + ((c >> 2) & 1))]; val[c] = v; if (v < 0) neg++; }
-      if (neg === 0 || neg === 8) continue;
-      let sx = 0, sy = 0, sz = 0, n = 0;
-      for (let e = 0; e < 12; e++) {
-        const a = EDG[e][0], b = EDG[e][1], va = val[a], vb = val[b];
-        if ((va < 0) === (vb < 0)) continue;
-        const t = va / (va - vb);
-        sx += (a & 1) + t * ((b & 1) - (a & 1)); sy += ((a >> 1) & 1) + t * (((b >> 1) & 1) - ((a >> 1) & 1)); sz += ((a >> 2) & 1) + t * (((b >> 2) & 1) - ((a >> 2) & 1)); n++;
+  /* 網格計算本身放在一個不碰 three.js 的函式裡:主執行緒直接用,也能整段丟進背景執行緒(Web Worker)先算好,
+     出招時就只剩上色(約十幾毫秒),不會在第一次放招時卡一下。 */
+  function MESHER() {
+    const smin = (a, b, k) => { if (k <= 0) return Math.min(a, b); const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
+    const smax = (a, b, k) => -smin(-a, -b, k);
+    const dPrim = (q, x, y, z) => {
+      if (q.t === 's') { const dx = x - q.c[0], dy = y - q.c[1], dz = z - q.c[2]; return Math.sqrt(dx * dx + dy * dy + dz * dz) - q.r; }
+      if (q.t === 'b') { const qx = Math.abs(x - q.c[0]) - q.H[0] + q.rr, qy = Math.abs(y - q.c[1]) - q.H[1] + q.rr, qz = Math.abs(z - q.c[2]) - q.H[2] + q.rr;
+        const ox = Math.max(qx, 0), oy = Math.max(qy, 0), oz = Math.max(qz, 0); return Math.sqrt(ox * ox + oy * oy + oz * oz) + Math.min(Math.max(qx, qy, qz), 0) - q.rr; }
+      if (q.t === 'e') {
+        const px = (x - q.c[0]) / q.R[0], py = (y - q.c[1]) / q.R[1], pz = (z - q.c[2]) / q.R[2];
+        const k0 = Math.sqrt(px * px + py * py + pz * pz);
+        const qx = px / q.R[0], qy = py / q.R[1], qz = pz / q.R[2], k1 = Math.sqrt(qx * qx + qy * qy + qz * qz);
+        return k1 < 1e-9 ? -Math.min(q.R[0], q.R[1], q.R[2]) : k0 * (k0 - 1) / k1;
       }
-      cv[CI(i, j, k)] = pos.length / 3;
-      pos.push(x0 + (i + sx / n) * cell, y0 + (j + sy / n) * cell, z0 + (k + sz / n) * cell);
-    }
-    const idx = [];
-    const quad = (a, b, c, d, flip) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (flip) idx.push(a, c, b, a, d, c); else idx.push(a, b, c, a, c, d); };
-    for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-      const a = F[I(i, j, k)], b = F[I(i + 1, j, k)]; if ((a < 0) === (b < 0)) continue;
-      quad(cv[CI(i, j - 1, k - 1)], cv[CI(i, j, k - 1)], cv[CI(i, j, k)], cv[CI(i, j - 1, k)], a < 0);
-    }
-    for (let k = 1; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
-      const a = F[I(i, j, k)], b = F[I(i, j + 1, k)]; if ((a < 0) === (b < 0)) continue;
-      quad(cv[CI(i - 1, j, k - 1)], cv[CI(i - 1, j, k)], cv[CI(i, j, k)], cv[CI(i, j, k - 1)], a < 0);
-    }
-    for (let k = 0; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
-      const a = F[I(i, j, k)], b = F[I(i, j, k + 1)]; if ((a < 0) === (b < 0)) continue;
-      quad(cv[CI(i - 1, j - 1, k)], cv[CI(i, j - 1, k)], cv[CI(i, j, k)], cv[CI(i - 1, j, k)], a < 0);
-    }
-    /* 法線:距離場梯度(比網格面法線平滑);三角形方向照梯度校正一次 */
-    const nv = pos.length / 3, nor = new Float32Array(nv * 3), col = new Float32Array(nv * 3), h = cell * 0.5;
-    for (let v = 0; v < nv; v++) {
-      const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];
-      let gx = f(x + h, y, z) - f(x - h, y, z), gy = f(x, y + h, z) - f(x, y - h, z), gz = f(x, y, z + h) - f(x, y, z - h);
-      const L = Math.hypot(gx, gy, gz) || 1; nor[v * 3] = gx / L; nor[v * 3 + 1] = gy / L; nor[v * 3 + 2] = gz / L;
-      const c = colorOf(x, y, z, nor[v * 3], nor[v * 3 + 1], nor[v * 3 + 2]); col[v * 3] = c[0]; col[v * 3 + 1] = c[1]; col[v * 3 + 2] = c[2];
-    }
-    for (let t = 0; t < idx.length; t += 3) {
-      const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
-      const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2], wx = pos[c] - pos[a], wy = pos[c + 1] - pos[a + 1], wz = pos[c + 2] - pos[a + 2];
-      const fx = uy * wz - uz * wy, fy = uz * wx - ux * wz, fz = ux * wy - uy * wx;
-      if (fx * (nor[a] + nor[b] + nor[c]) + fy * (nor[a + 1] + nor[b + 1] + nor[c + 1]) + fz * (nor[a + 2] + nor[b + 2] + nor[c + 2]) < 0) { const s = idx[t + 1]; idx[t + 1] = idx[t + 2]; idx[t + 2] = s; }
-    }
+      /* 圓錐膠囊(兩端半徑不同),Inigo Quilez 的公式 */
+      const a = q.a, b = q.b, r1 = q.r1, r2 = q.r2;
+      const bx = b[0] - a[0], by = b[1] - a[1], bz = b[2] - a[2], l2 = bx * bx + by * by + bz * bz;
+      const rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1 / l2;
+      const pax = x - a[0], pay = y - a[1], paz = z - a[2];
+      const yy = pax * bx + pay * by + paz * bz, zz = yy - l2;
+      const xvx = pax * l2 - bx * yy, xvy = pay * l2 - by * yy, xvz = paz * l2 - bz * yy, x2 = xvx * xvx + xvy * xvy + xvz * xvz;
+      const y2 = yy * yy * l2, z2 = zz * zz * l2, k = Math.sign(rr) * rr * rr * x2;
+      if (Math.sign(zz) * a2 * z2 > k) return Math.sqrt(x2 + z2) * il2 - r2;
+      if (Math.sign(yy) * a2 * y2 < k) return Math.sqrt(x2 + y2) * il2 - r1;
+      return (Math.sqrt(x2 * a2 * il2) + yy * rr) * il2 - r1;
+    };
+    const bbox = (P) => {
+      const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+      const add = (c, r) => { for (let i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], c[i] - r); mx[i] = Math.max(mx[i], c[i] + r); } };
+      P.forEach(q => { if (q.neg) return; const pad = (q.k || 0.06) + 0.02; if (q.t === 's') add(q.c, q.r + pad); else if (q.t === 'e') add(q.c, Math.max(...q.R) + pad); else if (q.t === 'b') add(q.c, Math.max(...q.H) + pad); else { add(q.a, q.r1 + pad); add(q.b, q.r2 + pad); } });
+      return { mn, mx };
+    };
+    /* 0.86 第二版:分塊只算附近的形體(原本每個格點都把全部形體算一遍,一隻馬要幾秒,第一次施放會卡) */
+    const bsph = (q) => { if (q.t === 's') return [q.c, q.r]; if (q.t === 'e') return [q.c, Math.max(q.R[0], q.R[1], q.R[2])]; if (q.t === 'b') return [q.c, Math.hypot(q.H[0], q.H[1], q.H[2])];
+      const c = [(q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, (q.a[2] + q.b[2]) / 2]; return [c, Math.hypot(q.b[0] - q.a[0], q.b[1] - q.a[1], q.b[2] - q.a[2]) / 2 + Math.max(q.r1, q.r2)]; };
+    const blocks = (P, x0, y0, z0, cell, nx, ny, nz, BS) => {
+      const S = P.map(bsph), bx = Math.ceil(nx / BS), by = Math.ceil(ny / BS), bz = Math.ceil(nz / BS), L = new Array(bx * by * bz), hr = BS * cell * 0.87;
+      let kmax = 0; P.forEach(q => { kmax = Math.max(kmax, q.k == null ? 0.06 : q.k); }); const band = kmax + cell * 3;
+      for (let k = 0; k < bz; k++) for (let j = 0; j < by; j++) for (let i = 0; i < bx; i++) {
+        const cx = x0 + (i + 0.5) * BS * cell, cy = y0 + (j + 0.5) * BS * cell, cz = z0 + (k + 0.5) * BS * cell, pos = [], neg = [];
+        for (let n = 0; n < P.length; n++) { const c = S[n][0], d = Math.hypot(cx - c[0], cy - c[1], cz - c[2]) - S[n][1]; if (d < hr + band) (P[n].neg ? neg : pos).push(P[n]); }
+        L[i + bx * (j + by * k)] = [pos, neg];
+      }
+      return { at: (x, y, z) => { const i = Math.min(bx - 1, Math.max(0, Math.floor((x - x0) / (BS * cell)))), j = Math.min(by - 1, Math.max(0, Math.floor((y - y0) / (BS * cell)))), k = Math.min(bz - 1, Math.max(0, Math.floor((z - z0) / (BS * cell)))); return L[i + bx * (j + by * k)]; } };
+    };
+    const fieldL = (pos, neg, x, y, z) => {
+      let d = 1e3;
+      for (let i = 0; i < pos.length; i++) { const q = pos[i]; d = smin(d, dPrim(q, x, y, z), q.k == null ? 0.06 : q.k); }
+      for (let i = 0; i < neg.length; i++) { const q = neg[i]; d = smax(d, -dPrim(q, x, y, z), q.k == null ? 0.03 : q.k); }
+      return d;
+    };
+    /* ───────── surface nets:距離場 → 網格 ───────── */
+    const EDG = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+    const netsRaw = (P, cell) => {
+      const B = bbox(P), x0 = B.mn[0] - cell, y0 = B.mn[1] - cell, z0 = B.mn[2] - cell;
+      const nx = Math.ceil((B.mx[0] - x0) / cell) + 2, ny = Math.ceil((B.mx[1] - y0) / cell) + 2, nz = Math.ceil((B.mx[2] - z0) / cell) + 2;
+      const F = new Float32Array(nx * ny * nz), I = (i, j, k) => i + nx * (j + ny * k), BL = blocks(P, x0, y0, z0, cell, nx, ny, nz, 6);
+      const f = (x, y, z) => { const l = BL.at(x, y, z); return fieldL(l[0], l[1], x, y, z); };
+      /* 整塊離表面很遠(塊中心的距離大於塊半徑兩倍)就整塊填同一個值,只細算表面附近的格點 */
+      const BS = 6, hr = BS * cell * 0.87 + 0.05;
+      for (let bk = 0; bk < nz; bk += BS) for (let bj = 0; bj < ny; bj += BS) for (let bi = 0; bi < nx; bi += BS) {
+        const cx = x0 + (bi + BS / 2) * cell, cy = y0 + (bj + BS / 2) * cell, cz = z0 + (bk + BS / 2) * cell, l = BL.at(cx, cy, cz);
+        const dc = l[0].length ? fieldL(l[0], l[1], cx, cy, cz) : 1e3, far = Math.abs(dc) > hr * 1.25;
+        for (let k = bk; k < Math.min(nz, bk + BS); k++) for (let j = bj; j < Math.min(ny, bj + BS); j++) for (let i = bi; i < Math.min(nx, bi + BS); i++)
+          F[I(i, j, k)] = far ? dc : fieldL(l[0], l[1], x0 + i * cell, y0 + j * cell, z0 + k * cell);
+      }
+      const cx = nx - 1, cy = ny - 1, CI = (i, j, k) => i + cx * (j + cy * k), cv = new Int32Array(cx * cy * (nz - 1)).fill(-1);
+      const pos = [], val = new Float32Array(8);
+      for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+        let neg = 0;
+        for (let c = 0; c < 8; c++) { const v = F[I(i + (c & 1), j + ((c >> 1) & 1), k + ((c >> 2) & 1))]; val[c] = v; if (v < 0) neg++; }
+        if (neg === 0 || neg === 8) continue;
+        let sx = 0, sy = 0, sz = 0, n = 0;
+        for (let e = 0; e < 12; e++) {
+          const a = EDG[e][0], b = EDG[e][1], va = val[a], vb = val[b];
+          if ((va < 0) === (vb < 0)) continue;
+          const t = va / (va - vb);
+          sx += (a & 1) + t * ((b & 1) - (a & 1)); sy += ((a >> 1) & 1) + t * (((b >> 1) & 1) - ((a >> 1) & 1)); sz += ((a >> 2) & 1) + t * (((b >> 2) & 1) - ((a >> 2) & 1)); n++;
+        }
+        cv[CI(i, j, k)] = pos.length / 3;
+        pos.push(x0 + (i + sx / n) * cell, y0 + (j + sy / n) * cell, z0 + (k + sz / n) * cell);
+      }
+      const idx = [];
+      const quad = (a, b, c, d, flip) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (flip) idx.push(a, c, b, a, d, c); else idx.push(a, b, c, a, c, d); };
+      for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+        const a = F[I(i, j, k)], b = F[I(i + 1, j, k)]; if ((a < 0) === (b < 0)) continue;
+        quad(cv[CI(i, j - 1, k - 1)], cv[CI(i, j, k - 1)], cv[CI(i, j, k)], cv[CI(i, j - 1, k)], a < 0);
+      }
+      for (let k = 1; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+        const a = F[I(i, j, k)], b = F[I(i, j + 1, k)]; if ((a < 0) === (b < 0)) continue;
+        quad(cv[CI(i - 1, j, k - 1)], cv[CI(i - 1, j, k)], cv[CI(i, j, k)], cv[CI(i, j, k - 1)], a < 0);
+      }
+      for (let k = 0; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+        const a = F[I(i, j, k)], b = F[I(i, j, k + 1)]; if ((a < 0) === (b < 0)) continue;
+        quad(cv[CI(i - 1, j - 1, k)], cv[CI(i, j - 1, k)], cv[CI(i, j, k)], cv[CI(i - 1, j, k)], a < 0);
+      }
+      /* 法線:距離場梯度(比網格面法線平滑);三角形方向照梯度校正一次 */
+      const nv = pos.length / 3, nor = new Float32Array(nv * 3), col = new Float32Array(nv * 3), h = cell * 0.5;
+      for (let v = 0; v < nv; v++) {
+        const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];
+        let gx = f(x + h, y, z) - f(x - h, y, z), gy = f(x, y + h, z) - f(x, y - h, z), gz = f(x, y, z + h) - f(x, y, z - h);
+        const L = Math.hypot(gx, gy, gz) || 1; nor[v * 3] = gx / L; nor[v * 3 + 1] = gy / L; nor[v * 3 + 2] = gz / L;
+
+      }
+      for (let t = 0; t < idx.length; t += 3) {
+        const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
+        const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2], wx = pos[c] - pos[a], wy = pos[c + 1] - pos[a + 1], wz = pos[c + 2] - pos[a + 2];
+        const fx = uy * wz - uz * wy, fy = uz * wx - ux * wz, fz = ux * wy - uy * wx;
+        if (fx * (nor[a] + nor[b] + nor[c]) + fy * (nor[a + 1] + nor[b + 1] + nor[c + 1]) + fz * (nor[a + 2] + nor[b + 2] + nor[c + 2]) < 0) { const s = idx[t + 1]; idx[t + 1] = idx[t + 2]; idx[t + 2] = s; }
+      }
+      return { pos: new Float32Array(pos), nor, idx: nv > 65535 ? new Uint32Array(idx) : new Uint16Array(idx), x0, y0, z0, nx, ny, nz };
+    };
+    return { smin, smax, dPrim, bbox, blocks, fieldL, netsRaw };
+  }
+  const MZ = MESHER(), dPrim = MZ.dPrim, bbox = MZ.bbox, blocks = MZ.blocks;
+  const toGeo = (r, P, cell) => {
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    g.setIndex(idx);
+    g.setAttribute('position', new THREE.BufferAttribute(r.pos, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(r.nor, 3));
+    g.setIndex(new THREE.BufferAttribute(r.idx, 1)); g.userData.BL = blocks(P, r.x0, r.y0, r.z0, cell, r.nx, r.ny, r.nz, 6);
     g.userData.shared = true;
     return g;
   };
+  const nets = (P, cell) => toGeo(MZ.netsRaw(P, cell), P, cell);
   /* 顏色:每個點取最近的形體的顏色,邊界柔和混合;spec.pat 可以再畫花紋(虎紋、鱗片…) */
   const lin = (hex) => { const c = new THREE.Color(hex); if (c.convertSRGBToLinear) c.convertSRGBToLinear(); return [c.r, c.g, c.b]; };
-  const painter = (P, pal, pat) => {
+  const painter = (P, pal, pat, BL) => {
     const PL = {}; Object.keys(pal).forEach(k => { PL[k] = lin(pal[k]); });
+    const all = P.filter(q => !q.neg), ds = new Float32Array(P.length);
     return (x, y, z, nx, ny, nz) => {
-      let best = 1e9, sw = 0, r = 0, g = 0, b = 0;
-      for (let i = 0; i < P.length; i++) { const q = P[i]; if (q.neg) continue; const d = dPrim(q, x, y, z); if (d < best) best = d; }
-      for (let i = 0; i < P.length; i++) {
-        const q = P[i]; if (q.neg) continue; const d = dPrim(q, x, y, z) - best, w = Math.exp(-d * (q.sharp || 60));
+      let best = 1e9, sw = 0, r = 0, g = 0, b = 0; const L = BL ? BL.at(x, y, z)[0] : all, Q = L.length ? L : all;
+      for (let i = 0; i < Q.length; i++) { const d = dPrim(Q[i], x, y, z); ds[i] = d; if (d < best) best = d; }
+      for (let i = 0; i < Q.length; i++) {
+        const q = Q[i], d = ds[i] - best, w = Math.exp(-d * (q.sharp || 60));
         const c = PL[q.col || 'base'] || PL.base || [0.5, 0.5, 0.5]; r += c[0] * w; g += c[1] * w; b += c[2] * w; sw += w;
       }
       let c = [r / sw, g / sw, b / sw];
@@ -144,7 +175,45 @@
   /* ───────── 網格快取 ───────── */
   const CACHE = {};
   const cellOf = (size) => (X.tier && X.tier() === 'low' ? 2 : 1) * Math.max(0.018, size / 64);
-  const build = (key, P, pal, pat, size) => { const k = key + '|' + (X.tier ? X.tier() : ''); if (!CACHE[k]) CACHE[k] = nets(P, cellOf(size || 2), painter(P, pal, pat)); return CACHE[k]; };
+  /* 形狀(只看物種與選項)算一次;換色只重畫頂點色,位置、法線、索引共用 */
+  const GEO = {};
+  /* 背景預先建模:X.prewarm([[種類, 選項], …]) 把形狀丟給背景執行緒,算好的網格放進 GEO;
+     出招時若已經算好就直接用,還沒算好就照舊當場算(結果完全一樣)。不支援背景執行緒的環境自動略過。 */
+  let WK = null, wkN = 0; const WAIT = {};
+  const worker = () => {
+    if (WK !== null) return WK;
+    WK = false;
+    try {
+      if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return WK;
+      const src = '"use strict";const M=(' + MESHER.toString() + ')();onmessage=function(e){var d=e.data,r=M.netsRaw(d.P,d.cell);postMessage({id:d.id,r:r},[r.pos.buffer,r.nor.buffer,r.idx.buffer]);};';
+      WK = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      WK.onmessage = (e) => { const w = WAIT[e.data.id]; delete WAIT[e.data.id]; if (w && !GEO[w.sk]) GEO[w.sk] = toGeo(e.data.r, w.P, w.cell); };
+      WK.onerror = () => { WK = false; };
+    } catch (e) { WK = false; }
+    return WK;
+  };
+  X.prewarm = (list) => {
+    const w = worker(); if (!w) return 0; let n = 0;
+    const tr = '|' + (X.tier ? X.tier() : '');
+    (list || []).forEach(it => {
+      const kind = it[0], opt = it[1]; if (!SP[kind]) return;
+      let sp; try { sp = SP[kind](null, opt); } catch (e) { return; }
+      const shape = kind + '#' + JSON.stringify(opt || {});
+      Object.keys(sp.parts).forEach(nm => {
+        const pt = sp.parts[nm], sk = shape + ':' + nm + tr; if (GEO[sk] || Object.keys(WAIT).some(id => WAIT[id].sk === sk)) return;
+        const id = ++wkN, cell = cellOf(pt.size || 2); WAIT[id] = { sk, P: pt.P, cell };
+        try { w.postMessage({ id, P: pt.P, cell }); n++; } catch (e) { delete WAIT[id]; }
+      });
+    });
+    return n;
+  };
+  X._seenShapes = {};
+  const build = (key, P, pal, pat, size, shapeKey) => { const tr = '|' + (X.tier ? X.tier() : ''), k = key + tr; if (CACHE[k]) return CACHE[k];
+    const sk = (shapeKey || key) + tr; let base = GEO[sk]; if (!base) base = GEO[sk] = nets(P, cellOf(size || 2));
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', base.attributes.position); g.setAttribute('normal', base.attributes.normal); g.setIndex(base.index);
+    const PA = base.attributes.position, NA = base.attributes.normal, nv = PA.count, col = new Float32Array(nv * 3), paint = painter(P, pal, pat, base.userData.BL);
+    for (let v = 0; v < nv; v++) { const c = paint(PA.getX(v), PA.getY(v), PA.getZ(v), NA.getX(v), NA.getY(v), NA.getZ(v)); col[v * 3] = c[0]; col[v * 3 + 1] = c[1]; col[v * 3 + 2] = c[2]; }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.userData.shared = true; g.computeBoundingSphere(); return (CACHE[k] = g); };
   X.sdf = { sph, ell, cone, nets, build };
 
   /* 沿一條曲線排一串圓錐膠囊(角、尾巴、觸角、鬍鬚、蛇身) */
@@ -455,24 +524,78 @@
       ...eyes(0.085, 0.035, 0.09, 0.024), ...mir(chain([[0, -0.035, 0.24], [0, -0.04, 0.33], [0.028, -0.045, 0.4]], 0.008, 0.004, { col: 'tongue', k: 0.004 }))], size: 0.9 } },
     pal: Object.assign({ base: 0xc03020, belly: 0xf0c070, eye: 0xf0c000, glint: 0xffffff, tongue: 0xff3060 }, p || {}), size: 0.9 });
 
+  /* ═════════ 道具(0.86):雲、山、海螺、王座、三叉戟、長矛、麥束、禮盒。一樣用距離場做成一整塊有機曲面 ═════════ */
+  const mix3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+  /* 雲團:扁平雲底 + 上方幾團圓鼓的雲頭,底部帶灰、頂部亮白 */
+  SP.cloud = (p, o) => { o = o || {}; const n = o.n || 5, P = [ell(0, 0.05, 0, 0.95, 0.2, 0.5, { col: 'base', k: 0.2 })];
+    const puffs = [[-0.55, 0.22, 0.02, 0.34], [0, 0.38, 0.05, 0.46], [0.52, 0.24, -0.04, 0.34], [0.22, 0.5, -0.12, 0.3], [-0.24, 0.44, 0.14, 0.3], [0.75, 0.12, 0.1, 0.24], [-0.8, 0.1, -0.08, 0.24]];
+    puffs.slice(0, n + 2).forEach(q => P.push(sph(q[0], q[1], q[2], q[3], { col: 'base', k: 0.16 })));
+    return { kind: 'prop', parts: { body: { at: [0, 0, 0], P, size: 2.2 } }, pal: Object.assign({ base: 0xf4f6fa, shade: 0x9aa4b8 }, p || {}),
+      pat: (x, y, z, c, nx, ny, nz, PL) => mix3(PL.shade, c, Math.max(0, Math.min(1, (y + 0.05) / 0.35 + ny * 0.25))), size: 2.2 }; };
+  /* 山岳:主峰 + 三座副峰 + 山腳,岩層橫紋,山頂積雪、山腳綠 */
+  SP.mountain = (p, o) => { o = o || {}; const P = [ell(0, 0.02, 0, 1.45, 0.28, 1.05, { col: 'rock', k: 0.25 }),
+      cone([0, 0, 0], [0.05, 1.65, 0.02], 0.95, 0.04, { col: 'rock', k: 0.18 }), cone([-0.75, 0, 0.22], [-0.62, 1.05, 0.12], 0.62, 0.04, { col: 'rock', k: 0.18 }),
+      cone([0.7, 0, -0.18], [0.6, 1.22, -0.1], 0.66, 0.04, { col: 'rock', k: 0.18 }), cone([0.12, 0, -0.62], [0.06, 0.92, -0.55], 0.55, 0.04, { col: 'rock', k: 0.18 }),
+      cone([-0.3, 0, -0.45], [-0.32, 0.7, -0.4], 0.45, 0.05, { col: 'rock', k: 0.15 })];
+    return { kind: 'prop', parts: { body: { at: [0, 0, 0], P, size: 3.2 } }, pal: Object.assign({ rock: 0x7a7468, dark: 0x4a4640, snow: 0xf4f6fa, grass: 0x4a7a3a }, p || {}),
+      pat: (x, y, z, c, nx, ny, nz, PL) => { const band = 0.5 + 0.5 * Math.sin(y * 22 + Math.sin(x * 3 + z * 2) * 2); let q = mix3(PL.dark, PL.rock, 0.55 + 0.45 * band);
+        if (y > 1.08 - 0.12 * Math.sin(x * 7 + z * 5) && ny > -0.2) q = mix3(q, PL.snow, Math.min(1, (y - 0.95) * 4)); if (y < 0.3) q = mix3(PL.grass, q, Math.max(0, y / 0.3)); return q; }, size: 3.2 }; };
+  /* 海螺:圓錐螺旋的螺塔(一圈一圈變小)、喇叭形開口與粉色內緣、螺肩上的小棘 */
+  SP.conch = (p, o) => { const P = []; for (let i = 0; i <= 18; i++) { const t = i / 18, an = t * TAU * 2.4, R = 0.34 * (1 - t) + 0.02; P.push(sph(Math.cos(an) * R * 0.55, 0.12 + t * 1.05, Math.sin(an) * R * 0.55, 0.36 * Math.pow(1 - t, 1.1) + 0.03, { col: 'shell', k: 0.08 })); if (i % 2 === 0 && t < 0.8) P.push(cone([Math.cos(an) * R * 0.9, 0.18 + t * 1.05, Math.sin(an) * R * 0.9], [Math.cos(an) * (R * 0.9 + 0.12), 0.24 + t * 1.05, Math.sin(an) * (R * 0.9 + 0.12)], 0.05, 0.008, { col: 'shell', k: 0.03 })); }
+    P.push(ell(0.3, 0.2, 0.16, 0.3, 0.34, 0.16, { col: 'lip', k: 0.08 }), ell(0.36, 0.2, 0.22, 0.2, 0.24, 0.12, { neg: 1, k: 0.05 }));
+    return { kind: 'prop', parts: { body: { at: [0, 0, 0], P, size: 1.6 } }, pal: Object.assign({ shell: 0xf0dcc0, band: 0xc89060, lip: 0xf4a8a0 }, p || {}),
+      pat: (x, y, z, c, nx, ny, nz, PL) => (Math.abs(c[0] - PL.lip[0]) + Math.abs(c[1] - PL.lip[1]) < 0.06 ? c : mix3(PL.band, c, 0.55 + 0.45 * Math.sin(Math.atan2(z, x) * 6 + y * 18))), size: 1.6 }; };
+  /* 王座:台座、四腳獅爪、座板與紅坐墊、扶手、高椅背,椅背頂端一輪日盤 + 光芒 */
+  SP.throne = (p, o) => { const P = [box(0, 0.06, 0, 0.62, 0.06, 0.56, 0.02, { col: 'gold' }), box(0, 0.5, 0.02, 0.46, 0.07, 0.4, 0.03, { col: 'gold' }), box(0, 0.6, 0.04, 0.4, 0.05, 0.34, 0.04, { col: 'cushion', k: 0.04 }),
+      box(0, 1.2, -0.36, 0.44, 0.66, 0.06, 0.03, { col: 'gold' }), box(0, 1.12, -0.3, 0.34, 0.5, 0.02, 0.02, { col: 'cushion' }),
+      ...mir([box(0.44, 0.8, 0.02, 0.05, 0.04, 0.38, 0.02, { col: 'gold' }), box(0.44, 0.66, 0.34, 0.045, 0.16, 0.045, 0.02, { col: 'gold' }), sph(0.44, 0.84, 0.4, 0.07, { col: 'gold' }),
+        box(0.38, 0.28, 0.33, 0.05, 0.22, 0.05, 0.02, { col: 'gold' }), box(0.38, 0.28, -0.33, 0.05, 0.22, 0.05, 0.02, { col: 'gold' }), sph(0.38, 0.1, 0.37, 0.07, { col: 'gold' })]),
+      ell(0, 2.0, -0.38, 0.4, 0.4, 0.06, { col: 'sun', k: 0.03 })];
+    for (let i = 0; i < 12; i++) { const an = i / 12 * TAU; P.push(cone([Math.sin(an) * 0.38, 2.0 + Math.cos(an) * 0.38, -0.38], [Math.sin(an) * 0.62, 2.0 + Math.cos(an) * 0.62, -0.38], 0.06, 0.008, { col: 'sun', k: 0.02 })); }
+    return { kind: 'prop', parts: { body: { at: [0, 0, 0], P, size: 2.8 } }, pal: Object.assign({ gold: 0xc8962e, cushion: 0xa01828, sun: 0xf8c840 }, p || {}), size: 2.8 }; };
+  /* 長柄兵器:three 三叉戟 / two 雙叉戟 / spear 長矛(柳葉矛頭 + 紅纓);握點在原點,尖端朝 +Y */
+  SP.polearm = (p, o) => { o = o || {}; const k = o.kind || 'three', P = [cone([0, -1.3, 0], [0, 1.0, 0], 0.045, 0.045, { col: 'shaft', k: 0.01 }), sph(0, -1.32, 0, 0.07, { col: 'metal', k: 0.02 })];
+    if (k === 'spear') { P.push(ell(0, 1.32, 0, 0.1, 0.32, 0.025, { col: 'metal', k: 0.02 }), cone([0, 1.0, 0], [0, 1.08, 0], 0.06, 0.06, { col: 'metal', k: 0.01 }));
+      for (let i = 0; i < 9; i++) { const an = i / 9 * TAU; P.push(cone([0, 0.98, 0], [Math.sin(an) * 0.12, 0.72, Math.cos(an) * 0.12], 0.035, 0.012, { col: 'tassel', k: 0.03 })); } }
+    else { P.push(box(0, 1.0, 0, k === 'two' ? 0.2 : 0.3, 0.04, 0.045, 0.02, { col: 'metal' }), cone([0, 0.95, 0], [0, 1.07, 0], 0.07, 0.05, { col: 'metal', k: 0.02 }));
+      const side = (sd) => { P.push(...chain([[sd * (k === 'two' ? 0.18 : 0.28), 1.0, 0], [sd * (k === 'two' ? 0.2 : 0.31), 1.3, 0], [sd * (k === 'two' ? 0.16 : 0.26), 1.62, 0]], 0.04, 0.008, { col: 'metal', k: 0.01 })); P.push(cone([sd * (k === 'two' ? 0.19 : 0.3), 1.42, 0], [sd * (k === 'two' ? 0.1 : 0.2), 1.32, 0], 0.025, 0.004, { col: 'metal', k: 0.008 })); };
+      side(1); side(-1); if (k === 'three') { P.push(cone([0, 1.0, 0], [0, 1.78, 0], 0.045, 0.006, { col: 'metal', k: 0.01 }), cone([0, 1.55, 0], [-0.08, 1.45, 0], 0.025, 0.004, { col: 'metal', k: 0.008 })); } }
+    return { kind: 'prop', parts: { body: { at: [0, 0, 0], P, size: 1.15 } }, pal: Object.assign({ shaft: 0x4a3020, metal: 0xb8a060, tassel: 0xd01818 }, p || {}), size: 3.4 }; };   /* 網格解析度照細桿來算(size 只拿來決定格子大小),不然細的矛桿會被網格漏掉 */
+  /* 麥束:七根麥稈往上散開,每根頂端一支麥穗(兩排麥粒 + 細長麥芒),中段一圈草繩綁住 */
+  SP.wheat = (p, o) => { const P = []; for (let s = 0; s < 7; s++) { const an = s / 7 * TAU + 0.3, lean = s === 0 ? 0 : 0.22, bx = Math.sin(an) * lean, bz = Math.cos(an) * lean;
+      const top = [bx * 2.2, 1.25 - lean * 0.3, bz * 2.2]; P.push(...chain([[Math.sin(an) * 0.05, 0, Math.cos(an) * 0.05], [bx * 0.4, 0.55, bz * 0.4], top], 0.025, 0.018, { col: 'stalk', k: 0.01 }));
+      for (let i = 0; i < 8; i++) { const t = i / 8, y = top[1] + 0.04 + t * 0.34, sd = i % 2 ? 1 : -1, cx = top[0] + bx * t * 0.5, cz = top[2] + bz * t * 0.5;
+        P.push(ell(cx + sd * 0.035, y, cz, 0.032, 0.05, 0.028, { col: 'grain', k: 0.015 })); P.push(cone([cx + sd * 0.05, y + 0.03, cz], [cx + sd * 0.12 + bx * 0.3, y + 0.32, cz + bz * 0.3], 0.006, 0.002, { col: 'awn', k: 0.002 })); } }
+    curve(t => { const an = t * TAU; return sph(Math.sin(an) * 0.1, 0.5, Math.cos(an) * 0.1, 0.035, { col: 'band', k: 0.02 }); }, 14).forEach(q => P.push(q));
+    return { kind: 'prop', parts: { body: { at: [0, 0, 0], P, size: 2.0 } }, pal: Object.assign({ stalk: 0xc8a048, grain: 0xe8b840, awn: 0xf0d080, band: 0x8a5a28 }, p || {}), size: 2.0 }; };
+  /* 禮盒:盒身、盒蓋、十字緞帶、頂上一個有厚度的蝴蝶結(兩個環 + 結 + 兩條尾巴) */
+  SP.giftBox = (p, o) => { const P = [box(0, 0.33, 0, 0.4, 0.33, 0.4, 0.03, { col: 'box' }), box(0, 0.7, 0, 0.44, 0.07, 0.44, 0.03, { col: 'box' }),
+      box(0, 0.4, 0, 0.42, 0.4, 0.07, 0.01, { col: 'ribbon', k: 0.01 }), box(0, 0.4, 0, 0.07, 0.4, 0.42, 0.01, { col: 'ribbon', k: 0.01 }),
+      ...mir([ell(0.16, 0.86, 0, 0.17, 0.09, 0.06, { col: 'ribbon', k: 0.03 }), ell(0.17, 0.86, 0, 0.1, 0.045, 0.1, { neg: 1, k: 0.01 }),
+        ...chain([[0.04, 0.8, 0.05], [0.12, 0.74, 0.22], [0.16, 0.7, 0.3]], 0.03, 0.025, { col: 'ribbon', k: 0.01 })]), sph(0, 0.83, 0, 0.065, { col: 'ribbon', k: 0.03 })];
+    return { kind: 'prop', parts: { body: { at: [0, 0, 0], P, size: 1.4 } }, pal: Object.assign({ box: 0xc02848, ribbon: 0xf0c040 }, p || {}), size: 1.4 }; };
+
   /* ═════════ 組裝成會動的模型 ═════════ */
-  const mkPart = (key, name, part, pal, pat, mat) => {
-    const geo = build(key + ':' + name, part.P, pal, pat, part.size || 2);
+  const mkPart = (key, name, part, pal, pat, mat, shape) => {
+    const geo = build(key + ':' + name, part.P, pal, pat, part.size || 2, shape + ':' + name);
     const m = new THREE.Mesh(geo, mat); m.name = name; return m;
   };
   /* X.creature(種類, { pal 換色, opt 物種選項, mat 材質選項, s 大小 }) → THREE.Group;userData.anim(t, 速度) 播動作 */
   X.creature = (kind, o) => {
     o = o || {};
     const sp = SP[kind](o.pal, o.opt), key = kind + JSON.stringify(o.pal || {}) + JSON.stringify(o.opt || {});
+    X._seenShapes[kind + '#' + JSON.stringify(o.opt || {})] = [kind, o.opt || null];
     const mat = X.creatureMat(Object.assign({ rim: o.rim }, o.mat || {}));
     const root = new THREE.Group(), N = {};
-    Object.keys(sp.parts).forEach(nm => { const pt = sp.parts[nm], piv = new THREE.Group(); piv.name = nm; piv.position.fromArray(pt.at); piv.add(mkPart(key, nm, pt, sp.pal, sp.pat, mat)); N[nm] = piv; });
+    Object.keys(sp.parts).forEach(nm => { const pt = sp.parts[nm], piv = new THREE.Group(); piv.name = nm; piv.position.fromArray(pt.at); piv.add(mkPart(key, nm, pt, sp.pal, sp.pat, mat, kind + '#' + JSON.stringify(o.opt || {}))); N[nm] = piv; });
     Object.keys(sp.parts).forEach(nm => { const pt = sp.parts[nm]; (pt.parent ? N[pt.parent] : root).add(N[nm]); });
     const ud = root.userData; ud.mats = [mat]; ud.N = N; ud.kind = sp.kind;
     /* 鳥:加翅膀(羽毛用同色系的雙面材質)與尾羽 */
     if (sp.kind === 'bird') {
       const fm = new THREE.MeshStandardMaterial({ color: new THREE.Color(sp.wing.c || sp.pal.base), roughness: 0.7, side: THREE.DoubleSide, transparent: true, emissive: new THREE.Color(sp.wing.e || 0x000000), emissiveIntensity: sp.wing.eI || 0.3 });
       const cm = new THREE.MeshStandardMaterial({ color: new THREE.Color(sp.wing.c2 || sp.wing.c || sp.pal.base), roughness: 0.7, side: THREE.DoubleSide, transparent: true, emissive: new THREE.Color(sp.wing.e || 0x000000), emissiveIntensity: (sp.wing.eI || 0.3) * 0.8 });
+      /* 深色羽毛(渡鴉):粗糙度拉高、環境反光壓低,否則側光下整片翅膀反成灰白,跟黑色身體對不起來 */
+      [fm, cm].forEach(m => { const c = m.color; if (c.r + c.g + c.b < 0.45) { m.roughness = 0.95; m.envMapIntensity = 0.2; m.color.multiplyScalar(0.6); } });
       ud.mats.push(fm, cm); const wm = { feather: fm, covert: cm, arm: cm };
       ud.wings = [1, -1].map(sd => { const w = wing(sd, sp.span, wm); w.position.set(sd * 0.14, 0.12, 0.12); N.body.add(w); return w; });
       const tl = new THREE.Group(); tl.position.set(0, 0.02, -0.36); N.body.add(tl); ud.tailG = tl;
@@ -556,4 +679,8 @@
   const WARM = [['horse'], ['bull'], ['ram'], ['cat'], ['dog'], ['pig'], ['rabbit'], ['rat'], ['bird']];
   let wi = 0; const warm = () => { if (wi >= WARM.length) return; try { X.creature(WARM[wi][0]); } catch (e) { } wi++; setTimeout(warm, 120); };
   if (typeof window !== 'undefined' && window.requestIdleCallback) setTimeout(warm, 4000);
+  /* 預先建模清單:227 招實際會用到的 48 種形狀(驗收時逐招播放收集到的)。載入兩秒後丟給背景執行緒先算,
+     第一次放招就不用當場建模。之後新增生物時清單沒有也沒關係,只是第一次放會當場算。 */
+  X.PREWARM = [["bird",{"beakL":0.66,"wing":{"c":16777215,"c2":15660287,"e":11587839,"eI":0.3}}],["bird",{"hook":1,"wing":{"c":1578527,"c2":2302252,"e":1714708,"eI":0.25}}],["bird",{"slim":false,"legs3":false,"crest":true,"wattle":true,"tail":"sickle","wing":{"c":16756800,"c2":14721072,"e":16773312,"eI":0.35}}],["bird",{"slim":true,"legs3":false,"crest":false,"wattle":false,"tail":"fan","wing":{"c":6328528,"c2":4876944,"e":14741759,"eI":0.35}}],["bird",{"slim":true,"legs3":true,"crest":false,"wattle":false,"tail":"long","wing":{"c":16748576,"c2":15245344,"e":16769184,"eI":0.35}}],["bull",null],["bull",{"gait":"charge"}],["bull",{"hump":1,"gait":"charge"}],["capricorn",null],["cat",{"gait":"pounce"}],["cat",{"lion":1,"gait":"pounce"}],["cat",{"lion":1,"gait":"walk"}],["cloud",{"n":3}],["cloud",{"n":4}],["cloud",{"n":5}],["conch",{}],["crab",null],["dog",null],["dragonHead",null],["fish",{"koi":1,"barbel":1,"len":1}],["fish",{"scales":1,"len":1}],["fish",{"whale":1,"len":2}],["giftBox",{}],["golem",null],["hammer",{"len":1.1,"head":0.5}],["hammer",{"len":1.15,"head":0.5}],["hammer",{"len":1.5,"head":0.55}],["hand",null],["horse",null],["human",{"hair":1}],["human",{"robe":1,"crown":1,"hair":1,"long":1}],["human",{"robe":1,"crown":1,"hair":1}],["human",{"robe":1,"hair":1,"long":1}],["monkey",null],["mountain",{}],["pig",null],["polearm",{"kind":"spear"}],["polearm",{"kind":"three"}],["polearm",{"kind":"two"}],["rabbit",null],["ram",{"gait":"charge"}],["ram",{"goat":1,"gait":"walk"}],["rat",null],["scorpTail",null],["snakeHead",null],["sphinx",null],["throne",{}],["wheat",{}]];
+  if (typeof setTimeout !== 'undefined') setTimeout(() => { try { X.prewarm(X.PREWARM); } catch (e) { } }, 2000);
 })();

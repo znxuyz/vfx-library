@@ -68,6 +68,7 @@ const castOne = (id) => run(`(() => { const G = __G; let ids = [${JSON.stringify
   ids.forEach((x, i) => { G.hand[i] = { id: x, t: 0 }; }); G.sel = ids.map((_, i) => i);
   G.p.energy = 9999; G.casting = null; G.castT = 0; G.gcd = 0; if (G.p) G.p.castLock = 0;
   const r = G.recipe(); if (!r.ok) return 'no:' + r.why; G.cast(); return 'ok'; })()`);
+const mem0 = JSON.parse(run('JSON.stringify(__G.renderer.info.memory)'));
 const res = [], times = [], items = [], sat = [];
 let next = 0, ci = 0;
 const FR = Math.round(secs * 60);
@@ -82,7 +83,9 @@ for (let f = 0; f < FR; f++) {
 const strip = createCanvas(FW * shots.length, FH), sg = strip.getContext('2d'); shots.forEach((c, k) => sg.drawImage(c, k * FW, 0));
 writeFileSync(`${out}/stress.png`, strip.toBuffer('image/png'));
 const s = times.slice().sort((a, b) => a - b), q = p => Math.round(s[Math.floor(p * (s.length - 1))] * 10) / 10;
+for (let f = 0; f < 360; f++) step(1); run('__G.draw()');   /* 放完再等 6 秒,看幾何與貼圖有沒有回到原本的數量(有沒有洩漏) */
+const mem1 = JSON.parse(run('JSON.stringify(__G.renderer.info.memory)'));
 const e = run('globalThis.__e || []');
-const rep = { set, cast: res, frameMs: { p50: q(0.5), p90: q(0.9), max: q(1) }, maxItems: Math.max(...items.map(x => x[0])), lvl: items.map(x => x[1]).filter(x => x != null).slice(-1)[0], quality: items.slice(-1)[0][2], maxSat: Math.round(Math.max(...sat) * 1000) / 10, errors: e.length, errs: e.slice(0, 3).concat(B.errs.slice(0, 3)) };
+const rep = { mem0, mem1, set, cast: res, frameMs: { p50: q(0.5), p90: q(0.9), max: q(1) }, maxItems: Math.max(...items.map(x => x[0])), lvl: items.map(x => x[1]).filter(x => x != null).slice(-1)[0], quality: items.slice(-1)[0][2], maxSat: Math.round(Math.max(...sat) * 1000) / 10, errors: e.length, errs: e.slice(0, 3).concat(B.errs.slice(0, 3)) };
 writeFileSync(`${out}/stress.json`, JSON.stringify(rep, null, 1));
 console.log('STRESS', JSON.stringify(rep));

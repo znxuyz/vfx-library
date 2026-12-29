@@ -31,8 +31,10 @@
   add2('leo', { cast() { const g = lionHead(brass({ c: 0xe0a040 }), fireM()); X.pop(g, 1.2, (t) => { const h = H(); g.position.set(h.x, 2.5, h.z - 0.6); fc(g); }, { s: 1.6 }); } });
 
   /* ♐ 射手:身前立起一張 3 格高的金弓,射出的火箭是實體箭(箭頭 + 羽) */
-  add2('sagittarius', { cast(G, ctx) { const a = X.aim(G, ctx), g = new THREE.Group(), m = brass(); const bow = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.11, 8, 30, Math.PI * 0.8), m); bow.rotation.z = Math.PI * 0.6; g.add(bow); const str = Gm.box(0.03, 2.6, 0.03, M.silver({ glow: 0.5 })); str.position.x = -0.5; g.add(str);
-    X.pop(g, 0.8, () => { const h = H(); g.position.set(h.x, 2.2, h.z - 0.6); fc(g); g.rotateZ(Math.PI / 2); }, { s: 1.2, in: 0.1 }); },
+  add2('sagittarius', { cast(G, ctx) { const a = X.aim(G, ctx), g = new THREE.Group(), m = brass(); const bow = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.11, 8, 30, Math.PI * 0.8), m); bow.rotation.z = Math.PI * 0.6; g.add(bow); /* 0.86:弦拉滿到搭箭點(兩段),箭從搭箭點穿過弓身朝前;弓背凸向施法方向(畫面上方) */
+    const nx = 0.3, sm = M.silver({ glow: 0.5 }); [1, -1].forEach(sd => { const dx = nx + 0.49, dy = 1.29 * sd, L = Math.hypot(dx, dy), sg = Gm.box(0.03, L, 0.03, sm); sg.position.set((nx - 0.49) / 2, dy / 2, 0); sg.rotation.z = Math.atan2(-dx, dy); g.add(sg); });
+    const ar = new THREE.Group(), sh = Gm.box(2.4, 0.05, 0.05, M.wood()); sh.position.x = nx - 1.2; ar.add(sh); const tip = Gm.cone(0.12, 0.35, fireM({ glow: 0.8 }), 4); tip.rotation.z = Math.PI / 2; tip.position.x = nx - 2.55; ar.add(tip); [-1, 1].forEach(sd => { const fe = Gm.box(0.32, 0.14, 0.02, fireM()); fe.position.set(nx - 0.12, sd * 0.07, 0); ar.add(fe); }); g.add(ar);
+    X.pop(g, 0.8, () => { const h = H(); g.position.set(h.x, 2.2, h.z - 0.6); fc(g); g.rotateZ(-Math.PI / 2 + (a - Math.PI)); }, { s: 1.2, in: 0.1 }); },   /* 弓面正對鏡頭,但箭要轉到施法方向(八方向都一致) */
     bullet(b) { if ((b.r || 0.3) < 0.2) return; const f = X.ofB(b, 1.1), ar = new THREE.Group(), sh = Gm.rod(1.6, 0.04, M.wood()); sh.rotation.x = Math.PI / 2; ar.add(sh); const tip = Gm.cone(0.12, 0.35, fireM({ glow: 0.8 }), 4); tip.rotation.x = Math.PI / 2; tip.position.z = 0.95; ar.add(tip); [0, 1, 2].forEach(i => { const fe = Gm.box(0.02, 0.18, 0.35, fireM()); fe.position.z = -0.7; fe.rotation.z = i * Math.PI / 3; ar.add(fe); });
       X.put(ar, 2, (k, t) => { const p = f(); if (!p) { ar.visible = false; return; } ar.position.copy(p); ar.rotation.y = Math.atan2(b.vx || 0, b.vz || -1); ar.scale.setScalar(1.4); }); } });
 
@@ -75,7 +77,7 @@
     X.pop(g, 1.0, (t) => { g.position.set(e.x, -1.2 * (1 - X.ease.back(X.seg(t, 0, 0.15))), e.z); }, { s: 1.8, in: 0.02 }); } });
 
   /* ☉ 太陽:追蹤的小太陽是實體金色日輪(盤 + 十六道光芒),熱度越高越大 */
-  add2('pSun', { bullet(b) { if ((b.r || 0.4) < 0.3) return; const f = X.ofB(b, 1.3), s = sunDisc(0.6, M.gold({ c: 0xf0a020, e: 0xffe080, glow: 0.35 })), big = 1 + Math.min(1, (b.r || 0.5) / 1.2);
+  add2('pSun', { bullet(b) { { const g1 = ArcDirector.state('g1:pSun'); if (g1.t != null && X.now - g1.t < 0.3) return; g1.t = X.now; }  /* 0.86:每次施放只取第一顆(原本用半徑判斷,這招子彈半徑小於門檻,主體從來不出現) */ const f = X.ofB(b, 1.3), s = sunDisc(0.6, M.gold({ c: 0xf0a020, e: 0xffe080, glow: 0.35 })), big = 1 + Math.min(1, (b.r || 0.5) / 1.2);
     X.put(s, 3, (k, t) => { const p = f(); if (!p) { s.visible = false; return; } s.position.copy(p); fc(s); s.rotateZ(t * 2); s.scale.setScalar(big * 1.4 * X.ease.back(X.seg(t, 0, 0.15))); }); } });
 
   /* ☽ 月亮:每次彈跳的落點亮出一把 1.4 格的銀月刃(實體新月)旋轉 */
@@ -137,7 +139,7 @@
       X.pop(g, life, (t) => { g.position.set(p.x + 0.06 * Math.sin(t * 40 + i), -3.3 * (1 - X.ease.out(X.seg(t, i * 0.08, 0.3 + i * 0.08))), p.z); }, { in: 0 }); }); } });
 
   /* 日月同輝:貫穿出去的是 1.6 格的實體金日輪,飛回來時翻成銀色新月 */
-  add2('aSunMoon', { bullet(b) { if ((b.r || 0.4) < 0.3) return; const f = X.ofB(b, 1.2), s = sunDisc(0.6, M.gold({ c: 0xf0a020, e: 0xffe080, glow: 0.35 })), m = Gm.crescent(0.8, 0.1, 0.14, M.silver({ glow: 0.3 })), g = new THREE.Group(); g.add(s, m);
+  add2('aSunMoon', { bullet(b) { { const g1 = ArcDirector.state('g1:aSunMoon'); if (g1.t != null && X.now - g1.t < 0.3) return; g1.t = X.now; }  /* 0.86:每次施放只取第一顆(原本用半徑判斷,這招子彈半徑小於門檻,主體從來不出現) */ const f = X.ofB(b, 1.2), s = sunDisc(0.6, M.gold({ c: 0xf0a020, e: 0xffe080, glow: 0.35 })), m = Gm.crescent(0.8, 0.1, 0.14, M.silver({ glow: 0.3 })), g = new THREE.Group(); g.add(s, m);
     X.put(g, 2.4, (k, t) => { const p = f(); if (!p) { g.visible = false; return; } g.position.copy(p); fc(g); g.rotateZ(t * 6); const back = (b.vz || 0) > 0 ? 1 : 0; s.visible = !back; m.visible = !!back; g.scale.setScalar(1.4); }); } });
 
   /* 重力超新星:場中一顆 1.6 格的黑洞(全黑球 + 傾斜吸積盤 + 金邊),火箭被捲進去 */

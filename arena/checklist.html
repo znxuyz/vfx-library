@@ -26,6 +26,7 @@ p.lead{color:#a9a2c4;font-size:13.5px;margin:0 0 10px}
 .cells{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#cfc8ea}
 .cells span b{color:#a9a2c4;font-weight:400}
 .note{font-size:13px;color:#a9a2c4}
+.shot{display:inline-block;margin-top:6px;font-size:13px;color:#ffd77a}
 .row a{color:#ffcf70;font-size:13.5px;white-space:nowrap}
 </style>
 </head>
@@ -56,8 +57,9 @@ p.lead{color:#a9a2c4;font-size:13.5px;margin:0 0 10px}
       const ln = el('a', '', '並排看 ›'); ln.href = 'compare.html?set=leg&s=' + k.s + '&id=' + encodeURIComponent(k.id); top.append(ln);
       r.append(top);
       const c = el('div', 'cells');
-      [['批次', a.batch], ['畫面驗收', a.vis], ['對照 18 招', a.cmp], ['命中收尾', a.fin], ['音效與傷害時間點', a.tim], ['低畫質', a.low]].forEach(([h, v]) => { const s = el('span'); s.append(el('b', '', h + ':')); s.append(' ' + (v || '—')); c.append(s); });
+      [['批次', a.batch], ['模型審查', a.mdl], ['畫面驗收', a.vis], ['對照 18 招', a.cmp], ['命中收尾', a.fin], ['音效與傷害時間點', a.tim], ['低畫質', a.low]].forEach(([h, v]) => { const s = el('span'); s.append(el('b', '', h + ':')); s.append(' ' + (v || '—')); c.append(s); });
       r.append(c);
+      if (a.mshot) { const sh = el('a', 'shot', '模型驗收截圖(純模型:遊戲、正面、側面、俯視 × 0.2/0.45/0.8/1.4 秒)›'); sh.href = a.mshot; sh.target = '_blank'; r.append(sh); }
       if (a.note) r.append(el('div', 'note', a.note));
       L.append(r);
     });

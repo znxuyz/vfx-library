@@ -187,7 +187,8 @@
 
   /* 黑化(三):渡鴉剪影掠過遠景,地表黑化蝕紋逐級發展 */
   A.alNigredo3 = { zone(z) { const h = X.hero(), life = z.life || 5; X.ground(h.x, h.z, 7, 4, { c: 0x2a3a18, e: 0x90c040, d: 0x000000, I: 0.6, life, hold: 0.9, fadeIn: 1 });
-      const w = X.wings({ span: 2.6, c: 0x1a1a24, e: 0x6a8a40, I: 0.6, n: 9 }); X.put(w, 2, (k, t) => { w.position.set(h.x - 6 + 12 * k, 4, h.z - 4); w.rotation.set(-1.3, Math.PI / 2, 0, 'YXZ'); w.flap(Math.sin(t * 10) * 0.6, 0); }); },
+      /* 0.86:建模層已有整隻渡鴉在天上盤旋,這對沒有身體的翅膀剪影就不畫了 */
+      if (!X.creature) { const w = X.wings({ span: 2.6, c: 0x1a1a24, e: 0x6a8a40, I: 0.6, n: 9 }); X.put(w, 2, (k, t) => { w.position.set(h.x - 6 + 12 * k, 4, h.z - 4); w.rotation.set(-1.3, Math.PI / 2, 0, 'YXZ'); w.flap(Math.sin(t * 10) * 0.6, 0); }); } },
     hit(e) { X.mark(e, '☠', { c: POISON, e: 0xe0ffc0, life: 1, s: 0.32 }); } };
 
   /* 白化(三):白鴿翼片化成低亮白化聖光條,自上落到全場敵 */

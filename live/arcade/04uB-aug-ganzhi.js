@@ -39,6 +39,7 @@
   /* 丙:三足金烏(有翼、尾羽)凝成火鳥彈,沿追蹤方向俯衝,撞擊後羽焰環 */
   A.bing = {
     bullet(b) { const f = X.ofB(b, 1.1), w = X.wings({ span: 1.2, c: 0xff7a10, e: 0xffe080, I: 1.1, n: 7 });
+      if (X.creature && (b.r || 0.4) >= 0.3) w.visible = false;   /* 0.86:大子彈由建模層的三足金烏帶著飛(牠有自己的翅膀),這對光翼不再疊上去;小子彈照舊用光翼 */
       X.put(w, 1.6, (k, t) => { const p = f(); if (!p) { w.visible = false; return; } w.position.copy(p); w.rotation.set(-1.2, Math.atan2(b.vx || 0, b.vz || -1) + Math.PI, 0, 'YXZ'); w.flap(Math.sin(t * 20) * 0.5, 0); });
       X.orb(f, { r: 0.18, c: FIRE, e: 0xffe0a0, I: 1.3, spark: 0.8, sparkShape: 'feather', sparkS: 0.08, tw: 0.2, life: 1.6 }); },
     end(b) { X.ring(b.x, 0.8, b.z, { n: 16, speed: 4, c: 0xffd080, c1: FIRE, I: 1.8, size: 0.14, size1: 0.08, shape: 'feather', life: 0.6, drag: 1.4 }); X.stamp('丙', b.x, b.z, 0.8, { c: 0xa02000, e: HOT, life: 0.6 }); }

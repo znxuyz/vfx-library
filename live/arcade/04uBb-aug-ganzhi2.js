@@ -32,7 +32,9 @@
     g.run = (t, sp) => legs.forEach((l, i) => { l.rotation.x = Math.sin(t * (sp || 18) + (i % 2) * Math.PI + (i > 1 ? 0.6 : 0)) * 0.6; });
     return g; };
   /* 0.86:十二生肖改用建模工具做的真實比例動物(頭、頸、軀幹、四腿關節、蹄 / 爪、尾),朝 +z;顏色照各自的五行 */
-  const B = (kind, o, k) => { const w = X.beast(kind, o); w.userData.c.scale.multiplyScalar(k || 1); return w; };
+  /* 生肖是靈獸:身外一層淡淡的五行色光暈(顏色就是各自的亮邊色),讓實體模型保有典藏層的光感 */
+  const B = (kind, o, k) => { const w = X.beast(kind, o); w.userData.c.scale.multiplyScalar(k || 1); const rc = (o && o.mat && o.mat.rim) || 0xffe0a0, kk = k || 1;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), X.energy({ c: rc, e: 0xffffff, I: 0.85, rim: 2.0, core: 0.05, flow: 3, ns: 5, side: THREE.BackSide })); m.position.y = 0.5 * kk; m.scale.set(0.5 * kk, 0.55 * kk, 0.9 * kk); w.add(m); return w; };
   const ANIM = {
     rat: () => B('rat', { pal: { base: 0x8a8a98, belly: 0xe0dcd8 }, mat: { rim: 0xa0d0ff, rimK: 0.7 } }, 0.5),
     ox: () => B('bull', { pal: { base: 0x4a4038, belly: 0x6a5a48, hump: 0x3a3028 }, opt: { gait: 'charge' }, mat: { rim: 0xffc080, rimK: 0.6 } }),

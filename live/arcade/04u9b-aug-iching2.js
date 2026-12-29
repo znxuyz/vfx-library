@@ -61,7 +61,7 @@
   add2('taiji', { cast() { const d = taijiDisc(1.2); X.pop(d, 1.6, (t) => { const h = H(); d.position.set(h.x, 2.5, h.z - 0.5); fc(d); d.rotateZ(t * 2.2); }, { s: 1.1 }); } });
 
   /* 天崩地裂:飛出的巨石放大到 1.5 格(實體山岩),碎開時變成五塊岩塊 */
-  add2('iSplit', { bullet(b) { if ((b.r || 0.4) < 0.35) return; const f = X.ofB(b, 0.9), r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75, 1), rockM({ e: 0xffa040 }));
+  add2('iSplit', { bullet(b) { { const g1 = ArcDirector.state('g1:iSplit'); if (g1.t != null && X.now - g1.t < 0.3) return; g1.t = X.now; }  /* 0.86:每次施放只取第一顆(原本用半徑判斷,這招子彈半徑小於門檻,主體從來不出現) */ const f = X.ofB(b, 0.9), r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75, 1), rockM({ e: 0xffa040 }));
     X.put(r, 2, (k, t) => { const p = f(); if (!p) { r.visible = false; return; } r.position.copy(p); r.rotation.set(-t * 9, 0, 0); r.scale.setScalar(1.8 * X.ease.back(X.seg(t, 0, 0.1))); }); },
     end(b) { if ((b.r || 0.4) < 0.35) return; for (let i = 0; i < 5; i++) { const c = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), rockM({ e: 0xffa040 })), a = i / 5 * TAU; X.pop(c, 0.7, (t) => { c.position.set(b.x + Math.sin(a) * t * 4, 0.4 + t * 3 - t * t * 8, b.z + Math.cos(a) * t * 4); c.rotation.set(t * 8, t * 5, 0); }, { in: 0.02, out: 0.2 }); } } });
 

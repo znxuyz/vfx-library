@@ -20,7 +20,7 @@
    不畫次要的粒子。每個入口都包 try/catch,特效出錯不會讓遊戲停下來。
 ============================================ */
 
-const ArcDirector = { on: false, S: {}, art: {}, ver: '0.85.0' };
+const ArcDirector = { on: false, S: {}, art: {}, ver: '0.86.0' };
 
 (() => {
   if (typeof ArcVfx === 'undefined') return;
@@ -301,7 +301,7 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.85.0' };
         vec3 col = base + uH * spec + uE * fr * uRim;
         if (uUseMap > 0.5) { vec4 tx = texture2D(uMap, vUv); col = mix(col, tx.rgb * (0.5 + ndl * 0.6) + uE * tx.a * 0.25, tx.a * 0.85); col += uE * tx.a * uGlow * 0.6; }
         float st = 0.0;
-        if (uStripe > 0.0) { float vn2 = fbm(vL.xy * vec2(2.6, 0.9) + vec2(vL.z * 2.0, -uT * 1.4)); st = smoothstep(0.6, 0.68, vn2) * (1.0 - smoothstep(0.74, 0.82, vn2)) * uStripe * 2.2; }
+        if (uStripe > 0.0) { float vn2 = fbm(vL.xy * vec2(5.2, 1.8) + vec2(vL.z * 4.0, -uT * 1.4)); st = smoothstep(0.62, 0.645, vn2) * (1.0 - smoothstep(0.655, 0.68, vn2)) * uStripe * 1.6; }   /* 0.86 第二版:能量紋改成細線(原本一大塊一大塊亮斑,石柱看起來像豹紋) */
         col += uE * (uGlow + st);
         float a = uA;
         if (uDis > 0.0) {

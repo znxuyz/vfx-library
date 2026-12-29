@@ -127,7 +127,7 @@ for (const S of list.filter(x => schools.includes(x.s))) {
       ids.forEach((id, i) => { G.hand[i] = { id, t: 0 }; });
       G.sel = ids.map((_, i) => i);
       const r = G.recipe(); if (!r.ok) return 'no recipe ' + r.why;
-      if (globalThis.__log) { __log.length = 0; __log.t0 = G.time; } if (globalThis.__tl) { __tl.dmg = []; __tl.fx = []; __tl.t0 = G.time; } G.aim = () => ${AIM}; G.cast(); return 'ok:' + ArcVfx.q + ':' + (ArcVfx.ultGL ? !ArcVfx.ultGL.dead : 'x'); })()`);
+      if (globalThis.__log) { __log.length = 0; __log.t0 = G.time; } if (globalThis.__tl) { __tl.dmg = []; __tl.fx = []; __tl.t0 = G.time; } G.aim = () => ${AIM}; globalThis.__id0 = new THREE.Object3D().id; G.cast(); return 'ok:' + ArcVfx.q + ':' + (ArcVfx.ultGL ? !ArcVfx.ultGL.dead : 'x'); })()`);
     if (!ok.startsWith('ok')) { console.log(S.s, it.id, ok); continue; }
     if (ok !== 'ok:1:true') console.log('\n  quality', it.id, ok);
     const shots = []; let tNow = 0;
@@ -135,6 +135,7 @@ for (const S of list.filter(x => schools.includes(x.s))) {
       const n = Math.max(0, Math.round((T - tNow) * 60)); if (n) step(n); tNow = T;
       for (const v of VIEWS) { run(`ArcInspect.set({ pure: ${PURE}, debug: true, view: '${v}', dist: 7 })`); shots.push(draw()); }
       run(`ArcInspect.set({ pure: false, debug: false, view: 'game' })`);
+      if (arg('probe')) { const r = run(arg('probe')); if (r && r !== '[]') console.log('PROBE', S.s + '/' + it.id, T, r); }
     }
     const frames = shots, TL = null;
     const tw = FW, th = FH, cols = VIEWS.length, rows = TIMES.length;

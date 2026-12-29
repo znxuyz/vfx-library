@@ -124,7 +124,10 @@
   add2('sun', { zone(z) { const life = Math.min(2.7, z.life || 2.5), s = sunDisc(1.0); X.pop(s, life, (t) => { const h = H(); s.position.set(h.x, 3.0, h.z - 0.5); fc(s); s.rotateZ(t * 0.8); }, { s: 1.1 }); } });
 
   /* XX 審判:天上伸下一支 3 格長的金號角,吹響時號口的十字旗展開 */
-  add2('judgement', { zap(x1, y1, z1, x2, y2, z2) { const s = D.state('aug2:judge'); if (s.t != null && X.now - s.t < 0.6) return; s.t = X.now; const g = new THREE.Group(), gm = M.gold(); const tube = Gm.rod(2.2, 0.08, gm); tube.rotation.z = Math.PI / 2; g.add(tube); const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.08, 0.9, 20, 1, true), M.gold({ side: THREE.DoubleSide })); bell.rotation.z = Math.PI / 2; bell.position.x = 1.5; g.add(bell);
+  add2('judgement', { zap(x1, y1, z1, x2, y2, z2) { const s = D.state('aug2:judge'); if (s.t != null && X.now - s.t < 0.6) return; s.t = X.now; const g = new THREE.Group(), gm = M.gold(); const tube = Gm.rod(2.2, 0.08, gm); tube.rotation.z = Math.PI / 2; g.add(tube); /* 0.86:號角口改成喇叭形外擴(曲線越到口越開,口緣捲邊),原本的直圓錐看起來像箭頭 */
+    const bp = []; for (let i = 0; i <= 14; i++) { const k = i / 14; bp.push(new THREE.Vector2(0.08 + 0.5 * Math.pow(k, 3.2), k * 0.95)); } bp.push(new THREE.Vector2(0.62, 0.97), new THREE.Vector2(0.6, 1.0));
+    const bell = new THREE.Mesh(new THREE.LatheGeometry(bp, 28), M.gold({ side: THREE.DoubleSide })); bell.rotation.z = -Math.PI / 2; bell.position.x = 1.05; g.add(bell);
+    const coil = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.06, 8, 24), gm); coil.position.x = -0.3; coil.rotation.y = Math.PI / 2; g.add(coil); const mp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), gm); mp.position.x = -1.15; g.add(mp);
     const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.7), X.glyphMat('✚', { c: 0xa02020, e: 0xffe0e0, I: 1.5 })); flag.position.set(0.3, -0.5, 0); g.add(flag);
     X.pop(g, 1.1, (t) => { g.position.set(x2 - 1.3, 2.6, z2 + 0.8); g.rotation.set(0, 0, -0.55 + 0.05 * Math.sin(t * 30)); }, { s: 1.2 }); } });
 
@@ -199,7 +202,7 @@
     X.pop(g, life, (t) => { g.position.set(h.x, -4.5 * (1 - X.ease.out(X.seg(t, 0, 0.4))), h.z - 2.2); tiers.forEach((q, i) => { const c = X.seg(t, 1.1 + (4 - i) * 0.12, 1.5 + (4 - i) * 0.12); q.position.x = c * (i % 2 ? 1 : -1) * 1.2; q.position.y = 0.45 + i * 0.9 - c * c * 3; q.rotation.z = c * (i % 2 ? -1 : 1); }); }, { in: 0, out: 0.4 }); } });
 
   /* 日月交輝:火霧上空一輪 3.2 格的日蝕(黑盤 + 金色日冕環 + 一圈火焰尖) */
-  add2('tEclipse', { zone(z) { const life = Math.min(4, z.life || 4), g = new THREE.Group(); g.add(Gm.disc(1.0, 0.16, M.dark({ c: 0x100810, e: 0xff8040 }))); g.add(Gm.ring(1.08, 0.08, M.gold({ glow: 0.7 })));
+  add2('tEclipse', { zone(z) { const life = Math.min(4, z.life || 4), g = new THREE.Group(); g.add(Gm.disc(1.0, 0.16, M.dark({ c: 0x100810, e: 0xff8040, vein: 0, ns: 1 }))); g.add(Gm.ring(1.08, 0.08, M.gold({ glow: 0.7 })));
     for (let i = 0; i < 20; i++) { const c = Gm.cone(0.12, i % 2 ? 0.45 : 0.75, M.gold({ c: 0xff6020, e: 0xffc060, glow: 0.4 }), 4), a = i / 20 * TAU; c.position.set(Math.cos(a) * 1.35, Math.sin(a) * 1.35, 0); c.rotation.z = a - Math.PI / 2; g.add(c); }
     X.pop(g, life, (t) => { g.position.set(z.x, 3.4, z.z); fc(g); g.rotateZ(t * 0.4); }, { s: 1.15, in: 0.4 }); } });
 

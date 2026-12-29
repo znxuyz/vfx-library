@@ -17,7 +17,7 @@
   const energy0 = X.energy; X.energy = function () { const m = energy0.apply(this, arguments); if (X._hideEnergy) m.visible = false; return m; };
   const solid0 = X.solid; X.solid = function (o) {
     /* 加強層的石材、金屬紋路(vein)原本太粗,近看像豹紋:紋路調細、調淡(典藏 18 招不經過這裡) */
-    if (X._ak && o && o.vein) o = Object.assign({}, o, { vein: o.vein * 0.3, ns: (o.ns || 3) * 2.2 });
+    if (X._ak && o && o.vein) o = Object.assign({}, o, { vein: o.vein * 0.6, vp: 14, ns: (o.ns || 3) * 1.6, glow: (o.glow || 0) + 0.07, rimK: (o.rimK || 1.4) * 1.15 });   /* 0.86 第二版:脊線再收細(次方 6 → 14),大片亮斑變成細裂紋 */   /* 紋路變細不再像豹紋;少掉的自發光用整體微光與亮邊補回,亮度不降 */
     const m = solid0.call(this, o); if (X._hideSolid) m.visible = false; return m; };
   const rebuild = (id) => {
     const L = X._a2[id], o = Object.assign({}, L.base), evs = new Set(Object.keys(L.base));
@@ -36,7 +36,7 @@
     silver: (o) => S(Object.assign({ c: 0xb8c0d0, e: 0xd8e8ff, h: 0xffffff, metal: 0.6, rimK: 1.8, I: 1.2, glow: 0.15 }, o || {})),
     stone: (o) => S(Object.assign({ c: 0x8a8278, e: 0xffb060, h: 0xfff0d0, metal: 0.08, rimK: 1.4, I: 1.1, vein: 1.1, ns: 4 }, o || {})),
     wood: (o) => S(Object.assign({ c: 0x7a5430, e: 0xffc080, metal: 0, rimK: 1.2, I: 1.1, vein: 0.5, ns: 5, glow: 0.05 }, o || {})),
-    dark: (o) => S(Object.assign({ c: 0x30203a, e: 0xc070ff, metal: 0.4, rimK: 2.2, I: 1.2, vein: 1, glow: 0.08 }, o || {})),
+    dark: (o) => S(Object.assign({ c: 0x30203a, e: 0xc070ff, metal: 0.4, rimK: 2.2, I: 1.2, vein: 0.25, glow: 0.08 }, o || {})),
     red: (o) => S(Object.assign({ c: 0xd83050, e: 0xffa0c0, metal: 0.2, rimK: 1.8, I: 1.3, glow: 0.25 }, o || {})),
     glass: (o) => S(Object.assign({ c: 0x90c8e0, e: 0xe0fbff, h: 0xffffff, metal: 0.3, rimK: 2.6, I: 1.15, a: 0.6, side: THREE.DoubleSide }, o || {})),
     jade: (o) => S(Object.assign({ c: 0x40a080, e: 0xb0ffe0, metal: 0.3, rimK: 1.8, I: 1.2, glow: 0.15, vein: 0.6 }, o || {})),

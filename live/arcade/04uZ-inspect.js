@@ -20,7 +20,7 @@
     if (LP && LP.active && !LP._insp) { const a0 = LP.active; LP.active = function (G) { return I.pure ? false : a0.apply(this, arguments); }; LP._insp = true; }
   };
   const isGlow = (o) => {
-    if (o.isPoints || o.isSprite || o.isLine || o.isLineSegments) return true;
+    if (o.isPoints || o.isSprite || o.isLine || o.isLineSegments || (o.userData && o.userData.glow)) return true;   /* userData.glow:光芒貼圖(非加亮混色)也算光效 */
     const ms = [].concat(o.material || []);
     if (!ms.length) return false;
     return ms.every(m => m && (m.blending === THREE.AdditiveBlending || (m.uniforms && m.uniforms.uFlow && m.uniforms.uCore && !m.uniforms.uMetal) || (m.uniforms && !m.uniforms.uMetal && m.transparent && m.depthWrite === false)));
@@ -92,7 +92,9 @@
   const up0 = V.update;
   V.update = function () {
     const G = V.G; if (G) patchR(G);
-    try { const U = V.ultGL; if (U && U.mesh) U.mesh.visible = !I.pure; } catch (e) { }
-    return up0 ? up0.apply(this, arguments) : undefined;
+    const r = up0 ? up0.apply(this, arguments) : undefined;
+    /* 只在純模型時藏;平常完全不碰(原本每格都設成可見,會把大招用的全螢幕暗幕一直打開,整個畫面變暗) */
+    try { const U = V.ultGL; if (U && U.mesh && I.pure) U.mesh.visible = false; } catch (e) { }
+    return r;
   };
 })();

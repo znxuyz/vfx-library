@@ -577,7 +577,7 @@
     o = o || {};
     const m = new THREE.ShaderMaterial({
       vertexShader: VS_N, side: o.side || THREE.FrontSide, transparent: true, depthWrite: true,
-      fragmentShader: `uniform vec3 uC, uE, uH; uniform float uI, uGl, uMetal, uDis, uA, uT, uVein, uNs, uRimK, uFul, uFulI;
+      fragmentShader: `uniform vec3 uC, uE, uH; uniform float uI, uGl, uMetal, uDis, uA, uT, uVein, uNs, uRimK, uFul, uFulI, uVp;
         varying vec3 vN; varying vec3 vV; varying vec3 vL; varying vec2 vUv; varying vec3 vW;
         ${NOISE}
         void main(){
@@ -590,7 +590,7 @@
           vec3 r = reflect(-v, n); float env = smoothstep(-.2, .9, r.y);
           vec3 base = uC * (.3 + .7 * ndl) * mix(1., .35 + env * 1.1, uMetal);
           float vein = 0.;
-          if (uVein > 0.) { float q = rdg(vL.xy * uNs + vec2(vL.z * uNs, -uT * .8)); vein = pow(max(max(q, 0.), 1e-4), 6.) * uVein; }
+          if (uVein > 0.) { float q = rdg(vL.xy * uNs + vec2(vL.z * uNs, -uT * .8)); vein = pow(max(max(q, 0.), 1e-4), uVp) * uVein; }
           float ful = 0.;
           if (uFulI > 0.) { float fx = exp(-sq(vL.x / uFul)); float run = .55 + .45 * sin(vL.y * 7. - uT * 14.); ful = fx * run * uFulI * (.6 + .4 * fbm(vec2(vL.y * 3. - uT * 4., 0.))); }
           vec3 c = base + uH * sp * uI + uE * (fr * uRimK + uGl + vein + ful) * uI;
@@ -600,7 +600,7 @@
         }`,
       uniforms: { uC: { value: col(o.c == null ? 0x888888 : o.c) }, uE: { value: col(o.e) }, uH: { value: col(o.h) }, uI: { value: o.I == null ? 1.2 : o.I },
         uGl: { value: o.glow || 0 }, uMetal: { value: o.metal == null ? 0.6 : o.metal }, uDis: { value: o.dis || 0 }, uA: { value: o.a == null ? 1 : o.a },
-        uT: { value: 0 }, uVein: { value: o.vein || 0 }, uNs: { value: o.ns == null ? 3 : o.ns }, uRimK: { value: o.rimK == null ? 1.2 : o.rimK },
+        uT: { value: 0 }, uVein: { value: o.vein || 0 }, uVp: { value: o.vp || 6 }, uNs: { value: o.ns == null ? 3 : o.ns }, uRimK: { value: o.rimK == null ? 1.2 : o.rimK },
         uFul: { value: o.ful || 0.05 }, uFulI: { value: o.fulI || 0 } }
     });
     return pre(m);
@@ -1201,7 +1201,7 @@
     const A = new THREE.Vector3(), B = new THREE.Vector3();
     X.put(g, o.life || 0.6, (k, t) => {
       A.copy(from(t)); B.copy(to(t)); const sag = o.sag == null ? 0.25 : o.sag;
-      links.forEach((l, i) => { const f = i / (n - 1); l.position.copy(A).lerp(B, f); l.position.y -= Math.sin(f * Math.PI) * sag; l.lookAt(B); l.rotation.z = i % 2 ? Math.PI / 2 : 0; });
+      links.forEach((l, i) => { const f = i / (n - 1); l.position.copy(A).lerp(B, f); l.position.y -= Math.sin(f * Math.PI) * sag; l.lookAt(B); l.rotateZ(i % 2 ? Math.PI / 2 : 0); l.rotateX(Math.PI / 2); l.scale.set(1, 1.45, 1); });   /* 0.86:環面要沿著鏈條方向、相鄰兩環互相垂直扣住(原本每環都正對鏈條方向,像一疊墊圈) */
       mat.uniforms.uA.value = 1 - X.seg(k, 0.8, 1);
     });
     return g;
