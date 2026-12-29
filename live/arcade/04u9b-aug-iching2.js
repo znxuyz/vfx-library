@@ -101,7 +101,8 @@
 
   /* 雷火豐:衝刺時手持一把 2.8 格的青銅大戟(長柄 + 月牙刃 + 尖),戟刃燃火 */
   add2('iFeng', { cast(G, ctx) { const a = X.aim(G, ctx), g = new THREE.Group(), m = bronze({ e: 0xff8040, glow: 0.15 }); const sh = Gm.rod(2.8, 0.06, M.wood({ c: 0x6a2a18 })); sh.rotation.x = Math.PI / 2; g.add(sh); const tip = Gm.cone(0.12, 0.6, m, 4); tip.rotation.x = Math.PI / 2; tip.position.z = 1.7; g.add(tip); const blade = Gm.crescent(0.4, 0.05, 0.06, m); blade.rotation.set(Math.PI / 2, 0, 0); blade.position.set(0.3, 0, 1.25); g.add(blade);
-    X.pop(g, 0.8, () => { const h = H(); g.position.set(h.x + Math.cos(a) * 0.6, 1.5, h.z - Math.sin(a) * 0.6); g.rotation.y = a; }, { s: 2.0, in: 0.1 }); } });
+    /* 3.68.0:雷火豐的傷害判定固定在放招的地方、長 4.5 格,方天戟也固定在那條線上、長度不超過判定(原本跟著人走、比判定長) */
+    const h0 = H(); X.pop(g, 0.8, () => { g.position.set(h0.x + Math.sin(a) * 2.0, 1.5, h0.z + Math.cos(a) * 2.0); g.rotation.y = a; }, { s: 1.4, in: 0.1 }); } });
 
   /* 水風井:身邊立起一口 2.4 格寬的石井(井圈 + 木架 + 轆轤),水波從井口推出 */
   add2('iJing', { zone(z) { if (!once('iJing', 1.5)) return; const life = Math.min(4, z.life || 4), g = new THREE.Group(), sm = rockM({ c: 0x8a8a80, e: 0x80d0ff, vein: 0.6 }); const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.2, 0.7, 20, 1, true), M.stone({ c: 0x8a8a80, e: 0x80d0ff, side: THREE.DoubleSide })); ring.position.y = 0.35; g.add(ring); const top = Gm.ring(1.15, 0.12, sm); top.rotation.x = Math.PI / 2; top.position.y = 0.72; g.add(top);

@@ -805,12 +805,12 @@
       const K = D.K, G = K.G(), beam = K.decal(zodTex(), x, z, { w, h: len, rot: a, c: 0x8a6010, e: 0xfff4c0, a: 0, ov: 0.25, y: 0.3, scroll: 1.5 });
       const cols = [0xb8a888, 0xffd090, 0x80b0ff, 0xd86040, 0xd8a070, 0xe0c890, 0x90e0f0, 0x4070e0, 0x9050d0];
       const pl = cols.map((c, i) => K.mesh(sphere(12), K.solid({ c, e: 0xffffff, rim: 1.3, glow: 0.4 }), { s: 0.2 + (i === 4 ? 0.12 : 0) }));
-      const st = D.state('aNine'); st.tk = 0;
-      K.put(beam, dur + 0.3, (k, dt, it, o, t) => { const c = K.at(G.p.x, G.p.z, a, len / 2); beam.position.set(c.x, 0.3, c.z); const f = K.clamp(t / 0.25, 0, 1) * (1 - K.seg(t, dur - 0.1, dur + 0.3)); K.alpha(beam, f * (0.75 + st.tk * 0.25)); beam.scale.x = w * (0.6 + 0.4 * f + st.tk * 0.3); st.tk = Math.max(0, st.tk - dt * 4);
-        pl.forEach((p, i) => { const q = K.at(G.p.x, G.p.z, a, 1 + i / 8 * (len - 1.5)); p.position.set(q.x, 1.4 + Math.sin(t * 3 + i) * 0.08, q.z); p.scale.setScalar((0.2 + (i === 4 ? 0.12 : 0)) * f); }); });
+      const st = D.state('aNine'); st.tk = 0; st.x = x; st.z = z;
+      K.put(beam, dur + 0.3, (k, dt, it, o, t) => { const c = K.at(x, z, a, len / 2);   /* 3.68.0:九星光帶固定在放招的地方,跟傷害判定一樣 */ beam.position.set(c.x, 0.3, c.z); const f = K.clamp(t / 0.25, 0, 1) * (1 - K.seg(t, dur - 0.1, dur + 0.3)); K.alpha(beam, f * (0.75 + st.tk * 0.25)); beam.scale.x = w * (0.6 + 0.4 * f + st.tk * 0.3); st.tk = Math.max(0, st.tk - dt * 4);
+        pl.forEach((p, i) => { const q = K.at(x, z, a, 1 + i / 8 * (len - 1.5)); p.position.set(q.x, 1.4 + Math.sin(t * 3 + i) * 0.08, q.z); p.scale.setScalar((0.2 + (i === 4 ? 0.12 : 0)) * f); }); });
       pl.forEach(p => K.put(p, dur + 0.3, () => { }));
     },
-    tick() { const K = D.K, G = K.G(), st = D.state('aNine'); st.tk = 1; const a = G.p.face; for (let i = 0; i < 12; i++) { const q = K.at(G.p.x, G.p.z, (st.a != null ? st.a : a), 1 + i); K.p({ x: q.x, y: 0.35, z: q.z, cell: 'flare', color: 0xffe8a0, size: 0.6, size1: 0.1, life: 0.15 }); } },
+    tick() { const K = D.K, G = K.G(), st = D.state('aNine'); st.tk = 1; const a = G.p.face; for (let i = 0; i < 12; i++) { const q = K.at(st.x != null ? st.x : G.p.x, st.z != null ? st.z : G.p.z, (st.a != null ? st.a : a), 1 + i); K.p({ x: q.x, y: 0.35, z: q.z, cell: 'flare', color: 0xffe8a0, size: 0.6, size1: 0.1, life: 0.15 }); } },
     cast(G, ctx) { D.state('aNine').a = aimOf(G, ctx); },
     zone() { },
     hit(e) { if (!throttle(e, '_n9', 0.4)) return; const K = D.K; K.p({ x: e.x, y: K.eh(e), z: e.z, cell: 'flare', color: 0xfff0b0, size: 1.1, size1: 0.2, life: 0.12 }); K.spray(e.x, K.eh(e), e.z, { n: 4, cell: 'twinkle', color: 0xffffff, color1: 0xffc040, speed: 3, size: 0.25, size1: 0.03, life: 0.3 }); }

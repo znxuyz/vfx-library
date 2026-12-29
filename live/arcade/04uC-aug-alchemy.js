@@ -154,8 +154,13 @@
     hit(e) { const sh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), X.solid({ c: 0xc8d8f0, e: 0xffffff, metal: 0.5, rimK: 2.4, I: 1.1, a: 0.5 })); X.put(sh, 2, (k, t) => { sh.position.set(e.x, X.eh(e) - 0.2, e.z); sh.scale.setScalar(X.ease.back(X.seg(t, 0, 0.15)) * (1 - X.seg(t, 1.8, 2))); }); X.later(2, () => shards(e.x, X.eh(e), e.z, 8)); } };
 
   /* 琥珀金:琥珀金和冷銀兩束細長旋光各沿相反方向完成掃轉 */
-  A.alElectrum = { zone(z) { const life = z.life || 4; [0, 1].forEach(i => { const mat = X.ribbonMat({ c: i ? 0x8aa0c8 : 0xd09a20, core: 0xffffff, I: 1.5, flow: 8, ns: 6, cw: 10, fill: 1 }), beam = X.strip(2, mat);
-      X.put(beam, life, (k, t) => { const h = X.hero(), a = (i ? -1 : 1) * t / life * TAU + (i ? Math.PI : 0), p0 = X.at(h.x, h.z, a, 0.6), p1 = X.at(h.x, h.z, a, 5.5), sx = Math.cos(a) * 0.1, sz = -Math.sin(a) * 0.1; beam.set([[p1.x + sx, 0.9, p1.z + sz, p1.x - sx, 0.9, p1.z - sz], [p0.x + sx, 0.9, p0.z + sz, p0.x - sx, 0.9, p0.z - sz]]); mat.uniforms.uA.value = Math.min(1, t / 0.15) * (1 - X.seg(t, life - 0.25, life)); }); }); },
+  /* 3.68.0:兩道光帶照真的傷害判定轉(arcSpinBeam:從瞄準方向起,金順時針、銀逆時針,4 秒一圈、長 10 格),
+     原本各轉各的、長度只有一半,跟打到的位置對不上。一次施放會進來兩個區域(金、銀各一個) */
+  let elN = 0, elT0 = -9, elA = 0;
+  const gT = () => (V.G && V.G.time) || 0;
+  A.alElectrum = { cast(G, ctx) { elN = 0; elT0 = gT(); elA = X.aim(G, ctx); },
+    zone(z) { const life = z.life || 4, i = (elN++) % 2, fresh = gT() - elT0 < 0.6, a0 = fresh ? elA : X.hero().a, t0 = fresh ? elT0 : gT(); [i].forEach(i => { const mat = X.ribbonMat({ c: i ? 0x8aa0c8 : 0xd09a20, core: 0xffffff, I: 1.5, flow: 8, ns: 6, cw: 10, fill: 1 }), beam = X.strip(2, mat);
+      X.put(beam, life, (k, t) => { const h = X.hero(), a = a0 + (i ? 1 : -1) * TAU * Math.min(1, (gT() - t0) / 4), p0 = X.at(h.x, h.z, a, 0.6), p1 = X.at(h.x, h.z, a, 10), sx = Math.cos(a) * 0.1, sz = -Math.sin(a) * 0.1; beam.set([[p1.x + sx, 0.9, p1.z + sz, p1.x - sx, 0.9, p1.z - sz], [p0.x + sx, 0.9, p0.z + sz, p0.x - sx, 0.9, p0.z - sz]]); mat.uniforms.uA.value = Math.min(1, t / 0.15) * (1 - X.seg(t, life - 0.25, life)); }); }); },
     hit(e) { X.ring(e.x, X.eh(e), e.z, { n: 6, speed: 2.4, c: 0xfff0c0, c1: GOLD, I: 1.6, size: 0.05, shape: 'spark', life: 0.3 }); } };
 
   /* 黑化(二):黑化腐土以裂泥坑埋設,踩中後湧出低毒沼 */

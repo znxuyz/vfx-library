@@ -577,8 +577,9 @@
       const wheel = K.board(D.P.sunTex(), { c: 0xff8010, e: 0xfff4c0, ov: 0.35, w: 1.4, h: 1.4 });
       const beam = K.mesh(K.geo('jBlade', () => { const g = new (T3().PlaneGeometry)(1, 1); g.rotateX(-Math.PI / 2); g.translate(0, 0, 0.5); return g; }), K.flat(D.P.lineTex(), { c: 0xff9a20, e: 0xfffae0, a: 1, ov: 0.2 }), { ro: 10 });
       const g = K.group(); g.add(wheel); g.add(beam);
-      K.put(g, dur + 0.1, (k, dt, it, o, t) => { const p = K.at(G.p.x, G.p.z, a, 0.5); wheel.position.set(p.x, 1.2, p.z); K.face(wheel); wheel.rotateZ(t * 2);
-        beam.position.set(G.p.x, 0.5, G.p.z); beam.rotation.y = a; const op = K.clamp(t / 0.12, 0, 1) * (1 - K.seg(k, 0.92, 1)); beam.scale.set(w * 0.55 * (0.9 + 0.1 * Math.sin(t * 30)), 1, len * op); K.alpha(beam, op * 0.85); K.alpha(wheel, op); });
+      /* 3.68.0:太陽光柱的傷害判定固定在放招的地方(3.62.0),光柱也固定,不跟著人走 */
+      K.put(g, dur + 0.1, (k, dt, it, o, t) => { const p = K.at(x, z, a, 0.5); wheel.position.set(p.x, 1.2, p.z); K.face(wheel); wheel.rotateZ(t * 2);
+        beam.position.set(x, 0.5, z); beam.rotation.y = a; const op = K.clamp(t / 0.12, 0, 1) * (1 - K.seg(k, 0.92, 1)); beam.scale.set(w * 0.55 * (0.9 + 0.1 * Math.sin(t * 30)), 1, len * op); K.alpha(beam, op * 0.85); K.alpha(wheel, op); });
     },
     hit(e) { const K = D.K; K.p({ x: e.x, y: K.eh(e), z: e.z, cell: 'flare', color: 0xffc060, size: 0.7, size1: 0.2, life: 0.1 }); K.spray(e.x, K.eh(e), e.z, { n: 3, cell: 'flame', color: 0xffe0a0, color1: 0xff5010, speed: 2, size: 0.3, size1: 0.05, life: 0.25 }); }
   };

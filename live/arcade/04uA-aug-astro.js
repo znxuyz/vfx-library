@@ -309,11 +309,12 @@
 
   /* 九星連珠:依實際行星形成黃道長軸(一排行星沿射線),每 0.5 秒亮起局部刻痕 */
   A.aNine = {
-    zone(z) { const h = X.hero(), a = Math.atan2(z.x - h.x, z.z - h.z) || h.a, life = z.life || 3;
+    /* 3.68.0:九星連珠的光柱固定在放招的地方(3.62.0),行星與光帶也固定在那條線上,方向用出手時的瞄準 */
+    zone(z) { const h = X.hero(), st = ArcDirector.state ? ArcDirector.state('aNine') : {}, a = st.a != null ? st.a : (Math.atan2(z.x - h.x, z.z - h.z) || h.a), life = z.life || 3;
       const cols = [[0xd0a040, 0xffe0a0], [0xc8ccd8, 0xffffff], [0x8a90a0, 0xe8f0ff], [0xe0a0c0, 0xfff0f8], [0xb04020, 0xff9060], [0xc09a70, 0xffd8a0], [0xc0b080, 0xfff0c0], [0x60c0d0, 0xe0ffff], [0x2a50c0, 0xc8e0ff]];
-      cols.forEach(([c, e], i) => { const p = planet(0.14 + (i === 5 ? 0.12 : 0.04), c, e); X.put(p, life, (k, t) => { const q = X.at(X.hero().x, X.hero().z, a, 1 + i * 0.75); p.position.set(q.x, 2.2 + Math.sin(t * 3 + i) * 0.1, q.z); p.scale.setScalar(X.ease.back(X.seg(t, i * 0.03, 0.2 + i * 0.03)) * (1 - X.seg(t, life - 0.25, life))); }); });
+      cols.forEach(([c, e], i) => { const p = planet(0.14 + (i === 5 ? 0.12 : 0.04), c, e); X.put(p, life, (k, t) => { const q = X.at(h.x, h.z, a, 1 + i * 0.75); p.position.set(q.x, 2.2 + Math.sin(t * 3 + i) * 0.1, q.z); p.scale.setScalar(X.ease.back(X.seg(t, i * 0.03, 0.2 + i * 0.03)) * (1 - X.seg(t, life - 0.25, life))); }); });
       const L = 8, mat = X.ribbonMat({ c: 0xa080ff, core: 0xffffff, I: 1.4, flow: 8, ns: 5, cw: 10, fill: 1 }), beam = X.strip(2, mat);
-      X.put(beam, life, (k, t) => { const hh = X.hero(), p0 = X.at(hh.x, hh.z, a, 0.6), p1 = X.at(hh.x, hh.z, a, L), sx = Math.cos(a) * 0.12, sz = -Math.sin(a) * 0.12; beam.set([[p1.x + sx, 0.9, p1.z + sz, p1.x - sx, 0.9, p1.z - sz], [p0.x + sx, 0.9, p0.z + sz, p0.x - sx, 0.9, p0.z - sz]]); mat.uniforms.uA.value = (0.7 + 0.3 * Math.sin(t * 12.6)) * (1 - X.seg(t, life - 0.25, life)); }); },
+      X.put(beam, life, (k, t) => { const hh = h, p0 = X.at(hh.x, hh.z, a, 0.6), p1 = X.at(hh.x, hh.z, a, L), sx = Math.cos(a) * 0.12, sz = -Math.sin(a) * 0.12; beam.set([[p1.x + sx, 0.9, p1.z + sz, p1.x - sx, 0.9, p1.z - sz], [p0.x + sx, 0.9, p0.z + sz, p0.x - sx, 0.9, p0.z - sz]]); mat.uniforms.uA.value = (0.7 + 0.3 * Math.sin(t * 12.6)) * (1 - X.seg(t, life - 0.25, life)); }); },
     hit(e) { X.ring(e.x, X.eh(e), e.z, { n: 6, speed: 2, c: 0xffffff, c1: 0xa080ff, I: 1.6, size: 0.06, shape: 'star', life: 0.3 }); }
   };
 

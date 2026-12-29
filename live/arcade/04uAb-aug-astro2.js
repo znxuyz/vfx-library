@@ -166,7 +166,7 @@
     X.pop(g, life, (t) => { g.position.set(h.x, -3.6 * (1 - X.ease.out(X.seg(t, 0, 0.35))), h.z - 1.4); s.rotation.z = t * 0.8; }, { s: 1.15, in: 0 }); } });
 
   /* 九星連珠‧黃道天罰:九顆實體行星沿射線排成一直線(大小、顏色、星環各自不同) */
-  add2('aNine', { zone(z) { if (!once('aNine', 3)) return; const life = Math.min(3.2, z.life || 3), h = H(), a = Math.atan2(z.x - h.x, z.z - h.z) || Math.PI;
+  add2('aNine', { zone(z) { if (!once('aNine', 3)) return; const life = Math.min(3.2, z.life || 3), h = H(), st9 = ArcDirector.state ? ArcDirector.state('aNine') : {}, a = st9.a != null ? st9.a : (Math.atan2(z.x - h.x, z.z - h.z) || Math.PI);
     const P = [[0.25, 0x9a8a80], [0.35, 0xe0c080], [0.38, 0x4a90d0], [0.3, 0xc04020], [0.6, 0xc8a070], [0.5, 0xd8c08a, 1], [0.42, 0x80d0e0], [0.42, 0x3a60d0], [0.22, 0xb0a090]];
     P.forEach(([r, c, ring], i) => { const p = planet(r, c, 0xfff0d0, { ring: ring ? 2.0 : 0, vein: 0.6 }); if (p.userData.ring) p.userData.ring.rotation.x = Math.PI / 2 - 0.4; const d = 1.0 + i * 0.9;
       X.pop(p, life, (t) => { p.position.set(h.x + Math.sin(a) * d, 2.4, h.z + Math.cos(a) * d); p.rotation.y = t * (0.5 + i * 0.1); }, { s: 1.3, d: i * 0.05, in: 0.25 }); }); } });

@@ -85,8 +85,13 @@
       const prism = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), X.solid({ c: 0x8ac8f0, e: FROST, metal: 0.3, rimK: 2.4, I: 1.4, a: 0.85 }));
       X.put(prism, 1.1, (k, t) => { const h = X.hero(); prism.position.set(h.x + Math.sin(a0) * 0.7, 1.1, h.z + Math.cos(a0) * 0.7); prism.rotation.set(t * 3, t * 5, 0); prism.scale.setScalar(X.ease.back(X.seg(t, 0, 0.12)) * (1 - X.seg(t, 0.95, 1.1))); });
       const m = X.ribbonMat({ c: 0x4aa8ff, core: 0xffffff, I: 2.2, flow: 8, ns: 7, cw: 9, fill: 0.9, soft: 0.6 }), beam = X.strip(2, m);
+      /* 3.68.0:寒冰射線跟著真的光束走(3.62.0 起光束會自動轉向扇形裡最近的怪、碰牆變短):
+         讀那一條光束判定區的角度與長度;找不到才照原本左右擺 */
+      let bz = null;
       X.put(beam, 1.05, (k, t) => {
-        const h = X.hero(), sw = Math.sin(t / 1.0 * Math.PI * 2) * 0.55, a = a0 + sw, L = 6.5;
+        const GG = ArcVfx.G;
+        if (!bz && GG && GG.zones) for (let i = GG.zones.length - 1; i >= 0; i--) { const zz = GG.zones[i]; if (zz && zz.cast === 'beam' && zz.life > 0 && zz.ang != null) { bz = zz; break; } }
+        const live = bz && bz.life > 0, h = X.hero(), sw = Math.sin(t / 1.0 * Math.PI * 2) * 0.55, a = live ? bz.ang : a0 + sw, L = live ? Math.max(1.2, (bz.len || 9) - 0.3) : 6.5;
         const p0 = V3(h.x + Math.sin(a) * 0.8, 1.05, h.z + Math.cos(a) * 0.8), p1 = V3(h.x + Math.sin(a) * L, 0.7, h.z + Math.cos(a) * L);
         const cam = ArcVfx.G && ArcVfx.G.camera; if (!cam) return;
         const d = p1.clone().sub(p0), sd = d.cross(cam.position.clone().sub(p0)).normalize().multiplyScalar(0.16);

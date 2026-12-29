@@ -20,7 +20,7 @@
    不畫次要的粒子。每個入口都包 try/catch,特效出錯不會讓遊戲停下來。
 ============================================ */
 
-const ArcDirector = { on: false, S: {}, art: {}, ver: '0.86.0' };
+const ArcDirector = { on: false, S: {}, art: {}, ver: '0.86.1' };
 
 (() => {
   if (typeof ArcVfx === 'undefined') return;
@@ -392,7 +392,7 @@ const ArcDirector = { on: false, S: {}, art: {}, ver: '0.86.0' };
     };
     K.merge = (parts) => {
       let nV = 0, nI = 0;
-      parts.forEach(g => { if (!g.index) g = g.toNonIndexed(); nV += g.attributes.position.count; nI += g.index ? g.index.count : g.attributes.position.count; });
+      parts.forEach(g => { nV += g.attributes.position.count; nI += g.index ? g.index.count : g.attributes.position.count; });
       const pos = new Float32Array(nV * 3), nor = new Float32Array(nV * 3), uv = new Float32Array(nV * 2), idx = [];
       let o = 0;
       parts.forEach(g => {

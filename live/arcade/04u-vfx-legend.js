@@ -20,7 +20,7 @@
          低 = 不開後製(原本的畫面),典藏層只留主體、粒子三成。
    太慢(連續 2 秒平均每格 > 30ms)會自己降一檔,再慢就關後製。
 
-   只在 DEMO(特效庫試招台 ?leg=1,或錄招時 ARC_LEGEND)開,正式遊戲不載入這個檔。
+   特效庫試招台 ?leg=1、錄招時 ARC_LEGEND 開;正式遊戲 3.68.0 起由 04s2-vfx-v2.js 決定(預設開,設定可換回原本的)。
 ============================================ */
 (() => {
   if (typeof ArcDirector === 'undefined' || typeof ArcVfx === 'undefined') return;
@@ -487,9 +487,18 @@
     return true;
   };
   /* X.put(obj, life, upd(k, t, dt, it), o{dist:true}) */
+  /* 「只是光效」:沒有實體材質(X.solid 的 uMetal、建模用的 MeshStandardMaterial)的物件 —— 光環、條帶、法陣、地印、殘光 */
+  const isGlowOnly = (obj) => { let solid = false, any = false;
+    obj.traverse(c => { const ms = c.material ? [].concat(c.material) : null; if (!ms) return; any = true;
+      ms.forEach(m => { if (m && ((m.uniforms && m.uniforms.uMetal) || m.isMeshStandardMaterial)) solid = true; }); });
+    return any && !solid; };
+  const disposeObj = (obj) => { try { obj.traverse(c => { if (c.geometry && !(c.geometry.userData && c.geometry.userData.shared)) c.geometry.dispose(); }); } catch (e) { } };
   X.put = (obj, life, upd, o) => {
     if (!ensure()) return { dead: true };
     o = o || {};
+    /* 3.68.0 畫質上限:場上的典藏物件太多時(低 40、中 120、高 260 個),只是光效的物件(光環、條帶、法陣、地印)先不放,
+       實體主體(神獸、道具、建模)照放 —— 好幾招同時放時不會被光效拖慢;一次放一兩招碰不到上限 */
+    if (items.length > (X.tier() === 'low' ? 40 : X.tier() === 'mid' ? 120 : 260) && isGlowOnly(obj)) { disposeObj(obj); return { dead: true }; }
     const dist = !!o.dist && !!LP.dscene;
     if (o.dist && !dist) return { dead: true };
     (dist ? LP.dscene : root).add(obj);
@@ -792,6 +801,7 @@
         const kk = ks ? ks[Math.min(i, m - 1)] : 1; ak[i * 2] = kk; ak[i * 2 + 1] = kk;
       }
       g.attributes.position.needsUpdate = true; g.attributes.uv.needsUpdate = true; g.attributes.aK.needsUpdate = true;
+      g.boundingBox = null; g.boundingSphere = null;   /* 點換了,外框作廢(要用的人自己重算;特效與判定對位檢查靠它) */
     };
     return mesh;
   };
