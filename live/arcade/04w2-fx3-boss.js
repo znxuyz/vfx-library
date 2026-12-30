@@ -93,7 +93,7 @@ arcVfx2Defer(function () {
         });
       }
       K.cells(e.x, 1.6, e.z, { cell: 'smoke', c: 0xf0f0f4, c1: 0x606070, n: 10, speed: 1.6, up: 2, size: 1, grav: -0.6, alpha: 0.5 });
-      K.burst(e.x, eh(e), e.z, { c: 0xfff0c0, c1: 0xff8030, shape: 'spark', n: 30, speed: 6, life: 0.4, stretch: 1.6, I: 2 });
+      K.burst(e.x, eh(e), e.z, { c: 0xfff0c0, c1: 0xff8030, shape: 'spark', n: 30, speed: 6, life: 0.4, stretch: 1.6, I: 1.35 });
     },
     /* 一圈菇傘冒出來 + 孢子 */
     mushqueen: (e, k, t) => {
@@ -128,7 +128,7 @@ arcVfx2Defer(function () {
     /* 身後展開一對巨羽 + 風環 */
     skywarden: (e, k, t) => {
       if (props() && K.budget(1)) {
-        const w = X.wings({ c: 0xd8e4f0, e: 0xffffff, I: 1.4, n: K.high() ? 13 : 9, span: 5 * k });
+        const w = X.wings({ c: 0xc8d8ea, e: 0xe8f0ff, I: 0.85, n: K.high() ? 13 : 9, span: 5 * k });
         w.userData.mats = [w.mat];
         X.put(w, 2.2, (kk, tt) => { w.position.set(e.x, eh(e) + 0.4, e.z - 0.5); X.faceCam(w); const op = X.ease.out(X.seg(tt, 0, 0.5)); w.flap(0.3 + Math.sin(tt * 5) * 0.25 * op, (1 - op) * 1.2); w.mat.uniforms.uA.value = op * (1 - X.seg(kk, 0.8, 1)); });
       }
@@ -139,7 +139,7 @@ arcVfx2Defer(function () {
     owlsage: (e, k, t) => {
       const n = half(9), pts = [];
       for (let i = 0; i < n; i++) { const a = i / n * TAU, r = Rb(e) * rnd(1.4, 2.6) * k; pts.push(new THREE.Vector3(e.x + Math.sin(a) * r, eh(e) + 1.2 + rnd(-0.4, 0.6), e.z + Math.cos(a) * r)); }
-      pts.forEach((p, i) => { X.later(i * 0.06, () => { K.burst(p.x, p.y, p.z, { c: 0xffffff, c1: t.c, shape: 'star', n: 4, speed: 0.6, life: 1.6, size: 0.2, grav: 0, I: 2 }); }); });
+      pts.forEach((p, i) => { X.later(i * 0.06, () => { K.burst(p.x, p.y, p.z, { c: 0xffffff, c1: t.c, shape: 'star', n: 4, speed: 0.6, life: 1.6, size: 0.2, grav: 0, I: 1.35 }); }); });
       if (props()) pts.forEach((p, i) => { const q = pts[(i + 2) % n]; X.later(0.5 + i * 0.05, () => { if (X.bolt && K.budget(1)) X.bolt(p, q, { c: t.c, core: 0xffffff, w: 0.03, life: 1.1, jag: 0.02, branches: 0 }); }); });
       K.stamp('智', e.x, e.z, Rb(e) * 2 * k, { c: t.c, e: t.e, life: 1.8 });
     },
@@ -152,7 +152,7 @@ arcVfx2Defer(function () {
       }
       const n = half(8);
       for (let i = 0; i < n; i++) X.later(0.2 + i * 0.1, () => { const a = R() * TAU, r = Rb(e) * rnd(1.5, 3.2) * k, x = e.x + Math.sin(a) * r, z = e.z + Math.cos(a) * r;
-        X.p({ x: x - 1.5, y: 7, z: z - 1.5, vx: 1.5 / 0.45, vy: -7 / 0.45, vz: 1.5 / 0.45, life: 0.45, c: 0xffffff, c1: t.c, I: 2.4, size: 0.25, size1: 0.1, shape: 'star', stretch: 2 });
+        X.p({ x: x - 1.5, y: 7, z: z - 1.5, vx: 1.5 / 0.45, vy: -7 / 0.45, vz: 1.5 / 0.45, life: 0.45, c: 0xffffff, c1: t.c, I: 1.5, size: 0.25, size1: 0.1, shape: 'star', stretch: 2 });
         X.later(0.45, () => { K.burst(x, 0.2, z, { c: t.e, c1: t.c, shape: 'star', n: 8, speed: 3, life: 0.5 }); K.decal(x, z, 0.7, 5, { c: t.c, e: t.e, d: t.d, life: 1.2 }); }); });
     },
     /* 稜晶一圈立起,七色光往外折射 */
@@ -163,13 +163,13 @@ arcVfx2Defer(function () {
           const a = i / n * TAU, r = Rb(e) * 2 * k, x = e.x + Math.sin(a) * r, z = e.z + Math.cos(a) * r, mat = K.mat('glass', { c: RAINBOW[i % 7], e: 0xffffff, a: 0.7 });
           const m = new THREE.Mesh(K.geo('crystal'), mat); m.scale.set(0.8, 1.6, 0.8);
           pop(m, 1.8, (tt) => { m.position.set(x, 0.8, z); m.rotation.y = tt * 1.5; }, { d: i * 0.05, s: k });
-          X.later(0.3 + i * 0.05, () => K.burst(x, 0.9, z, { c: RAINBOW[i % 7], c1: 0xffffff, shape: 'shard', n: 6, speed: 4, a, spread: 0.4, el: 0.2, life: 0.5, I: 2 }));
+          X.later(0.3 + i * 0.05, () => K.burst(x, 0.9, z, { c: RAINBOW[i % 7], c1: 0xffffff, shape: 'shard', n: 6, speed: 4, a, spread: 0.4, el: 0.2, life: 0.5, I: 1.35 }));
         }
       } else for (let i = 0; i < 7; i++) K.burst(e.x, eh(e), e.z, { c: RAINBOW[i], c1: 0xffffff, shape: 'shard', n: 4, speed: 4, a: i / 7 * TAU, spread: 0.5, life: 0.5 });
     },
     /* 第 100 層:神話級 —— 三層反轉法陣、原初碎晶環、光柱、全場星塵 */
     chaostrue: (e, k, t) => {
-      K.circle(e.x, e.z, Rb(e) * 3.4 * k, { c: t.c, e: t.e, n: 12, k: 3, rings: 3, runes: t.runes || '混沌原初起源開闢終焉', life: 2.4, I: 0.95, spin: 0.8 });
+      K.circle(e.x, e.z, Rb(e) * 2.8 * k, { c: t.c, e: t.e, n: 12, k: 3, rings: 3, runes: t.runes || '混沌原初起源開闢終焉', life: 2.4, I: 0.95, spin: 0.8 });
       if (!K.low()) K.circle(e.x, e.z, Rb(e) * 2.2 * k, { c: t.e, e: 0xffffff, n: 8, k: 2, rings: 2, runes: '源始終歸一', life: 2.2, I: 0.8, spin: -1.4 });
       if (props()) orbitCrystals(e, half(10), t.c, t.e, 2.6 * k);
       if (props() && K.budget(1)) X.pillar(e.x, e.z, Rb(e) * 0.35, 7, { c: t.c, e: t.e, I: 0.7, life: 1.3, grow: 0.3, top: 0.4, core: 0.15 });
@@ -198,11 +198,11 @@ arcVfx2Defer(function () {
   function entrance(e) {
     const t = T(e), s = KS(e);
     sig(e, 1);
-    K.circle(e.x, e.z, Rb(e) * 2.6 * s, { c: t.c, e: t.e, n: t.n || 8, k: 2, rings: 2, runes: t.runes, life: 1.8, I: 1.2, spin: 1 });
-    K.burst(e.x, eh(e), e.z, { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 36, speed: 5, life: 0.8, I: 1.8, grav: t.grav || 1 });
+    K.circle(e.x, e.z, Rb(e) * 2.6 * s, { c: t.c, e: t.e, n: t.n || 8, k: 2, rings: 2, runes: t.runes, life: 1.8, I: 0.9, spin: 1 });
+    K.burst(e.x, eh(e), e.z, { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 36, speed: 5, life: 0.8, I: 1.3, grav: t.grav || 1 });
     K.ring(e.x, e.z, Rb(e) * 3.4 * s, { c: t.c, e: t.e, I: 1.5, life: 0.7 });
     K.decal(e.x, e.z, Rb(e) * 2.8 * s, t.gr || 4, { c: t.c, e: t.e, d: t.d, life: 2.6, I: 1 });
-    K.glyph(t.ch, e.x, eh(e) + 1.4, e.z, { c: t.c, e: t.e, s: 1.6 * s, life: 1.6, rise: 0.6, I: 1.6 });
+    K.glyph(t.ch, e.x, eh(e) + 1.4, e.z, { c: t.c, e: t.e, s: 1.6 * s, life: 1.6, rise: 0.6, I: 1.2 });
     X.shake && X.shake(0.18 * s);
     F.played('boss.' + e.type + '.spawn');
   }
@@ -212,13 +212,13 @@ arcVfx2Defer(function () {
     skywarden: { k: 'petal', m: 'silver' }, owlsage: { k: 'crystal', m: 'glass' }, starwarden: { k: 'crystal', m: 'glass' }, prismdragon: { k: 'crystal', m: 'glass' }, chaostrue: { k: 'crystal', m: 'gold' } };
   function defeat(g) {
     const t = T(g), s = KS(g), x = g.x, z = g.z, df = DEATHF[g.type] || { k: 'rock', m: 'stone' };
-    K.gather(x, eh(g), z, Rb(g) * 3, { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 40, life: 0.45, I: 1.6 });
+    K.gather(x, eh(g), z, Rb(g) * 3, { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 40, life: 0.45, I: 1.2 });
     X.later(0.42, () => {
       K.burst(x, eh(g), z, { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 60, speed: 7 * s, life: 1, I: myth(g) ? 1.4 : 1.8, grav: 1 });
       K.frags(x, eh(g), z, { n: 12, k: df.k, m: df.m, mo: { c: t.c, e: t.e }, up: 6, speed: 4.5 * s, s: 0.3, life: 1.8 });
       for (let i = 0; i < 3; i++) X.later(i * 0.15, () => K.ring(x, z, Rb(g) * (2.4 + i * 1.6) * s, { c: t.c, e: t.e, I: myth(g) ? 1.15 : 1.5, life: 0.8 }));
       K.decal(x, z, Rb(g) * 3.6 * s, t.gr || 4, { c: t.c, e: t.e, d: t.d, life: 4, I: 1.1, hold: 0.7 });
-      K.glyph(t.ch, x, eh(g) + 1, z, { c: t.c, e: t.e, s: 2 * s, life: 2, rise: 1.2, grow: 0.5, I: 1.8 });
+      K.glyph(t.ch, x, eh(g) + 1, z, { c: t.c, e: t.e, s: 2 * s, life: 2, rise: 1.2, grow: 0.5, I: 1.3 });
       if (!K.low() && K.budget(1)) X.pillar(x, z, Rb(g) * 0.3, 6, { c: t.c, e: t.e, I: 0.7, life: 1.4, grow: 0.2, widen: 2.5, top: 1.6, core: 0.1 });
       X.flash && X.flash(t.e, myth(g) ? 0.035 : 0.04);
       X.shake && X.shake(0.3 * s);
@@ -238,7 +238,7 @@ arcVfx2Defer(function () {
   const aff0 = ArcBossKit.onAff;
   ArcBossKit.onAff = function (g, e) { const r = aff0 ? aff0.apply(this, arguments) : undefined; try { if (F.on && e && e.hp > 0) F.as('boss.' + e.type + '.aff', () => {
     const C6 = [0x5ab8ff, 0xd8a0ff, 0x8ee0b0, 0xff9a40, 0xffa860, 0x9cff7a], r0 = Rb(e) * 2.4;
-    C6.forEach((c, i) => X.later(i * 0.06, () => { const a = i / 6 * Math.PI * 2; K.burst(e.x + Math.sin(a) * r0, eh(e), e.z + Math.cos(a) * r0, { c: 0xffffff, c1: c, shape: 'star', n: 6, speed: 1.6, life: 0.5, I: 1.8 }); }));
+    C6.forEach((c, i) => X.later(i * 0.06, () => { const a = i / 6 * Math.PI * 2; K.burst(e.x + Math.sin(a) * r0, eh(e), e.z + Math.cos(a) * r0, { c: 0xffffff, c1: c, shape: 'star', n: 6, speed: 1.6, life: 0.5, I: 1.3 }); }));
     K.circle(e.x, e.z, r0, { c: 0xd8c8ff, e: 0xffffff, n: 6, k: 2, rings: 2, runes: 'ᚱ✦☯★卍☿', life: 1.4, I: 1, spin: 2.2 });
     F.played('boss.' + e.type + '.aff');
   }); } catch (er) { } return r; };
