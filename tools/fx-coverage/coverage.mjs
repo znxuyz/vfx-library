@@ -137,6 +137,9 @@ const res = JSON.parse(await run(`(async () => {
           step(2.5);
           G.enemies.forEach(e => { e.hp = 1; try { G.damage(e, 99, { elem: 'phys', src: 'card' }); } catch (er) {} });
           step(1.5);
+          /* 特效 3.1:直接放這件遺物的核心演出(遺物相似度比較、驗收用的那一項) */
+          try { if (ArcFx3.K && ArcFx3.K.relicFire) { dummies(2, 'wisp'); ArcFx3.K.relicFire(def.id, 'direct'); } } catch (er) {}
+          step(1.2);
         }
         out.relics++;
       } catch (e) { err('relic ' + def.id, e); }

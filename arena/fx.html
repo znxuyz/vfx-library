@@ -70,6 +70,7 @@ details dd{margin:0;word-break:break-word}
   <label class="btn" style="display:inline-flex;align-items:center">匯入<input id="imp" type="file" accept="application/json" hidden></label>
   <button class="btn" id="copy">複製需要修改的清單</button>
   <a class="btn" href="compare.html?set=fx3" style="display:inline-flex;align-items:center;text-decoration:none">新舊並排比較 ›</a>
+  <a class="btn" href="relic-sim.html" style="display:inline-flex;align-items:center;text-decoration:none">遺物相似度比較 ›</a>
   <a class="btn" href="checklist.html" style="display:inline-flex;align-items:center;text-decoration:none">227 招典藏版清單 ›</a>
 </div>
 <div class="list" id="list"></div>
@@ -79,19 +80,19 @@ details dd{margin:0;word-break:break-word}
   const $ = id => document.getElementById(id);
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const KEY = 'fx-review-v1';
-  const ME = { pass: '驗收通過', fix: '需要修改', sense: '存在合理性問題', perf: '存在效能問題', up: '已升級待驗收', refix: '已重新修正', todo: '尚未升級', unseen: '已接上、檢查時沒觸發', leg: '典藏版 2.0(已上線)' };
+  const ME = { pass: '驗收通過', fix: '需要修改', dup: '跟別的遺物太像', sense: '存在合理性問題', perf: '存在效能問題', up: '已升級待驗收', refix: '已重新修正', todo: '尚未升級', unseen: '已接上、檢查時沒觸發', leg: '典藏版 2.0(已上線)' };
   const SCHN = { rune: '盧恩', tarot: '塔羅', iching: '易經', astro: '占星', ganzhi: '干支', alchemy: '煉金', gen: '通用' };
   const RAR = { 1: '銅', 2: '銀', 3: '金', 4: '幻彩' };
   let CAT = null, REV = {}, cur = new URLSearchParams(location.search).get('cat') || 'all', shown = 60;
   try { REV = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { REV = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(REV)); } catch (e) { } };
   /* AI 狀態:沒有新版 = 尚未升級;有新版 = 已升級待驗收;你標了要修改之後新版又改過 = 已重新修正 */
-  const aiSt = it => { if (it.ai && it.ai.status === 'leg') return 'leg'; if (!it.fx3) return it.ai && it.ai.status === 'unseen' ? 'unseen' : 'todo'; const r = REV[it.id]; const h = it.hist || []; if (r && /fix|sense|perf/.test(r.st) && h.length && h[h.length - 1].at > (r.at || '')) return 'refix'; return 'up'; };
+  const aiSt = it => { if (it.ai && it.ai.status === 'leg') return 'leg'; if (!it.fx3) return it.ai && it.ai.status === 'unseen' ? 'unseen' : 'todo'; const r = REV[it.id]; const h = it.hist || []; if (r && /fix|dup|sense|perf/.test(r.st) && h.length && h[h.length - 1].at > (r.at || '')) return 'refix'; return 'up'; };
   const schOf = it => it.school || it.pool || (/^(rune|tarot|iching|astro|ganzhi|alchemy)$/.test(it.owner) ? it.owner : '');
   function sumUp() {
     const I = CAT.items, n = I.length;
     const fx3 = I.filter(x => x.fx3).length, pass = I.filter(x => (REV[x.id] || {}).st === 'pass').length;
-    const fix = I.filter(x => /fix|sense|perf/.test((REV[x.id] || {}).st || '')).length;
+    const fix = I.filter(x => /fix|dup|sense|perf/.test((REV[x.id] || {}).st || '')).length;
     const wait = I.filter(x => x.fx3 && !(REV[x.id] || {}).st).length;
     const miss = (CAT.missing || []).length + (CAT.orphans || []).length;
     const S = $('sum'); S.innerHTML = '';
@@ -137,7 +138,9 @@ details dd{margin:0;word-break:break-word}
     const ln = el('div', 'links');
     const one = el('a', '', '單獨播放 ›'); one.href = it.play && it.play.mode === 'skill' ? 'index.html?leg=1&s=' + it.play.s + '&id=' + encodeURIComponent(it.play.id) : 'index.html?leg=1&fx=' + encodeURIComponent(it.id); one.target = '_blank';
     const vs = el('a', '', '新舊並排 ›'); vs.href = it.play && it.play.mode === 'skill' ? 'compare.html?set=leg&s=' + it.play.s + '&id=' + encodeURIComponent(it.play.id) : 'compare.html?fx=' + encodeURIComponent(it.id); vs.target = '_blank';
-    ln.append(one, vs); r.append(ln);
+    ln.append(one, vs);
+    if (/^relic\./.test(it.id)) { const rs = el('a', '', '遺物相似度比較 ›'); rs.href = 'relic-sim.html?a=' + encodeURIComponent(it.owner) + '&aa=' + encodeURIComponent(it.action === 'get' || it.action === 'peak' ? it.action : 'direct'); rs.target = '_blank'; ln.append(rs); }
+    r.append(ln);
     const m = el('div', 'me'), sel = el('select');
     sel.append(new Option('我的標記:還沒標', ''));
     Object.entries(ME).forEach(([k, v]) => sel.append(new Option(v, k)));
@@ -154,7 +157,7 @@ details dd{margin:0;word-break:break-word}
       ['效能測試', it.perf ? JSON.stringify(it.perf) : '—'],
       ['AI 自評(不算驗收)', it.score ? Object.entries(it.score).map(([k, v]) => k + ' ' + v).join('、') : '—'],
       ['AI 檢查', it.ai ? (typeof it.ai === 'string' ? it.ai : JSON.stringify(it.ai)) : '—'],
-      ['版本紀錄', (it.hist || []).map(h => (h.ver || '') + ' ' + (h.note || '')).join(' / ') || '—'],
+      ['版本紀錄', (it.hist || []).map(h => (h.ver || '') + ' ' + (h.note || h.what || '')).join(' / ') || '—'],
       ['你的紀錄', (me.hist || []).map(h => h.at.slice(5, 16).replace('T', ' ') + ' ' + (ME[h.st] || '清掉') + (h.note ? ':' + h.note : '')).join(' / ') || '—']];
     F.forEach(([k, v]) => { if (v == null || v === '') return; dl.append(el('dt', '', k), el('dd', '', String(v))); });
     d.append(dl); r.append(d);
@@ -175,7 +178,7 @@ details dd{margin:0;word-break:break-word}
   $('exp').onclick = () => { const b = new Blob([JSON.stringify({ kind: 'fx-review', at: new Date().toISOString(), items: REV }, null, 1)], { type: 'application/json' }); const a = el('a'); a.href = URL.createObjectURL(b); a.download = '秘儀地城特效驗收-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); };
   $('imp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const j = JSON.parse(t); Object.assign(REV, j.items || {}); save(); sumUp(); draw(); }).catch(() => alert('這個檔案讀不懂')); };
   $('copy').onclick = () => {
-    const L = CAT.items.filter(x => /fix|sense|perf/.test((REV[x.id] || {}).st || '')).map(x => '- ' + x.zh + '(' + x.id + '):' + ME[REV[x.id].st] + (REV[x.id].note ? ',' + REV[x.id].note : ''));
+    const L = CAT.items.filter(x => /fix|dup|sense|perf/.test((REV[x.id] || {}).st || '')).map(x => '- ' + x.zh + '(' + x.id + '):' + ME[REV[x.id].st] + (REV[x.id].note ? ',' + REV[x.id].note : ''));
     const t = L.length ? '秘儀地城特效驗收,需要修改的 ' + L.length + ' 項:\n' + L.join('\n') : '目前沒有標「需要修改」的項目';
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => alert('已複製 ' + L.length + ' 項,可以貼給 Claude')).catch(() => prompt('複製這段:', t));
   };

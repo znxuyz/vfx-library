@@ -8,7 +8,7 @@
    · 舊版有沒有特效:足跡裡這一項有叫到畫特效的入口 = 有;沒有 = 「原版無專屬特效」(不捏造)。
    · 已經寫好、人工整理過的欄位(視覺設計說明、版本紀錄)會保留,不會被蓋掉。
    · --check:只檢查不寫檔。足跡裡出現、總表裡沒有的情境 = 未登記特效 → 列出來、結束碼 1。 */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 const argv = process.argv;
 const arg = (k, d) => { const i = argv.indexOf('--' + k); return i > 0 ? argv[i + 1] : d; };
 const args = k => argv.map((a, i) => a === '--' + k ? argv[i + 1] : null).filter(Boolean);
@@ -33,6 +33,13 @@ const D = JSON.parse(run(`JSON.stringify((() => {
   return out;
 })())`));
 const SK = JSON.parse(readFileSync(HERE + '../../arena/skills.json', 'utf8'));
+/* 特效 3.1:每件遺物自己的設計說明(04w5 起的檔案裡 D('id', { z: '…' })) */
+const SIGZ = {}, SIGF = {};
+for (const f of readdirSync(HERE + '../../live/arcade').filter(f => /^04w[5-9A-Z][a-z]?-.*\.js$/.test(f))) {
+  const t = readFileSync(HERE + '../../live/arcade/' + f, 'utf8');
+  for (const m of t.matchAll(/\n  D\('([A-Za-z0-9_]+)', \{\n    z: '([^']+)'/g)) { SIGZ[m[1]] = m[2]; SIGF[m[1]] = f; }
+}
+const SIMN = existsSync(HERE + '../../arena/audit/relic/sim-new.json') ? JSON.parse(readFileSync(HERE + '../../arena/audit/relic/sim-new.json', 'utf8')) : null;
 
 /* ── 足跡 ── */
 const traces = args('trace').map(f => JSON.parse(readFileSync(f, 'utf8')));
@@ -93,6 +100,14 @@ const add = (o) => {
   it.ai = /^(rune|tarot|iching|astro|ganzhi|alchemy)$/.test(o.cat) ? { status: 'leg', check: '技能特效 2.0 典藏版(3.68.0 上線、227 招逐招驗收過);這一輪沒有改' } : it.fx3 ? { status: 'up', check: '覆蓋率檢查播到新版、0 錯誤;無頭算圖出圖檢查' } : it.fx3def ? { status: 'unseen', check: '新版已經接上,但覆蓋率檢查這一輪沒有觸發到(機率、條件或這件遺物這一下沒有看得到的變化);在試招台可以強制播' } : { status: 'todo', check: WHY[o.id] || '還沒有新版' };
   if (it.fx3 && SCORE[o.cat]) { const v = SCORE[o.cat]; it.score = { by: 'AI 自評', total: v.reduce((x, y) => x + y, 0), parts: Object.fromEntries(SCOREK.map((k, i) => [k, v[i]])), note: '無頭算圖看過、程式檢查過;沒有真機、沒有瀏覽器試過,不算驗收' }; }
   if (it.fx3 && !(it.hist || []).some(h => h.ver === '0.90.0')) it.hist = (it.hist || []).concat([{ ver: '0.90.0', date: '2026-12-30', what: '特效 3.0 第一版' }]);
+  /* 遺物 3.1:專屬設計說明、版本紀錄、獨特性用算圖比對的結果打分 */
+  if (/^relic\./.test(o.id) && SIGZ[o.owner]) {
+    it.design = SIGZ[o.owner]; it.sig = SIGF[o.owner];
+    if (!(it.hist || []).some(h => h.ver === '0.91.0')) it.hist = (it.hist || []).concat([{ ver: '0.91.0', date: '2026-12-30', what: '每件遺物專屬特效(核心造型、觸發演出、子彈與環繞物換成這件遺物自己的)' }]);
+    const nn = SIMN && SIMN.nearest && SIMN.nearest[o.owner];
+    if (it.score && nn) { const u = nn.sim < 0.7 ? 10 : nn.sim < 0.8 ? 9 : nn.sim < 0.9 ? 7 : 4; it.score.parts['獨特性及辨識度'] = u; it.score.total = Object.values(it.score.parts).reduce((x, y) => x + y, 0); it.score.note += ';獨特性依算圖比對:最像的是 ' + nn.id + '(' + Math.round(nn.sim * 100) + '%)'; }
+    if (it.fx3) it.ai = { status: 'up', check: '覆蓋率檢查播到新版(專屬特效 3.1)、0 錯誤;無頭算圖看過模型與演出;遺物相似度比較' + (nn ? '最像 ' + nn.id + ' ' + Math.round(nn.sim * 100) + '%' : '') };
+  }
   const p = OLD[o.id];
   if (p) { ['design', 'hist', 'perf'].forEach(k => { if (p[k] != null && (it[k] == null || it[k] === '' || (Array.isArray(it[k]) && !it[k].length))) it[k] = p[k]; }); }
   items.push(it); byId[it.id] = it; return it;
@@ -180,7 +195,8 @@ for (const r of D.relics) {
   for (const h of hooks) R(h, (HOOKZ[h] || h) + '發動', { trigger: own + ';' + (HOOKZ[h] || h) });
   if (r.up) R('peak', '升到 III 階的專屬演出', { trigger: own + ';最高強化階段', trace: [] });
   /* 不在遺物掛勾裡、從戰鬥程式直接發動的(例:獅牙、天秤) */
-  if (FX3.has('relic.' + r.id + '.direct')) R('direct', '被動加成發動', { trigger: own + ';戰鬥中直接加成', trace: [] });
+  /* 特效 3.1 起每一件都有「直接放」:不等觸發條件,直接放這件遺物的核心演出(遺物相似度比較、驗收用) */
+  R('direct', r.hooks.filter(h => h !== 'init').length ? '核心演出(直接放)' : '被動加成發動(直接放)', { trigger: own + ';特效庫直接放,不等條件' });
 }
 add({ id: 'chain.relics', cat: 'chain', zh: '多件遺物同時發動', owner: 'relic', trigger: '同一下觸發兩件以上遺物', floors: '全部', rank: '典藏級', play: { mode: 'chain', id: 'relics' }, trace: [] });
 
@@ -208,7 +224,8 @@ const missing = Object.keys(LOG).filter(c => !known.has(c)).sort();
 const orphanList = Object.entries(ORPH).map(([w, m]) => ({ where: w, prims: m }));
 const sum = {};
 for (const it of items) { const s = sum[it.cat] || (sum[it.cat] = { n: 0, old: 0, fx3: 0 }); s.n++; if (it.old === 'has') s.old++; if (it.fx3) s.fx3++; }
-const cat = { ver: '0.90.0', updated: new Date().toISOString().slice(0, 10), cats: CAT, act: ACT, total: items.length, sum, missing, orphans: orphanList, items };
+const relics = D.relics.map(r => ({ id: r.id, name: r.name, icon: r.icon, pool: r.pool, rarity: r.rarity, up: r.up, text: r.text, hooks: r.hooks.filter(h => h !== 'init' && HOOKZ[h]), design: SIGZ[r.id] || '', sig: !!SIGZ[r.id] }));
+const cat = { ver: arg('ver', '0.91.0'), updated: new Date().toISOString().slice(0, 10), cats: CAT, act: ACT, total: items.length, sum, missing, orphans: orphanList, relics, items };
 console.log('項目', items.length, '未登記情境', missing.length, '沒有情境的特效', orphanList.length);
 if (missing.length) console.log('  未登記:', missing.slice(0, 40).join(' '));
 if (orphanList.length) console.log('  沒有情境:', orphanList.slice(0, 20).map(o => o.where).join(' '));

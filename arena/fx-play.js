@@ -170,13 +170,17 @@
     g.relics.length = 0;
     const sch = def.pool && def.pool !== 'gen' ? def.pool : (g.opt.school || 'rune');
     if (g.opt.school !== sch) try { g.setSchool(sch); g.opt.school = sch; } catch (e) { }
-    if (p.act !== 'get') { g.addRelic(p.id); if (p.act === 'peak' || P.relicLv >= 3) { g.addRelic(p.id); g.addRelic(p.id); } }
+    /* 選的不是「取得」那一項:裝上遺物時不放取得的演出(只播選到的那一段) */
+    const K3 = typeof ArcFx3 !== 'undefined' && ArcFx3.K ? ArcFx3.K : {};
+    if (p.act !== 'get') { K3.relicMute = true; try { g.addRelic(p.id); if (p.act === 'peak' || P.relicLv >= 3) { g.addRelic(p.id); if (p.act === 'peak') K3.relicMute = false; g.addRelic(p.id); } } finally { K3.relicMute = false; } }
     for (let i = 0; i < 3; i++) { const e = spawn('wisp', null, dist() + (i % 2), (i - 1) * 1.6); e.hp = e.maxHp = 90; }
     if (p.act === 'get') { later(0.2, () => { g.addRelic(p.id); if (P.relicLv >= 3) { g.addRelic(p.id); g.addRelic(p.id); } }); return 2.2; }
     const D = arcDeck(sch), c = D.cards[0];
     const castCard = (id) => { while (g.hand.length < 1) g.hand.push({ id: null, t: 9 }); g.hand[0] = { id, t: 0 }; g.sel = [0]; const a0 = g.aim; g.aim = () => P.aim || Math.PI; try { g.cast(); } finally { g.aim = a0; } };
     const H = p.act;
     const t0 = 0.4;
+    /* 直接放這件遺物的演出(遺物相似度比較、驗收用):不等條件成立 */
+    if (H === 'direct' || H === 'idle') { if (H === 'direct') later(t0, () => { try { K3.relicFire && K3.relicFire(p.id, p.hook || 'direct'); } catch (e) { } }); return 2.6; }
     const run = {
       onCast: () => [0, 0.7, 1.4].forEach(t => later(t0 + t, () => castCard(c.id))),
       preCast: () => run.onCast(), onHit: () => run.onCast(), onAoe: () => run.onCast(), onShoot: () => run.onCast(), onCC: () => run.onCast(), onKnock: () => run.onCast(), onBreak: () => run.onCast(), onSuper: () => run.onCast(), onZone: () => run.onCast(), onZoneEnd: () => run.onCast(),

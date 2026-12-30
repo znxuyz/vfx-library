@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>秘儀地城 · 遺物相似度比較</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0d0b16;color:#efeaff;font:15px/1.45 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;background:#16131f;border-bottom:1px solid #2d2944}
+#bar h1{margin:0 6px 0 0;font-size:15px;white-space:nowrap}
+#bar a{color:#a9a2c4;font-size:13px;white-space:nowrap}
+.seg{display:flex;border:1px solid #3a3456;border-radius:9px;overflow:hidden;flex:none}
+.seg button{background:transparent;border:0;padding:0 9px;min-height:36px;font-size:13.5px}
+.seg button[aria-pressed=true]{background:#ffb020;color:#1b1306;font-weight:700}
+.btn{background:#2a2540;border:1px solid #3a3456;border-radius:9px;min-height:38px;padding:0 14px;flex:none}
+.btn.go{background:#ffb020;color:#1b1306;border-color:#ffb020;font-weight:700}
+.btn[aria-pressed=true]{background:#efeaff;color:#16131f}
+select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:38px;padding:0 8px;max-width:min(300px,44vw)}
+#main{display:grid;grid-template-columns:1fr 1fr minmax(240px,300px);gap:2px;background:#2d2944;min-height:0}
+#main.stack{grid-template-columns:1fr;grid-template-rows:1fr 1fr auto}
+#main.stack #side{max-height:34vh}
+.pane{position:relative;background:#0d0b16;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.pc{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#14111d;align-items:center}
+.pc .tag{padding:2px 9px;border-radius:99px;font-weight:700;font-size:13px}
+.tag.a{background:#ffb020;color:#1b1306}.tag.b{background:#7ad0ff;color:#06141b}
+.pane iframe{width:100%;height:100%;border:0;display:block}
+.pd{font-size:12.5px;color:#a9a2c4;padding:2px 6px;max-height:3.4em;overflow:hidden;position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#0d0b16cc 30%);pointer-events:none}
+#side{background:#14111d;overflow:auto;padding:8px;font-size:13.5px}
+#side h2{font-size:14px;margin:6px 0}
+.pair{display:grid;grid-template-columns:1fr auto;gap:2px 6px;padding:6px;border:1px solid #2d2944;border-radius:9px;margin:0 0 6px;cursor:pointer;background:#1a1626}
+.pair:hover,.pair.on{border-color:#ffb020}
+.pair img{width:100%;display:block;border-radius:4px}
+.pair .sim{font-weight:700;color:#ffd070}.pair .sim.hi{color:#ff7a6a}
+.pair .nm{font-size:12.5px;color:#d8d0f0}
+.note{display:grid;gap:4px;margin:6px 0 10px}
+.note textarea{width:100%;min-height:54px;background:#211d31;border:1px solid #3a3456;border-radius:8px;padding:6px}
+.sts{display:flex;flex-wrap:wrap;gap:4px}
+.sts button{background:#211d31;border:1px solid #3a3456;border-radius:99px;padding:3px 9px;font-size:12.5px}
+.sts button[aria-pressed=true]{background:#efeaff;color:#16131f}
+#foot{font-size:12px;color:#a9a2c4;padding:4px 8px;background:#16131f;border-top:1px solid #2d2944}
+#wait{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#16131f;border:1px solid #3a3456;border-radius:12px;padding:12px 16px;z-index:9;color:#a9a2c4}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0 8px}
+.sum div{background:#1a1626;border:1px solid #2d2944;border-radius:8px;padding:5px 7px}
+.sum b{display:block;font-size:18px;color:#ffd070}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar">
+    <h1>遺物相似度比較</h1>
+    <button class="btn go" id="cast">兩邊一起放</button>
+    <button class="btn" id="auto" aria-pressed="false">自動連放</button>
+    <div class="seg" id="lv" role="group" aria-label="強化等級"><button data-v="1">I 階</button><button data-v="2">II 階</button><button data-v="3">III 階</button></div>
+    <div class="seg" id="slow" role="group" aria-label="速度"><button data-v="1">原速</button><button data-v="0.35">慢動作</button><button data-v="0.15">超慢</button></div>
+    <div class="seg" id="lay" role="group" aria-label="場景"><button data-v="near">試招</button><button data-v="crowd">實戰(群怪)</button></div>
+    <div class="seg" id="tier" role="group" aria-label="畫質"><button data-v="high">高</button><button data-v="mid">中</button><button data-v="low">低</button></div>
+    <button class="btn" id="swapB">左右對調</button>
+    <a href="fx.html?cat=relic">特效總庫</a> <a href="compare.html?set=fx3&cat=relicGen">舊版新版並排</a> <a href="./">試招台</a>
+  </div>
+  <div id="main">
+    <div class="pane" id="pA"><div class="pc"><span class="tag a">A</span><select id="rA" aria-label="A 遺物"></select><select id="vA" aria-label="A 版本"></select><select id="aA" aria-label="A 觸發"></select></div><iframe id="fA" title="A"></iframe><div class="pd" id="dA"></div></div>
+    <div class="pane" id="pB"><div class="pc"><span class="tag b">B</span><select id="rB" aria-label="B 遺物"></select><select id="vB" aria-label="B 版本"></select><select id="aB" aria-label="B 觸發"></select></div><iframe id="fB" title="B"></iframe><div class="pd" id="dB"></div></div>
+    <div id="side">
+      <h2>疑似重複(算圖比對)</h2>
+      <div class="seg" id="ver" role="group" aria-label="比哪一版" style="margin-bottom:6px"><button data-v="new">新版</button><button data-v="old">0.90 徽章版</button></div>
+      <div class="sum" id="sum"></div>
+      <div id="pairs"></div>
+      <h2>人工驗收與問題備註</h2>
+      <div id="notes"></div>
+    </div>
+  </div>
+  <div id="foot">兩邊各跑一份真的地下城(跟遊戲同一份特效程式),同一個時間、同一顆亂數種子放。「直接放」= 不等觸發條件、直接放這件遺物的演出;「實戰」= 群怪、真的觸發條件。相似度是無頭算圖把每件遺物畫出來的東西(亮度差與輪廓,跟顏色無關)兩兩比的結果,只是提示,要人看。</div>
+</div>
+<div id="wait">兩邊的地下城都在開起來…</div>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const KEY = 'fx-review-v1';
+  const ST = { pass: '驗收通過', fix: '需要修改', dup: '跟別的遺物太像', sense: '存在合理性問題', perf: '存在效能問題' };
+  const POOL = { gen: '通用', rune: '盧恩', tarot: '塔羅', iching: '易經', astro: '占星', ganzhi: '干支', alchemy: '煉金' };
+  const VER = { new: '新版(每件專屬)', old: '0.90 徽章版', orig: '原版(特效 3.0 之前)' };
+  const HK = { get: '取得', peak: '升到頂級', direct: '直接放(核心演出)', onHit: '命中時', onCast: '施法時', preCast: '施法前', tick: '每隔幾秒', onKill: '擊敗時', onHurt: '受傷時', onRoom: '進房間', onPickup: '撿到東西', onDash: '位移時', onDodge: '閃避時', onShieldBreak: '護盾破掉', onShieldAbsorb: '護盾吸收', onLethal: '致命一擊', onGold: '拿到金幣', onGoldDrop: '金幣掉落', onKnock: '擊退時', onBreak: '擊破時', onSuper: '超擊破', onZone: '地形生成', onZoneEnd: '地形結束', onFew: '剩下少數怪', onBullet: '子彈靠近', onBlock: '擋下時', onEnemy: '敵人出現' };
+  let REV = {}; try { REV = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(REV)); } catch (e) { } };
+  const S = { lv: 1, slow: 1, lay: 'near', tier: 'high', ver: 'new', auto: false,
+    A: { id: Q.get('a') || 'dawnStone', v: Q.get('va') || 'new', act: Q.get('aa') || 'direct' },
+    B: { id: Q.get('b') || 'turtle', v: Q.get('vb') || 'new', act: Q.get('ab') || 'direct' } };
+  let CAT = null, SIM = { new: null, old: null }, ready = { A: false, B: false }, autoT = null;
+  const relics = () => (CAT ? CAT.relics : []);
+  const rel = id => relics().find(r => r.id === id);
+  const src = (v) => { const u = new URLSearchParams(); u.set('embed', '1'); u.set('leg', '1'); u.set('fx3', v === 'orig' ? '0' : '1'); if (v === 'old') u.set('rfx', '0'); if (Q.get('dg')) u.set('dg', Q.get('dg')); return 'index.html?' + u.toString(); };
+  const F = { A: $('fA'), B: $('fB') };
+  const load = (k) => { ready[k] = false; F[k].src = src(S[k].v); F[k].dataset.v = S[k].v; };
+  const post = (k, m) => { try { F[k].contentWindow.postMessage(Object.assign({ t: 'arena-cmd', tier: S.tier, slow: S.slow, lay: S.lay }, m), location.origin); } catch (e) { } };
+  window.addEventListener('message', (ev) => {
+    const m = ev.data; if (!m || m.t !== 'arena') return;
+    const k = ev.source === F.A.contentWindow ? 'A' : ev.source === F.B.contentWindow ? 'B' : null; if (!k) return;
+    if (m.ev === 'ready') { ready[k] = true; if (ready.A && ready.B) { const w = $('wait'); if (w) w.remove(); ['A', 'B'].forEach(x => post(x, { cmd: 'lay' })); cast(); } }
+  });
+  function cast() {
+    if (!(ready.A && ready.B)) return;
+    const seed = (Math.random() * 1e9) | 0, at = Date.now() + 150;
+    ['A', 'B'].forEach(k => { const p = S[k]; let act = p.act; if (S.lay === 'crowd' && act === 'direct') { const r = rel(p.id); act = r && r.hooks[0] ? r.hooks[0] : 'direct'; } post(k, { cmd: 'play', id: 'relic.' + p.id + '.' + act, seed, at, rlv: S.lv }); });
+    const u = new URL(location.href); u.searchParams.set('a', S.A.id); u.searchParams.set('b', S.B.id); u.searchParams.set('va', S.A.v); u.searchParams.set('vb', S.B.v); u.searchParams.set('aa', S.A.act); u.searchParams.set('ab', S.B.act); history.replaceState(null, '', u.href);
+  }
+  const fill = (sel, opts, val) => { sel.innerHTML = ''; let g = null, gn = null; opts.forEach(o => { if (o.g && o.g !== gn) { gn = o.g; g = el('optgroup'); g.label = o.g; sel.appendChild(g); } const op = el('option', null, o.t); op.value = o.v; if (o.v === val) op.selected = true; (g || sel).appendChild(op); }); };
+  function paintPane(k) {
+    const p = S[k], r = rel(p.id);
+    fill($('r' + k), relics().map(x => ({ v: x.id, t: x.icon + ' ' + x.name, g: POOL[x.pool] || x.pool })), p.id);
+    fill($('v' + k), Object.keys(VER).map(v => ({ v, t: VER[v] })), p.v);
+    const acts = r ? ['direct', 'get'].concat(r.up ? ['peak'] : []).concat(r.hooks) : ['direct'];
+    if (acts.indexOf(p.act) < 0) p.act = 'direct';
+    fill($('a' + k), acts.map(a => ({ v: a, t: HK[a] || a })), p.act);
+    $('d' + k).textContent = r ? r.name + '(' + (POOL[r.pool] || r.pool) + (r.rarity ? ' · ' + ['', '銅', '銀', '金', '幻彩'][r.rarity] : r.up ? ' · 可升級' : '') + '):' + r.text + (r.design && p.v === 'new' ? '　新版演出:' + r.design : '') : '';
+  }
+  function paintSide() {
+    const sim = SIM[S.ver], P = $('pairs'); P.innerHTML = '';
+    $('ver').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.ver));
+    const sm = $('sum'); sm.innerHTML = '';
+    if (!sim) { P.textContent = '這一版的比對結果還沒有'; return; }
+    [['高度相似配對', sim.high, '≥ 90%'], ['相似配對', sim.mid, '80%~90%'], ['比對的遺物', sim.n, '件'], ['高度相似的群組', (sim.groups || []).length, '組']].forEach(([a, b, c]) => { const d = el('div'); d.append(el('span', null, a), el('b', null, b), el('span', null, c)); sm.appendChild(d); });
+    (sim.pairs || []).slice(0, 60).forEach(([a, b, s]) => {
+      const d = el('div', 'pair' + ((S.A.id === a && S.B.id === b) || (S.A.id === b && S.B.id === a) ? ' on' : '')), ra = rel(a), rb = rel(b);
+      const im = (id) => { const i = el('img'); i.loading = 'lazy'; i.alt = ''; i.src = 'audit/relic/' + (S.ver === 'new' ? sim.ver : sim.ver) + '/' + id + '.jpg'; return i; };
+      d.append(el('span', 'nm', (ra ? ra.icon + ' ' + ra.name : a) + ' ↔ ' + (rb ? rb.icon + ' ' + rb.name : b)), el('span', 'sim' + (s >= 0.9 ? ' hi' : ''), Math.round(s * 100) + '%'));
+      const w = el('div'); w.style.gridColumn = '1/-1'; w.append(im(a), im(b)); d.appendChild(w);
+      d.onclick = () => { S.A.id = a; S.B.id = b; S.A.act = S.B.act = 'direct'; S.A.v = S.B.v = S.ver; ['A', 'B'].forEach(k => { if (F[k].dataset.v !== S[k].v) load(k); paintPane(k); }); paintSide(); paintNotes(); cast(); };
+      P.appendChild(d);
+    });
+    if (!(sim.pairs || []).length) P.appendChild(el('p', null, '這一版沒有超過 80% 的配對。'));
+  }
+  function paintNotes() {
+    const N = $('notes'); N.innerHTML = '';
+    ['A', 'B'].forEach(k => {
+      const r = rel(S[k].id); if (!r) return; const key = 'relic.' + r.id + '.direct', cur = REV[key] || {};
+      const box = el('div', 'note'); box.appendChild(el('b', null, k + ':' + r.icon + ' ' + r.name));
+      const sts = el('div', 'sts');
+      Object.keys(ST).forEach(s => { const b = el('button', null, ST[s]); b.setAttribute('aria-pressed', cur.st === s); b.onclick = () => { const o = REV[key] || {}; if (o.st === s) delete o.st; else o.st = s; o.at = new Date().toISOString(); REV[key] = o; save(); paintNotes(); }; sts.appendChild(b); });
+      const ta = el('textarea'); ta.placeholder = '問題備註(例如:跟 ' + (rel(S[k === 'A' ? 'B' : 'A'].id) || {}).name + ' 太像、模型看不出是什麼…)'; ta.value = cur.note || '';
+      ta.onchange = () => { const o = REV[key] || {}; o.note = ta.value; o.at = new Date().toISOString(); REV[key] = o; save(); };
+      box.append(sts, ta); N.appendChild(box);
+    });
+  }
+  function paintBar() {
+    [['lv', 'lv'], ['slow', 'slow'], ['lay', 'lay'], ['tier', 'tier']].forEach(([id, k]) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(S[k]) === b.dataset.v)));
+    const wide = innerWidth >= 900; $('main').classList.toggle('stack', !wide);
+  }
+  const seg = (id, fn) => $(id).querySelectorAll('button').forEach(b => b.onclick = () => { fn(b.dataset.v); paintBar(); });
+  seg('lv', v => { S.lv = +v; cast(); });
+  seg('slow', v => { S.slow = +v; ['A', 'B'].forEach(k => post(k, { cmd: 'slow' })); restartAuto(); });
+  seg('lay', v => { S.lay = v; ['A', 'B'].forEach(k => post(k, { cmd: 'lay' })); cast(); });
+  seg('tier', v => { S.tier = v; ['A', 'B'].forEach(k => post(k, { cmd: 'tier' })); });
+  $('ver').querySelectorAll('button').forEach(b => b.onclick = () => { S.ver = b.dataset.v; paintSide(); });
+  ['A', 'B'].forEach(k => {
+    $('r' + k).onchange = e => { S[k].id = e.target.value; paintPane(k); paintNotes(); cast(); };
+    $('v' + k).onchange = e => { S[k].v = e.target.value; load(k); paintPane(k); };
+    $('a' + k).onchange = e => { S[k].act = e.target.value; cast(); };
+  });
+  $('swapB').onclick = () => { const t = S.A; S.A = S.B; S.B = t; ['A', 'B'].forEach(k => { if (F[k].dataset.v !== S[k].v) load(k); paintPane(k); }); paintNotes(); cast(); };
+  $('cast').onclick = cast;
+  const restartAuto = () => { clearInterval(autoT); if (S.auto) autoT = setInterval(cast, 3800 / Math.max(0.15, S.slow)); };
+  $('auto').onclick = () => { S.auto = !S.auto; $('auto').setAttribute('aria-pressed', S.auto); restartAuto(); if (S.auto) cast(); };
+  addEventListener('resize', paintBar);
+  const v = '?v=' + Date.now().toString(36);
+  fetch('fx-catalog.json' + v).then(r => r.json()).then(j => { CAT = j; paintPane('A'); paintPane('B'); paintNotes(); }).catch(() => { $('dA').textContent = '特效總表載不到'; });
+  ['new', 'old'].forEach(k => fetch('audit/relic/sim-' + k + '.json' + v).then(r => r.json()).then(j => { SIM[k] = j; paintSide(); }).catch(() => paintSide()));
+  load('A'); load('B'); paintBar();
+})();
+</script>
+</body>
+</html>

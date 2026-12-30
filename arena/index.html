@@ -129,7 +129,9 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
 
   /* 特效 3.0(敵人、精英、Boss、遺物、狀態、命中、環境):?fx3=0 = 修改前(舊版) */
   const FX3 = Q.get('fx3') !== '0';
-  const FX3F = ['04v-vfx-boss.js', '04w-fx3.js', '04w1-fx3-foes.js', '04w2-fx3-boss.js', '04w3-fx3-relic.js', '04w4-fx3-world.js'];
+  /* 特效 3.1(每一件遺物自己的特效):?rfx=0 = 0.90 的徽章版(遺物相似度比較的「舊版」那一邊) */
+  const RFX = Q.get('rfx') !== '0';
+  const FX3F = ['04r-vfx-relic.js', '04v-vfx-boss.js', '04w-fx3.js', '04w1-fx3-foes.js', '04w2-fx3-boss.js', '04w3-fx3-relic.js', '04w4-fx3-world.js'].concat(RFX ? ['04w5-fx3-relic-sig.js'] : []);
   async function boot() {
     SK = await (await fetch(SELF + 'skills.json')).json();
     try { CAT = await (await fetch(SELF + 'fx-catalog.json?v=' + Date.now().toString(36))).json(); } catch (e) { CAT = null; }
@@ -148,6 +150,7 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     const libOnly = FX3F.filter(f => !srcs.some(s => s.split('?')[0].endsWith('/' + f)));
     for (const s of srcs) {
       const bn = s.split('?')[0].split('/').pop();
+      if (!RFX && /^04w[5-9A-Z][a-z]?-/.test(bn)) continue;
       if (mine.has(bn) || LEGF.includes(bn)) await load(LIB + bn + v).catch(() => load(DG + s));
       else await load(DG + s);
       if (/feature-petroom/.test(s) && window.PetRoom) { PetRoom.THREE_SRC = DG + 'vendor/three/three.min.js'; PetRoom.GLTF_SRC = DG + 'vendor/three/GLTFLoader.js'; }
@@ -213,7 +216,9 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   }
 
   /* 特效總表裡的一項:技能照原本放;其他的交給 fx-play.js 把情況叫出來 */
-  const fxItem = (id) => CAT && CAT.items.find(x => x.id === id);
+  /* 遺物相似度比較可以叫任一件遺物的任一個時機(總表裡沒有的那一項就現做一個) */
+  const relicItem = (id) => { const m = /^relic\.([^.]+)\.([^.]+)$/.exec(id || ''); if (!m || typeof ARC_RELICS === 'undefined' || !ARC_RELICS.some(r => r.id === m[1])) return null; return { id, cat: 'relicGen', zh: m[1], play: { mode: 'relic', id: m[1], act: m[2] } }; };
+  const fxItem = (id) => (CAT && CAT.items.find(x => x.id === id)) || relicItem(id);
   let seen0 = null;
   function seenStart() { try { seen0 = JSON.stringify(ArcFxTrace.log); } catch (e) { seen0 = null; } }
   function seenShow() {

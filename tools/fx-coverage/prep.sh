@@ -14,7 +14,8 @@ p=os.path.join(d,'index.html'); s=open(p,encoding='utf8').read()
 have=set(re.findall(r'js/arcade/([^"?]+)',s))
 new=sorted(f for f in os.listdir(l) if f.endswith('.js') and f.startswith('04w') and f not in have)
 if new:
-  m=re.search(r'(<script[^>]*js/arcade/04uY-vfx-v2-guard\.js[^>]*></script>)',s)
+  ms=list(re.finditer(r'(<script[^>]*js/arcade/04w[^"]*"[^>]*></script>)',s)) or list(re.finditer(r'(<script[^>]*js/arcade/04uY-vfx-v2-guard\.js[^>]*></script>)',s))
+  m=ms[-1]
   tag=''.join('\n<script src="js/arcade/%s?v=fx3"></script>'%f for f in new)
   s=s[:m.end()]+tag+s[m.end():]
   open(p,'w',encoding='utf8').write(s)
