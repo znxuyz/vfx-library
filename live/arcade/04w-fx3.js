@@ -21,7 +21,7 @@
       特效庫的一項 = 一個擁有者的一種動作(例:foe.archer.shot 骨弓手的遠程攻擊)。
    規則:特效只改長相、不碰判定;每個入口都包 try/catch。
 ============================================ */
-var ARC_FX3_VER = '0.94.0';
+var ARC_FX3_VER = '0.95.0';
 var ArcFx3 = (function () {
   var on = typeof ARC_VFX2 === 'undefined' ? true : !!ARC_VFX2.on;
   try {
