@@ -103,7 +103,8 @@ const add = (o) => {
   /* 遺物 3.1:專屬設計說明、版本紀錄、獨特性用算圖比對的結果打分 */
   if (/^relic\./.test(o.id) && SIGZ[o.owner]) {
     it.design = SIGZ[o.owner]; it.sig = SIGF[o.owner];
-    if (!(it.hist || []).some(h => h.ver === '0.91.0')) it.hist = (it.hist || []).concat([{ ver: '0.91.0', date: '2026-12-30', what: '每件遺物專屬特效(核心造型、觸發演出、子彈與環繞物換成這件遺物自己的)' }]);
+    const sv = { '04w5': '0.91.0', '04w6': '0.92.0', '04w7': '0.93.0', '04w8': '0.94.0', '04w9': '0.95.0', '04wA': '0.96.0', '04wB': '0.97.0' }[it.sig.slice(0, 4)] || '0.91.0';
+    if (!(it.hist || []).some(h => h.ver === sv)) it.hist = (it.hist || []).concat([{ ver: sv, date: '2026-12-30', what: '每件遺物專屬特效(核心造型、觸發演出、子彈與環繞物換成這件遺物自己的)' }]);
     const nn = SIMN && SIMN.nearest && SIMN.nearest[o.owner];
     if (it.score && nn) { const u = nn.sim < 0.7 ? 10 : nn.sim < 0.8 ? 9 : nn.sim < 0.9 ? 7 : 4; it.score.parts['獨特性及辨識度'] = u; it.score.total = Object.values(it.score.parts).reduce((x, y) => x + y, 0); it.score.note += ';獨特性依算圖比對:最像的是 ' + nn.id + '(' + Math.round(nn.sim * 100) + '%)'; }
     if (it.fx3) it.ai = { status: 'up', check: '覆蓋率檢查播到新版(專屬特效 3.1)、0 錯誤;無頭算圖看過模型與演出;遺物相似度比較' + (nn ? '最像 ' + nn.id + ' ' + Math.round(nn.sim * 100) + '%' : '') };

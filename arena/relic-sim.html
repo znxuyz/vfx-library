@@ -127,7 +127,7 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
     [['高度相似配對', sim.high, '≥ 90%'], ['相似配對', sim.mid, '80%~90%'], ['比對的遺物', sim.n, '件'], ['高度相似的群組', (sim.groups || []).length, '組']].forEach(([a, b, c]) => { const d = el('div'); d.append(el('span', null, a), el('b', null, b), el('span', null, c)); sm.appendChild(d); });
     (sim.pairs || []).slice(0, 60).forEach(([a, b, s]) => {
       const d = el('div', 'pair' + ((S.A.id === a && S.B.id === b) || (S.A.id === b && S.B.id === a) ? ' on' : '')), ra = rel(a), rb = rel(b);
-      const im = (id) => { const i = el('img'); i.loading = 'lazy'; i.alt = ''; i.src = 'audit/relic/' + (S.ver === 'new' ? sim.ver : sim.ver) + '/' + id + '.jpg'; return i; };
+      const im = (id) => { const i = el('img'); i.loading = 'lazy'; i.alt = ''; i.src = 'audit/relic/' + (sim.dir || sim.ver) + '/' + id + '.jpg'; return i; };
       d.append(el('span', 'nm', (ra ? ra.icon + ' ' + ra.name : a) + ' ↔ ' + (rb ? rb.icon + ' ' + rb.name : b)), el('span', 'sim' + (s >= 0.9 ? ' hi' : ''), Math.round(s * 100) + '%'));
       const w = el('div'); w.style.gridColumn = '1/-1'; w.append(im(a), im(b)); d.appendChild(w);
       d.onclick = () => { S.A.id = a; S.B.id = b; S.A.act = S.B.act = 'direct'; S.A.v = S.B.v = S.ver; ['A', 'B'].forEach(k => { if (F[k].dataset.v !== S[k].v) load(k); paintPane(k); }); paintSide(); paintNotes(); cast(); };
