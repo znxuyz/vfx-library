@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>卡牌收藏 · 星藏抽卡演出驗收</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, "PingFang TC", "Noto Sans TC", sans-serif; }
+  html, body { margin: 0; height: 100%; background: #07070c; color: #f1ece2; overflow: hidden; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #title { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); font-size: 22px; font-weight: 800; letter-spacing: .2em;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .8); pointer-events: none; opacity: 0; transition: opacity .6s; }
+  #panel { position: fixed; z-index: 5; left: 12px; bottom: 12px; width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto;
+    display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; font-size: 13px;
+    background: rgba(14, 12, 22, .92); border: 1px solid rgba(232, 196, 106, .4); box-shadow: 0 18px 40px rgba(0, 0, 0, .6); }
+  #panel h1 { margin: 0; font-size: 15px; }
+  #panel h1 small { font-weight: 400; color: #a9a196; margin-left: 6px; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .row > span { min-width: 3.5em; color: #b8b0a2; }
+  select, button { font: inherit; color: inherit; background: #1d1a28; border: 1px solid #3b3550; border-radius: 9px; min-height: 36px; padding: 0 10px; }
+  button { cursor: pointer; }
+  button.on { background: #e8c46a; color: #23160a; border-color: #e8c46a; }
+  button:disabled { opacity: .45; }
+  #bar { position: relative; height: 26px; border-radius: 8px; background: #1a1724; overflow: hidden; cursor: pointer; }
+  #bar i { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(255, 255, 255, .35); }
+  #bar b { position: absolute; top: 2px; font-size: 10px; font-weight: 400; color: #cfc6b6; padding-left: 3px; }
+  #bar em { position: absolute; top: 0; bottom: 0; width: 2px; background: #e8c46a; box-shadow: 0 0 6px #e8c46a; }
+  #bar u { position: absolute; bottom: 1px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #7fe3ff; text-decoration: none; }
+  #perf, #cues { font: 12px/1.5 ui-monospace, Menlo, monospace; color: #cfc6b6; white-space: pre-wrap; margin: 0; }
+  #cues { max-height: 90px; overflow: auto; }
+  #err { color: #ff9a8a; }
+  #hide { position: fixed; z-index: 6; right: 12px; bottom: 12px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="title"></div>
+<aside id="panel">
+  <h1>星藏抽卡演出<small>特效庫驗收頁</small></h1>
+  <div class="row"><span>主題</span><select id="pack"></select></div>
+  <div class="row"><span>最高</span><select id="best">
+    <option value="0">普通</option><option value="1">稀有</option><option value="2">史詩</option>
+    <option value="3">傳說</option><option value="4" selected>神話</option><option value="5">隱藏</option></select>
+    <button id="n1">單抽</button><button id="n10" class="on">十連</button></div>
+  <div class="row"><span>畫質</span><button data-q="low">低</button><button data-q="mid">中</button><button data-q="high" class="on">高</button></div>
+  <div class="row"><span>速度</span><button data-s=".25">¼</button><button data-s=".5">½</button><button data-s="1" class="on">1</button><button data-s="1.5">1.5</button></div>
+  <div class="row"><span>從</span><button data-from="enter">進入</button><button data-from="dive">穿越</button><button data-from="gather">聚集</button><button data-from="rank">升階</button><button data-from="burst">爆發</button></div>
+  <div class="row"><button id="play" class="on">▶ 從頭播</button><button id="pause">暫停</button><button id="sound">音效:關</button></div>
+  <div id="bar" title="點時間軸跳到那裡"></div>
+  <pre id="perf">還沒播</pre>
+  <pre id="cues"></pre>
+  <div id="err"></div>
+</aside>
+<button id="hide">收起面板</button>
+<script>
+  /* 這一頁從特效庫自己的 live/cards/ 載演出程式;three.js 和音效從守護獸學園網站拿(?dg= 可以換) */
+  const Q = new URLSearchParams(location.search);
+  const DG = Q.get('dg') || (location.hostname.endsWith('github.io') ? location.origin + '/ClassroomSystem-plus/' : 'https://znxuyz.github.io/ClassroomSystem-plus/');
+  var ART_BASE = 'https://guardian-art.znxuyz103111.workers.dev/';
+  const loadJs = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
+  window.PetRoom = { loadThree: () => window.THREE ? Promise.resolve(true) : loadJs(DG + 'vendor/three/three.min.js') };
+</script>
+<script src="../live/cards/09f-cards-themes.js"></script>
+<script src="../live/cards/09e-cards-cine.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const TIERS = ['N', 'R', 'SR', 'SSR', 'UR', 'H'];
+  const GLOW = { N: '#e6eef5', R: '#3fd0e0', SR: '#b07cff', SSR: '#ffc94a', UR: '#ff6a3d', H: '#ffd76a' };
+  /* 跟守護獸學園 09d-cards-audio.js 的 THEME_SFX 同一張表(改了兩邊一起改) */
+  const THEME_SFX = {
+    zodiac:    { enter: ['gzGong'], dive: ['astroFollow'], gather: ['icHexagram'], burst: ['ultBoom', 'gzGong'] },
+    candy:     { enter: ['alcBubble'], dive: ['astroFollow'], gather: ['astroStar'], burst: ['alcBurst', 'pickup'] },
+    fireworks: { enter: ['fuse'], dive: ['ultCharge'], gather: ['fuse'], burst: ['ultBoom', 'alcBurst'] }
+  };
+  const S = { pack: Q.get('pack') || 'Y1-01', best: 4, count: 10, gfx: 'high', speed: 1, ctl: null, sound: false, t0: 0, frames: [] };
+
+  Object.keys(CARD_THEMES).forEach(code => {
+    if (!CardTheme.hasWorld(code)) return;
+    const o = document.createElement('option'); o.value = code; o.textContent = code + ' ' + CARD_THEMES[code].key; $('pack').appendChild(o);
+  });
+  $('pack').value = S.pack;
+  const group = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.onclick = () => {
+    document.querySelectorAll(sel).forEach(x => x.classList.toggle('on', x === b)); fn(b);
+  });
+  group('[data-q]', b => { S.gfx = b.dataset.q; if (S.ctl) S.ctl.setQuality(S.gfx); });
+  group('[data-s]', b => { S.speed = +b.dataset.s; if (S.ctl) S.ctl.setSpeed(S.speed); });
+  $('n1').onclick = () => { S.count = 1; $('n1').classList.add('on'); $('n10').classList.remove('on'); };
+  $('n10').onclick = () => { S.count = 10; $('n10').classList.add('on'); $('n1').classList.remove('on'); };
+  $('pack').onchange = () => { S.pack = $('pack').value; CardCine.warm(S.pack); };
+  $('best').onchange = () => { S.best = +$('best').value; };
+  $('play').onclick = () => play();
+  $('pause').onclick = () => { if (!S.ctl) return; S.paused = !S.paused; S.ctl.pause(S.paused); $('pause').textContent = S.paused ? '繼續' : '暫停'; };
+  $('sound').onclick = async () => {
+    S.sound = !S.sound; $('sound').textContent = '音效:' + (S.sound ? '開' : '關');
+    if (S.sound && !window.SoundKit) {
+      for (const f of ['sound-kit', 'sound-kit-schools', 'sound-kit-foes', 'sound-kit-casts']) await loadJs(DG + 'vendor/sound-kit/' + f + '.js');
+    }
+    if (S.sound && window.SoundKit) { try { SoundKit.setOn(true); SoundKit.unlock(); } catch (e) { } }
+  };
+  document.querySelectorAll('[data-from]').forEach(b => b.onclick = () => play(b.dataset.from));
+  $('hide').onclick = () => { const p = $('panel'); p.hidden = !p.hidden; $('hide').textContent = p.hidden ? '打開面板' : '收起面板'; };
+  $('bar').onclick = e => {
+    if (!S.ctl) return;
+    const r = $('bar').getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width * S.ctl.duration;
+    if (x < S.ctl.t) play().then(() => S.ctl && S.ctl.seek(x));   // 粒子不倒帶:往回跳就從頭重播再快轉
+    else S.ctl.seek(x);
+  };
+
+  const cueLog = [];
+  function cue(k) {
+    const t = S.ctl ? S.ctl.t : 0;
+    cueLog.push(`${t.toFixed(2)}s  ${k}  ${((THEME_SFX[CardTheme.of(S.pack).key] || {})[k] || []).join(' + ')}`);
+    $('cues').textContent = '音效時間點\n' + cueLog.join('\n');
+    marks.push(t);
+    if (S.sound && window.SoundKit) (((THEME_SFX[CardTheme.of(S.pack).key] || {})[k]) || []).forEach((n, i) => setTimeout(() => { try { SoundKit.sfx(n); } catch (e) { } }, 140 * i));
+  }
+  let marks = [];
+
+  function drawBar() {
+    const c = S.ctl, bar = $('bar');
+    if (!c) return;
+    const D = c.duration || 1, M = c.marks || {};
+    const names = { enter: '進入', dive: '穿越', gather: '聚集', rank: '升階', burst: '爆發', end: '落地' };
+    bar.innerHTML = Object.keys(names).filter(k => M[k] != null).map(k => `<i style="left:${M[k] / D * 100}%"></i><b style="left:${M[k] / D * 100}%">${names[k]}</b>`).join('')
+      + marks.map(t => `<u style="left:${t / D * 100}%"></u>`).join('') + `<em style="left:${Math.min(1, c.t / D) * 100}%"></em>`;
+  }
+
+  async function play(from) {
+    $('err').textContent = '';
+    if (S.ctl) { try { S.ctl.dispose(); } catch (e) { } S.ctl = null; }
+    const ok = await CardCine.warm(S.pack);
+    if (!ok) { $('err').textContent = '載不到 three.js 或場景圖(網路?)'; return; }
+    const best = S.best, top = Math.min(best, 4), base = best === 0 ? 0 : 1;
+    const chain = []; for (let k = base; k <= Math.max(base, top); k++) chain.push(k);
+    const cols = chain.map(k => GLOW[TIERS[k]]), allCols = TIERS.map(t => GLOW[t]);
+    cueLog.length = 0; marks = []; $('cues').textContent = '';
+    S.paused = false; $('pause').textContent = '暫停';
+    const st = CardCine.STYLE[CARD_THEMES[S.pack].cine] || {};
+    $('title').textContent = st.title || ''; $('title').style.opacity = 1; setTimeout(() => $('title').style.opacity = 0, 2200);
+    try {
+      S.ctl = CardCine.play({
+        layer: $('stage'), pack: S.pack, best, count: S.count, chain, cols, allCols, gfx: S.gfx, speed: S.speed,
+        onStep: i => { document.body.style.boxShadow = `inset 0 0 120px ${cols[i]}`; },
+        onCue: cue,
+        onLand: () => { document.body.style.boxShadow = ''; }
+      });
+    } catch (e) { $('err').textContent = '演出出錯:' + e.message; return; }
+    if (from && S.ctl.marks && S.ctl.marks[from] != null) S.ctl.seek(S.ctl.marks[from]);
+  }
+
+  /* 效能:每 0.5 秒更新一次 */
+  setInterval(() => {
+    const c = S.ctl;
+    drawBar();
+    if (!c || !c.stats) return;
+    const s = c.stats;
+    $('perf').textContent = `時間 ${c.t.toFixed(2)} / ${c.duration.toFixed(2)} 秒 · ${c.mode}\n`
+      + `每秒 ${Math.round(s.fps || 0)} 格 · 一格平均 ${(s.ms || 0).toFixed(1)} ms · 最慢 ${(s.worst || 0).toFixed(1)} ms\n`
+      + `粒子 ${s.parts || 0} · 繪製 ${s.calls || 0} 次 · 畫質 ${c.gfx}`;
+  }, 500);
+
+  CardCine.warm(S.pack).then(ok => { if (ok && !Q.has('wait')) play(); });
+})();
+</script>
+</body>
+</html>
