@@ -1,5 +1,5 @@
 /* ============================================
-   卡牌收藏 · 電影式抽卡演出 CardCine(3.70.0 起)
+   卡牌收藏 · 電影式抽卡演出 CardCine(3.81.0 起)
    ────────────────────────────────────────────
    使用者 2026-12-30「星藏」規格第三節:進入主題世界 → 鏡頭穿越 → 主題能量聚集 →
    依實際結果的稀有度演出 → 多層光影爆發 → 卡牌降臨揭曉;不同主題要有不同運鏡、
@@ -47,9 +47,10 @@ const CardCine = (() => {
      gate:穿越的目標(天門、城堡大門、港口天空);podium:台座上方,核心物件出現的位置。
      shots:每一段的鏡頭(zoom 推近、cam 位移、roll 旋轉),在 timeline() 裡內插。 */
   const STYLE = {
+    /* flashK:爆發閃白的強度。亮的場景(糖果)要少一點,才不會整片白掉 */
     zodiac: {
       gate: [0, 0.27], podium: [0, -0.16], tint: [1.0, 0.97, 0.86],
-      title: '天門開',
+      title: '天門開', flashK: 0.75,
       depth: [0.62, 0.36], // 地平線高度、兩側柱子範圍
       start: { zoom: 1.04, cam: [0, 0.22], roll: 0 },       // 從雲上往下降
       settle: { zoom: 1.10, cam: [0, 0.02], roll: 0 },
@@ -59,7 +60,7 @@ const CardCine = (() => {
     },
     candy: {
       gate: [0, 0.18], podium: [0, -0.18], tint: [1.04, 0.95, 1.02],
-      title: '甜點城堡開門囉',
+      title: '甜點城堡開門囉', flashK: 0.5,
       depth: [0.6, 0.38],
       start: { zoom: 1.12, cam: [-0.22, -0.05], roll: -0.07 },   // 從左邊盪進來
       settle: { zoom: 1.12, cam: [0, 0.0], roll: 0 },
@@ -69,7 +70,7 @@ const CardCine = (() => {
     },
     fireworks: {
       gate: [0.12, 0.36], podium: [0, -0.14], tint: [1.02, 0.94, 0.98],
-      title: '點燈 · 放煙火',
+      title: '點燈 · 放煙火', flashK: 1,
       depth: [0.58, 0.4],
       start: { zoom: 1.18, cam: [0.02, -0.2], roll: 0.01 },      // 從水面往上仰
       settle: { zoom: 1.14, cam: [0.03, 0.05], roll: 0 },
@@ -681,7 +682,7 @@ const CardCine = (() => {
     /* 大爆發:每個主題不一樣 */
     function finale() {
       const col = colOf(chain.length - 1), big = o.best >= 3;
-      U().flash.value = big ? 0.9 : 0.6; U().flashC.value.set(...col.map(v => lerp(v, 1, 0.5)));
+      U().flash.value = (big ? 0.9 : 0.6) * (st.flashK || 1); U().flashC.value.set(...col.map(v => lerp(v, 1, 0.5)));
       shockwave(col, true); shockwave([1, 1, 1], big);
       shake = big ? 0.09 : 0.05;
       if (th.cine === 'zodiac') {
@@ -722,7 +723,7 @@ const CardCine = (() => {
         U().bright.value = v.bright;
         // 穿越的終點閃一下主題色
         const dEnd = Math.abs(time - T2);
-        U().flash.value = Math.max(U().flash.value * Math.exp(-dt * 4.5), dEnd < 0.18 ? (1 - dEnd / 0.18) * 0.85 : 0);
+        U().flash.value = Math.max(U().flash.value * Math.exp(-dt * 4.5), dEnd < 0.18 ? (1 - dEnd / 0.18) * 0.85 * (st.flashK || 1) : 0);
         if (dEnd < 0.18) U().flashC.value.set(...lerp3(glowC, [1, 1, 1], 0.55));
         // 段落事件(聲音:09d-cards-audio.js 的主題對照)
         for (const [k, at] of [['enter', 0], ['dive', T1], ['gather', T2], ['burst', T4]]) {
@@ -930,7 +931,7 @@ const CardCine = (() => {
         const i = typeof CARD_TIER_ORDER !== 'undefined' ? CARD_TIER_ORDER.indexOf(tier) : 2;
         const col = hex((o.allCols || o.cols)[Math.min(i, 5)] || th.glow), big = i >= 3;
         corePos.set(0, 0, 0);
-        U().flash.value = big ? 0.5 : 0.25; U().flashC.value.set(...lerp3(col, [1, 1, 1], 0.5));
+        U().flash.value = (big ? 0.5 : 0.25) * (st.flashK || 1); U().flashC.value.set(...lerp3(col, [1, 1, 1], 0.5));
         if (i >= 4) U().rift.value = 0.6;
         if (th.cine === 'fireworks') firework(0, 0.6, -1.5, col, N(big ? 300 : 150), big ? 1.4 : 1);
         else if (th.cine === 'candy') {
