@@ -131,7 +131,7 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   const FX3 = Q.get('fx3') !== '0';
   /* 特效 3.1(每一件遺物自己的特效):?rfx=0 = 0.90 的徽章版(遺物相似度比較的「舊版」那一邊) */
   const RFX = Q.get('rfx') !== '0';
-  const FX3F = ['04r-vfx-relic.js', '04v-vfx-boss.js', '04w-fx3.js', '04w1-fx3-foes.js', '04w2-fx3-boss.js', '04w3-fx3-relic.js', '04w4-fx3-world.js'].concat(RFX ? ['04w5-fx3-relic-sig.js', '04w6-fx3-relic-rune.js', '04w7-fx3-relic-tarot.js', '04w8-fx3-relic-iching.js', '04w9-fx3-relic-astro.js', '04wA-fx3-relic-ganzhi.js'] : []);
+  const FX3F = ['04r-vfx-relic.js', '04v-vfx-boss.js', '04w-fx3.js', '04w1-fx3-foes.js', '04w2-fx3-boss.js', '04w3-fx3-relic.js', '04w4-fx3-world.js'].concat(RFX ? ['04w5-fx3-relic-sig.js', '04w6-fx3-relic-rune.js', '04w7-fx3-relic-tarot.js', '04w8-fx3-relic-iching.js', '04w9-fx3-relic-astro.js', '04wA-fx3-relic-ganzhi.js', '04wB-fx3-relic-alchemy.js'] : []);
   async function boot() {
     SK = await (await fetch(SELF + 'skills.json')).json();
     try { CAT = await (await fetch(SELF + 'fx-catalog.json?v=' + Date.now().toString(36))).json(); } catch (e) { CAT = null; }
