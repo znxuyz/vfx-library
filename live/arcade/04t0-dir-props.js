@@ -486,6 +486,8 @@ arcVfx2Defer(() => {
   F.bolt = (x1, y1, z1, x2, y2, z2, o) => {
     o = o || {};
     const k = K(), T = THREE;
+    /* 3.73.0:目標已經不在(座標是 NaN)時不畫 —— 以前會在 TubeGeometry 裡出錯,累積 6 次就讓整個 2.0 退回原本的 */
+    if (![x1, y1, z1, x2, y2, z2].every(Number.isFinite)) return k.group();
     const mk = (ax, ay, az, bx, by, bz, w, jag) => {
       const L = Math.hypot(bx - ax, by - ay, bz - az), n = Math.max(3, Math.round(L * 2.2));
       const pts = [];

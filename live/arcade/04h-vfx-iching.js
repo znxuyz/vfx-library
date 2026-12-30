@@ -336,10 +336,14 @@
         V.zap(G.p.x, 6, G.p.z, G.p.x, 0.2, G.p.z, 0xffffff, { life: 0.2 });
         bloom(G.p.x, G.p.z, 1.3, { life: 0.9 });
         barsOut(G.p.x, G.p.z, 3, THUNDER);
+        try { if (V.sheetFx) V.sheetFx('thunder_pulse', G.p.x, 0.4, G.p.z, { size: 3.4, add: true, life: 0.8 }); } catch (_) {}
       });
     },
     /* 巽・風:身邊一圈墨色的風捲著竹葉轉 */
     iXun(G) {
+      /* 3.34.3:特效庫的旋風護身圈跟著繞身的小旋風走(只改長相;低畫質不載) */
+      try { if (V.sheetFx) V.sheetFx('whirl_aura', G.p.x, 0.35, G.p.z, { size: 2.6, add: true, loop: true, life: 3, alpha: 0.85,
+        track: () => { const z = G.zones.find(q => q.xunSwirl && q.life > 0); return z ? { x: z.x, z: z.z } : null; } }); } catch (_) {}
       V.aura({ life: 3, every: 0.03, track: () => G.zones.find(z => z.xunSwirl), fn: (x, z, dt, k) => {
         const a = G.time * 7 + rand(0, 0.6), r = 1;
         V.emit({ x: x + Math.sin(a) * r, y: rand(0.3, 1.4), z: z + Math.cos(a) * r, vx: Math.cos(a) * 5, vz: -Math.sin(a) * 5,

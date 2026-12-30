@@ -174,7 +174,6 @@
   /* 星軌:地上一圈細細的軌道 */
   const orbitLine = (x, z, r, o) => V.decal(x, z, Object.assign({ tex: 'ring', r, r0: r * 0.92, color: SILVER, life: 1, alpha: 0.5, hold: true }, o || {}));
 
-  const signOf = (G, ctx) => (ctx.def && ctx.def.sign) || null;
 
   /* ═════════ 流派風格 ═════════ */
   V.THEMES.astro = {
@@ -266,6 +265,16 @@
     });
     if (sign === 'cancer') V.dome(G.p.x, G.p.z, { r: 1.3, color: WATER, life: 1.2, op: 0.7 });
     if (sign === 'pisces') {
+      /* 3.34.4:兩條特效庫的追蹤水魚沿著同一條螺旋游出去,頭朝游的方向(只改長相;低畫質不載) */
+      const t0 = G.time;
+      for (let f = 0; f < 2; f++) {
+        try { if (V.sheetFx) V.sheetFx('water_fish_bolt', G.p.x, 1, G.p.z, { size: 0.9, add: true, loop: true, life: 1.2,
+          track: () => {
+            const k = Math.min(1, (G.time - t0) / 1.2), a = k * 9 + f * Math.PI, rr = 1 + k * 2.5;
+            const vx = Math.cos(a) * 9 * rr + Math.sin(a) * 2.5, vz = -Math.sin(a) * 9 * rr + Math.cos(a) * 2.5;
+            return { x: G.p.x + Math.sin(a) * rr, z: G.p.z + Math.cos(a) * rr, rot: Math.atan2(-vz, vx) };
+          } }); } catch (_) {}
+      }
       V.aura({ life: 1.2, every: 0.02, fn: (x, z, dt, k) => {
         for (let f = 0; f < 2; f++) {
           const a = k * 9 + f * Math.PI, rr = 1 + k * 2.5;
@@ -485,18 +494,21 @@
     acNine(G, c) {
       const ids = Object.keys(PLANETS).slice(0, 9);
       const sx = Math.sin(c.aim), sz = Math.cos(c.aim);
+      /* 3.62.0:光柱是固定型(傷害定在放招的地方),行星、光痕、光柱全部用放招那一刻的起點,
+         晚一點才出來的也一樣,不跟著主角走 */
+      const x0 = G.p.x, z0 = G.p.z;
       ids.forEach((id, i) => {
         const d = 1.2 + i * 1.45;
-        V.later(i * 0.05, () => planet(id, G.p.x + sx * d, 2.2, G.p.z + sz * d, { size: 0.9, life: 3 - i * 0.05 }));
+        V.later(i * 0.05, () => planet(id, x0 + sx * d, 2.2, z0 + sz * d, { size: 0.9, life: 3 - i * 0.05 }));
       });
-      V.streak(G.p.x, G.p.z, c.aim, 14, 0xffe08a, { w: 3.4, life: 3, alpha: 0.6 });
-      V.streak(G.p.x, G.p.z, c.aim, 14, 0xffffff, { w: 1.2, life: 3, alpha: 0.8 });
-      V.aura({ life: 3, every: 0.02, follow: false, x: G.p.x, z: G.p.z, fn: (x, z) => {
-        const d = rand(0, 14), off = rand(-1.5, 1.5);
+      V.streak(x0, z0, c.aim, 14, 0xffe08a, { w: 1.6, life: 3, alpha: 0.6 });
+      V.streak(x0, z0, c.aim, 14, 0xffffff, { w: 0.7, life: 3, alpha: 0.8 });
+      V.aura({ life: 3, every: 0.02, follow: false, x: x0, z: z0, fn: (x, z) => {
+        const d = rand(0, 14), off = rand(-0.8, 0.8);
         V.emit({ x: x + sx * d + sz * off, y: rand(0.2, 2), z: z + sz * d - sx * off, vx: sx * 3, vy: 1, vz: sz * 3, cell: 'twinkle', color: 0xffffff, color1: 0xffe08a, size: 0.45, life: 0.5 });
       } });
-      for (let i = 0; i < 6; i++) V.later(i * 0.5, () => V.pillar(G.p.x + sx * 7, G.p.z + sz * 7, { r: 0.6, h: 7, color: 0xffe08a, life: 0.5 }));
-      V.light(G.p.x + sx * 6, G.p.z + sz * 6, 0xffe08a, 2, 3);
+      for (let i = 0; i < 6; i++) V.later(i * 0.5, () => V.pillar(x0 + sx * 7, z0 + sz * 7, { r: 0.6, h: 7, color: 0xffe08a, life: 0.5 }));
+      V.light(x0 + sx * 6, z0 + sz * 6, 0xffe08a, 2, 3);
     },
 
     /* ═══ v2.9.6 補的組合與大招 ═══ */
@@ -586,7 +598,6 @@
   const jet = (x, z, h, color) => V.wall(x, z, { r0: 0.2, r1: 0.4, h, color: color || FIRE, hot: 0xffe0a0, life: 0.4, rise: 0.08, twist: 2, scroll: 4, op: 0.55, hShrink: true });
   const fireZone2 = { circle: false, init: (z) => V.mark(z.x, z.z, { map: 'scorch', r: z.r, color: 0x1a0804, alpha: 0.5, normal: true, life: z.life, grow: 0.3 }) };
   const firePuff = (x, z) => { jet(x, z, 1.4); V.burst(x, 0.2, z, { n: 3, cell: 'twinkle', color: 0xffffff, color1: FIRE, speed: 1.5, up: 2, size: 0.3, life: 0.5 }); };
-  const ownEnemies = (r, x, z) => V.G.enemies.filter(e => e.spawn <= 0 && Math.hypot(e.x - x, e.z - z) <= r);
   const tide = (x, z, r, col, o) => {
     o = o || {};
     V.wall(x, z, { r0: 0.6, r1: r, h: o.h || 1.4, top: 0.5, color: col, hot: 0xe8f6ff, life: o.life || 0.6, op: 0.45, scroll: -3, pow: 2 });

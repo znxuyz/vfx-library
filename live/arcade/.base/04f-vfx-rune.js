@@ -560,7 +560,10 @@ const ArcVfxSkill = {};
     haste: {},
     hook: {
       zap: (x1, y1, z1, x2, y2, z2) => {
-        V.beam(x1, y1, z1, x2, y2, z2, { w: 0.22, color: 0xd8b060, hot: 0xfff0c0, life: 0.35, grow: 0.07, noise: 0, scroll: 0 });
+        /* 3.62.0:金鏈兩頭跟著主角和被勾住的那隻怪(怪被扯回來時鏈條也跟著縮短,不留在原地) */
+        const G = V.G, t = G && G.enemies.find(e => Math.abs(e.x - x2) < 0.05 && Math.abs(e.z - z2) < 0.05);
+        const ends = t ? () => (t.hp > 0 && G.enemies.includes(t) ? [G.p.x, y1, G.p.z, t.x, y2, t.z] : null) : null;
+        V.beam(x1, y1, z1, x2, y2, z2, Object.assign({ w: 0.22, color: 0xd8b060, hot: 0xfff0c0, life: 0.35, grow: 0.07, noise: 0, scroll: 0 }, ends ? { track: ends } : {}));
         V.glyph(x2, 1.6, z2, 'ᚷ', GOLD, { size: 1, life: 0.5, rise: 0.4 });
         V.burst(x2, 0.6, z2, { n: 5, cell: 'smoke', color: 0x8a7458, speed: 1.5, up: 0.5, size: 0.6, size1: 1.2, life: 0.5, alpha: 0.4, blend: 1 });
       },

@@ -28,6 +28,8 @@
     return ++bN <= 8;
   };
   let busy = false;
+  /* 3.36.18:遺物子彈依屬性跟哪一張飛彈圖(特效庫的 00GameDevs 款,照飛行方向轉) */
+  const RELIC_SHOT = { thunder: 'gd_plasma_bolt', fire: 'gd_plasma_bolt', holy: 'gd_electric_magic_arrow_strike', dark: 'gd_shadow_glaive', wind: 'gd_arcane_missile' };
   const wrap = (k, fn) => {
     const f = V[k];
     if (typeof f !== 'function') return;
@@ -75,6 +77,14 @@
         color: c, hot: 0xffffff, w: Math.min(0.7, 0.36 + s * 0.16), n: 16, life: V.GLAM > 1.5 ? 0.34 : 0.25 });
     }
     this.flash(b.x, 0.8, b.z, c, s * 2.2, 0.16);
+    /* 3.36.18:遺物子彈本體再跟一張特效庫的飛彈圖,照飛行方向轉、染稀有度色(只改長相;一樣受每 0.1 秒 8 次的上限) */
+    const G = this.G;
+    if (G && this.sheetFx && take()) {
+      const id = RELIC_SHOT[b.elem] || 'gd_arcane_missile';
+      const rotOf = () => { const a = b.vx != null && (b.vx || b.vz) ? Math.atan2(b.vx, b.vz) : (b.ang || 0); return Math.atan2(-Math.cos(a) * 0.85, Math.sin(a)); };
+      this.sheetFx(id, b.x, 0.9, b.z, { size: Math.max(1.6, s * 2.2), loop: true, life: (b.life || 1.5) + 0.1, color: c, rot: rotOf(),
+        track: () => (G.bullets.indexOf(b) >= 0 ? { x: b.x, z: b.z, rot: rotOf() } : null) });
+    }
   });
   wrap('trail', function (_, b, dt) {
     if (!b || !b.relicTier) return;
@@ -95,7 +105,10 @@
   /* ── 遺物做事時的衝擊波、雷擊、煙、地刺 ── */
   wrap('shock', function (_, x, z, r) {
     const t = tierNow();
-    if (t && take()) this.relicMark(x, z, r || 1.2, t, { rays: true, n: 8 });
+    if (t && take()) {
+      this.relicMark(x, z, r || 1.2, t, { rays: true, n: 8 });
+      if (this.sheetFx) this.sheetFx('gd_shockwave', x, 0.4, z, { size: Math.min(9, (r || 1.2) * 2.6), life: 0.7, color: COL(t) });   // 3.36.18:特效庫的震波(只改長相)
+    }
   });
   wrap('zap', function (_, x1, y1, z1, x2, y2, z2) {
     const t = tierNow();

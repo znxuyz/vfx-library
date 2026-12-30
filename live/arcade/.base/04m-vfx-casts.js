@@ -84,6 +84,7 @@
         z.onTrigger = (zz, e) => {
           if (prev) prev(zz, e);
           V.spires(zz.x, zz.z, { n: V.N(12), r: 1.6, ring: true, kind: 'spire', color: 0x4a7a2a, h: 1.5, w: 0.26, lean: 0.55, hold: 0.7, dustColor: 0x5a4a30 });
+          try { if (V.sheetFx) V.sheetFx('trap_snap', zz.x, 0.5, zz.z, { size: 3.6, add: true, life: 0.7, from: 0.4 }); } catch (_) {}
           V.spires(zz.x, zz.z, { n: 4, r: 0.5, kind: 'spire', color: 0x5a8a34, h: 2.2, w: 0.34, lean: 0.25, hold: 0.7, dust: false });
           V.nova(zz.x, 0.4, zz.z, { r: 1.9, color: 0x8ad050, life: 0.28, flatY: 0.4 });
           V.streak(zz.x, 0.6, zz.z, 0xb8ff80, 1.6, 0.3);
@@ -168,6 +169,8 @@
           if (prev) prev(zz);
           const x = zz.x, y = zz.z;
           V.gather(x, 0.9, y, { color: DARK, c0: 0xe0c8ff, n: 10, r: 1.4, dur: 0.06, cell: 'wisp' });
+          /* 3.28.0:特效庫的印記引爆圖平貼地上,從爆炸那一刻開始播後半段 */
+          try { if (V.sheetFx) V.sheetFx('mark_rune_detonate', x, 0.12, y, { size: 4, flat: true, add: true, life: 0.6, from: 0.55 }); } catch (_) {}
           V.nova(x, 0.8, y, { r: 2.1, color: DARK, hot: 0xe8d8ff, life: 0.3 });
           V.wall(x, y, { r0: 0.4, r1: 1.9, h: 2, color: 0x6a2ab0, hot: 0xe0c8ff, life: 0.45, twist: 3, spin: -6, op: 0.75 });
           rings(x, y, 2.1, DARK, 0xf0e0ff);

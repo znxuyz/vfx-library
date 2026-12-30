@@ -38,7 +38,7 @@ var arcVfx2Defer = (() => {
   return d;
 })();
 
-const ArcDirector = { on: false, S: {}, art: {}, ver: '0.86.2' };
+const ArcDirector = { on: false, S: {}, art: {}, ver: '0.90.0' };
 
 arcVfx2Defer(() => {
   if (typeof ArcVfx === 'undefined') return;

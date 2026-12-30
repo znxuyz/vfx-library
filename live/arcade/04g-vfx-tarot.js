@@ -111,14 +111,6 @@
       size: o.size || 0.4, size1: 0.06, life: o.life || 0.4, drag: 3, grav: o.grav == null ? -5 : o.grav, spin: o.spin || 0, blend: o.blend ? 1 : 0 });
     if (o.kind) V.debris(e.x, 0.7, e.z, { kind: o.kind, n: o.kn || 2, color: o.kc == null ? o.color : o.kc, speed: 3.5, up: 4, size: o.ks || 0.15, life: 0.7 });
   };
-  /* 牌從手裡甩出去:幾張牌扇形散開、翻轉、化成光 */
-  const fling = (x, z, ang, n, color, o) => {
-    o = o || {};
-    for (let i = 0; i < n; i++) {
-      const a = ang + (i - (n - 1) / 2) * (o.fan || 0.35);
-      V.emit({ x, y: 1, z, vx: Math.sin(a) * (o.speed || 7), vy: 1.2, vz: Math.cos(a) * (o.speed || 7), cell: 'card', color: 0xffffff, color1: color, size: 0.55, life: o.life || 0.35, spin: 14, drag: 2, blend: 1 });
-    }
-  };
   /* 從天上落下的一道光(審判、教皇、正義) */
   const skyLance = (x, z, color, o) => {
     o = o || {};

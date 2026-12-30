@@ -14,8 +14,14 @@
    畫質:低畫質只加不花粒子的亮邊和外框;粒子數一律經過 V.N(依畫質檔打折)。
    每一個入口都包 try/catch:特效出錯也不會讓遊戲停下來。
 ============================================ */
-(function () {
-  if (typeof ArcVfx === 'undefined' || typeof ArcGame === 'undefined' || typeof THREE === 'undefined') return;
+/* 3.42.0:three.js 是進遊戲時才載的(PetRoom.loadThree),網頁剛載完時還沒有 THREE。
+   以前這一支在載入當下就判斷「沒有 THREE 就整支不裝」,所以正式網站上這一整層(特效庫序列圖、
+   敵人預告與子彈長相、記憶體上限)其實都沒裝上 —— 測試先載了 three.js 才沒抓到。
+   現在改成一個裝一次的函式:有 THREE 就馬上裝,沒有就等 ArcGame.buildScene 在 ArcVfx.init 之前叫它。 */
+function arcFoeVfxSetup() {
+  if (arcFoeVfxSetup.done) return true;
+  if (typeof ArcVfx === 'undefined' || typeof ArcGame === 'undefined' || typeof THREE === 'undefined') return false;
+  arcFoeVfxSetup.done = true;
   const V = ArcVfx, G = ArcGame, T = THREE;
   const low = () => V.tier === 'low' || (G && G.low);
   const safe = fn => function () { try { return fn.apply(this, arguments); } catch (e) { return undefined; } };
@@ -73,11 +79,75 @@
   const SH = {   // id: [cols, rows, frames, 寬/高]
     hit_spark: [10, 2, 14, 1], hit_slash_x: [10, 2, 16, 1], hit_shock: [10, 2, 18, 1],
     slash_fire: [6, 4, 24, 192 / 176], slash_ice: [6, 4, 24, 192 / 176], slash_thunder: [6, 4, 24, 192 / 176], slash_dark: [6, 4, 24, 192 / 176],
-    defeat_poof: [10, 3, 30, 1], smoke_puff: [10, 3, 24, 1], explosion_big: [8, 5, 40, 1], dark_burst: [10, 3, 30, 1], holy_burst: [10, 3, 28, 1]
+    defeat_poof: [10, 3, 30, 1], smoke_puff: [10, 3, 24, 1], explosion_big: [8, 5, 40, 1], dark_burst: [10, 3, 30, 1], holy_burst: [10, 3, 28, 1],
+    /* 3.28.0 特效庫第 37 批(配合自動施放):預警落雷、印記引爆、荊棘陷阱觸發 */
+    global_lightning_strike: [8, 5, 36, 320 / 512], mark_rune_detonate: [6, 7, 40, 1], trap_snap: [6, 6, 36, 1],
+    dash_afterimage_trail: [4, 8, 30, 640 / 256],
+    /* 3.34.3 第 38 批:旋風護身圈(循環)、雷圈脈衝 */
+    whirl_aura: [6, 6, 36, 1], thunder_pulse: [5, 6, 26, 1],
+    water_fish_bolt: [8, 3, 24, 320 / 192],
+    /* 3.34.5:硫磺火路(循環)、靈狐撲咬 */
+    sulfur_flames: [10, 4, 32, 1], spirit_fox_bite: [10, 2, 18, 1],
+    /* 3.35.2:連鎖閃電一跳、鎖鏈連結 */
+    chain_lightning_hop: [5, 3, 14, 512 / 192], tether_chain: [4, 11, 44, 640 / 256],
+    /* 3.35.3 第 40 批(為這幾招畫的,俯視平貼):重力井、結晶鹽圈、寒冰射線 */
+    gravity_well: [6, 7, 40, 1], salt_crystal_ring: [6, 7, 40, 1], frost_beam: [4, 6, 24, 4],
+    /* 3.35.4 第 41 批(干支水木三招,俯視平貼循環):纏龍藤、北冥漩渦、甘霖雨圈 */
+    vine_patch: [6, 7, 40, 1], abyss_whirlpool: [6, 6, 36, 1], rain_circle: [6, 5, 30, 1],
+    /* 3.35.5 第 42 批(俯視平貼):海王三叉浪、向日葵綻放、冥王死印 */
+    trident_wave: [6, 4, 24, 1.5], sunflower_bloom: [10, 3, 30, 1], death_brand: [10, 3, 30, 1],
+    /* 3.35.6 第 43 批(易經三卦,俯視平貼):乾卦金輪、離卦火印、兌澤毒沼 */
+    qian_disc: [10, 3, 24, 1], li_fire_seal: [8, 4, 28, 1], marsh_bubbles: [6, 6, 36, 1],
+    /* 3.35.8 第 44 批(盧恩三招,俯視平貼):三段冰雹、信使風刃、保護符文牆 */
+    hail_burst: [6, 6, 36, 1], wind_crescent: [6, 4, 24, 1.5], rune_wall: [5, 6, 30, 4],
+    /* 3.35.9 第 45 批(塔羅三招,俯視平貼):皇帝砸地、教皇封印、正義審判之刃 */
+    emperor_slam: [6, 5, 26, 1], papal_seal: [10, 3, 30, 1], justice_blade: [4, 5, 20, 5],
+    /* 3.35.10 第 46 批(俯視平貼):天王風暴漩渦、溶解酸池、凝結琥珀 */
+    storm_vortex: [6, 6, 32, 1], acid_pool: [6, 6, 36, 1], amber_set: [6, 5, 28, 1],
+    /* 3.35.11 第 47 批(煉金三招,俯視平貼):結合金線、鉛球、昇華白霧 */
+    conjoin_pull: [6, 5, 26, 1], lead_orb: [10, 3, 24, 1], sublime_vapor: [6, 5, 26, 1],
+    /* 3.35.12 第 48 批(俯視平貼):息壤、天柱砸落、水銀飛濺 */
+    living_soil: [6, 7, 40, 1], pillar_crater: [6, 5, 26, 1], quicksilver_splash: [6, 4, 24, 1],
+    /* 3.35.13 第 49 批(干支金系,俯視平貼):干將劍弧、干將突刺、莫邪飛劍 */
+    sword_arc_slash: [6, 3, 14, 1], sword_thrust: [5, 4, 16, 4], spinning_sword: [10, 2, 16, 1],
+    /* 3.35.14 第 50 批(俯視平貼):星星墜落、三足金烏、金星緞帶 */
+    falling_star: [6, 5, 30, 1], sun_crow_flame: [8, 3, 24, 1.25], venus_ribbon: [6, 4, 20, 3],
+    /* 3.35.15 第 51 批(組合技,俯視平貼):絞刑鎖鏈、末日裂隙、重力透鏡 */
+    gallows_chains: [6, 5, 28, 1], doom_rift: [6, 5, 28, 1], gravity_lens: [6, 6, 36, 1],
+    /* 3.35.16 00GameDevs VFX Library(MIT,Copyright (c) 2026 00GameDevs (@00vchannel))的立體特效,特效庫用遊戲鏡頭角度錄成的看板圖 */
+    gd_thunder_strike: [7, 7, 48, 1], gd_thorn_crown: [7, 7, 48, 1], gd_revival_bloom: [7, 7, 44, 1], gd_healing_field: [7, 7, 48, 1], gd_fire_explosion: [7, 7, 48, 1],
+    gd_magic_barrier: [7, 7, 48, 1], gd_burning_ground: [7, 7, 48, 1], gd_binding_curse: [7, 7, 48, 1], gd_smoke_puff: [7, 7, 48, 1],
+    gd_meteor_strike: [7, 7, 48, 1], gd_hellfire_pillar: [7, 7, 48, 1], gd_wind_vortex: [7, 7, 48, 1], gd_energy_vortex: [7, 7, 48, 1],
+    gd_dust_devil: [7, 7, 48, 1], gd_starblade_explosion: [7, 7, 43, 1], gd_shockwave: [7, 7, 48, 1],
+    gd_celestial_arrow_rain: [7, 7, 48, 1], gd_fire_vortex: [7, 7, 48, 1], gd_rolling_fireburst: [7, 7, 43, 1],
+    gd_quicksand_seal: [7, 7, 48, 1], gd_tidal_surge: [7, 7, 48, 1], gd_venom_pool: [7, 7, 48, 1],
+    gd_golden_chain_rain: [7, 7, 48, 1], gd_ice_shatter: [7, 7, 48, 1], gd_energy_burst: [7, 7, 48, 1], gd_sacred_relic_descent: [7, 7, 48, 1],
+    gd_arcane_matrix: [7, 7, 48, 1], gd_flame_surge: [7, 7, 48, 1], gd_darkchain_detonation: [7, 7, 48, 1], gd_fireworks_bloom: [7, 7, 48, 1], gd_frost_field: [7, 7, 48, 1], gd_dark_pillar_burst: [7, 7, 48, 1], gd_ice_pillar_skill: [7, 7, 48, 1],
+    gd_lightning_fire_tornado: [7, 7, 48, 1], gd_thousand_slashes: [7, 7, 48, 1], gd_energy_blade_flying_slash: [7, 7, 48, 1], gd_dark_gravity_sphere: [7, 7, 48, 1], gd_energy_sword_wave: [6, 6, 31, 1],
+    gd_smoke_column: [7, 7, 48, 1], gd_steam_jet: [7, 7, 48, 1], gd_azure_sweep: [5, 4, 17, 1], gd_rainbow_flame: [7, 7, 48, 1], gd_spiral_gale: [7, 7, 48, 1], gd_shadow_glaive: [7, 7, 48, 1], gd_rainbow_black_hole: [7, 7, 48, 1], gd_plasma_bolt: [7, 7, 48, 1], gd_starblade_cataclysm: [7, 7, 48, 1], tough_break: [6, 4, 24, 1], super_break: [6, 4, 24, 1], dot_detonate: [6, 4, 24, 1], hex_burst: [6, 4, 24, 1], star_strike: [6, 4, 20, 1], wuxing_flow: [6, 4, 24, 1], fate_slash: [6, 4, 24, 1], relic_gain: [6, 5, 30, 1], heal_rise: [6, 4, 24, 1], shield_up: [6, 4, 24, 1], ult_ready: [6, 4, 24, 1], arrive_warp: [6, 4, 20, 1], gd_arcane_missile: [7, 7, 48, 1], gd_electric_magic_arrow_strike: [7, 7, 48, 1],
+    orbit_rocks: [6, 6, 36, 1.2], sun_runes_orbit: [6, 7, 40, 1], laser_beam: [5, 5, 24, 4], coin_rain: [10, 5, 48, 0.667], heart_pop: [10, 4, 32, 1]
   };
   const LOW_SHEETS = { hit_spark: 1, defeat_poof: 1, smoke_puff: 1 };
   const shTex = {};
   let shLive = 0;
+  /* 3.36.21:序列圖越來越多(全部解開約 300 MB),一次全載 iPad 會吃不消。改成:
+       · 開場只先載常用的(命中、倒下、爆炸);選好流派時再預載這一派的卡牌與組合技用得到的圖
+       · 其他第一次用到才載;總量超過畫質檔的上限就先丟最久沒用、現在沒在播的圖(之後用到再載)
+       · 圖傳上顯示卡以後,畫布那一份就縮掉,不再多佔記憶體 */
+  const shBytes = {}, shLast = {}, shOn = {}, shPool = [];
+  let shUsed = 0;
+  const shBudget = () => (V.tier === 'low' ? 24e6 : V.tier === 'mid' ? 80e6 : 160e6);
+  const CORE = { hit_spark: 1, defeat_poof: 1, smoke_puff: 1, hit_slash_x: 1, slash_fire: 1, slash_ice: 1, slash_thunder: 1, slash_dark: 1, holy_burst: 1, hit_shock: 1, explosion_big: 1, dark_burst: 1, tough_break: 1, super_break: 1, relic_gain: 1, heal_rise: 1, shield_up: 1, ult_ready: 1, arrive_warp: 1 };
+  function shEvict(need) {
+    const now = (G && G.time) || 0;
+    const ids = Object.keys(shTex).filter(k => shTex[k] && !shOn[k] && !CORE[k]).sort((a, b) => (shLast[a] || 0) - (shLast[b] || 0));
+    while (shUsed + need > shBudget() && ids.length) {
+      const k = ids.shift();
+      if (now - (shLast[k] || 0) < 2) continue;
+      try { shTex[k].dispose(); } catch (e) { }
+      delete shTex[k]; shUsed -= shBytes[k] || 0; delete shBytes[k];
+    }
+  }
   const shCap = () => (V.tier === 'low' ? 4 : V.tier === 'mid' ? 10 : 18);
   function loadSheet(id) {
     if (shTex[id] !== undefined || typeof Image === 'undefined') return;
@@ -85,32 +155,64 @@
     const im = new Image();
     im.onload = () => {
       try {
+        const bytes = im.width * im.height * 4;
+        shEvict(bytes);
         const c = V.canvas(im.width, im.height);
         c.getContext('2d').drawImage(im, 0, 0);
         const t = new T.CanvasTexture(c);
+        /* 傳上顯示卡以後就把畫布縮成 1×1,不再多佔一份記憶體(iPad 的畫布記憶體有上限) */
+        t.onUpdate = () => { try { if (typeof document !== 'undefined' && c.width > 1) { c.width = 1; c.height = 1; } } catch (e) { } };
+        shBytes[id] = bytes; shUsed += bytes;
         t.generateMipmaps = false; t.minFilter = T.LinearFilter; t.magFilter = T.LinearFilter;
         t.wrapS = t.wrapT = T.ClampToEdgeWrapping;
         shTex[id] = t;
       } catch (e) { shTex[id] = false; }
     };
     im.onerror = () => { shTex[id] = false; };
-    im.src = SHEET_BASE + id + '.webp?v=1';
+    /* 3.36.23:高畫質用原圖;中畫質(觸控裝置預設)用 0.7 倍的圖(assets/vfx/m/),記憶體約一半,一派的圖都裝得進上限 */
+    im.src = SHEET_BASE + (V.tier === 'high' ? '' : 'm/') + id + '.webp?v=12';
   }
-  const preload = () => { for (const id in SH) if (!low() || LOW_SHEETS[id]) loadSheet(id); };
-  const SH_VS = 'uniform vec4 uRect; varying vec2 vUv; void main(){ vUv = uRect.xy + uv * uRect.zw; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
-  const SH_FS = 'uniform sampler2D tMap; uniform vec3 uCol; uniform float uOp; varying vec2 vUv; void main(){ vec4 c = texture2D(tMap, vUv); gl_FragColor = vec4(c.rgb * uCol, c.a * uOp); }';
-  /* 在 (x, y, z) 播一次。o:size 世界大小、rot 轉角、color 染色、life 播多久、flat 平貼地上、top 蓋在最上面、alpha */
+  const preload = () => { for (const id in CORE) if (SH[id] && (!low() || LOW_SHEETS[id])) loadSheet(id); };
+  /* 這一派的卡牌與組合技用得到哪些圖:讀它們特效函式裡寫的圖名 */
+  const warmSchool = S => {
+    if (!S || low() || typeof ArcFx === 'undefined') return;
+    const want = {};
+    [].concat(S.cards || [], S.combos || [], S.ults || []).forEach(c => {
+      const f = c && ArcFx[c.fx];
+      if (typeof f !== 'function') return;
+      const src = String(f);
+      for (const m of src.matchAll(/'([a-z0-9_]+)'/g)) if (SH[m[1]]) want[m[1]] = 1;
+    });
+    if (typeof ARC_DECKS !== 'undefined') { if (S === ARC_DECKS.alchemy) want.dot_detonate = 1; if (S === ARC_DECKS.iching) want.hex_burst = 1; if (S === ARC_DECKS.astro) { want.star_strike = 1; want.gd_starblade_explosion = 1; } if (S === ARC_DECKS.ganzhi) want.wuxing_flow = 1; if (S === ARC_DECKS.tarot) want.fate_slash = 1; }
+    Object.keys(want).slice(0, 34).forEach(loadSheet);
+  };
+  const setSchool0 = G.setSchool;
+  if (typeof setSchool0 === 'function') G.setSchool = function (id) { const r = setSchool0.apply(this, arguments); try { warmSchool(this.S); } catch (e) { } return r; };
+  /* 3.36.33:序列圖兩格之間淡入淡出(遊戲 60 格、圖多半 20~30 格,不補的話看得出一格一格跳),多讀一次貼圖,記憶體不變 */
+  const SH_VS = 'uniform vec4 uRect; uniform vec4 uRect2; varying vec2 vUv; varying vec2 vUv2; void main(){ vUv = uRect.xy + uv * uRect.zw; vUv2 = uRect2.xy + uv * uRect2.zw; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+  const SH_FS = 'uniform sampler2D tMap; uniform vec3 uCol; uniform float uOp; uniform float uMix; varying vec2 vUv; varying vec2 vUv2; void main(){ vec4 c = mix(texture2D(tMap, vUv), texture2D(tMap, vUv2), uMix); gl_FragColor = vec4(c.rgb * uCol, c.a * uOp); }';
+  /* 在 (x, y, z) 播一次。o:size 世界大小、rot 轉角、color 染色、life 播多久、flat 平貼地上、top 蓋在最上面、alpha、from 從第幾成開始播(0~1)、
+     loop 循環播(每 frames/30 秒一輪,直到 life)、track 每一格叫一次拿 {x, z[, rot, size]} 跟著走(size 是新的世界大小,3.62.0)(回傳 null 就提早收掉;rot 是畫面上的轉角) */
   function sheet(id, x, y, z, o) {
     o = o || {};
     if (low() && !LOW_SHEETS[id]) return false;
     const t = shTex[id], d = SH[id];
     if (!t || !d) { if (t === undefined) loadSheet(id); return false; }
     if (shLive >= shCap()) return false;
+    shLast[id] = (G && G.time) || 0;
     geo();
     const [cols, rows, frames, asp] = d;
-    const mat = new T.ShaderMaterial({ vertexShader: SH_VS, fragmentShader: SH_FS, transparent: true, depthWrite: false, depthTest: !o.top,
-      uniforms: { tMap: { value: t }, uRect: { value: new T.Vector4(0, 0, 1 / cols, 1 / rows) }, uCol: { value: col(o.color == null ? 0xffffff : o.color) }, uOp: { value: o.alpha == null ? 1 : o.alpha } } });
-    if (o.add) mat.blending = T.AdditiveBlending;
+    /* 3.36.29:材質用完放回池子重用,不再每張都新建、用完丟掉(丟光時顯示卡程式會被收掉,下一張又要重編,手機上會頓一下) */
+    const mat = shPool.pop() || shared(new T.ShaderMaterial({ vertexShader: SH_VS, fragmentShader: SH_FS, transparent: true, depthWrite: false,
+      uniforms: { tMap: { value: null }, uRect: { value: new T.Vector4() }, uRect2: { value: new T.Vector4() }, uMix: { value: 0 }, uCol: { value: new T.Color() }, uOp: { value: 1 } } }));
+    mat.uniforms.tMap.value = t;
+    mat.uniforms.uRect.value.set(0, 1 - 1 / rows, 1 / cols, 1 / rows);
+    mat.uniforms.uRect2.value.copy(mat.uniforms.uRect.value);
+    mat.uniforms.uMix.value = 0;
+    mat.uniforms.uCol.value.setHex(o.color == null ? 0xffffff : o.color);
+    mat.uniforms.uOp.value = o.alpha == null ? 1 : o.alpha;
+    mat.depthTest = !o.top;
+    mat.blending = o.add ? T.AdditiveBlending : T.NormalBlending;
     const m = new T.Mesh(S.plane, mat);
     const sz = o.size || 1.5;
     m.scale.set(sz * asp, sz, 1);
@@ -118,17 +220,48 @@
     m.renderOrder = o.top ? 30 : 5;
     if (o.flat) m.rotation.set(-Math.PI / 2, 0, o.rot || 0);
     const life = o.life || frames / 30;
-    shLive++;
+    let rotNow = o.rot || 0;
+    shLive++; shOn[id] = (shOn[id] || 0) + 1;
     const it = V.add(m, life, (k) => {
-      const f = Math.min(frames - 1, Math.floor(k * frames)), cc = f % cols, rr = Math.floor(f / cols);
+      if (o.track) { const p = o.track(); if (!p) { mat.uniforms.uOp.value = 0; return; } m.position.x = p.x; m.position.z = p.z; if (p.size != null) m.scale.set(p.size * asp, p.size, 1); if (p.rot != null) { rotNow = p.rot; if (o.flat) m.rotation.set(-Math.PI / 2, 0, rotNow); } }
+      const u = o.loop ? ((k * life * 30 / frames) % 1) : ((o.from || 0) + k * (1 - (o.from || 0)));
+      const fp = u * frames, f = Math.min(frames - 1, Math.floor(fp)), cc = f % cols, rr = Math.floor(f / cols);
       mat.uniforms.uRect.value.set(cc / cols, 1 - (rr + 1) / rows, 1 / cols, 1 / rows);
-      if (!o.flat && V.G && V.G.camera) { m.quaternion.copy(V.G.camera.quaternion); if (o.rot) m.rotateZ(o.rot); }
-    }, { end: () => { shLive = Math.max(0, shLive - 1); } });
-    if (it && it.skipped) { shLive--; mat.dispose(); return false; }
+      const f2 = o.loop ? (f + 1) % frames : Math.min(frames - 1, f + 1), c2 = f2 % cols, r2 = Math.floor(f2 / cols);
+      mat.uniforms.uRect2.value.set(c2 / cols, 1 - (r2 + 1) / rows, 1 / cols, 1 / rows);
+      mat.uniforms.uMix.value = f2 === f ? 0 : Math.min(1, fp - f);
+      if (!o.flat && V.G && V.G.camera) { m.quaternion.copy(V.G.camera.quaternion); if (rotNow) m.rotateZ(rotNow); }
+    }, { end: () => { shLive = Math.max(0, shLive - 1); shOn[id] = Math.max(0, (shOn[id] || 1) - 1); mat.uniforms.tMap.value = null; if (shPool.length < 40) shPool.push(mat); else mat.dispose(); } });
+    if (it && it.skipped) { shLive--; shOn[id] = Math.max(0, (shOn[id] || 1) - 1); mat.uniforms.tMap.value = null; shPool.push(mat); return false; }
     if (!o.flat && V.G && V.G.camera) { m.quaternion.copy(V.G.camera.quaternion); if (o.rot) m.rotateZ(o.rot); }
     return true;
   }
-  V.sheetFx = sheet;   // 其他特效檔也可以用:ArcVfx.sheetFx('hit_spark', x, y, z, { size: 2 })
+  V.sheetFx = sheet;
+  V.sheetStat = () => ({ used: Math.round(shUsed / 1e6), loaded: Object.keys(shTex).filter(k => shTex[k]).length, budget: Math.round(shBudget() / 1e6) });   // 除錯用:現在載了多少圖
+  /* 兩點之間鋪一張「從左畫到右」的長條圖(連鎖一跳、鎖鏈):a0/a1 是圖裡起點和終點在寬度上的位置(0~1) */
+  V.sheetLink = function (id, ax, az, bx, bz, o) {
+    const d = SH[id]; if (!d) return false;
+    o = o || {};
+    const L = Math.hypot(bx - ax, bz - az); if (L < 0.3) return false;
+    const a0 = o.a0 == null ? 0.06 : o.a0, a1 = o.a1 == null ? 0.92 : o.a1, W = L / (a1 - a0), ang = Math.atan2(bx - ax, bz - az);
+    const off = (0.5 - a0) * W;
+    return sheet(id, ax + Math.sin(ang) * off, o.y == null ? 0.9 : o.y, az + Math.cos(ang) * off,
+      Object.assign({}, o, { size: W / d[3], flat: true, rot: ang - Math.PI / 2 }));
+  };   // 其他特效檔也可以用:ArcVfx.sheetFx('hit_spark', x, y, z, { size: 2 })
+  /* 3.62.0:兩頭會動的鎖鏈(使用者 12/28:鎖定敵人的鏈條沒有鎖在同一個敵人上)。
+     ends() 每一格回傳 [ax, az, bx, bz](回傳 null 就收掉),圖的位置、方向、長度每一格照兩頭重算 */
+  V.sheetTether = function (id, ends, o) {
+    const d = SH[id]; if (!d) return false;
+    o = o || {};
+    const a0 = o.a0 == null ? 0.06 : o.a0, a1 = o.a1 == null ? 0.92 : o.a1;
+    const at = () => {
+      const e = ends(); if (!e) return null;
+      const [ax, az, bx, bz] = e, L = Math.max(0.3, Math.hypot(bx - ax, bz - az)), W = L / (a1 - a0), ang = Math.atan2(bx - ax, bz - az), off = (0.5 - a0) * W;
+      return { x: ax + Math.sin(ang) * off, z: az + Math.cos(ang) * off, rot: ang - Math.PI / 2, size: W / d[3] };
+    };
+    const p0 = at(); if (!p0) return false;
+    return sheet(id, p0.x, o.y == null ? 0.9 : o.y, p0.z, Object.assign({}, o, { size: p0.size, flat: true, rot: p0.rot, track: at }));
+  };
   const init0 = V.init;
   V.init = function () { const r = init0.apply(this, arguments); try { shLive = 0; preload(); } catch (e) { } return r; };
   const HIT_SHEET = { fire: 'slash_fire', ice: 'slash_ice', thunder: 'slash_thunder', dark: 'slash_dark', holy: 'holy_burst', water: 'hit_shock', wind: 'hit_slash_x' };
@@ -303,6 +436,8 @@
     const c = e.def.color, hot = hotOf(c), big = e.boss ? 3 : e.elite ? 1.7 : 1, k = Math.max(0.8, e.r * 2) * big;
     V.flash(e.x, 0.9, e.z, 0xffffff, 1.6 * k, 0.1, 'flare');
     sheet(e.boss ? 'explosion_big' : 'defeat_poof', e.x, 0.9, e.z, { size: (e.boss ? 3.2 : 1.6) * Math.sqrt(k), life: e.boss ? 1.2 : 0.8 });
+    /* 3.36.20:Boss 倒下再噴一陣特效庫新錄的星劍焚界金色星屑(只改長相) */
+    if (e.boss) sheet('gd_starblade_cataclysm', e.x, 1.2, e.z, { size: 7.5, life: 2.4, from: 0.1 });
     if (e.elite && !e.boss) sheet('dark_burst', e.x, 0.8, e.z, { size: 2.4 * Math.sqrt(k), life: 0.7, color: c });
     V.decal(e.x, e.z, { tex: 'ring', r: 1.1 * k, r0: 0.2, color: hot, life: 0.45, alpha: 0.85 });
     if (low()) return;
@@ -403,4 +538,6 @@
     } catch (e) { }
     return out;
   };
-})();
+  return true;
+}
+arcFoeVfxSetup();

@@ -35,7 +35,9 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
 <div id="app">
   <div id="bar">
     <h1>舊版 ↔ 新版 並排</h1>
-    <div class="seg" id="set" role="group" aria-label="比哪一版"><button data-v="leg">典藏版</button><button data-v="dir">0.79 版 227 招</button></div>
+    <div class="seg" id="set" role="group" aria-label="比哪一版"><button data-v="leg">典藏版</button><button data-v="dir">0.79 版 227 招</button><button data-v="fx3">敵人·Boss·遺物·狀態</button></div>
+    <select id="fxcat" aria-label="分類" hidden></select>
+    <div class="seg" id="rlv" role="group" aria-label="遺物等級" hidden><button data-r="1">I 階</button><button data-r="3">III 階</button></div>
     <div class="seg" id="tabs" role="group" aria-label="流派"></div>
     <select id="pick" aria-label="招式"></select>
     <button class="btn go" id="cast">兩邊一起放</button>
@@ -44,7 +46,7 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
     <div class="seg" id="slow" role="group" aria-label="速度"><button data-s="1">原速</button><button data-s="0.35">慢動作</button></div>
     <div class="seg" id="lay" role="group" aria-label="怪物擺法"><button data-l="near">近距</button><button data-l="far">遠距</button><button data-l="crowd">群怪</button><button data-l="empty">空場</button><button data-l="wall">牆邊</button></div>
     <div class="seg" id="split" role="group" aria-label="排法"><button data-p="auto">自動</button><button data-p="row">左右</button><button data-p="col">上下</button></div>
-    <a href="./">單畫面試招台</a> <a href="checklist.html">227 招驗收清單</a>
+    <a href="./">單畫面試招台</a> <a href="fx.html">特效總庫</a> <a href="checklist.html">227 招驗收清單</a>
     <button class="btn" id="inspT" aria-pressed="false">模型驗收工具</button>
     <div id="insp" hidden style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%">
       <button class="btn" id="pure" aria-pressed="false">純模型</button>
@@ -70,7 +72,8 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
   const Q = new URLSearchParams(location.search);
   const $ = (id) => document.getElementById(id);
   const IN = { pure: false, dbg: false, view: 'game', aim: 180, paused: false }; let seed = 1, tc = 0, tcAt = 0;
-  const S = { school: Q.get('s') || 'rune', id: Q.get('id') || null, tier: 'high', slow: 1, lay: 'near', split: 'auto', auto: false, set: Q.get('set') === 'dir' ? 'dir' : 'leg' };
+  const S = { school: Q.get('s') || 'rune', id: Q.get('id') || null, tier: 'high', slow: 1, lay: 'near', split: 'auto', auto: false, set: Q.get('fx') ? 'fx3' : Q.get('set') === 'dir' ? 'dir' : Q.get('set') === 'fx3' ? 'fx3' : 'leg', fx: Q.get('fx') || null, cat: Q.get('cat') || 'foe', rlv: 1 };
+  let CAT = null;
   /* 典藏版:六大流派各挑單卡、組合技、大招各一招 */
   const LEG = { rune: ['tiwaz', 'absZero', 'ragnarok'], tarot: ['death', 'tStarJudge', 'tSupernova'], iching: ['zhen', 'iSteam', 'iThunder'],
     astro: ['pSaturn', 'aTide', 'aMoonTide'], ganzhi: ['dragon', 'gzDragonRooster', 'gzSanFire'], alchemy: ['quick', 'alMidas', 'alRubedo3'] };
@@ -78,15 +81,22 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
   const mk = (id) => { const a = ACC[id], st = a ? a.st : (LEG[(SK.find(k => k.id === id) || {}).s] || []).indexOf(id) >= 0 ? 'bench' : 'todo'; return st === 'bench' ? '★ ' : st === 'up' ? '✓ ' : '○ '; };
   const SCH = [['rune', '盧恩'], ['tarot', '塔羅'], ['iching', '易經'], ['astro', '占星'], ['ganzhi', '干支'], ['alchemy', '煉金']];
   let SK = [], ACC = {}, ready = { 0: false, 1: false }, autoT = null;
-  const qs = (dir, leg) => { const u = new URLSearchParams(); u.set('embed', '1'); u.set('dir', dir); if (leg) u.set('leg', '1'); u.set('s', S.school); if (Q.get('dg')) u.set('dg', Q.get('dg')); return 'index.html?' + u.toString(); };
-  const newSrc = () => (S.set === 'leg' ? qs(0, 1) : qs(1, 0));
-  $('fOld').src = qs(0, 0); $('fNew').src = newSrc();
+  const qs = (dir, leg, fx3) => { const u = new URLSearchParams(); u.set('embed', '1'); u.set('dir', dir); if (leg) u.set('leg', '1'); else if (!dir && fx3 == null) u.set('vfx2', '0'); if (fx3 != null) u.set('fx3', fx3); u.set('s', S.school); if (Q.get('dg')) u.set('dg', Q.get('dg')); return 'index.html?' + u.toString(); };
+  /* 特效 3.0:兩邊都是典藏版技能,舊版那一邊關掉 3.0 這一層(= 修改前的正式版) */
+  const newSrc = () => (S.set === 'fx3' ? qs(0, 1, 1) : S.set === 'leg' ? qs(0, 1) : qs(1, 0));
+  const oldSrc = () => (S.set === 'fx3' ? qs(0, 1, 0) : qs(0, 0));
+  $('fOld').src = oldSrc(); $('fNew').src = newSrc();
   const send = (m) => [$('fOld'), $('fNew')].forEach(f => { try { f.contentWindow.postMessage(Object.assign({ t: 'arena-cmd', s: S.school, tier: S.tier, slow: S.slow, lay: S.lay }, m), location.origin); } catch (e) { } });
   window.addEventListener('message', (ev) => {
     const m = ev.data; if (!m || m.t !== 'arena' || (ev.source !== $('fOld').contentWindow && ev.source !== $('fNew').contentWindow)) return;
-    if (m.ev === 'ready') { ready[m.dir] = true; if (ready[0] && ready[1]) { const w = $('wait'); if (w) w.remove(); send({ cmd: 'lay' }); if (S.id) cast(); } }
+    if (m.ev === 'ready') { ready[ev.source === $('fOld').contentWindow ? 0 : 1] = true; if (ready[0] && ready[1]) { const w = $('wait'); if (w) w.remove(); send({ cmd: 'lay' }); if (S.id || S.fx) cast(); } }
   });
   function cast() {
+    if (S.set === 'fx3') {
+      if (!(ready[0] && ready[1]) || !S.fx) return;
+      seed = (Math.random() * 1e9) | 0; IN.paused = false; tcAt = Date.now() + 180; paintI();
+      return send({ cmd: 'play', id: S.fx, seed, at: Date.now() + 120, rlv: S.rlv, insp: Object.assign({}, IN) });
+    }
     if (!(ready[0] && ready[1]) || !S.id) return;
     seed = (Math.random() * 1e9) | 0; IN.paused = false; tcAt = Date.now() + 180; paintI();
     send({ cmd: 'cast', id: S.id, seed, at: Date.now() + 120, insp: Object.assign({}, IN) });
@@ -95,7 +105,27 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
     const p = $('panes'), wide = innerWidth >= innerHeight * 0.95;
     p.classList.toggle('stack', S.split === 'col' || (S.split === 'auto' && !wide));
   }
+  function paintFx() {
+    const cs = $('fxcat'); cs.hidden = false; $('tabs').hidden = true; $('rlv').hidden = false;
+    if (!cs.options.length && CAT) Object.entries(CAT.cats).forEach(([k, zh]) => { if (/^(rune|tarot|iching|astro|ganzhi|alchemy)$/.test(k)) return; const o = document.createElement('option'); o.value = k; o.textContent = zh; cs.appendChild(o); });
+    cs.value = S.cat;
+    $('rlv').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === S.rlv));
+    const sel = $('pick'); sel.innerHTML = '';
+    const mine = CAT ? CAT.items.filter(x => x.cat === S.cat) : [];
+    if (!S.fx || !mine.some(x => x.id === S.fx)) S.fx = mine.length ? mine[0].id : null;
+    let g = null, gn = null;
+    mine.forEach(x => { const n = x.ownerZh || x.owner || ''; if (n !== gn) { gn = n; g = document.createElement('optgroup'); g.label = n; sel.appendChild(g); } const o = document.createElement('option'); o.value = x.id; o.textContent = (x.fx3 ? '✓ ' : x.old === 'none' ? '∅ ' : '○ ') + x.zh; if (x.id === S.fx) o.selected = true; g.appendChild(o); });
+    const it = CAT && CAT.items.find(x => x.id === S.fx);
+    $('desc').textContent = it ? (it.old === 'none' ? '【原版無專屬特效】' : '') + '觸發:' + (it.trigger || '') + '　效果:' + (it.effect || '') + (it.design ? '　新版演出:' + it.design : '') : '';
+    $('tagNew').textContent = '新版(特效 3.0)';
+    const u = new URL(location.href); u.searchParams.set('set', 'fx3'); u.searchParams.set('cat', S.cat); if (S.fx) u.searchParams.set('fx', S.fx); history.replaceState(null, '', u.href);
+    fit();
+  }
   function paint() {
+    $('set').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.set));
+    ['tier', 'slow', 'lay', 'split'].forEach(id => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[{ tier: 't', slow: 's', lay: 'l', split: 'p' }[id]] === String(S[id]))));
+    if (S.set === 'fx3') return paintFx();
+    $('fxcat').hidden = true; $('tabs').hidden = false; $('rlv').hidden = true;
     $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.school));
     $('set').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.set));
     $('tagNew').textContent = S.set === 'leg' ? '典藏版' : '新版';
@@ -141,12 +171,15 @@ select{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:
   seg('slow', 's', s => { S.slow = +s; send({ cmd: 'slow' }); restartAuto(); });
   seg('lay', 'l', l => { S.lay = l; send({ cmd: 'lay' }); });
   seg('split', 'p', p => { S.split = p; });
-  seg('set', 'v', v => { if (v === S.set) return; S.set = v; S.id = null; ready[1] = false; $('fNew').src = newSrc(); });
-  $('pick').onchange = (e) => { S.id = e.target.value; paint(); cast(); };
+  seg('set', 'v', v => { if (v === S.set) return; const wasFx = S.set === 'fx3' || v === 'fx3'; S.set = v; S.id = null; ready[1] = false; $('fNew').src = newSrc(); if (wasFx) { ready[0] = false; $('fOld').src = oldSrc(); } });
+  $('fxcat').onchange = (e) => { S.cat = e.target.value; S.fx = null; paint(); cast(); };
+  $('rlv').querySelectorAll('button').forEach(b => b.onclick = () => { S.rlv = +b.dataset.r; paint(); cast(); });
+  $('pick').onchange = (e) => { if (S.set === 'fx3') S.fx = e.target.value; else S.id = e.target.value; paint(); cast(); };
   $('cast').onclick = cast;
   const restartAuto = () => { clearInterval(autoT); if (S.auto) autoT = setInterval(cast, 3600 / Math.max(0.35, S.slow)); };
   $('auto').onclick = () => { S.auto = !S.auto; $('auto').setAttribute('aria-pressed', S.auto); restartAuto(); if (S.auto) cast(); };
   addEventListener('resize', fit);
+  fetch('fx-catalog.json?v=' + Date.now().toString(36)).then(r => r.json()).then(j => { CAT = j; if (S.set === 'fx3') paint(); }).catch(() => { });
   fetch('acceptance.json?v=' + Date.now().toString(36)).then(r => r.json()).then(j => { ACC = j.skills || {}; if (SK.length) paint(); }).catch(() => { });
   fetch('skills.json').then(r => r.json()).then(j => { SK = j; paint(); if (ready[0] && ready[1]) { send({ cmd: 'lay' }); cast(); } }).catch(() => { $('desc').textContent = '招式表載不到'; });
 })();

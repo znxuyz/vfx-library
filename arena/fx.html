@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>秘儀地城 · 特效總庫與驗收</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0b16;color:#efeaff;font:15px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 40px max(10px,env(safe-area-inset-left))}
+h1{font-size:19px;margin:12px 0 2px}
+p.lead{color:#a9a2c4;font-size:13.5px;margin:0 0 8px}
+a{color:#ffcf70}
+button,select,input,textarea{font:inherit;color:inherit}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:8px 0 10px}
+.card{background:#16131f;border:1px solid #2d2944;border-radius:12px;padding:8px 10px}
+.card b{display:block;font-size:20px;color:#ffb020}
+.card span{font-size:12.5px;color:#a9a2c4}
+.bar{height:8px;border-radius:99px;background:#2a2540;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3fbf7f,#ffb020)}
+.tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px}
+.tabs button{flex:none;background:#211d31;border:1px solid #3a3456;border-radius:99px;min-height:36px;padding:0 11px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#ffb020;color:#1b1306;font-weight:700;border-color:#ffb020}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.filters select,.filters input{background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:36px;padding:0 8px;max-width:100%}
+.filters input{flex:1;min-width:160px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.btn{background:#2a2540;border:1px solid #3a3456;border-radius:9px;min-height:36px;padding:0 12px;cursor:pointer}
+.list{display:grid;gap:7px}
+.row{background:#16131f;border:1px solid #2d2944;border-radius:12px;padding:9px 11px;display:grid;gap:5px}
+.row .top{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center}
+.nm{font-weight:700;font-size:15px}
+.kd{font-size:11.5px;color:#a9a2c4;border:1px solid #3a3456;border-radius:6px;padding:0 6px}
+.st{font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px}
+.s-todo{background:#3a3456;color:#d8d2f0}.s-up{background:#2f6fd0;color:#fff}.s-pass{background:#3fbf7f;color:#04140b}.s-fix{background:#e0544a;color:#fff}
+.s-sense{background:#c76a2a;color:#fff}.s-perf{background:#a04ad0;color:#fff}.s-refix{background:#2aa0a0;color:#04140b}.s-leg{background:#8a6a1a;color:#fff6d8}.s-unseen{background:#2a5a8a;color:#e8f2ff;border:1px dashed #6ab0ff}.s-none{background:#211d31;color:#a9a2c4;border:1px dashed #3a3456}
+.me{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.me select{background:#211d31;border:1px solid #3a3456;border-radius:8px;min-height:34px}
+.me textarea{flex:1;min-width:200px;min-height:34px;background:#100e18;border:1px solid #3a3456;border-radius:8px;padding:4px 8px;resize:vertical}
+details{font-size:13px;color:#cfc8ea}
+details summary{cursor:pointer;color:#a9a2c4}
+details dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0}
+details dt{color:#a9a2c4}
+details dd{margin:0;word-break:break-word}
+.links a{margin-right:10px;font-size:13.5px;white-space:nowrap}
+.warn{background:#2a1218;border:1px solid #6a2a34;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:13.5px}
+.more{display:block;margin:10px auto;background:#2a2540;border:1px solid #3a3456;border-radius:9px;min-height:40px;padding:0 18px;cursor:pointer}
+.ai{font-size:12.5px;color:#a9a2c4}
+</style>
+</head>
+<body>
+<h1>秘儀地城 · 特效總庫與驗收</h1>
+<p class="lead">地下城裡每一個會畫特效的東西都列在這裡:六派技能、流派被動與覺醒、普通敵人、精英、Boss、遺物、戰鬥狀態、召喚物、命中回饋、地形環境、連鎖效果。每一項都能單獨播放、新舊並排,也能在這裡標記驗收狀態和寫備註。<br>人工驗收(你標的)和 AI 自動檢查分開記:AI 只會標「已升級待驗收」或「已重新修正」,不會替你標「驗收通過」。你的標記存在這台裝置;要換裝置或傳給 Claude,用下面的「匯出」或「複製需要修改的清單」。</p>
+<div class="sum" id="sum"></div>
+<div class="bar"><i id="barI" style="width:0"></i></div>
+<div id="warn"></div>
+<div class="tabs" id="tabs" role="group" aria-label="分類"></div>
+<div class="filters" id="filters">
+  <input id="q" type="search" placeholder="搜尋名稱、樓層、效果、id…" aria-label="搜尋">
+  <select id="fOwner" aria-label="所屬"></select>
+  <select id="fAct" aria-label="用途"></select>
+  <select id="fSch" aria-label="流派"></select>
+  <select id="fRar" aria-label="稀有度"></select>
+  <select id="fOld" aria-label="舊版"><option value="">舊版:全部</option><option value="has">舊版有特效</option><option value="none">原版無專屬特效</option></select>
+  <select id="fAI" aria-label="AI 狀態"><option value="">AI 狀態:全部</option><option value="todo">尚未升級</option><option value="up">已升級待驗收</option><option value="unseen">已接上、檢查時沒觸發</option><option value="leg">技能典藏版 2.0</option><option value="refix">已重新修正</option></select>
+  <select id="fMe" aria-label="我的標記"><option value="">我的標記:全部</option><option value="-">還沒標</option></select>
+</div>
+<div class="tools">
+  <button class="btn" id="exp">匯出我的驗收(檔案)</button>
+  <label class="btn" style="display:inline-flex;align-items:center">匯入<input id="imp" type="file" accept="application/json" hidden></label>
+  <button class="btn" id="copy">複製需要修改的清單</button>
+  <a class="btn" href="compare.html?set=fx3" style="display:inline-flex;align-items:center;text-decoration:none">新舊並排比較 ›</a>
+  <a class="btn" href="checklist.html" style="display:inline-flex;align-items:center;text-decoration:none">227 招典藏版清單 ›</a>
+</div>
+<div class="list" id="list"></div>
+<button class="more" id="more" hidden>再顯示 60 項</button>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const KEY = 'fx-review-v1';
+  const ME = { pass: '驗收通過', fix: '需要修改', sense: '存在合理性問題', perf: '存在效能問題', up: '已升級待驗收', refix: '已重新修正', todo: '尚未升級', unseen: '已接上、檢查時沒觸發', leg: '典藏版 2.0(已上線)' };
+  const SCHN = { rune: '盧恩', tarot: '塔羅', iching: '易經', astro: '占星', ganzhi: '干支', alchemy: '煉金', gen: '通用' };
+  const RAR = { 1: '銅', 2: '銀', 3: '金', 4: '幻彩' };
+  let CAT = null, REV = {}, cur = new URLSearchParams(location.search).get('cat') || 'all', shown = 60;
+  try { REV = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { REV = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(REV)); } catch (e) { } };
+  /* AI 狀態:沒有新版 = 尚未升級;有新版 = 已升級待驗收;你標了要修改之後新版又改過 = 已重新修正 */
+  const aiSt = it => { if (it.ai && it.ai.status === 'leg') return 'leg'; if (!it.fx3) return it.ai && it.ai.status === 'unseen' ? 'unseen' : 'todo'; const r = REV[it.id]; const h = it.hist || []; if (r && /fix|sense|perf/.test(r.st) && h.length && h[h.length - 1].at > (r.at || '')) return 'refix'; return 'up'; };
+  const schOf = it => it.school || it.pool || (/^(rune|tarot|iching|astro|ganzhi|alchemy)$/.test(it.owner) ? it.owner : '');
+  function sumUp() {
+    const I = CAT.items, n = I.length;
+    const fx3 = I.filter(x => x.fx3).length, pass = I.filter(x => (REV[x.id] || {}).st === 'pass').length;
+    const fix = I.filter(x => /fix|sense|perf/.test((REV[x.id] || {}).st || '')).length;
+    const wait = I.filter(x => x.fx3 && !(REV[x.id] || {}).st).length;
+    const miss = (CAT.missing || []).length + (CAT.orphans || []).length;
+    const S = $('sum'); S.innerHTML = '';
+    const unseen = I.filter(x => !x.fx3 && x.ai && x.ai.status === 'unseen').length, todo = I.filter(x => !x.fx3 && !(x.ai && /unseen|leg/.test(x.ai.status))).length, leg = I.filter(x => x.ai && x.ai.status === 'leg').length;
+    [['特效總數', n], ['技能典藏版 2.0', leg], ['新版 3.0 已完成(檢查播到)', fx3], ['已接上、檢查時沒觸發', unseen], ['沒有新版', todo], ['你驗收通過', pass], ['待你驗收', wait], ['你標要修改', fix], ['尚未納入特效庫', miss], ['原版無專屬特效', I.filter(x => x.old === 'none').length]]
+      .forEach(([a, b]) => { const c = el('div', 'card'); c.append(el('b', '', b), el('span', '', a)); S.append(c); });
+    $('barI').style.width = (n ? fx3 / n * 100 : 0).toFixed(1) + '%';
+    const W = $('warn'); W.innerHTML = '';
+    if (miss) { const w = el('div', 'warn'); w.append('⚠ 覆蓋率檢查發現 ' + miss + ' 處正式遊戲裡有、特效庫還沒登記的特效:'); w.append(el('div', '', (CAT.missing || []).concat((CAT.orphans || []).map(o => o.where)).join('、'))); W.append(w); }
+  }
+  function tabs() {
+    const T = $('tabs'); T.innerHTML = '';
+    const all = [['all', '全部', CAT.items.length]].concat(Object.entries(CAT.cats).map(([k, zh]) => [k, zh, CAT.items.filter(x => x.cat === k).length]));
+    all.forEach(([k, zh, n]) => { const b = el('button', '', zh + ' ' + n); b.setAttribute('aria-pressed', k === cur); b.onclick = () => { cur = k; shown = 60; fillFilters(); draw(); }; T.append(b); });
+  }
+  const opts = (sel, first, list) => { const v = sel.value; sel.innerHTML = ''; sel.append(new Option(first, '')); list.forEach(([a, b]) => sel.append(new Option(b, a))); if ([...sel.options].some(o => o.value === v)) sel.value = v; };
+  function fillFilters() {
+    const I = CAT.items.filter(x => cur === 'all' || x.cat === cur);
+    const owners = [...new Map(I.map(x => [x.owner, x.ownerZh || SCHN[x.owner] || x.owner])).entries()];
+    opts($('fOwner'), '所屬:全部(敵人種類、Boss、遺物…)', owners.length < 400 ? owners : []);
+    const acts = [...new Set(I.map(x => x.action || x.kind).filter(Boolean))];
+    opts($('fAct'), '用途:全部', acts.map(a => [a, (CAT.act[a] || a)]));
+    const sch = [...new Set(I.map(schOf).filter(Boolean))];
+    opts($('fSch'), '流派:全部', sch.map(s => [s, SCHN[s] || s]));
+    opts($('fRar'), '稀有度 / 品質:全部', [...new Set(I.map(x => x.rarity ? 'r' + x.rarity : x.rank).filter(Boolean))].map(r => [r, r[0] === 'r' && RAR[r.slice(1)] ? RAR[r.slice(1)] : r]));
+    const me = $('fMe'); if (me.options.length < 3) Object.entries(ME).forEach(([k, v]) => me.append(new Option('我的標記:' + v, k)));
+  }
+  function filtered() {
+    const q = $('q').value.trim(), fo = $('fOwner').value, fa = $('fAct').value, fs = $('fSch').value, fr = $('fRar').value, fl = $('fOld').value, fi = $('fAI').value, fm = $('fMe').value;
+    return CAT.items.filter(x => (cur === 'all' || x.cat === cur)
+      && (!q || (x.zh + ' ' + x.id + ' ' + (x.floors || '') + ' ' + (x.effect || '') + ' ' + (x.trigger || '') + ' ' + (x.ownerZh || '')).includes(q))
+      && (!fo || x.owner === fo) && (!fa || (x.action || x.kind) === fa) && (!fs || schOf(x) === fs)
+      && (!fr || (x.rarity ? 'r' + x.rarity : x.rank) === fr) && (!fl || x.old === fl) && (!fi || aiSt(x) === fi)
+      && (!fm || (fm === '-' ? !(REV[x.id] || {}).st : (REV[x.id] || {}).st === fm)));
+  }
+  function row(it) {
+    const r = el('div', 'row'), top = el('div', 'top');
+    const a = aiSt(it), me = REV[it.id] || {};
+    top.append(el('span', 'nm', it.zh), el('span', 'kd', CAT.cats[it.cat]), it.rank ? el('span', 'kd', it.rank) : '', el('span', 'st s-' + a, 'AI:' + ME[a]));
+    if (it.old === 'none') top.append(el('span', 'st s-none', '原版無專屬特效'));
+    if (me.st) top.append(el('span', 'st s-' + me.st, '你:' + ME[me.st]));
+    r.append(top);
+    const ln = el('div', 'links');
+    const one = el('a', '', '單獨播放 ›'); one.href = it.play && it.play.mode === 'skill' ? 'index.html?leg=1&s=' + it.play.s + '&id=' + encodeURIComponent(it.play.id) : 'index.html?leg=1&fx=' + encodeURIComponent(it.id); one.target = '_blank';
+    const vs = el('a', '', '新舊並排 ›'); vs.href = it.play && it.play.mode === 'skill' ? 'compare.html?set=leg&s=' + it.play.s + '&id=' + encodeURIComponent(it.play.id) : 'compare.html?fx=' + encodeURIComponent(it.id); vs.target = '_blank';
+    ln.append(one, vs); r.append(ln);
+    const m = el('div', 'me'), sel = el('select');
+    sel.append(new Option('我的標記:還沒標', ''));
+    Object.entries(ME).forEach(([k, v]) => sel.append(new Option(v, k)));
+    sel.value = me.st || '';
+    const ta = el('textarea'); ta.placeholder = '備註(例:翅膀方向錯了、模型不像、太亮、施法方向不對…)'; ta.value = me.note || '';
+    const put = () => { const o = REV[it.id] || { hist: [] }; o.st = sel.value; o.note = ta.value; o.at = new Date().toISOString(); (o.hist = o.hist || []).push({ at: o.at, st: o.st, note: o.note }); if (o.hist.length > 20) o.hist.shift(); REV[it.id] = o; save(); sumUp(); };
+    sel.onchange = put; ta.onchange = put;
+    m.append(sel, ta); r.append(m);
+    const d = el('details'); d.append(el('summary', '', '詳細資料、版本紀錄、AI 檢查'));
+    const dl = el('dl');
+    const F = [['特效 ID', it.id], ['所屬', (it.ownerZh || it.owner || '') + (it.kind ? ' · ' + it.kind : '')], ['觸發條件', it.trigger], ['適用樓層', it.floors], ['品質定位', it.rank + (it.rarity ? ' · ' + RAR[it.rarity] : '')],
+      ['實際遊戲效果', it.effect], ['視覺設計', it.design || (it.fx3 ? '' : '還沒升級')], ['原始程式來源', (it.src || []).join('、') || (it.old === 'none' ? '原版無專屬特效' : '')],
+      ['舊版用到的特效入口', Object.entries(it.prims || {}).map(([k, v]) => k + '×' + v).join('、') || '—'],
+      ['效能測試', it.perf ? JSON.stringify(it.perf) : '—'],
+      ['AI 自評(不算驗收)', it.score ? Object.entries(it.score).map(([k, v]) => k + ' ' + v).join('、') : '—'],
+      ['AI 檢查', it.ai ? (typeof it.ai === 'string' ? it.ai : JSON.stringify(it.ai)) : '—'],
+      ['版本紀錄', (it.hist || []).map(h => (h.ver || '') + ' ' + (h.note || '')).join(' / ') || '—'],
+      ['你的紀錄', (me.hist || []).map(h => h.at.slice(5, 16).replace('T', ' ') + ' ' + (ME[h.st] || '清掉') + (h.note ? ':' + h.note : '')).join(' / ') || '—']];
+    F.forEach(([k, v]) => { if (v == null || v === '') return; dl.append(el('dt', '', k), el('dd', '', String(v))); });
+    d.append(dl); r.append(d);
+    return r;
+  }
+  function draw() {
+    const L = $('list'); L.innerHTML = '';
+    const I = filtered();
+    I.slice(0, shown).forEach(it => L.append(row(it)));
+    if (!I.length) L.append(el('div', 'card', '沒有符合的項目'));
+    $('more').hidden = I.length <= shown;
+    $('more').textContent = '再顯示 60 項(還有 ' + Math.max(0, I.length - shown) + ' 項)';
+    const u = new URL(location.href); u.searchParams.set('cat', cur); history.replaceState(null, '', u.href);
+    tabs();
+  }
+  ['q', 'fOwner', 'fAct', 'fSch', 'fRar', 'fOld', 'fAI', 'fMe'].forEach(id => $(id).addEventListener(id === 'q' ? 'input' : 'change', () => { shown = 60; draw(); }));
+  $('more').onclick = () => { shown += 60; draw(); };
+  $('exp').onclick = () => { const b = new Blob([JSON.stringify({ kind: 'fx-review', at: new Date().toISOString(), items: REV }, null, 1)], { type: 'application/json' }); const a = el('a'); a.href = URL.createObjectURL(b); a.download = '秘儀地城特效驗收-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); };
+  $('imp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const j = JSON.parse(t); Object.assign(REV, j.items || {}); save(); sumUp(); draw(); }).catch(() => alert('這個檔案讀不懂')); };
+  $('copy').onclick = () => {
+    const L = CAT.items.filter(x => /fix|sense|perf/.test((REV[x.id] || {}).st || '')).map(x => '- ' + x.zh + '(' + x.id + '):' + ME[REV[x.id].st] + (REV[x.id].note ? ',' + REV[x.id].note : ''));
+    const t = L.length ? '秘儀地城特效驗收,需要修改的 ' + L.length + ' 項:\n' + L.join('\n') : '目前沒有標「需要修改」的項目';
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => alert('已複製 ' + L.length + ' 項,可以貼給 Claude')).catch(() => prompt('複製這段:', t));
+  };
+  fetch('fx-catalog.json?v=' + Date.now().toString(36)).then(r => r.json()).then(j => { CAT = j; sumUp(); fillFilters(); draw(); })
+    .catch(() => { $('list').textContent = '特效總表載不到'; });
+})();
+</script>
+</body>
+</html>

@@ -64,7 +64,15 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     <h1>227 招特效重製 · 試招台</h1>
     <p>這裡跑的是真的地下城引擎:傷害、範圍、段數都是遊戲本身算的,這頁只換特效的長相。</p>
   </div>
+  <div class="row"><div class="seg" id="mode" role="group" aria-label="看哪一類"><button data-m="skill">227 招</button><button data-m="fx">敵人、Boss、遺物、狀態…</button></div>
+    <a class="btn" href="fx.html" style="display:inline-flex;align-items:center;text-decoration:none;color:#ffd070">特效總庫 ›</a></div>
   <div class="tabs" id="tabs" role="group" aria-label="流派"></div>
+  <div id="fxbar" hidden>
+    <div class="row"><select id="fxcat" aria-label="分類" style="background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:36px;color:inherit;max-width:100%"></select>
+      <input id="fxq" type="search" placeholder="搜尋名稱、樓層、稀有度…" style="flex:1;min-width:120px;background:#211d31;border:1px solid #3a3456;border-radius:9px;min-height:36px;color:inherit;padding:0 8px"></div>
+    <div class="row"><div class="seg" id="rlv" role="group" aria-label="遺物等級"><button data-r="1">遺物 I 階</button><button data-r="3">III 階</button></div>
+      <button class="btn" id="stress">壓力測試(同類 8 項一起放)</button><button class="btn" id="battle">真實戰鬥場景</button></div>
+  </div>
   <div class="row"><a class="btn" id="vs" href="compare.html" style="display:inline-flex;align-items:center;text-decoration:none;color:#ffd070;font-weight:700">↔ 舊版、新版並排比較</a></div>
   <div class="row">
     <button class="btn on" id="cast">放招</button>
@@ -95,6 +103,7 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   </div>
   <div id="list"></div>
   <div id="info" aria-live="polite"></div>
+  <div id="seen" style="padding:6px 12px;border-top:1px solid #2d2944;font-size:12px;color:#a9a2c4;max-height:16%;overflow-y:auto"></div>
 </aside>
 <script>
 (() => {
@@ -113,26 +122,39 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   const $ = (id) => document.getElementById(id);
   const err = (m) => { const e = $('err'); e.textContent = String(m); e.style.display = 'block'; };
   window.addEventListener('error', (e) => { if (e && e.message && !/ResizeObserver/.test(e.message)) err('出錯了:' + e.message); });
-  const state = { school: Q.get('s') || 'rune', id: Q.get('id') || null, lay: 'near', auto: false, slow: 1, tier: 'high', aim: 180, paused: false, stepN: 0, tc: 0, seed: 1, pure: false, dbg: false, view: 'game' };
+  const state = { mode: Q.get('fx') ? 'fx' : 'skill', fx: Q.get('fx') || null, cat: Q.get('cat') || null, rlv: 1, school: Q.get('s') || 'rune', id: Q.get('id') || null, lay: 'near', auto: false, slow: 1, tier: 'high', aim: 180, paused: false, stepN: 0, tc: 0, seed: 1, pure: false, dbg: false, view: 'game' };
   const aimR = () => state.aim * Math.PI / 180;
-  let SK = [];
+  let SK = [], CAT = null;
   const load = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('載不到 ' + src)); document.head.appendChild(s); });
 
+  /* 特效 3.0(敵人、精英、Boss、遺物、狀態、命中、環境):?fx3=0 = 修改前(舊版) */
+  const FX3 = Q.get('fx3') !== '0';
+  const FX3F = ['04v-vfx-boss.js', '04w-fx3.js', '04w1-fx3-foes.js', '04w2-fx3-boss.js', '04w3-fx3-relic.js', '04w4-fx3-world.js'];
   async function boot() {
     SK = await (await fetch(SELF + 'skills.json')).json();
+    try { CAT = await (await fetch(SELF + 'fx-catalog.json?v=' + Date.now().toString(36))).json(); } catch (e) { CAT = null; }
     const html = await (await fetch(DG + 'index.html', { cache: 'no-cache' })).text();
     const srcs = [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => m[1]).filter(s => !/^https?:/.test(s) && KEEP.test(s));
     const base = document.createElement('base'); base.href = DG; document.head.prepend(base);
     const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = DG + 'css/arcade.css'; document.head.appendChild(css);   // 地下城裡的相對路徑(序列圖、3D 模型、three)都照它自己的網站
     window.ARC_DIR_DEFAULT = !!DIR;
+    window.ARC_FX_TRACE = true;                 // 特效足跡:播一項之後列出「這次叫到哪些特效項目」
     await load(DG + 'vendor/three/three.min.js');
     await load(DG + 'vendor/three/GLTFLoader.js');
     await load(SELF + 'stubs.js');
+    /* 特效的程式一律用特效庫這一份(live/arcade):地下城網站上同名的那一支跳過,沒有的新檔排在 04uY 後面 */
+    const mine = new Set((LEG ? MINE.concat(LEGF) : MINE).concat(FX3F));
+    const v = '?v=' + Date.now().toString(36).slice(0, 6);
+    const libOnly = FX3F.filter(f => !srcs.some(s => s.split('?')[0].endsWith('/' + f)));
     for (const s of srcs) {
-      await load(DG + s);
+      const bn = s.split('?')[0].split('/').pop();
+      if (mine.has(bn) || LEGF.includes(bn)) await load(LIB + bn + v).catch(() => load(DG + s));
+      else await load(DG + s);
       if (/feature-petroom/.test(s) && window.PetRoom) { PetRoom.THREE_SRC = DG + 'vendor/three/three.min.js'; PetRoom.GLTF_SRC = DG + 'vendor/three/GLTFLoader.js'; }
-      if (/04s-vfx-foes/.test(s)) for (const f of (LEG ? MINE.concat(LEGF) : MINE)) await load(LIB + f + '?v=' + Date.now().toString(36).slice(0, 6));
+      if (/04s-vfx-foes/.test(s)) for (const f of (LEG ? MINE.concat(LEGF) : MINE)) if (!srcs.some(x => x.split('?')[0].endsWith('/' + f))) await load(LIB + f + v);
+      if (/04uY-vfx-v2-guard/.test(s)) for (const f of libOnly) await load(LIB + f + v).catch(() => { });
     }
+    await load(SELF + 'fx-play.js' + v);
     await start();
   }
 
@@ -150,7 +172,8 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     G.update = function (dt) {
       try {
         G.p.hp = Math.max(G.p.hp, 9999); G.p.energy = 999;
-        G.enemies.forEach(e => { e.speed = 0; e.cd = 999; if (e.hp < e.maxHp * 0.2) e.hp = e.maxHp; });
+        if (window.ArcFxPlay) ArcFxPlay.tick();
+        else G.enemies.forEach(e => { e.speed = 0; e.cd = 999; if (e.hp < e.maxHp * 0.2) e.hp = e.maxHp; });
       } catch (e) { }
       if (state.paused) { if (state.stepN > 0) { state.stepN--; state.tc += 1 / 60; return up0(1 / 60); } return up0(0); }
       state.tc += dt * state.slow;
@@ -174,6 +197,7 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   };
   function layout() {
     const G = ArcGame;
+    if (state.mode === 'fx' && fxItem(state.fx) && fxItem(state.fx).play.mode !== 'skill') { try { ArcFxPlay.clear(); } catch (e) { } return; }
     try { if (ArcUI.modalOpen && ArcUI.modalOpen()) ArcUI.closeModal(); } catch (e) { }
     G.enemies.forEach(e => { try { G.removeMesh(e.mesh); G.removeMesh(e.tele); } catch (er) { } });
     G.enemies.length = 0; G.boss = null;
@@ -188,7 +212,29 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     });
   }
 
+  /* 特效總表裡的一項:技能照原本放;其他的交給 fx-play.js 把情況叫出來 */
+  const fxItem = (id) => CAT && CAT.items.find(x => x.id === id);
+  let seen0 = null;
+  function seenStart() { try { seen0 = JSON.stringify(ArcFxTrace.log); } catch (e) { seen0 = null; } }
+  function seenShow() {
+    const el = $('seen'); if (!el || !window.ArcFxTrace) return;
+    let a = {}; try { a = seen0 ? JSON.parse(seen0) : {}; } catch (e) { }
+    const L = ArcFxTrace.log, hit = Object.keys(L).filter(k => JSON.stringify(L[k]) !== JSON.stringify(a[k] || null));
+    const name = c => { const it = CAT && CAT.items.find(x => x.trace && x.trace.includes(c)); return it ? it.zh : c + '(總表沒有這一項!)'; };
+    el.textContent = hit.length ? '這次播到的特效項目:' + hit.map(name).join('、') : '';
+  }
+  function castFx() {
+    const it = fxItem(state.fx); if (!it) return;
+    if (it.play.mode === 'skill') { state.school = it.play.s; state.id = it.play.id; try { ArcGame.setSchool(it.play.s); } catch (e) { } ArcFxPlay.freeze = true; layout(); setTimeout(cast, 60); return; }
+    seenStart(); state.tc = 0;
+    const T = ArcFxPlay.play(it, { aim: aimR(), lay: state.lay, relicLv: state.rlv, slow: state.slow });
+    setTimeout(seenShow, (T || 3) * 1000 / Math.max(0.35, state.slow));
+  }
   function cast() {
+    if (state.mode === 'fx' && state.fx && !(fxItem(state.fx) || {}).play) return;
+    if (state.mode === 'fx' && fxItem(state.fx) && fxItem(state.fx).play.mode !== 'skill') return castFx();
+    if (window.ArcFxPlay) ArcFxPlay.freeze = true;
+    seenStart(); setTimeout(seenShow, 3000);
     const G = ArcGame, it = SK.find(k => k.id === state.id);
     if (!it) return;
     const D = arcDeck(state.school);
@@ -241,6 +287,20 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   let autoT = null;
   function buildUI() {
     const tabs = $('tabs');
+    /* 看哪一類:227 招 / 其他特效(特效總表) */
+    $('mode').querySelectorAll('button').forEach(b => b.onclick = () => { state.mode = b.dataset.m; paint(); });
+    if (CAT) {
+      const sel = $('fxcat');
+      Object.entries(CAT.cats).forEach(([k, zh]) => { if (['rune', 'tarot', 'iching', 'astro', 'ganzhi', 'alchemy'].includes(k)) return; const o = document.createElement('option'); o.value = k; o.textContent = zh + '(' + ((CAT.sum[k] || {}).n || 0) + ')'; sel.appendChild(o); });
+      const f0 = fxItem(state.fx); if (f0) state.cat = f0.cat;
+      if (!state.cat || ['rune', 'tarot', 'iching', 'astro', 'ganzhi', 'alchemy'].includes(state.cat)) state.cat = 'foe';
+      sel.value = state.cat;
+      sel.onchange = () => { state.cat = sel.value; state.fx = null; paint(); };
+      $('fxq').oninput = () => paint();
+      $('rlv').querySelectorAll('button').forEach(b => b.onclick = () => { state.rlv = +b.dataset.r; paint(); castFx(); });
+      $('stress').onclick = () => { const L = CAT.items.filter(x => x.cat === state.cat && x.play && x.play.mode !== 'skill'); const pick = []; for (let i = 0; i < Math.min(8, L.length); i++) pick.push(L[(Math.random() * L.length) | 0]); seenStart(); ArcFxPlay.stress(pick, { aim: aimR(), lay: 'crowd' }); setTimeout(seenShow, 6000); };
+      $('battle').onclick = () => { const G = ArcGame; ArcFxPlay.stop(); ArcFxPlay.freeze = false; ArcFxPlay.clear(); const kinds = ['wisp', 'archer', 'caster', 'bomber', 'brute', 'shade']; kinds.forEach((k, i) => { const a = i / kinds.length * Math.PI * 2; const e = G.spawnAt({ x: G.p.x + Math.sin(a) * 6, z: G.p.z + Math.cos(a) * 6 }, k, { delay: 0.3, elite: i === 4 }); e._fxImmortal = true; }); };
+    }
     ARC_SCHOOLS.forEach(s => {
       const b = document.createElement('button'); b.textContent = s.name; b.dataset.s = s.id;
       b.onclick = () => { state.school = s.id; ArcGame.setSchool(s.id); state.id = null; paint(); };
@@ -259,10 +319,37 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     };
     if (state.school !== 'rune') try { ArcGame.setSchool(state.school); } catch (e) { }
     paint();
-    if (state.id) setTimeout(() => $('cast').onclick(), 400);
+    if (state.id || (state.mode === 'fx' && state.fx)) setTimeout(() => $('cast').onclick(), 400);
   }
 
+  function paintFx() {
+    const L = $('list'); L.innerHTML = '';
+    const q = ($('fxq').value || '').trim();
+    const STN = { has: '舊版有', none: '原版無專屬特效' };
+    const mine = CAT.items.filter(x => x.cat === state.cat && (!q || (x.zh + x.id + (x.floors || '') + (x.rank || '') + (x.trigger || '') + (x.effect || '')).includes(q)));
+    let group = null;
+    mine.forEach(k => {
+      const gname = k.ownerZh || k.owner || '';
+      if (gname !== group) { group = gname; const h = document.createElement('h3'); h.textContent = gname; L.appendChild(h); }
+      const b = document.createElement('button'); b.className = 'sk';
+      b.innerHTML = `<span></span><span class="st ${k.fx3 ? 'ok' : ''}">${k.fx3 ? '新版' : STN[k.old]}</span>`;
+      b.firstChild.textContent = k.zh;
+      b.setAttribute('aria-current', k.id === state.fx);
+      b.onclick = () => { state.fx = k.id; paint(); setTimeout(cast, 60); };
+      L.appendChild(b);
+    });
+    const it = fxItem(state.fx);
+    $('info').innerHTML = it ? `<b></b><div><span class="k">分類:</span><span class="c0"></span></div><div><span class="k">觸發:</span><span class="c1"></span></div><div><span class="k">樓層:</span><span class="c2"></span></div><div><span class="k">效果:</span><span class="c3"></span></div><div><span class="k">視覺設計:</span><span class="c4"></span></div><div><span class="k">程式來源:</span><span class="c5"></span></div>` : '點一項來播。上面切「227 招」回到技能。';
+    if (it) { const I = $('info'); I.querySelector('b').textContent = it.zh + '(' + it.id + ')'; I.querySelector('.c0').textContent = CAT.cats[it.cat] + ' · ' + (it.rank || ''); I.querySelector('.c1').textContent = it.trigger || ''; I.querySelector('.c2').textContent = it.floors || ''; I.querySelector('.c3').textContent = it.effect || ''; I.querySelector('.c4').textContent = it.design || (it.fx3 ? '' : '(還沒升級)'); I.querySelector('.c5').textContent = (it.src || []).join('、') || (it.old === 'none' ? '原版無專屬特效' : ''); }
+    $('rlv').parentNode.style.display = '';
+    $('rlv').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === state.rlv));
+    const u = new URL(location.href); u.searchParams.set('cat', state.cat); if (state.fx) u.searchParams.set('fx', state.fx); else u.searchParams.delete('fx'); u.searchParams.set('dir', DIR); history.replaceState(null, '', u.href);
+  }
   function paint() {
+    $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === state.mode));
+    $('tabs').hidden = state.mode === 'fx'; $('fxbar').hidden = state.mode !== 'fx';
+    ['tier', 'slow', 'lay'].forEach(id => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[{ tier: 't', slow: 's', lay: 'l' }[id]] === String(state[id]))));
+    if (state.mode === 'fx') { if (!CAT) { $('list').textContent = '特效總表載不到'; return; } return paintFx(); }
     $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === state.school));
     $('ver').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === DIR));
     $('tier').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === state.tier));
@@ -302,7 +389,13 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
       if (m.insp) { Object.assign(state, m.insp); if (m.insp.paused === false) state.stepN = 0; insp(); }
       if (m.cmd === 'step') { state.paused = true; state.stepN++; }
       if (m.cmd === 'seek') { state.seed = m.seed | 0; state.id = m.id || state.id; seek(+m.t || 0); }
+      if (m.cmd === 'play') {
+        state.mode = 'fx'; state.fx = m.id; if (m.rlv) state.rlv = m.rlv;
+        const go = () => { state.seed = m.seed | 0; ArcGame._seed = state.seed; state.paused = false; cast(); };
+        const wait = Math.max(0, (m.at || 0) - Date.now()); setTimeout(go, wait);
+      }
       if (m.cmd === 'cast') {
+        state.mode = 'skill';
         state.id = m.id;
         const go = () => { state.seed = m.seed | 0; ArcGame._seed = state.seed; state.paused = false; layout(); setTimeout(cast, 60); };
         const wait = Math.max(0, (m.at || 0) - Date.now()); setTimeout(go, wait);
