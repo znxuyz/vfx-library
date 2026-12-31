@@ -327,7 +327,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(0.4, t * 1.3, 0); },
     fire(c) {
       const s = c.sc, r = 1.5 * s / BIG;
-      if (ok()) { const g = this.model(c); show(g, 0.7, (t) => { const h = heroAt(0), a = face() + ease.inOut(seg(t, 0, 0.55)) * TAU; g.position.set(h.x + Math.sin(a) * r * 0.75, 0.5, h.z + Math.cos(a) * r * 0.75); g.rotation.set(0.9, a + Math.PI / 2, 0); g.scale.setScalar(s * 0.75); if (R() < 0.8) pt({ x: g.position.x, y: 0.12, z: g.position.z, life: 0.6, c: 0xfff0c0, c1: 0xd0a040, shape: 'star', size: 0.08, I: 1.6 }); }, { out: 0.15 }); }
+      if (ok()) { const g = this.model(c); show(g, 0.7, (t) => { const h = heroAt(0), a = face() + ease.inOut(seg(t, 0, 0.55)) * TAU; g.position.set(h.x + Math.sin(a) * r * 0.75, 0.5, h.z + Math.cos(a) * r * 0.75); g.rotation.set(0.9, a + Math.PI / 2, 0); g.scale.setScalar(s * 1.25); for (let i = 0; i < (lowQ() ? 1 : 2); i++) pt({ x: g.position.x + rnd(-0.15, 0.15), y: 0.12, z: g.position.z + rnd(-0.15, 0.15), life: 0.7, c: 0xfff0c0, c1: 0xd0a040, shape: 'star', size: 0.13, I: 1.6 }); }, { out: 0.15 }); }
       later(0.3, () => { const h = heroAt(0); for (let i = 0; i < (lowQ() ? 6 : 14); i++) { const a = R() * TAU; pt({ x: h.x + Math.sin(a) * r * 0.8, y: 0.1, z: h.z + Math.cos(a) * r * 0.8, vx: Math.sin(a) * 2.5, vz: Math.cos(a) * 2.5, life: 0.4, c: 0xfff6d0, c1: 0xc0a040, shape: 'spark', size: 0.05, I: 1.5 }); } });
     }
   });
@@ -452,13 +452,13 @@ arcVfx2Defer(function () {
   D('scorpioNeedle', {
     z: '針尖懸一滴綠毒、針尾三片小翼的細長毒針 → 怪頭上一格格毒滴計數亮起 → 滿了時毒針從天直刺下去、綠毒化開成星形毒紋',
     c: 0x60c040, c1: 0xe0ffc0, arrive: 'drop',
-    needle: () => { const g = group(); g.add(mesh(cyl('snN', 0.008, 0.016, 0.7, 6), M.silver({ c: 0xd0d8e0 }))); g.add(mesh(sph('snDrop', 0.035, 8, 6), glow({ c: 0x60ff40, e: 0xe0ffc0, I: 1.8 }), [0, -0.38, 0], null, [1, 1.4, 1])); for (let i = 0; i < 3; i++) g.add(mesh(plane('snFin', 0.06, 0.1), std({ color: 0x40a030, side: T.DoubleSide, emissive: 0x204010, emissiveIntensity: 0.5 }), [0, 0.32, 0], [0, i / 3 * TAU, 0])); return g; },
+    needle: () => { const g = group(); g.add(mesh(cyl('snN2', 0.012, 0.034, 0.9, 8), M.silver({ c: 0xd0d8e0 }))); g.add(mesh(sph('snDrop2', 0.065, 10, 8), glow({ c: 0x60ff40, e: 0xe0ffc0, I: 1.8 }), [0, -0.5, 0], null, [1, 1.4, 1])); for (let i = 0; i < 3; i++) g.add(mesh(plane('snFin2', 0.16, 0.24), std({ color: 0x40a030, side: T.DoubleSide, emissive: 0x204010, emissiveIntensity: 0.5 }), [0, 0.4, 0], [0, i / 3 * TAU, 0])); return g; },
     model() { return this.needle(); },
     idle: (g, t) => { g.rotation.set(0.3, t * 1.5, 0); },
     fire(c) {
       const p = tp(c), s = c.sc, y = p.e ? eh(p.e) : 0.9;
-      for (let i = 0; i < 3; i++) later(i * 0.08, () => sig('●', p.x + (i - 1) * 0.25, y + 0.8, p.z, { c: 0x60ff40, e: 0xe0ffc0, s: 0.22, life: 0.5, rise: 0.05, I: 1.4 }));
-      later(0.3, () => { if (!ok()) return; const n = this.needle(); atPt(n, 0.5, p, 0, (t) => { n.position.y = lerp(3.5, y, ease.inQ(seg(t, 0, 0.12))); n.scale.setScalar(s * 0.9); }, { out: 0.2 });
+      for (let i = 0; i < 3; i++) later(i * 0.08, () => sig('●', p.x + (i - 1) * 0.25, y + 0.8, p.z, { c: 0x60ff40, e: 0xe0ffc0, s: 0.32, life: 0.6, rise: 0.05, I: 1.4 }));
+      later(0.3, () => { if (!ok()) return; const n = this.needle(); atPt(n, 0.5, p, 0, (t) => { n.position.y = lerp(3.5, y, ease.inQ(seg(t, 0, 0.12))); n.scale.setScalar(s * 1.35); }, { out: 0.2 });
         later(0.12, () => { const st = flatGround(cvs('poisonStar', 128, 128, (g2, W, H) => { g2.clearRect(0, 0, W, H); g2.fillStyle = 'rgba(100,255,60,0.85)'; g2.shadowColor = '#60ff40'; g2.shadowBlur = 10; g2.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, r = i % 2 ? 18 : 56; g2.lineTo(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r); } g2.fill(); }), 1.2 * s / BIG, 0xffffff, 0.8);
           if (ok()) atPt(st, 0.9, p, 0.07, (t) => { st.rotation.z = t; st.material.opacity = 0.8 * (1 - seg(t, 0.5, 0.9)); }, { in: 0.1, out: 0 }); burst(p.x, y, p.z, { n: 8, c: 0xc0ff90, c1: 0x204010, shape: 'bubble', speed: 1.5, life: 0.5, size: 0.06 }); }); });
     }

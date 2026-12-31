@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>秘儀地城 227 招特效重製 · 試招台</title>
+<title>特效庫 · 試招台</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
 html,body{margin:0;height:100%;background:#0d0b16;color:#efeaff;font:15px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 #host{position:fixed;inset:0;right:360px}
@@ -52,6 +53,11 @@ body.embed #arcRoot.arc-root{right:0 !important;bottom:0 !important}
 body.embed #hud{left:8px;transform:none;top:6px;font-size:12px}
 body.embed #hud b{font-size:14px;margin-right:6px}
 body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed .arc-keys,body.embed .arc-minimap,body.embed .arc-hud-tl,body.embed .arc-hud-tr,body.embed .arc-recipe,body.embed .arc-cardtip,body.embed .arc-toast{display:none !important}
+/* Boss / 遺物測試:收起手牌、搖桿和提示,只留戰鬥畫面和 Boss 血條 */
+body.lab .arc-joy,body.lab .arc-hand-wrap,body.lab .arc-bigcast,body.lab .arc-keys,body.lab .arc-minimap,body.lab .arc-hud-tl,body.lab .arc-hud-tr,body.lab .arc-recipe,body.lab .arc-cardtip,body.lab .arc-toast{display:none !important}
+body.lab #hud{top:auto;bottom:8px}
+body.lab #info{max-height:42%}
+body.lab .hd p{display:none}
 </style>
 </head>
 <body>
@@ -61,10 +67,10 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
 <div id="err"></div>
 <aside id="panel">
   <div class="hd">
-    <h1>227 招特效重製 · 試招台</h1>
+    <h1>特效庫 · 試招台</h1>
     <p>這裡跑的是真的地下城引擎:傷害、範圍、段數都是遊戲本身算的,這頁只換特效的長相。</p>
   </div>
-  <div class="row"><div class="seg" id="mode" role="group" aria-label="看哪一類"><button data-m="skill">227 招</button><button data-m="fx">敵人、Boss、遺物、狀態…</button></div>
+  <div class="row"><div class="seg" id="mode" role="group" aria-label="看哪一類"><button data-m="skill">227 招</button><button data-m="fx">全部特效</button><button data-m="boss">Boss 測試</button><button data-m="relic">遺物測試</button></div>
     <a class="btn" href="fx.html" style="display:inline-flex;align-items:center;text-decoration:none;color:#ffd070">特效總庫 ›</a></div>
   <div class="tabs" id="tabs" role="group" aria-label="流派"></div>
   <div id="fxbar" hidden>
@@ -73,8 +79,8 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     <div class="row"><div class="seg" id="rlv" role="group" aria-label="遺物等級"><button data-r="1">遺物 I 階</button><button data-r="3">III 階</button></div>
       <button class="btn" id="stress">壓力測試(同類 8 項一起放)</button><button class="btn" id="battle">真實戰鬥場景</button></div>
   </div>
-  <div class="row"><a class="btn" id="vs" href="compare.html" style="display:inline-flex;align-items:center;text-decoration:none;color:#ffd070;font-weight:700">↔ 舊版、新版並排比較</a></div>
-  <div class="row">
+  <div class="row nolab"><a class="btn" id="vs" href="compare.html" style="display:inline-flex;align-items:center;text-decoration:none;color:#ffd070;font-weight:700">↔ 舊版、新版並排比較</a></div>
+  <div class="row nolab">
     <button class="btn on" id="cast">放招</button>
     <button class="btn" id="auto" aria-pressed="false">自動連放</button>
     <div class="seg" id="ver" role="group" aria-label="新版或舊版"><button data-v="1">新版</button><button data-v="0">舊版</button></div>
@@ -83,7 +89,7 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     <div class="seg" id="tier" role="group" aria-label="畫質"><button data-t="high">高</button><button data-t="mid">中</button><button data-t="low">低</button></div>
     <div class="seg" id="slow" role="group" aria-label="速度"><button data-s="1">原速</button><button data-s="0.35">慢動作</button></div>
   </div>
-  <div class="row">
+  <div class="row nolab">
     <div class="seg" id="lay" role="group" aria-label="怪物擺法"><button data-l="near">近距</button><button data-l="far">遠距</button><button data-l="crowd">群怪</button><button data-l="empty">空場</button><button data-l="wall">牆邊</button></div>
   </div>
   <div id="insp">
@@ -107,6 +113,8 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
 </aside>
 <script>
 (() => {
+  /* 試招台跟地下城在同一個網址下,瀏覽器的儲存空間是共用的:這一頁一律不准寫,才不會動到任何人的存檔、設定 */
+  try { ['setItem', 'removeItem', 'clear'].forEach(k => { Storage.prototype[k] = function () { }; }); } catch (e) { }
   const Q = new URLSearchParams(location.search);
   const DIR = Q.get('dir') == null ? 1 : +Q.get('dir');
   const EMBED = Q.get('embed') === '1';
@@ -122,7 +130,7 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   const $ = (id) => document.getElementById(id);
   const err = (m) => { const e = $('err'); e.textContent = String(m); e.style.display = 'block'; };
   window.addEventListener('error', (e) => { if (e && e.message && !/ResizeObserver/.test(e.message)) err('出錯了:' + e.message); });
-  const state = { mode: Q.get('fx') ? 'fx' : 'skill', fx: Q.get('fx') || null, cat: Q.get('cat') || null, rlv: 1, school: Q.get('s') || 'rune', id: Q.get('id') || null, lay: 'near', auto: false, slow: 1, tier: 'high', aim: 180, paused: false, stepN: 0, tc: 0, seed: 1, pure: false, dbg: false, view: 'game' };
+  const state = { mode: Q.get('fx') ? 'fx' : /^(boss|relic)$/.test(Q.get('lab') || '') ? Q.get('lab') : 'skill', fx: Q.get('fx') || null, cat: Q.get('cat') || null, rlv: 1, school: Q.get('s') || 'rune', id: Q.get('id') || null, lay: 'near', auto: false, slow: 1, tier: 'high', aim: 180, paused: false, stepN: 0, tc: 0, seed: 1, pure: false, dbg: false, view: 'game' };
   const aimR = () => state.aim * Math.PI / 180;
   let SK = [], CAT = null;
   const load = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('載不到 ' + src)); document.head.appendChild(s); });
@@ -131,7 +139,7 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   const FX3 = Q.get('fx3') !== '0';
   /* 特效 3.1(每一件遺物自己的特效):?rfx=0 = 0.90 的徽章版(遺物相似度比較的「舊版」那一邊) */
   const RFX = Q.get('rfx') !== '0';
-  const FX3F = ['04r-vfx-relic.js', '04v-vfx-boss.js', '04w-fx3.js', '04w1-fx3-foes.js', '04w2-fx3-boss.js', '04w3-fx3-relic.js', '04w4-fx3-world.js'].concat(RFX ? ['04w5-fx3-relic-sig.js', '04w6-fx3-relic-rune.js', '04w7-fx3-relic-tarot.js', '04w8-fx3-relic-iching.js', '04w9-fx3-relic-astro.js', '04wA-fx3-relic-ganzhi.js', '04wB-fx3-relic-alchemy.js'] : []).concat(FX3 ? ['04x-mon-fit.js'] : []);
+  const FX3F = ['04r-vfx-relic.js', '04v-vfx-boss.js', '04w-fx3.js', '04w1-fx3-foes.js', '04w2-fx3-boss.js', '04w3-fx3-relic.js', '04w4-fx3-world.js'].concat(RFX ? ['04w5-fx3-relic-sig.js', '04w6-fx3-relic-rune.js', '04w7-fx3-relic-tarot.js', '04w8-fx3-relic-iching.js', '04w9-fx3-relic-astro.js', '04wA-fx3-relic-ganzhi.js', '04wB-fx3-relic-alchemy.js', '04wC-fx3-relic-charge.js', '04wD-fx3-links.js'] : []).concat(FX3 ? ['04x-mon-fit.js'] : []);
   async function boot() {
     SK = await (await fetch(SELF + 'skills.json')).json();
     try { CAT = await (await fetch(SELF + 'fx-catalog.json?v=' + Date.now().toString(36))).json(); } catch (e) { CAT = null; }
@@ -148,6 +156,8 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     const mine = new Set((LEG ? MINE.concat(LEGF) : MINE).concat(FX3F));
     const v = '?v=' + Date.now().toString(36).slice(0, 6);
     const libOnly = FX3F.filter(f => !srcs.some(s => s.split('?')[0].endsWith('/' + f)));
+    /* 地下城網站還沒有的新檔排在哪裡:已經有特效 3.0 就排在最後一支 04w 後面(照登記順序),沒有就排在 04uY 後面 */
+    const w3 = srcs.filter(s => /\/04w[^/]*\.js/.test(s)), anchor = (w3.length ? w3[w3.length - 1] : srcs.find(s => /04uY-vfx-v2-guard/.test(s)) || '').split('?')[0];
     for (const s of srcs) {
       const bn = s.split('?')[0].split('/').pop();
       if (!RFX && /^04w[5-9A-Z][a-z]?-/.test(bn)) continue;
@@ -156,9 +166,11 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
       else await load(DG + s);
       if (/feature-petroom/.test(s) && window.PetRoom) { PetRoom.THREE_SRC = DG + 'vendor/three/three.min.js'; PetRoom.GLTF_SRC = DG + 'vendor/three/GLTFLoader.js'; }
       if (/04s-vfx-foes/.test(s)) for (const f of (LEG ? MINE.concat(LEGF) : MINE)) if (!srcs.some(x => x.split('?')[0].endsWith('/' + f))) await load(LIB + f + v);
-      if (/04uY-vfx-v2-guard/.test(s)) for (const f of libOnly) await load(LIB + f + v).catch(() => { });
+      if (s.split('?')[0] === anchor) for (const f of libOnly) await load(LIB + f + v).catch(() => { });
     }
+    await load(SELF + 'relic-cases.js' + v);
     await load(SELF + 'fx-play.js' + v);
+    await load(SELF + 'lab.js' + v);
     await start();
   }
 
@@ -201,6 +213,7 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
   };
   function layout() {
     const G = ArcGame;
+    if (state.mode === 'boss' || state.mode === 'relic') return;
     if (state.mode === 'fx' && fxItem(state.fx) && fxItem(state.fx).play.mode !== 'skill') { try { ArcFxPlay.clear(); } catch (e) { } return; }
     try { if (ArcUI.modalOpen && ArcUI.modalOpen()) ArcUI.closeModal(); } catch (e) { }
     G.enemies.forEach(e => { try { G.removeMesh(e.mesh); G.removeMesh(e.tele); } catch (er) { } });
@@ -351,7 +364,20 @@ body.embed .arc-joy,body.embed .arc-hand-wrap,body.embed .arc-bigcast,body.embed
     $('rlv').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === state.rlv));
     const u = new URL(location.href); u.searchParams.set('cat', state.cat); if (state.fx) u.searchParams.set('fx', state.fx); else u.searchParams.delete('fx'); u.searchParams.set('dir', DIR); history.replaceState(null, '', u.href);
   }
+  /* Boss 測試、遺物測試(lab.js):自己的清單,不用技能那一套擺怪 */
+  let labNow = null;
+  function paintLab() {
+    $('tabs').hidden = true; $('fxbar').hidden = true; $('insp').hidden = true; document.body.classList.add('lab');
+    ['tier', 'slow'].forEach(id => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[{ tier: 't', slow: 's' }[id]] === String(state[id]))));
+    document.querySelectorAll('.nolab').forEach(e => { e.hidden = true; });
+    if (labNow === state.mode) return; labNow = state.mode; ArcFxPlay.slow = state.slow;
+    if (state.mode === 'boss') { if (Q.get('f')) ArcLab.boss.f = +Q.get('f'); ArcLab.paintBoss($('list'), $('info')); } else { const w = (Q.get('ids') || '').split(',').filter(Boolean); if (w.length && !ArcLab.relic.pick.length) ArcLab.relic.pick = w.map(id => ({ id, lv: 1 })); ArcLab.equip(); ArcLab.paintRelic($('list'), $('info')); }
+    const u = new URL(location.href); ['fx', 'cat', 'id'].forEach(k => u.searchParams.delete(k)); u.searchParams.set('lab', state.mode); history.replaceState(null, '', u.href);
+  }
   function paint() {
+    $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === state.mode));
+    if (state.mode === 'boss' || state.mode === 'relic') return paintLab();
+    if (labNow) { labNow = null; document.body.classList.remove('lab'); ArcLab.stop(); ArcFxPlay.stop(); ArcFxPlay.clear(); $('insp').hidden = false; document.querySelectorAll('.nolab').forEach(e => { e.hidden = false; }); }
     $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === state.mode));
     $('tabs').hidden = state.mode === 'fx'; $('fxbar').hidden = state.mode !== 'fx';
     ['tier', 'slow', 'lay'].forEach(id => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[{ tier: 't', slow: 's', lay: 'l' }[id]] === String(state[id]))));

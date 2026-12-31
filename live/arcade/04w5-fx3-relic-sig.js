@@ -105,8 +105,9 @@ arcVfx2Defer(function () {
   /* 光片類一起淡出 */
   const fadeSpr = (g, a) => g.traverse(c => { if (c.isSprite) c.material.opacity = (c.userData.op == null ? 0.8 : c.userData.op) * a; });
   const fadeEn = (m, a) => { if (m && m.uniforms && m.uniforms.uA) m.uniforms.uA.value = a; };
-  const burst = (x, y, z, o) => X.burst(x, y, z, Object.assign({ n: 14, speed: 3, life: 0.6, I: 1.5, size: 0.08, shape: 'spark', drag: 1.2 }, o));
-  const pt = (o) => X.p(o);
+  /* 正的往下掉、負的往上飄(見 04w1 的 K.burst) */
+  const burst = (x, y, z, o) => X.burst(x, y, z, Object.assign({ n: 14, speed: 3, life: 0.6, I: 1.5, size: 0.08, shape: 'spark', drag: 1.2 }, o, o && o.grav ? { grav: -o.grav } : null));
+  const pt = (o) => K.pt(o);
   const ring = (x, z, r, o) => K.ring(x, z, r, o);
   const decal = (x, z, r, style, o) => K.decal(x, z, r, style, o);
   const bolt = (a, b, o) => (ok() ? X.bolt(a, b, o) : null);

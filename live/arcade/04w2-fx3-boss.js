@@ -259,12 +259,21 @@ arcVfx2Defer(function () {
   };
   /* ── 一般招式:預告、衝鋒、子彈、雷擊加這一隻自己的顏色與粒子 ── */
   const bossNow = () => { const a = K.actor && K.actor(); return a && a.boss ? a : null; };
+  /* 落點招牌:潮汐鯨王的噴泉水柱、曙光稜龍的水晶雨(預告圈、範圍、傷害都照原本的,只補落下那一下看到什麼) */
+  const RB7 = [0xff6a7a, 0xffb050, 0xfff080, 0x80f0a0, 0x70d8ff, 0x8a90ff, 0xe090ff];
+  const LAND = {
+    whale: (x, z, r) => { K.cells(x, 0.2, z, { cell: 'drop', c: 0xf0fcff, c1: 0x3a9ae0, n: 16, speed: 1.3, up: 7, size: 0.42, grav: 12, life: 1.1, spin: 0 }); if (!K.low() && K.budget(1)) X.pillar(x, z, r * 0.34, 3.2, { c: 0x58b8f0, e: 0xf0fcff, I: 0.8, life: 0.6, grow: 0.12, widen: 1.3, top: 0.9, core: 0.35 }); K.ring(x, z, r, { c: 0x58b8f0, e: 0xffffff, I: 1.1, w: 0.07, life: 0.45 }); },
+    prismdragon: (x, z, r) => { K.frags(x, 0.4, z, { n: K.low() ? 3 : 6, k: 'shard', m: 'ice', up: 4, speed: 2.2, s: 0.2, life: 0.9 }); RB7.forEach((c, i) => { if (K.low() && i % 2) return; K.burst(x, 0.4, z, { c, c1: c, shape: 'shard', n: 4, speed: r * 3, a: i / 7 * Math.PI * 2, spread: 0.45, el: 0.7, life: 0.65, size: 0.2, I: 1.2, grav: 5 }); }); }
+  };
   const wrap = (k, fn) => { const f = G[k]; if (typeof f !== 'function') return; G[k] = function () { const r = f.apply(this, arguments); try { const e = bossNow(); if (e && F.on) fn(e, arguments, r); } catch (er) { } return r; }; };
+  /* 轉一陣子才放的招(曙光稜龍的鏡片環轉 4 秒再射出去):每一格也記得是哪一隻放的 */
+  const aff = G.addFoeFx;
+  if (typeof aff === 'function' && K.withActor) G.addFoeFx = function (o) { const e = bossNow(); if (e && o && typeof o.tick === 'function' && !o._fxA) { const t0 = o.tick; o._fxA = true; o._t0 = t0; o.tick = function () { const a = arguments, me = this; return F.on ? K.withActor(e, () => t0.apply(me, a)) : t0.apply(me, a); }; } return aff.apply(this, arguments); };
   wrap('ringMark', (e, a) => { if (!K.th('bt' + e.type, 0.5)) return; const t = T(e); K.gather(e.x, eh(e), e.z, Rb(e) * 2.2, { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 16, life: 0.5, I: 1.2 }); F.played('boss.' + e.type + '.tele'); });
   wrap('lineMark', (e, a) => { if (!K.th('bl' + e.type, 0.4)) return; const t = T(e); K.burst(e.x, eh(e), e.z, { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 12, speed: 3, a: a[2], spread: 0.8, el: 0.2, life: 0.4 }); if (!K.low()) K.decal(a[0] + Math.sin(a[2]) * a[3] * 0.5, a[1] + Math.cos(a[2]) * a[3] * 0.5, Math.max(0.5, a[4] * 0.5), t.gr || 4, { h: a[3], rot: a[2], c: t.c, e: t.e, d: t.d, life: (a[6] || 1) + 0.5, I: 0.6, hold: 0.7 }); F.played('boss.' + e.type + '.lunge'); });
   wrap('enemyShot', (e, a, b) => { if (b) b._fx3b = e.type; if (!K.th('bs' + e.type, 0.2)) return; const t = T(e); K.burst(e.x + Math.sin(a[2]) * Rb(e), eh(e), e.z + Math.cos(a[2]) * Rb(e), { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 8, speed: 3, a: a[2], spread: 0.9, el: 0.2, life: 0.3 }); F.played('boss.' + e.type + '.shot'); });
   wrap('bolt', (e, a) => { if (!K.th('bb' + e.type, 0.2)) return; const t = T(e); K.burst(a[2], 0.3, a[3], { c: 0xffffff, c1: t.c, shape: 'spark', n: 10, speed: 4, life: 0.3, stretch: 2 }); F.played('boss.' + e.type + '.bolt'); });
-  wrap('shock', (e, a) => { if (!K.th('bk' + e.type, 0.3)) return; const t = T(e); K.burst(a[0], 0.2, a[1], { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 14, speed: (a[2] || 2) * 1.6, el: 0.2, life: 0.5 }); F.played('boss.' + e.type + '.shock'); });
+  wrap('shock', (e, a) => { if (!K.th('bk' + e.type, 0.3)) return; const t = T(e); K.burst(a[0], 0.2, a[1], { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 14, speed: (a[2] || 2) * 1.6, el: 0.2, life: 0.5 }); F.played('boss.' + e.type + '.shock'); const L = LAND[e.type]; if (L && K.th('land' + e.type, 0.16)) F.as('boss.' + e.type + '.ability', () => { L(a[0], a[1], a[2] || 1.3); F.played('boss.' + e.type + '.ability'); }); });
   wrap('beamMesh', (e) => { if (!K.th('bm' + e.type, 0.4)) return; const t = T(e); K.burst(e.x, eh(e), e.z, { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 10, speed: 2, life: 0.5 }); F.played('boss.' + e.type + '.beam'); });
   wrap('puff', (e, a) => { if (!K.th('bp' + e.type, 0.3)) return; const t = T(e); K.burst(a[0], eh(e), a[1], { c: t.e, c1: t.c, shape: t.sh || 'spark', n: 8, speed: 2, life: 0.4 }); F.played('boss.' + e.type + '.ability'); });
   wrap('rootFx', (e, a) => { F.played('boss.' + e.type + '.root'); K.cells(a[0], 0.3, a[1], { cell: 'leaf', c: 0x6ab040, c1: 0x2a4a18, n: 6, speed: 1.6, up: 1.6, size: 0.3, grav: 3 }); });

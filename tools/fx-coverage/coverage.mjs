@@ -13,14 +13,16 @@
      bash prep.sh <地下城> /tmp/fxgame
      node coverage.mjs --root /tmp/fxgame --out trace.json [--only skills,foes,elites,bosses,relics,status,schools]
    輸出 trace.json:{ log: {情境: {入口: 次數}}, orphans: {程式位置: {入口: 次數}}, fx3: {新版 id: 次數}, errs: [...] } */
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const root = arg('root', '/tmp/fxgame');
-const only = (arg('only', 'skills,foes,elites,bosses,relics,status,schools')).split(',');
+const only = (arg('only', 'skills,foes,elites,bosses,relics,status,schools,cases')).split(',');
 const { bootArcade } = await import(root + '/tests/arcade-vm.mjs');
 const { run, loadErr, errs } = bootArcade();
 if (loadErr.length) { console.error(loadErr); process.exit(1); }
 run('var ARC_FX_TRACE = true;');
+/* 8. 劇本(1.0 起):特效庫試招台的播放程式與遺物劇本,把「要湊條件」的項目一項一項真的做出來 */
+if (only.includes('cases')) for (const f of ['relic-cases.js', 'fx-play.js']) run(readFileSync(new URL('../../arena/' + f, import.meta.url), 'utf8'));
 
 const res = JSON.parse(await run(`(async () => {
   const G = ArcGame, out = { errs: [], counts: {} };
@@ -179,6 +181,18 @@ const res = JSON.parse(await run(`(async () => {
       for (let i = 0; i < 6; i++) { tough(); try { castOne('rune', arcDeck('rune').cards[i % 3].id); } catch (er) {} step(0.5); }
       G.relics.length = 0;
     } catch (e) { err('relic chain', e); }
+  }
+
+  /* ── 8. 劇本 ── */
+  if (ONLY.includes('cases') && typeof ArcFxPlay !== 'undefined') {
+    const P = ArcFxPlay, tick0 = G.update; G.update = function () { P.tick(); return tick0.apply(this, arguments); };
+    const list = Object.keys(ArcRelicCases.C).map(k => ({ id: 'relic.' + k, play: { mode: 'relic', id: k.split('.')[0], act: k.split('.')[1] } }))
+      .concat(ARC_SCHOOL_TALENTS.map(n => ({ id: 'wake.' + n.id, play: { mode: 'school', id: 'wake.' + n.id, s: n.school } })))
+      .concat([['school.split', 'tarot'], ['school.iching.yao', 'iching'], ['school.iching.pass', 'iching'], ['school.iching.hex', 'iching'], ['talent.onKill', 'rune'], ['talent.shieldBurst', 'rune']].map(([id, s]) => ({ id, play: { mode: 'school', id, s } })))
+      .concat([{ id: 'chain.relics', play: { mode: 'chain', id: 'relics' } }, { id: 'foe.bomber.hit', play: { mode: 'foe', kind: 'bomber', act: 'hit' } }, { id: 'foe.bomber.death', play: { mode: 'foe', kind: 'bomber', act: 'death' } }, { id: 'status.lifesteal', play: { mode: 'status', k: 'lifesteal' } }]);
+    await start(5, 'rune'); G.floorCleared = () => {}; out.cases = 0; out.caseMiss = [];
+    for (const it of list) { try { P.stop(); P.clear(); G.relics.length = 0; G.zones.forEach(z => { z.life = 0; }); G.phase = 'fight'; G.p.x = G.p.z = 0; step(0.6); const n0 = T.fx3log[it.id] || 0; const d = P.play(it, { aim: Math.PI }); step((d || 3) + 0.6); out.cases++; if (!((T.fx3log[it.id] || 0) > n0)) out.caseMiss.push(it.id); } catch (e) { err('case ' + it.id, e); } }
+    P.stop(); G.update = tick0;
   }
 
   /* ── 7. 流派機制:每派用前 6 招連打一段 ── */

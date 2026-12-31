@@ -119,7 +119,10 @@ arcVfx2Defer(function () {
   K.circle = (x, z, r, o) => { if (!K.budget(1)) return null; return X.circle(x, z, r, Object.assign({ life: 1, I: 1.1, open: 0.2, close: 0.3 }, o || {})); };
   /* 往中心聚、往外炸、地面往上飄的 GPU 粒子(X.p 那一套,帶泛光) */
   K.gather = (x, y, z, r, o) => X.gather(x, y, z, r, Object.assign({ n: 18, life: 0.45, I: 1.6, size: 0.07, shape: 'spark' }, o));
-  K.burst = (x, y, z, o) => X.burst(x, y, z, Object.assign({ n: 16, speed: 4, life: 0.55, I: 1.6, size: 0.08, shape: 'spark', drag: 1.2 }, o));
+  /* 重力的正負號:這裡(04w 系列)寫的是「正的往下掉、負的往上飄」,導演層 X.p 是反過來(負的往下)。
+     1.0 以前直接傳過去,碎片往天上飛、煙往地下鑽;現在在這裡轉一次 */
+  K.burst = (x, y, z, o) => X.burst(x, y, z, Object.assign({ n: 16, speed: 4, life: 0.55, I: 1.6, size: 0.08, shape: 'spark', drag: 1.2 }, o, o && o.grav ? { grav: -o.grav } : null));
+  K.pt = o => X.p(o.grav ? Object.assign({}, o, { grav: -o.grav }) : o);
   K.rise = (x, z, r, o) => X.ringRise(x, z, r, Object.assign({ n: 14, life: 0.8, I: 1.3, size: 0.07, shape: 'dot', up: 1.6 }, o));
   /* 能量殼泡泡(護盾、氣泡、光繭):跟著怪 */
   K.shell = (e, o) => {
@@ -254,6 +257,7 @@ arcVfx2Defer(function () {
     ability: (e, s, a) => { if (!K.th(e, 0.35)) return;
       if (e.type === 'shade') { K.gather(a.x, K.eh(e), a.z, 1, { c: s.e, c1: s.d, shape: 'smoke', n: 10, size: 0.25, I: 0.7, life: 0.3 }); K.decal(a.x, a.z, 0.9, 4, { c: s.c, e: s.e, d: 0, life: 0.9, I: 0.7 }); }
       else if (e.type === 'wisp') K.burst(a.x, K.eh(e), a.z, { c: s.e, c1: s.c, shape: 'smoke', n: 10, speed: 2, life: 0.5, size: 0.25, I: 0.8 });
+      else if (e.type === 'inkquill') { K.cells(a.x, 0.5, a.z, { cell: 'ink', c: 0x3a3a6a, c1: 0x050510, n: 9, speed: 2.4, up: 2.4, size: 0.34, grav: 8 }); K.burst(a.x, 0.8, a.z, { c: 0xffffff, c1: 0x8a80ff, shape: 'rune', n: 8, speed: 2, life: 0.6, size: 0.12, I: 1.3 }); if (!K.low()) K.decal(a.x, a.z, 1.1, 4, { c: 0x10102a, e: 0x8a80ff, d: 0, life: 1.4, I: 0.8 }); }
       else K.burst(a.x, K.eh(e), a.z, { c: s.e, c1: colOf(s), shape: s.sh, n: 8, speed: 2, life: 0.4 }); },
     /* 普通攻擊(貼身打到主角):咬痕、撲擊 */
     attack: (e, s, a) => { if (!K.th(e, 0.4)) return; const h = X.hero(), mx = (e.x + h.x) / 2, mz = (e.z + h.z) / 2, an = Math.atan2(h.x - e.x, h.z - e.z);
@@ -333,7 +337,8 @@ arcVfx2Defer(function () {
   wrap(G, 'bolt', function (a) { const e = foeNow(); if (e) play('foe.' + e.type + '.bolt', e, { x0: a[0], z0: a[1], x1: a[2], z1: a[3] }); });
   wrap(G, 'shock', function (a) { const e = foeNow(); if (e) play('foe.' + e.type + '.shock', e, { x: a[0], z: a[1], r: a[2] }); });
   wrap(G, 'beamMesh', function (a) { const e = foeNow(); if (e) play('foe.' + e.type + '.beam', e, {}); });
-  wrap(G, 'puff', function (a) { const e = foeNow(); if (e && !e.elite) play('foe.' + e.type + '.ability', e, { x: a[0], z: a[1] }); });
+  /* 只以精英出場的怪(墨水羽筆偶、光影雙子)自己的瞬移、潑墨也要算;精英詞綴的那一下由精英那一段管 */
+  wrap(G, 'puff', function (a) { const e = foeNow(); if (e && (!e.elite || (e.def && e.def.eliteOnly))) play('foe.' + e.type + '.ability', e, { x: a[0], z: a[1] }); });
   /* 敵彈飛行:每 0.06 秒掉一點自己材質的尾巴(GPU 粒子,很便宜) */
   wrap(G, 'poseEnemyShot', function (a) {
     const b = a[0]; if (!b || !b._fx3 || K.low()) return;

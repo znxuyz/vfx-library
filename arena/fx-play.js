@@ -13,7 +13,12 @@
   const TAU = Math.PI * 2;
   let timers = [];
   const later = (t, fn) => { const h = setTimeout(() => { try { fn(); } catch (e) { console.warn('fx-play', e); } }, t * 1000 / Math.max(0.2, P.slow || 1)); timers.push(h); return h; };
-  P.stop = () => { timers.forEach(clearTimeout); timers = []; P.watch = null; gate = null; };
+  /* 暫時加屬性(覺醒、天賦那幾項要真的點了才會發動):只加在試招台這一場的屬性表上,停下來就還原 */
+  let modBack = null;
+  const mod = m => { const b = G().base; modBack = modBack || {}; Object.keys(m).forEach(k => { if (!(k in modBack)) modBack[k] = b[k]; b[k] = (b[k] || 0) + m[k]; }); };
+  const unmod = () => { if (!modBack) return; const b = G().base; Object.keys(modBack).forEach(k => { if (modBack[k] == null) delete b[k]; else b[k] = modBack[k]; }); modBack = null; };
+  P.mod = mod; P.unmod = unmod;
+  P.stop = () => { timers.forEach(clearTimeout); timers = []; unmod(); P.watch = null; gate = null; if (P.cond && P.cond.move) try { const k = G().keys; k.a = k.d = false; } catch (e) { } P.cond = null; };
   P.slow = 1;
   /* 試招台自己的狀態:freeze = 怪物不動不攻擊(放技能時用);mortal = 這一隻可以被打倒 */
   P.freeze = true;
@@ -26,7 +31,10 @@
   };
   P.clear = clear0;
   const clear = () => P.clear();
-  const tough = () => { const g = G(); g.p.hp = Math.max(g.p.hp, 9999); g.p.maxHp = Math.max(g.p.maxHp, 9999); g.p.energy = 999; };
+  /* 平常主角不會死、能量用不完;要測「血量低」的遺物時(P.cond.frac)把生命維持在那個比例 */
+  P.cond = null;
+  const tough = () => { const g = G(), c = P.cond; if (c && c.frac) { const m = g.stat('Max_HP'); if (g.p.hp > m * c.frac + 12 || g.p.hp < m * c.frac * 0.6) g.p.hp = Math.max(1, m * c.frac); } else { g.p.hp = Math.max(g.p.hp, 9999); g.p.maxHp = Math.max(g.p.maxHp, 9999); } if (!(c && c.energy)) g.p.energy = 999;
+    if (c && g.keys) { const mv = c.move && (g.time || 0) < c.t0 + c.move; ['a', 'd'].forEach(k => { if (c.move) g.keys[k] = false; }); if (mv) g.keys[Math.floor(((g.time || 0) - c.t0) / 0.8) % 2 ? 'a' : 'd'] = true; } };
   const ahead = (d, side) => { const g = G(), a = P.aim || Math.PI; return { x: g.p.x + Math.sin(a) * d + Math.cos(a) * (side || 0), z: g.p.z + Math.cos(a) * d - Math.sin(a) * (side || 0) }; };
   const dist = () => ({ near: 4.5, far: 8.5, crowd: 5, empty: 5, wall: 4 })[P.lay || 'near'] || 4.5;
   const spawn = (kind, o, d, side) => {
@@ -38,8 +46,11 @@
   /* 打不死(只有「打倒」那一項會拿掉) */
   P.tick = function () {
     const g = G(); tough(); tickWatch();
+    /* 怪全打倒了:試招台不換波、不過關 */
+    if (!g.enemies.length && g.phase === 'fight') g.phase = 'gap';
     g.enemies.forEach(e => {
-      if (e._fxImmortal && e.hp < e.maxHp * 0.25) e.hp = e.maxHp * 0.6;
+      if (e._labHp) { if (e._fxImmortal && e.hp < e._labHp) e.hp = e._labHp; }   /* Boss 測試:停在那個階段的血量 */
+      else if (e._fxImmortal && e.hp < e.maxHp * 0.25) e.hp = e.maxHp * 0.6;
       if (P.freeze) { e.speed = 0; e.cd = 999; }
     });
   };
@@ -102,7 +113,7 @@
   const watch = (it, then, maxT) => { const ids = (it.trace && it.trace.length ? it.trace : [it.id]); P.watch = { ids, n0: traced(ids), then, t0: G().time || 0, max: maxT || 9 }; };
   const tickWatch = () => { const w = P.watch; if (!w) return; if (traced(w.ids) > w.n0 || (G().time || 0) - w.t0 > w.max || (G().time || 0) < w.t0) { P.watch = null; try { w.then(); } catch (e) { } } };
   /* 原本那一層 AI 的第幾步會出哪一種招(e.step 除以 3 的餘數;特效庫 0.90.1 在 Node 裡逐隻量的),選一般招式時直接從那一步開始 */
-  const BOSS_STEP = {"knight":{"lunge":0,"shot":1},"treant":{"shot":0,"tele":2},"warden":{"shot":0},"whale":{"lunge":0,"tele":1},"bellwarden":{"tele":0},"clockmaster":{"arc":0,"lunge":1},"mechwarden":{"shot":0,"lunge":1},"mushqueen":{"tele":0,"shot":1},"sporewarden":{"lunge":0},"drumbeast":{"tele":0},"skywarden":{"tele":0,"shot":1},"owlsage":{"tele":0,"shot":1},"starwarden":{"tele":0,"lunge":1},"prismdragon":{"lunge":0,"tele":1},"chaostrue":{"shot":0}};
+  const BOSS_STEP = {"knight":{"lunge":0,"shot":1},"treant":{"shot":0,"tele":2},"warden":{"shot":0},"whale":{"lunge":0,"tele":1,"ability":1},"bellwarden":{"tele":0},"clockmaster":{"arc":0,"lunge":1},"mechwarden":{"shot":0,"lunge":1},"mushqueen":{"tele":0,"shot":1},"sporewarden":{"lunge":0},"drumbeast":{"tele":0},"skywarden":{"tele":0,"shot":1},"owlsage":{"tele":0,"shot":1},"starwarden":{"tele":0,"lunge":1},"prismdragon":{"lunge":0,"tele":1,"ability":1,"shot":2},"chaostrue":{"shot":0}};
   /* 跟 03g-boss-kit.js 的 h0 一樣的出招工具(直接叫某一招時用) */
   const mkH = (g, e) => {
     const S = g.scale(g.floor).dmg, dmgK = g.weak(e), aTo = Math.atan2(g.p.x - e.x, g.p.z - e.z);
@@ -160,12 +171,53 @@
     if (a === 'death') { later(0.8, () => { e._fxImmortal = false; e.hpFloor = 0; e.hp = 1; g.damage(e, 1e7, { elem: 'true', src: 'card' }); }); return 4; }
     /* 一般招式(預警、衝鋒、遠程、閃電、衝擊、光束、專屬能力…):原本那一層的 AI 出招,出現這一項就停 */
     later(0.8, () => { const st = (BOSS_STEP[e.type] || {})[a]; if (st != null) e.step = st; q.frozen = false; q.base = true; e.cd = 0; watch(it, hold, 8); });
-    return 5;
+    return e.type === 'prismdragon' && a === 'shot' ? 7 : 5;
   }
   /* 遺物:裝上(取得那一下的特效就是真的取得),再把會讓它發動的情況做出來 */
+  /* 遺物劇本(relic-cases.js)用的小工具:全部走遊戲自己的入口 */
+  function helper(R, sch) {
+    const g = G();
+    const H = {
+      G: g, R, at: (t, fn) => later(0.4 + t, fn), sch,
+      st: (k, v) => { R.st[k] = v; }, soon: (k, v) => later(0.35, () => { R.st[k] = v == null ? 0.06 : v; }),
+      e: i => g.enemies[Math.min(i || 0, g.enemies.length - 1)], each: fn => g.enemies.forEach(fn),
+      lucky: fn => { const r0 = g.rand; g.rand = () => 0; try { return fn(); } finally { g.rand = r0; } },
+      hit: (i, o, n) => { const e = H.e(i); if (e) g.damage(e, n || 6, Object.assign({ src: 'card' }, o || { elem: 'phys' })); },
+      aoe: (o, r) => { const e = H.e(1) || H.e(0); if (e) g.aoe(e.x, e.z, r || 2.6, 6, Object.assign({ src: 'card' }, o)); },
+      low: (i, k) => { const e = H.e(i); if (e) { e._fxImmortal = false; e.hp = e.maxHp * k; } },
+      kill: () => { const e = g.enemies.find(x => !x.boss) || g.enemies[0]; if (e) { e._fxImmortal = false; e.hp = 1; g.damage(e, 99, { elem: 'phys', src: 'card' }); } },
+      hurt: (n, o) => { g.phase = 'fight'; g.p.iframe = 0; g.p.invuln = 0; g.hurt(n, Object.assign({ from: g.enemies[0] }, o || {})); },
+      cast: id => castAny(id || arcDeck(sch).cards[0].id),
+      dash: d => g.dash(P.aim || Math.PI, d || 3.4, 18),
+      pick: (kind, color) => { g.pickup(g.p.x + 0.5, g.p.z, kind, 1, { color }); const k = g.pickups[g.pickups.length - 1]; k.vx = k.vz = 0; k.age = 0.3; },
+      /* 撿金幣;now = 這一下就撿到(要「一定中」的機率時用) */
+      gold: (n, now) => { for (let i = 0; i < n; i++) H.pick('gold'); if (now) { const k = g.pickups[g.pickups.length - 1]; k.x = g.p.x; k.z = g.p.z; k.age = 1; k.y = 0.3; k.vy = 0; g.updatePickups(0.001); } },
+      room: () => g.emit('onRoom'),
+      brk: i => { const e = H.e(i); if (e && e.tough) { e.tough.v = 0; ArcCombat.breakEnemy(g, e, 'phys'); } else if (e) g.emit('onBreak', e, 'phys'); },
+      fire: hk => { const K = ArcFx3.K; if (K && K.relicFire) K.relicFire(R.def.id, hk); },
+      bullets: (n, r, at) => { const o = at || g.p; for (let i = 0; i < n; i++) { const a = i / n * TAU; g.enemyShot(o.x + Math.sin(a) * (r || 2.4), o.z + Math.cos(a) * (r || 2.4), a + Math.PI / 2, 1.2, 1, 0xff8060, { life: 3 }); } },
+      /* 自己的地形(陣法):放在怪腳下或主角腳下 */
+      field: o => { const e = H.e(0) || g.p, at = o.at === 'hero' ? g.p : e; return g.zone({ x: at.x + (o.dx || 0), z: at.z, r: o.r || 2, life: o.life || 3, tick: 0.5, color: o.color ? ARC_ELEM_COLOR[o.color] : 0xd8b070, field: true, onEnemy: () => { } }); }
+    };
+    return H;
+  }
+  /* 放一張牌或一個組合(大招也行);瞄準照試招台的方向 */
+  function castAny(id) {
+    const g = G(), D = arcDeck(g.opt.school || 'rune'), card = D.cards.find(c => c.id === id), combo = D.combos.find(c => c.id === id);
+    if (!card && !combo) { console.warn('fx-play 沒有這張牌', id); return; }
+    const ids = card ? [id] : (combo.cards || D.cards.filter(r => r.cat === combo.need.cat).slice(0, combo.need.n).map(r => r.id));
+    while (g.hand.length < ids.length) g.hand.push({ id: null, t: 9 });
+    ids.forEach((x, i) => { g.hand[i] = { id: x, t: 0 }; }); g.sel = ids.map((_, i) => i);
+    g.phase = 'fight'; g.p.energy = 999;
+    const a0 = g.aim; g.aim = () => P.aim || Math.PI; try { g.cast(); } finally { g.aim = a0; }
+  }
+  P.castAny = castAny; P.helper = helper;
   function relic(it) {
     const p = it.play, g = G(), def = ARC_RELICS.find(r => r.id === p.id);
     if (!def) return 1;
+    P.cond = null;
+    const CASE = typeof ArcRelicCases !== 'undefined' && ArcRelicCases.C[p.id + '.' + p.act];
+    if (CASE) return relicCase(it, def, CASE);
     P.freeze = true; clear();
     g.relics.length = 0;
     const sch = def.pool && def.pool !== 'gen' ? def.pool : (g.opt.school || 'rune');
@@ -195,6 +247,22 @@
     if (run[H]) run[H]();
     else later(t0, () => { try { g.emit(H, g.enemies[0]); } catch (e) { } });
     return 3.5;
+  }
+  function relicCase(it, def, C) {
+    const p = it.play, g = G();
+    P.freeze = true; clear(); g.relics.length = 0; g.zones.slice().forEach(z => { z.life = 0; }); g.phase = 'fight';
+    const sch = C.school || (def.pool && def.pool !== 'gen' ? def.pool : 'rune');
+    if (g.opt.school !== sch) try { g.setSchool(sch); g.opt.school = sch; } catch (e) { }
+    const K3 = typeof ArcFx3 !== 'undefined' && ArcFx3.K ? ArcFx3.K : {}, lv = def.up ? Math.max(C.lv || 1, P.relicLv || 1) : 1;
+    K3.relicMute = true; try { for (let i = 0; i < lv; i++) g.addRelic(p.id); } finally { K3.relicMute = false; }
+    const R = g.ownedRelic(p.id), d = C.d || dist(), n = C.n || 3, kd = C.kind || 'brute';
+    g.p.still = 0; g.p.iframe = 0; g.p.shield = 0;
+    if (C.boss) { const e = spawn('brute', { delay: 0.01 }, d); e.boss = true; e._fxFakeBoss = true; e.hp = e.maxHp = 1e6; }
+    else for (let i = 0; i < n; i++) { const e = spawn(kd, C.elite && i === 0 ? { elite: true } : null, d + (i % 2) * 0.9, (i - (n - 1) / 2) * 1.5); e.hp = e.maxHp = kd === 'wisp' ? 90 : 4000; e.affix = []; }
+    P.cond = { frac: C.frac || 0, move: C.move || 0, t0: (g.time || 0) + 0.35 };
+    const H = helper(R, sch);
+    try { C.fn(H); } catch (e) { console.warn('relic case', it.id, e); }
+    return (C.dur || 3) + 0.4;
   }
   function status(it) {
     const k = it.play.k, g = G();
@@ -243,15 +311,45 @@
     });
     return 5;
   }
+  /* 流派被動、覺醒、天賦:把那個條件真的做出來(點了那一階覺醒 → 出牌 / 引爆 / 撿錢 / 打倒),不是直接叫特效 */
+  function realSchool(p) {
+    const g = G(), H = helper(null, p.s), D = arcDeck(p.s), C = ArcCombat, id = p.id;
+    const wake = /^wake\.(w_\w+)$/.exec(id), n = wake && ARC_SCHOOL_TALENTS.find(x => x.id === wake[1]); if (n) mod(n.mod);
+    const E = i => g.enemies[Math.min(i || 0, g.enemies.length - 1)], ult = D.combos.find(c => c.kind === 'ult' || c.ult) || D.combos[D.combos.length - 1];
+    const setHex = (e, y, q) => { e.hex = { yang: y, yin: q, until: g.time + 7 }; C.hexed.add(e); };
+    const boomHex = t => H.at(t, () => { const e = E(0); setHex(e, 3, 3); e.hex.boom = true; C.explodeHex(g, e); });
+    const dots = t => H.at(t, () => { const e = E(0); C.addDot(e, 'burn', 3, 9); C.addDot(e, 'poison', 3, 9); });
+    const R = {
+      'wake.w_rune0': () => { [0.1, 1.6].forEach(t => H.at(t, () => H.brk(0))); return 3; },
+      'wake.w_rune1': () => { g.p.gold = 40; H.at(0.05, () => H.gold(1)); [0.4, 1.7].forEach(t => H.at(t, () => { g.p.gold = (Math.floor(g.p.gold / 50) + 1) * 50; })); return 3.2; },
+      'wake.w_rune3': () => { [0.1, 1.6].forEach(t => H.at(t, () => H.brk(0))); return 3; },
+      'wake.w_tarot0': () => { [0.1, 1.7].forEach(t => H.at(t, () => H.lucky(() => { H.cast(); }))); mod({ T_tarot_Extra: 1 }); return 3.2; },
+      'wake.w_tarot2': () => { H.at(0.1, () => H.cast(ult.id)); return 4; },
+      'wake.w_iching1': () => { boomHex(0.1); boomHex(1.7); return 3.2; }, 'wake.w_iching3': () => { boomHex(0.1); boomHex(1.7); return 3.2; },
+      'school.iching.hex': () => { boomHex(0.1); boomHex(1.7); return 3.2; },
+      'school.iching.yao': () => { [0, 0.9, 1.8].forEach((t, i) => H.at(t, () => H.cast(D.cards[i].id))); return 3.4; },
+      'school.iching.pass': () => { H.at(0.1, () => { const e = E(1); setHex(e, 3, 2); e._fxImmortal = false; e.hp = 1; g.damage(e, 99, { elem: 'phys', src: 'card' }); }); return 2.6; },
+      'school.split': () => { [0, 0.9, 1.8].forEach(t => H.at(t, () => H.cast(D.cards[1].id))); return 3.4; },
+      'wake.w_astro2': () => { H.at(0.05, () => { C.heatLock = 0; C.heat = 95; H.cast(); }); return 3; },
+      'wake.w_astro3': () => { H.at(0.05, () => { C.heatLock = 0; C.heat = 95; H.cast(); }); return 3; },
+      'wake.w_ganzhi3': () => { H.at(0.05, () => { g._gzKeep = true; g._gzChain = 8; }); H.at(0.7, () => { g._gzChain = 4; }); H.at(1.6, () => { g._gzChain = 0; g._gzKeep = false; }); return 3; },
+      'wake.w_alchemy3': () => { [0, 1.4].forEach(t => { dots(t); H.at(t + 0.5, () => C.detonate(g, E(0), ['burn', 'poison'], { k: 1.5 })); }); return 3.2; },
+      'talent.onKill': () => { mod({ T_UltRefund: 4 }); g.enemies.forEach(e => { e._fxImmortal = false; }); P.cond = { energy: 1, t0: 0 }; [0.1, 0.8, 1.5].forEach(t => H.at(t, () => { g.p.energy = 20; g._ultEcho = { until: g.time + 3, got: 0 }; H.kill(); })); return 2.8; },
+      'talent.shieldBurst': () => { mod({ T_ShieldBurst: 20 }); g.enemies.forEach((e, i) => { const a = (P.aim || Math.PI) + (i - 1) * 0.8; e.x = g.p.x + Math.sin(a) * 1.9; e.z = g.p.z + Math.cos(a) * 1.9; }); [0.1, 1.7].forEach(t => H.at(t, () => { g.p.shield = 0; g.addShield(5); H.hurt(30); })); return 3.2; }
+    }[id];
+    return R ? R() : 0;
+  }
   function school(it) {
     const p = it.play, g = G();
     P.freeze = true; clear();
     try { g.setSchool(p.s); g.opt.school = p.s; } catch (e) { }
     for (let i = 0; i < 3; i++) { const e = spawn('brute', null, dist(), (i - 1) * 1.8); e.hp = e.maxHp = 600; }
+    const REAL = realSchool(p);
+    if (REAL) return REAL;
     const D = arcDeck(p.s);
     D.cards.slice(0, 6).forEach((c, i) => later(0.3 + i * 0.55, () => { g.hand[0] = { id: c.id, t: 0 }; g.sel = [0]; const a0 = g.aim; g.aim = () => P.aim || Math.PI; try { g.cast(); } finally { g.aim = a0; } }));
     if (p.id === 'status.break' || p.id === 'school.rune.superBreak') later(1.5, () => g.enemies.forEach(e => { if (e.tough) { e.tough.v = 0; ArcCombat.breakEnemy(g, e, 'phys'); } }));
-    if (p.id === 'school.alchemy.detonate') later(2.6, () => g.enemies.forEach(e => { try { ArcCombat.addDot(e, 'burn', 3, 9); ArcCombat.addDot(e, 'poison', 3, 9); ArcCombat.detonate(g, e, ['burn', 'poison'], {}); } catch (er) { } }));
+    if (p.id === 'school.alchemy.detonate') later(2.6, () => g.enemies.forEach(e => { try { ArcCombat.addDot(e, 'burn', 3, 9); ArcCombat.addDot(e, 'poison', 3, 9); ArcCombat.detonate(g, e, ['burn', 'poison'], { k: 1.5 }); } catch (er) { } }));
     if (/^wake\./.test(p.id) && ArcFx3.play) [0.6, 1.8, 3].forEach(t => later(t, () => ArcFx3.play(p.id, g, {})));
     return 4.2;
   }
@@ -276,10 +374,14 @@
   function chain(it) {
     const g = G(); P.freeze = true; clear();
     g.relics.length = 0;
-    ['echoFlute', 'drum', 'quiver', 'bell', 'eclipse'].forEach(id => { try { g.addRelic(id); } catch (e) { } });
+    /* 真的裝上這幾件(都會在「命中」那一下發動),出牌打中就會一起發動 */
+    const K3 = typeof ArcFx3 !== 'undefined' && ArcFx3.K ? ArcFx3.K : {};
+    try { g.setSchool('rune'); g.opt.school = 'rune'; } catch (e) { }
+    K3.relicMute = true; try { ['thunderRing', 'surtr', 'jeraRing', 'magicHat'].forEach(id => { try { g.addRelic(id); } catch (e) { } }); } finally { K3.relicMute = false; }
     for (let i = 0; i < 4; i++) { const e = spawn('wisp', null, dist(), (i - 1.5) * 1.5); e.hp = e.maxHp = 90; }
-    const c = arcDeck(g.opt.school || 'rune').cards[0];
-    [0.3, 0.9, 1.5, 2.1].forEach(t => later(t, () => { g.hand[0] = { id: c.id, t: 0 }; g.sel = [0]; g.cast(); }));
+    g.enemies.forEach(e => { e.hp = e.maxHp = 4000; });
+    const H = helper(null, 'rune');
+    [0, 1.4].forEach(t => { H.at(t, () => H.lucky(() => H.hit(0, { elem: 'thunder', crit: true }))); H.at(t + 0.08, () => H.hit(1, { elem: 'fire', card: 'kenaz' })); H.at(t + 0.16, () => H.lucky(() => H.hit(2, { elem: 'phys', card: 'jera' }))); H.at(t + 0.24, () => H.hit(1, { elem: 'phys', card: 'magician' })); });
     return 4;
   }
   const MODES = { foe, elite, boss, relic, status, hit, summon, school, env, chain };

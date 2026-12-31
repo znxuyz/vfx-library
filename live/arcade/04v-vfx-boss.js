@@ -109,8 +109,8 @@ arcVfx2Defer(function () {
     X.shock(x, z, R(e) + 4, { c: T.c, e: T.e, life: 0.55, I: 1.5 });
     X.later(0.12, () => X.shock(x, z, R(e) + 7, { c: T.e, e: 0xffffff, life: 0.8, I: 0.8, dist: !low() }));
     /* 形狀粒子爆散(稜鏡龍一顆一個顏色) */
-    if (rb) RAINBOW.forEach((c, i) => X.burst(x, y, z, { n: 9, c, c1: 0xffffff, speed: 9, shape: T.sh, size: 0.26, size1: 0.05, life: 0.9, drag: 1.6, grav: T.grav, a: i / 7 * TAU, spread: 1.2, I: 2.6 }));
-    else X.burst(x, y, z, { n: big ? 80 : 56, c: T.c, c1: T.e, speed: 9, shape: T.sh, size: 0.26, size1: 0.05, life: 0.9, drag: 1.6, grav: T.grav, I: 2.4 });
+    if (rb) RAINBOW.forEach((c, i) => X.burst(x, y, z, { n: 9, c, c1: 0xffffff, speed: 9, shape: T.sh, size: 0.26, size1: 0.05, life: 0.9, drag: 1.6, grav: -(T.grav || 0), a: i / 7 * TAU, spread: 1.2, I: 2.6 }));
+    else X.burst(x, y, z, { n: big ? 80 : 56, c: T.c, c1: T.e, speed: 9, shape: T.sh, size: 0.26, size1: 0.05, life: 0.9, drag: 1.6, grav: -(T.grav || 0), I: 2.4 });
     X.ring(x, 0.35, z, { n: 28, c: T.e, c1: T.c, shape: T.sh === 'smoke' ? 'ember' : T.sh, speed: 7.5, life: 0.7, size: 0.3, size1: 0.06, drag: 2, I: 2.2 });
     /* 地面燒出這隻的質感 */
     X.ground(x, z, R(e) + 2.6, T.gr, { c: T.c, e: T.e, d: T.d, life: 2.4, I: 1.4, hold: 0.55 });
@@ -134,7 +134,7 @@ arcVfx2Defer(function () {
     const T = th(e), GOLD = 0xffe08a;
     if (why === 'broken') {
       /* 打斷:法陣碎掉 —— 一圈碎片往外飛、白閃 */
-      X.burst(e.x, eh(e), e.z, { n: 40, c: T.c, c1: 0xffffff, speed: 8, shape: 'shard', size: 0.28, size1: 0.06, life: 0.8, drag: 1.4, grav: 7, I: 2.4 });
+      X.burst(e.x, eh(e), e.z, { n: 40, c: T.c, c1: 0xffffff, speed: 8, shape: 'shard', size: 0.28, size1: 0.06, life: 0.8, drag: 1.4, grav: -7, I: 2.4 });
       X.shock(e.x, e.z, R(e) + 3, { c: GOLD, e: 0xffffff, life: 0.5, I: 1.3 });
       X.flash(0xffffff, 0.04); X.shake(0.2);
     }
@@ -157,7 +157,7 @@ arcVfx2Defer(function () {
     X.circle(x, z, R(e) + 2.6, { c: T.c, e: T.e, life: 1.6, spin: 1.2, n: T.n, rings: 3, runes: T.runes, I: 1.0, open: 0.25, close: 0.5, upd: stick(e) });
     X.ground(x, z, R(e) + 3.2, T.gr, { c: T.c, e: T.e, d: T.d, life: 3, I: 1.5, hold: 0.6 });
     /* 第 100 層原本 90 顆、亮度 2.5:截圖整片粉白蓋住 Boss → 調成 64 顆、1.8,而且往外飛快一點 */
-    X.burst(x, eh(e), z, { n: big ? 64 : 60, c: T.c, c1: T.e, speed: big ? 12 : 10, shape: T.sh, size: 0.28, size1: 0.05, life: 1.1, drag: 1.4, grav: T.grav, I: big ? 1.8 : 2.2 });
+    X.burst(x, eh(e), z, { n: big ? 64 : 60, c: T.c, c1: T.e, speed: big ? 12 : 10, shape: T.sh, size: 0.28, size1: 0.05, life: 1.1, drag: 1.4, grav: -(T.grav || 0), I: big ? 1.8 : 2.2 });
     X.sigil(T.ch, x, eh(e) + R(e) + 1.2, z, { c: T.c, e: T.e, life: 1.4, s: big ? 3 : 2.2, rise: 0.8, grow: 0.4, follow: follow(e) });
     shell(e, T, 1.6, { I: 0.55, s: 1.5 });
   }

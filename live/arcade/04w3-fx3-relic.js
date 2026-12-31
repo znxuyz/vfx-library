@@ -242,10 +242,12 @@ arcVfx2Defer(function () {
 
   /* ── 掛勾 ── */
   let hookNow = null, argNow = [];
+  /* 不在 emit 裡、由招式程式直接叫的那幾件:算回牠自己的時機 */
+  const LATE = { liCore: 'ember', kanVase: 'onShoot', gzKeRing: 'onCast' };
   const emit0 = G.emit;
   G.emit = function (hook, a, b, c) { const h0 = hookNow, g0 = argNow; hookNow = hook; argNow = [a, b, c]; try { return emit0.apply(this, arguments); } finally { hookNow = h0; argNow = g0; } };
   const rf0 = G.relicFired;
-  G.relicFired = function (id, quiet) { const r = rf0.apply(this, arguments); try { fire(id, hookNow, quiet); } catch (er) { if (F.errs.length < 20) F.errs.push('relic ' + id + ': ' + ((er && er.message) || er)); } return r; };
+  G.relicFired = function (id, quiet) { const r = rf0.apply(this, arguments); try { fire(id, hookNow || LATE[id], quiet); } catch (er) { if (F.errs.length < 20) F.errs.push('relic ' + id + ': ' + ((er && er.message) || er)); } return r; };
   const ar0 = G.addRelic;
   G.addRelic = function (id) {
     const R0 = this.ownedRelic ? this.ownedRelic(id) : null, lv0 = R0 ? R0.lv : null;
@@ -268,4 +270,6 @@ arcVfx2Defer(function () {
   K.relicDefs = (d) => d;
   F.def('chain.relics', '兩件遺物 0.3 秒內一起發動:兩枚徽章之間連一道金光、中間迸星');
   K.relicFire = fire; K.relicGain = gain;
+  /* 3.2(04wC):補放引擎沒算到的那一下,帶著那一下的對象(怪、子彈、地形) */
+  K.relicFireAt = (id, hook, quiet, a) => { const g0 = argNow; argNow = [a]; try { fire(id, hook, quiet); } finally { argNow = g0; } };
 });
