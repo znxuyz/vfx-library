@@ -25,7 +25,7 @@ arcVfx2Defer(function () {
   /* 每一隻 Boss 的長相:c 主色、e 亮色、d 地印暗色、ch 符文字、sh 粒子形狀、gr 地面質感(0 焦土 1 冰霜 2 熔金 3 水紋 4 虛空 5 星塵)、
      runes 法陣外圈的字、n 法陣分瓣數、grav 爆散粒子的重力(負的往上飄) */
   const THEME = {
-    knight:      { c: 0x6a88c8, e: 0xe8f0ff, d: 0x101828, ch: '月', sh: 'shard',   gr: 1, runes: '殘月霧影千刃霧王',   n: 8,  grav: 4 },
+    knight:      { c: 0x3a58c8, e: 0xa8c4ff, d: 0x101828, ch: '月', sh: 'shard',   gr: 1, runes: '殘月霧影千刃霧王',   n: 8,  grav: 4 },
     treant:      { c: 0x3c9a4a, e: 0xd8ffb0, d: 0x0c2010, ch: '木', sh: 'feather', gr: 0, runes: '荊棘種子世界之樹',   n: 6,  grav: 2 },
     warden:      { c: 0x9a40d0, e: 0xffd0ff, d: 0x14061e, ch: '混', sh: 'rune',    gr: 4, runes: '混沌星核裂隙終焉',   n: 7,  grav: 0 },
     whale:       { c: 0x2a8ad8, e: 0xc8f4ff, d: 0x04182a, ch: '潮', sh: 'bubble',  gr: 3, runes: '深海潮嘯鯨歌',       n: 6,  grav: -1 },
@@ -35,7 +35,7 @@ arcVfx2Defer(function () {
     mushqueen:   { c: 0xe070b0, e: 0xffe0f4, d: 0x24081a, ch: '菇', sh: 'bubble',  gr: 4, runes: '孢子女皇之舞',       n: 6,  grav: -2 },
     sporewarden: { c: 0x40b8a0, e: 0xd0fff0, d: 0x061e18, ch: '孢', sh: 'smoke',   gr: 4, runes: '萬孢歸一菌絲',       n: 8,  grav: -2 },
     drumbeast:   { c: 0xd84a3a, e: 0xffe0a0, d: 0x200806, ch: '鼓', sh: 'spark',   gr: 0, runes: '雷神鼓陣咚咚',       n: 8,  grav: 5 },
-    skywarden:   { c: 0xd8e4f0, e: 0xffffff, d: 0x18202a, ch: '羽', sh: 'feather', gr: 1, runes: '天穹裂羽長風',       n: 9,  grav: -0.5 },
+    skywarden:   { c: 0x4a90d8, e: 0xb8e0ff, d: 0x18202a, ch: '羽', sh: 'feather', gr: 1, runes: '天穹裂羽長風',       n: 9,  grav: -0.5 },
     owlsage:     { c: 0x5a5ad0, e: 0xe0e0ff, d: 0x0a0a24, ch: '智', sh: 'star',    gr: 5, runes: '星辰預言夜梟',       n: 7,  grav: -0.5 },
     starwarden:  { c: 0x7a50e0, e: 0xf0e0ff, d: 0x08041c, ch: '星', sh: 'star',    gr: 5, runes: '群星墜落銀河',       n: 10, grav: 1 },
     prismdragon: { c: 0xf0a0ff, e: 0xffffff, d: 0x1a0a24, ch: '虹', sh: 'shard',   gr: 5, runes: '曙光審判七彩稜鏡',   n: 7,  grav: 1 },
@@ -50,7 +50,7 @@ arcVfx2Defer(function () {
     return t;
   };
   const low = () => X.tier() === 'low', high = () => X.tier() === 'high';
-  const eh = e => 0.6 + (e.r || 1) * 0.9;        // 身體中心高度
+  const eh = e => e._fitY || (0.6 + (e.r || 1) * 0.9);        // 身體中心高度(0.99:04x 挑出來修的那幾隻用模型真正的中心)
   const R = e => (e.r || 1.2);
   const alive = e => e && e.hp > 0 && ArcGame.enemies && ArcGame.enemies.indexOf(e) >= 0;
   const follow = e => () => (alive(e) ? { x: e.x, z: e.z } : null);

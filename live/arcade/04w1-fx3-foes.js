@@ -37,7 +37,10 @@ arcVfx2Defer(function () {
   let bT = 0, bN = 0;
   K.budget = (n) => { const t = K.now(); if (t - bT > 1 || t < bT) { bT = t; bN = 0; } const cap = { low: 18, mid: 40, high: 80 }[X.tier()]; if (bN + (n || 1) > cap) return false; bN += n || 1; return true; };
   K.alive = e => e && e.hp > 0 && G.enemies && G.enemies.indexOf(e) >= 0;
-  K.eh = e => 0.5 + (e.r || 0.5) * 0.9;
+  /* 0.99:04x-mon-fit 挑出來修的那幾隻(會飛的)用模型真正的身體中心,特效才不會落在身體下面 */
+  K.eh = e => e._fitY || (0.5 + (e.r || 0.5) * 0.9);
+  /* 原本寫死在 0.6~0.8 高的那幾種(書頁、羽毛、齒輪、槍口):有量過中心的怪跟著抬高 */
+  K.my = (e, y) => (e._fitY ? Math.max(y, e._fitY - 0.1) : y);
   /* 舊引擎粒子(有齒輪、葉子、花瓣、墨滴、書頁、雪花、六角這些形狀) */
   K.cells = (x, y, z, o) => {
     if (!V.emit) return;
@@ -177,11 +180,11 @@ arcVfx2Defer(function () {
     splash: (e, s) => { K.decal(e.x, e.z, e.r * 2, 3, { c: 0x3a8ad8, e: 0xd0f0ff, d: 0x041a2a, life: 1.4 }); K.cells(e.x, 0.2, e.z, { cell: 'drop', c: 0xd0f0ff, c1: 0x3a8ad8, n: 14, speed: 2.6, up: 3, size: 0.25, grav: 9 }); },
     gears: (e, s) => { K.cells(e.x, 0.6, e.z, { cell: 'gear', c: s.c, c1: s.e, n: 8, speed: 2, up: 2, size: 0.4, grav: 6 }); K.burst(e.x, 0.5, e.z, { c: 0xffe0a0, c1: 0xff8030, shape: 'spark', n: 14, speed: 3.5, life: 0.35, stretch: 1.2 }); K.cells(e.x, 0.8, e.z, { cell: 'smoke', c: 0xe8e8f0, c1: 0x606070, n: 4, speed: 0.6, up: 1.4, size: 0.6, grav: -0.5, alpha: 0.45 }); },
     roots: (e, s) => { K.decal(e.x, e.z, e.r * 2.4, 0, { c: 0x3a2418, e: 0xc04a9a, d: 0x0a0604, life: 1.8 }); if (!K.low()) X.spikes(X.circlePts(e.x, e.z, e.r * 1.2, 6, R()), { c: 0x3a5a28, e: 0xc04a9a, h: 0.9, r: 0.08, life: 0.9, vein: 0.3, dust: 0x4a3020 }); K.cells(e.x, 0.6, e.z, { cell: 'petal', c: s.c, c1: s.e, n: 10, speed: 2, up: 2, size: 0.3, grav: 2 }); },
-    cloud: (e, s) => { K.cells(e.x, K.eh(e) + 0.4, e.z, { cell: 'cloud', c: 0xe8ecf4, c1: 0x7a8090, n: 8, speed: 1.2, up: 0.3, size: 0.9, grav: 0, alpha: 0.55 }); K.burst(e.x, K.eh(e), e.z, { c: 0xffffff, c1: 0x9ab8ff, shape: 'spark', n: 10, speed: 4, life: 0.25, stretch: 2 }); },
-    gust: (e, s) => { K.ring(e.x, e.z, e.r * 2.4, { c: s.c, e: s.e, I: 0.9, w: 0.05 }); K.cells(e.x, 0.8, e.z, { cell: 'feather', c: s.e, c1: s.c, n: 8, speed: 2.6, up: 1, size: 0.35, grav: 0.8 }); },
-    pages: (e, s) => { K.frags(e.x, 0.8, e.z, Object.assign({ n: 6, up: 2.4, speed: 2, s: 0.28, grav: 4, life: 1.2 }, s.fk)); K.cells(e.x, 0.8, e.z, { cell: 'card', c: 0xfff4d8, c1: s.c, n: 8, speed: 2, up: 1.4, size: 0.4, grav: 1.2 }); },
+    cloud: (e, s) => { K.cells(e.x, K.eh(e) + (e._fitY ? 0 : 0.4), e.z, { cell: 'cloud', c: 0xb8c4d8, c1: 0x5a6478, n: 8, speed: 1.2, up: 0.3, size: 0.9, grav: 0, alpha: 0.55 }); K.burst(e.x, K.eh(e), e.z, { c: 0xffffff, c1: 0x9ab8ff, shape: 'spark', n: 10, speed: 4, life: 0.25, stretch: 2 }); },
+    gust: (e, s) => { K.ring(e.x, e.z, e.r * 2.4, { c: s.c, e: s.e, I: 0.9, w: 0.05 }); K.cells(e.x, K.my(e, 0.8), e.z, { cell: 'feather', c: s.e, c1: s.c, n: 8, speed: 2.6, up: 1, size: 0.35, grav: 0.8 }); },
+    pages: (e, s) => { K.frags(e.x, K.my(e, 0.8), e.z, Object.assign({ n: 6, up: 2.4, speed: 2, s: 0.28, grav: 4, life: 1.2 }, s.fk)); K.cells(e.x, K.my(e, 0.8), e.z, { cell: 'card', c: 0xfff4d8, c1: s.c, n: 8, speed: 2, up: 1.4, size: 0.4, grav: 1.2 }); },
     ink: (e, s) => { K.decal(e.x, e.z, e.r * 2.4, 4, { c: 0x1a1a3a, e: 0x8a80ff, d: 0x000000, life: 1.8 }); K.cells(e.x, 0.3, e.z, { cell: 'ink', c: 0x2a2a4a, c1: 0x000000, n: 10, speed: 2.4, up: 2.4, size: 0.4, grav: 8 }); },
-    prism: (e, s) => { K.frags(e.x, 0.4, e.z, Object.assign({ n: 6, up: 3, speed: 1.6, s: 0.14, life: 0.9 }, s.fk)); for (let i = 0; i < 7; i++) K.burst(e.x, K.eh(e), e.z, { c: RAINBOW[i], c1: 0xffffff, shape: 'shard', n: 3, speed: 3, life: 0.5, a: i / 7 * TAU, spread: 0.6, el: 0.3 }); },
+    prism: (e, s) => { K.frags(e.x, K.my(e, 0.4), e.z, Object.assign({ n: 6, up: 3, speed: 1.6, s: 0.14, life: 0.9 }, s.fk)); for (let i = 0; i < 7; i++) K.burst(e.x, K.eh(e), e.z, { c: RAINBOW[i], c1: 0xffffff, shape: 'shard', n: 3, speed: 3, life: 0.5, a: i / 7 * TAU, spread: 0.6, el: 0.3 }); },
     twin: (e, s) => { K.rise(e.x, e.z, e.r * 1.4, { c: s.e, c1: s.c, shape: 'star', size: 0.1, n: 14, up: 2.2 }); K.ring(e.x, e.z, e.r * 2, { c: s.c, e: s.e, I: 1 }); }
   };
   /* ── 倒下:每一種自己的消散方式 ── */
@@ -219,15 +222,15 @@ arcVfx2Defer(function () {
       if (st != null && !K.low()) K.decal(a.x + Math.sin(a.ang) * a.len * 0.5, a.z + Math.cos(a.ang) * a.len * 0.5, Math.max(0.5, a.w * 0.6), st, { h: a.len, rot: a.ang, c: s.c, e: s.e, d: s.d, life: (a.dur || 1) + 0.6, I: 0.7, hold: 0.7 });
       K.gather(e.x, K.eh(e), e.z, 1.6, { c: s.e, c1: colOf(s), shape: s.sh, n: 12, life: 0.4, I: 1 });
       if (e.type === 'brute') K.frags(e.x, 0.1, e.z, Object.assign({ n: 4, up: 2, speed: 1, s: 0.12, life: 0.7 }, s.fk));
-      if (e.type === 'galefalcon') K.cells(e.x, 1, e.z, { cell: 'feather', c: s.e, c1: s.c, n: 6, speed: 1.6, up: 0.6, size: 0.3, grav: 0.6 }); },
+      if (e.type === 'galefalcon') K.cells(e.x, K.my(e, 1), e.z, { cell: 'feather', c: s.e, c1: s.c, n: 6, speed: 1.6, up: 0.6, size: 0.3, grav: 0.6 }); },
     /* 遠程攻擊(enemyShot):槍口那一下是自己的材質 */
     shot: (e, s, a) => { if (!K.th(e, 0.25)) return;
       const mx = e.x + Math.sin(a.ang) * (e.r || 0.5), mz = e.z + Math.cos(a.ang) * (e.r || 0.5);
-      K.burst(mx, 0.75, mz, { c: s.e, c1: colOf(s), shape: s.sh, n: 8, speed: 3, a: a.ang, spread: 1.1, el: 0.2, life: 0.3, size: 0.07, I: 1.3 });
+      K.burst(mx, K.my(e, 0.75), mz, { c: s.e, c1: colOf(s), shape: s.sh, n: 8, speed: 3, a: a.ang, spread: 1.1, el: 0.2, life: 0.3, size: 0.07, I: 1.3 });
       if (e.type === 'archer') K.cells(mx, 0.8, mz, { cell: 'shard', c: 0xfff0d0, c1: 0x8a7a60, n: 3, speed: 1, up: 0.6, size: 0.18, grav: 6 });
       if (e.type === 'caster') K.glyph('咒', e.x, K.eh(e) + 0.6, e.z, { c: s.c, e: s.e, s: 0.55, life: 0.5 });
       if (e.type === 'windup' || e.type === 'gearspider') K.cells(mx, 0.8, mz, { cell: 'smoke', c: 0xe8e8f0, c1: 0x505060, n: 2, speed: 0.6, up: 1, size: 0.5, grav: -0.6, alpha: 0.4 });
-      if (e.type === 'bookmon') K.cells(mx, 0.8, mz, { cell: 'card', c: 0xfff4d8, c1: s.c, n: 2, speed: 1, up: 0.6, size: 0.3, grav: 1 });
+      if (e.type === 'bookmon') K.cells(mx, K.my(e, 0.8), mz, { cell: 'card', c: 0xfff4d8, c1: s.c, n: 2, speed: 1, up: 0.6, size: 0.3, grav: 1 });
       if (e.type === 'jelly') K.cells(mx, 0.8, mz, { cell: 'bubble', c: s.e, c1: s.c, n: 3, speed: 0.8, up: 0.8, size: 0.2, grav: -1 });
       if (e.type === 'chomper') K.cells(mx, 0.8, mz, { cell: 'petal', c: s.c, c1: s.e, n: 3, speed: 1.4, up: 0.6, size: 0.25, grav: 2 }); },
     /* 爆炸(boom):爆裂菇蕈狀雲、影刺客影爆 */
@@ -285,7 +288,7 @@ arcVfx2Defer(function () {
   if (typeof bai0 === 'function') G.bossAI = function (e) { const p = actor; actor = e; try { return bai0.apply(this, arguments); } finally { actor = p; } };
   const foeNow = () => (actor && !actor.boss ? actor : null);
   let play = (id, e, a) => { const s = spOf(e); if (!s) return; const k = id.split('.')[2]; const f = k === 'spawn' ? SPAWN[s.spawn] : k === 'death' ? DIE[s.die] : ACT[k]; if (!f) return;
-    if (k === 'spawn') { K.stamp(s.ch, e.x, e.z, (e.r || 0.5) * 1.5, { c: s.c, e: s.e, life: 1.2, I: 1.1 }); K.burst(e.x, K.eh(e), e.z, { c: s.e, c1: s.c, shape: s.sh === 'smoke' ? 'dot' : s.sh, n: 12, speed: 2.6, life: 0.5, size: 0.09, I: 1.6 }); }
+    if (k === 'spawn') { K.stamp(s.ch, e.x, e.z, (e.r || 0.5) * 1.5, { c: s.c, e: e._fitStamp ? s.c : s.e, life: 1.2, I: 1.1 * (e._fitStamp || 1) }); K.burst(e.x, K.eh(e), e.z, { c: s.e, c1: s.c, shape: s.sh === 'smoke' ? 'dot' : s.sh, n: 12, speed: 2.6, life: 0.5, size: 0.09, I: 1.6 }); }
     if (k === 'death') { K.burst(e.x, K.eh(e), e.z, { c: K.hot(s.c), c1: s.c, shape: 'spark', n: 10, speed: 4.5, life: 0.35, size: 0.08, I: 2, stretch: 1.2 }); }
     if (k === 'spawn' || k === 'death') f(e, s); else f(e, s, a || {}); F.played(id); };
   const play0 = play;

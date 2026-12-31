@@ -20,7 +20,7 @@ arcVfx2Defer(function () {
   const THEME = (ArcBossKit.vfx && ArcBossKit.vfx.THEME) || {};
   const T = e => { const t = Object.assign({ c: 0xb04acd, e: 0xffd0ff, d: 0x14061e, ch: '王', sh: 'rune', gr: 4, runes: 'ᚠᚢᚦᚨᚱᚲ', n: 8 }, THEME[e.type] || {}); return t; };
   const Rb = e => e.r || 1.3;
-  const eh = e => 0.6 + Rb(e) * 0.9;
+  const eh = e => e._fitY || (0.6 + Rb(e) * 0.9);   // 0.99:04x 挑出來修的那幾隻用模型真正的中心
   const big = e => (e.def && e.def.gate) || ['whale', 'clockmaster', 'mushqueen', 'drumbeast', 'owlsage', 'prismdragon'].includes(e.type);
   const myth = e => e.type === 'chaostrue';
   const KS = e => myth(e) ? 1.6 : big(e) ? 1.25 : 1;
@@ -55,21 +55,28 @@ arcVfx2Defer(function () {
       K.gather(e.x, eh(e), e.z, Rb(e) * 3, { c: t.e, c1: t.c, shape: 'rune', n: 30, life: 0.6, swirl: 5, I: 1.4 });
       if (props()) orbitCrystals(e, half(7), t.c, t.e, 2.2 * k);
     },
-    /* 水柱 + 三圈漣漪 + 水花 */
+    /* 水柱 + 三圈漣漪 + 水花(0.99:原本一根粗水柱從鯨王身上衝出來,整隻被蓋住;改成五根細的繞著牠噴) */
     whale: (e, k, t) => {
       for (let i = 0; i < 3; i++) X.later(i * 0.18, () => K.ring(e.x, e.z, Rb(e) * (2 + i) * k, { c: 0x2a8ad8, e: 0xc8f4ff, I: 1.1, life: 0.7, w: 0.05 }));
-      if (props() && K.budget(1)) X.pillar(e.x, e.z, Rb(e) * 0.6, 4.5 * k, { c: 0x2a8ad8, e: 0xc8f4ff, I: 0.8, life: 1.1, grow: 0.3, widen: 0.6, top: 0.6, core: 0.3 });
+      if (props()) { const n = half(5); for (let i = 0; i < n; i++) X.later(i * 0.07, () => { if (!K.budget(1)) return; const a = (i + 0.5) / n * TAU + Math.PI, r = Rb(e) * 1.9 * k, x = e.x + Math.sin(a) * r, z = e.z + Math.cos(a) * r;
+        X.pillar(x, z, Rb(e) * 0.2, 3.4 * k, { c: 0x2a8ad8, e: 0xc8f4ff, I: 0.8, life: 1.1, grow: 0.3, widen: 0.6, top: 0.6, core: 0.3 });
+        K.cells(x, 1.8, z, { cell: 'drop', c: 0xd0f0ff, c1: 0x2a6ab0, n: 5, speed: 1.8, up: 3, size: 0.26, grav: 9 }); }); }
       K.cells(e.x, 2.5, e.z, { cell: 'drop', c: 0xd0f0ff, c1: 0x2a6ab0, n: 24, speed: 3.5, up: 3, size: 0.3, grav: 9, jit: 1 });
       K.decal(e.x, e.z, Rb(e) * 2.6 * k, 3, { c: 0x2a8ad8, e: 0xc8f4ff, d: 0x04182a, life: 2 });
     },
-    /* 一口巨鐘從天而降,落地鐘聲環 */
+    /* 巨鐘從天而降,落地鐘聲環(0.99:原本一口大鐘直接罩在 Boss 身上;改成左右各一口,落地後往兩邊晃) */
     bellwarden: (e, k, t) => {
       if (props()) {
-        const mat = K.mat('gold', { c: 0xb08840, e: 0xfff0b0 }), g = new THREE.Group();
-        const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 1.25, 1.9, 24, 1, true), mat); bell.position.y = 0.95; g.add(bell);
-        const lip = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.1, 8, 28), mat); lip.rotation.x = Math.PI / 2; g.add(lip);
-        const top = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 8, 0, TAU, 0, Math.PI / 2), mat); top.position.y = 1.9; g.add(top);
-        pop(g, 1.6, (tt) => { const f = X.ease.in(X.seg(tt, 0, 0.4)); g.position.set(e.x, 5 - f * 5 + 0.05, e.z); g.rotation.y = tt * 0.6; if (tt > 0.4 && !g.userData.hit) { g.userData.hit = 1; for (let i = 0; i < 3; i++) X.later(i * 0.22, () => K.ring(e.x, e.z, Rb(e) * (2.2 + i * 1.1) * k, { c: t.c, e: t.e, I: 1.2, life: 0.7 })); X.shake && X.shake(0.2); } }, { s: k * 1.05 });
+        const mat = K.mat('gold', { c: 0xc87a1c, e: 0xffd070 });
+        [-1, 1].forEach(sd => {
+          const g = new THREE.Group(), bl = new THREE.Group(); g.add(bl);
+          const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 1.1, 1.7, 24, 1, true), mat); bell.position.y = -0.85; bl.add(bell);
+          const lip = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.1, 8, 28), mat); lip.rotation.x = Math.PI / 2; lip.position.y = -1.7; bl.add(lip);
+          const top = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 8, 0, TAU, 0, Math.PI / 2), mat); bl.add(top);
+          bl.position.y = 1.8;
+          pop(g, 1.8, (tt) => { const f = X.ease.in(X.seg(tt, 0, 0.4)), t2 = Math.max(0, tt - 0.4); g.position.set(e.x + sd * Rb(e) * 2.5, 5 - f * 4.6, e.z + 0.3); bl.rotation.z = sd * Math.sin(t2 * 9) * 0.38 * Math.exp(-t2 * 1.6);
+            if (tt > 0.4 && !g.userData.hit) { g.userData.hit = 1; K.burst(g.position.x, 0.4, g.position.z, { c: t.e, c1: t.c, shape: 'ring', n: 5, speed: 2, life: 0.6, size: 0.16 }); if (sd > 0) { for (let i = 0; i < 3; i++) X.later(i * 0.22, () => K.ring(e.x, e.z, Rb(e) * (2.2 + i * 1.1) * k, { c: t.c, e: t.e, I: 1.2, life: 0.7 })); X.shake && X.shake(0.2); } } }, { s: k * 0.85 });
+        });
       } else K.ring(e.x, e.z, Rb(e) * 2.6 * k, { c: t.c, e: t.e, I: 1.2 });
       K.burst(e.x, eh(e), e.z, { c: t.e, c1: t.c, shape: 'ring', n: 10, speed: 2.4, life: 0.8, size: 0.2 });
     },
@@ -83,13 +90,13 @@ arcVfx2Defer(function () {
         pop(g, 2, (tt) => { g.position.set(e.x, 0.15, e.z); mh.rotation.y = -tt * TAU * 0.9; hh.rotation.y = -tt * TAU * 0.08; }, { s: k });
       }
     },
-    /* 大小齒輪咬合轉動,蒸汽 */
+    /* 大小齒輪咬合轉動,蒸汽(0.99:齒輪原本是整片翻跟斗、還插進身體;改成站在背後照自己的軸轉) */
     mechwarden: (e, k, t) => {
       if (props()) {
-        const mat = K.mat('gold', { c: 0xa07830, e: 0xffd080 });
-        [[0, 1.5, 1.2, 1], [1.6, 1.0, 0.75, -1.6], [-1.5, 1.1, 0.8, -1.5]].slice(0, K.high() ? 3 : 2).forEach(([dx, dy, r, sp]) => {
+        const mat = K.mat('gold', { c: 0xb8641a, e: 0xffb050 });
+        [[0, 2.5, 1.5, 1], [2.1, 1.3, 0.95, -1.6], [-2.0, 1.4, 1.0, -1.5]].slice(0, K.high() ? 3 : 2).forEach(([dx, dy, r, sp]) => {
           const g = gear(r, mat); g.rotation.x = Math.PI / 2;
-          pop(g, 1.9, (tt) => { g.position.set(e.x + dx * k, dy * k + Rb(e) * 0.6, e.z - 0.6); g.rotation.z = tt * sp * 2.4; }, { s: k });
+          pop(g, 1.9, (tt) => { g.position.set(e.x + dx * k, dy * k + Rb(e) * 0.6, e.z - 1.5); g.rotation.y = tt * sp * 2.4; }, { s: k });
         });
       }
       K.cells(e.x, 1.6, e.z, { cell: 'smoke', c: 0xf0f0f4, c1: 0x606070, n: 10, speed: 1.6, up: 2, size: 1, grav: -0.6, alpha: 0.5 });
@@ -128,11 +135,11 @@ arcVfx2Defer(function () {
     /* 身後展開一對巨羽 + 風環 */
     skywarden: (e, k, t) => {
       if (props() && K.budget(1)) {
-        const w = X.wings({ c: 0xc8d8ea, e: 0xe8f0ff, I: 0.85, n: K.high() ? 13 : 9, span: 5 * k });
+        const w = X.wings({ c: 0x5a9ae0, e: 0xb8dcff, I: 0.7, n: K.high() ? 13 : 9, span: 5 * k });
         w.userData.mats = [w.mat];
-        X.put(w, 2.2, (kk, tt) => { w.position.set(e.x, eh(e) + 0.4, e.z - 0.5); X.faceCam(w); const op = X.ease.out(X.seg(tt, 0, 0.5)); w.flap(0.3 + Math.sin(tt * 5) * 0.25 * op, (1 - op) * 1.2); w.mat.uniforms.uA.value = op * (1 - X.seg(kk, 0.8, 1)); });
+        X.put(w, 2.2, (kk, tt) => { w.position.set(e.x, eh(e) + 0.4, e.z - 1.6); X.faceCam(w); const op = X.ease.out(X.seg(tt, 0, 0.5)); w.flap(0.3 + Math.sin(tt * 5) * 0.25 * op, (1 - op) * 1.2); w.mat.uniforms.uA.value = op * (1 - X.seg(kk, 0.8, 1)); });
       }
-      for (let i = 0; i < 2; i++) X.later(i * 0.2, () => K.ring(e.x, e.z, Rb(e) * (2.6 + i) * k, { c: t.c, e: 0xffffff, I: 1, w: 0.04, life: 0.7 }));
+      for (let i = 0; i < 2; i++) X.later(i * 0.2, () => K.ring(e.x, e.z, Rb(e) * (2.6 + i) * k, { c: t.c, e: t.e, I: 1, w: 0.04, life: 0.7 }));
       K.cells(e.x, 2, e.z, { cell: 'feather', c: 0xffffff, c1: t.c, n: 22, speed: 4, up: 1.4, size: 0.45, grav: 0.6, jit: 1.5 });
     },
     /* 星座:頭頂一圈星點,彼此連線 */
@@ -143,12 +150,12 @@ arcVfx2Defer(function () {
       if (props()) pts.forEach((p, i) => { const q = pts[(i + 2) % n]; X.later(0.5 + i * 0.05, () => { if (X.bolt && K.budget(1)) X.bolt(p, q, { c: t.c, core: 0xffffff, w: 0.03, life: 1.1, jag: 0.02, branches: 0 }); }); });
       K.stamp('智', e.x, e.z, Rb(e) * 2 * k, { c: t.c, e: t.e, life: 1.8 });
     },
-    /* 星門光環立起 + 墜星 */
+    /* 星門光環立起 + 墜星(0.99:光環原本繞著直軸轉,一直從 Boss 身上掃過去;改成立在背後當光輪,只在自己的平面裡轉) */
     starwarden: (e, k, t) => {
       if (props() && K.budget(1)) {
         const m = X.energy({ c: t.c, e: t.e, I: 1.2, rim: 1.2, core: 0.5, flow: 3, band: 0.8 });
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(Rb(e) * 1.8 * k, 0.16, 10, 48), m);
-        X.put(ring, 2, (kk, tt) => { ring.position.set(e.x, eh(e) + 0.5, e.z + 0.2); ring.rotation.y = tt * 0.8; ring.scale.setScalar(X.ease.back(X.seg(tt, 0, 0.4)) + 0.001); m.uniforms.uA.value = 1 - X.seg(kk, 0.75, 1); });
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(Rb(e) * 2.1 * k, 0.12, 10, 56), m);
+        X.put(ring, 2, (kk, tt) => { ring.position.set(e.x, eh(e) + 0.7, e.z - 1.7); ring.rotation.z = tt * 0.8; ring.scale.setScalar(X.ease.back(X.seg(tt, 0, 0.4)) + 0.001); m.uniforms.uA.value = 1 - X.seg(kk, 0.75, 1); });
       }
       const n = half(8);
       for (let i = 0; i < n; i++) X.later(0.2 + i * 0.1, () => { const a = R() * TAU, r = Rb(e) * rnd(1.5, 3.2) * k, x = e.x + Math.sin(a) * r, z = e.z + Math.cos(a) * r;

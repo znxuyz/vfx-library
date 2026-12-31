@@ -576,7 +576,7 @@ arcVfx2Defer(() => {
     K.shake = (s) => { const G = V.G; if (G) G.shake = Math.max(G.shake || 0, s); };
     K.stop = (d) => { if (V.hitstop) D.draw(() => V.hitstop(d || 0.05, 0.85)); };
     /* 敵人身上的高度(打在胸口) */
-    K.eh = (e) => 0.55 + (e && e.r ? e.r * 0.6 : 0.3);
+    K.eh = (e) => (e && !e.boss && e._fitY > 1.2) ? e._fitY : 0.55 + (e && e.r ? e.r * 0.6 : 0.3);   // 0.99:會飛的怪(04x)打在牠身上,不要打在下面的空氣
     /* 跟著某隻怪(鎖定):怪死了或不見了就回 null */
     K.trackE = (e) => () => (e && e.hp > 0 && V.G && V.G.enemies.indexOf(e) >= 0 ? { x: e.x, z: e.z } : null);
     /* 導演自己排的延遲:跑的時候也要開著閘門(不然會被自己的閘門擋掉) */

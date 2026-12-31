@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>秘儀地城 · 怪物模型修改前後</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0b16;color:#efeaff;font:16px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+main{max-width:980px;margin:0 auto}
+h1{font-size:21px;margin:14px 0 4px;text-wrap:balance}
+h2{font-size:18px;margin:26px 0 6px}
+p{margin:0 0 10px;color:#c4bddc}
+a{color:#ffcf70}
+.bar{position:sticky;top:0;z-index:5;background:#0d0b16f2;padding:8px 0;display:flex;gap:6px;flex-wrap:wrap}
+.seg{display:flex;background:#211d31;border:1px solid #3a3456;border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;color:inherit;background:none;border:0;min-height:44px;padding:0 13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#ffb020;color:#1b1306;font-weight:700}
+button:focus-visible,a:focus-visible{outline:2px solid #ffcf70;outline-offset:2px}
+.list{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.card{background:#16131f;border:1px solid #2d2944;border-radius:14px;overflow:hidden}
+.view{position:relative;aspect-ratio:2/1;overflow:hidden;background:#0a0811}
+.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+body[data-v=a] .view,body[data-v=b] .view{aspect-ratio:1/1}
+body[data-v=a] .view video{width:200%}
+body[data-v=b] .view video{width:200%;left:-100%}
+.tag{position:absolute;bottom:8px;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;background:#000a}
+.tag.a{left:8px;color:#d8d2f0}.tag.b{left:calc(50% + 8px);color:#ffcf70}
+body[data-v=a] .tag.b,body[data-v=b] .tag.a{display:none}
+body[data-v=b] .tag.b{left:8px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#a9a2c4;font-size:14px;text-align:center;padding:12px}
+.tx{padding:10px 13px 13px}
+.tx h3{margin:0 0 4px;font-size:17px}
+.tx h3 small{font-weight:400;color:#a9a2c4;font-size:13px;margin-left:6px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:15px}
+dt{color:#a9a2c4}dd{margin:0}
+.keep{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:6px 0 14px;list-style:none}
+.keep li{background:#16131f;border:1px solid #2d2944;border-radius:99px;padding:3px 12px;font-size:15px}
+</style>
+</head>
+<body data-v="ab">
+<main>
+<h1>怪物模型修改前後</h1>
+<p>35 隻怪和 Boss 都配上現在的特效看過，16 隻有調整，19 隻保留。模型還是你做的那一份，沒有換掉。</p>
+<div class="bar">
+  <div class="seg" role="group" aria-label="看法" id="v"><button data-v="ab" aria-pressed="true">並排</button><button data-v="a" aria-pressed="false">修改前</button><button data-v="b" aria-pressed="false">修改後</button></div>
+  <div class="seg" role="group" aria-label="速度" id="s"><button data-s="1" aria-pressed="true">原速</button><button data-s="0.4" aria-pressed="false">慢動作</button></div>
+</div>
+<h2>小怪</h2>
+<p>影片依序是出場、攻擊、被打到、倒下。</p>
+<div class="list" id="foe"></div>
+<h2>Boss</h2>
+<p>影片依序是待機、蓄力、必殺技、進入第二階段。只有一個階段的 Boss,最後一段是待機或一般出招。</p>
+<div class="list" id="boss"></div>
+<h2>保留的 19 隻</h2>
+<ul class="keep" id="keep"></ul>
+<p>影片是在雲端瀏覽器用遊戲本身錄的(高畫質),不是 iPhone 或 iPad 上錄的。每一招都可以到<a href="fx.html?cat=boss">特效總庫</a>單獨播放。</p>
+</main>
+<script>
+(() => {
+  const ART = 'https://guardian-art.znxuyz103111.workers.dev/arcade/fit/';
+  const FOE = [
+    ['shade', '影刺客', '身體被洗成灰色，跟紫色的影子特效接不起來', '找回暗紫色，加紫色邊光，眼睛發紅光'],
+    ['lavaslug', '熔岩蛞蝓', '蓋著一層灰，熔岩紋路偏粉紅', '紋路換回橘紅色，會一明一暗'],
+    ['gearspider', '齒輪砲蛛', '黃銅變成灰的，個子小，被地上的大字蓋住', '黃銅色回來了，放大兩成，地上的字調暗'],
+    ['thundercloud', '雷雲寶寶', '飄在空中，特效卻落在腳下', '特效對準身體，雲朵不再過白'],
+    ['galefalcon', '疾風隼', '飛在空中，羽毛和風從地上冒出來', '特效跟著身體，顏色亮一點'],
+    ['bookmon', '飛書怪', '太小，一出招就被特效蓋掉', '放大七成五，書頁和紫光圍著牠'],
+    ['prismling', '稜鏡精靈', '碎片落在身體下面，臉上過亮', '特效對準身體，亮度收一點']
+  ];
+  const BOSS = [
+    ['knight', '霧影騎士', '盔甲整片灰紫，看不出層次', '盔甲分得出明暗，加藍色邊光'],
+    ['whale', '潮汐鯨王', '放必殺技時，一根大水柱把牠整隻蓋住', '改成五根細水柱繞著牠噴'],
+    ['bellwarden', '沉鐘守門者', '身上發灰，大鐘直接罩在牠身上', '銅鐘顏色回來了，改成左右各落下一口鐘'],
+    ['clockmaster', '大鐘匠', '發灰，而且浮在半空', '黃銅色回來了，腳踩到地上'],
+    ['mechwarden', '萬機守門者', '發灰，齒輪會插進身體', '顏色回來了，齒輪移到背後轉'],
+    ['skywarden', '天穹守門者', '石拱門像橡皮一樣彎，白色羽翼疊在白色身體上', '石拱門不再彎，羽翼換成藍色、移到背後'],
+    ['starwarden', '星門守門者', '光環一直從身體中間掃過去', '光環立在背後，金邊亮起來'],
+    ['sporewarden', '孢林守門者', '第二階段整隻變粉紅', '第二階段換成牠自己的青綠色，其他沒動'],
+    ['chaostrue', '混沌守門者·真身', '身體軟軟地彎，第二階段整隻變粉紅', '身體站穩，第二階段換成紫色']
+  ];
+  const KEEP = ['霧魂', '骨弓手', '岩甲蟲', '咒術師', '爆裂菇', '霜翼蝠', '泡泡水母', '螺殼鐵蟹', '發條兵', '孢子蟾蜍', '紫藤食人花', '墨水羽筆偶', '光影雙子', '深淵樹妖', '混沌守門者', '菌菇女王', '雷鼓獸', '星辰鴞賢者', '曙光稜龍'];
+  const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+  let speed = 1;
+  /* 影片整段抓下來再播(iPhone 的 Safari 直接播遠端影片需要分段下載，圖庫不一定支援) */
+  const io = new IntersectionObserver(es => es.forEach(e => { const c = e.target; if (e.isIntersecting) { start(c); if (c._v) c._v.play().catch(() => {}); } else if (c._v) c._v.pause(); }), { rootMargin: '120px' });
+  async function start(c) {
+    if (c._on) return; c._on = 1; const ld = c.querySelector('.load');
+    try {
+      const r = await fetch(ART + c.dataset.k + '.mp4?v=1'); if (!r.ok) throw 0;
+      const v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', c.dataset.n + '修改前後的影片');
+      v.src = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'video/mp4' })); v.defaultPlaybackRate = v.playbackRate = speed;
+      c.prepend(v); c._v = v; v.onloadeddata = () => ld.remove(); v.play().catch(() => { v.controls = true; });
+    } catch (e) { c._on = 0; ld.textContent = '影片載不到，往上滑再滑回來會重試一次'; }
+  }
+  const put = (box, L, kind) => L.forEach(([k, n, why, fix]) => {
+    const c = el('article', 'card'), w = el('div', 'view'); w.dataset.k = k; w.dataset.n = n;
+    w.append(el('div', 'load', '影片載入中'), el('span', 'tag a', '修改前'), el('span', 'tag b', '修改後'));
+    const t = el('div', 'tx'), h = el('h3', '', n), d = el('dl');
+    d.append(el('dt', '', '原本'), el('dd', '', why), el('dt', '', '現在'), el('dd', '', fix)); t.append(h, d); c.append(w, t); $(box).append(c); io.observe(w);
+  });
+  put('foe', FOE); put('boss', BOSS); KEEP.forEach(n => $('keep').append(el('li', '', n)));
+  const seg = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(id).children].forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b.dataset); });
+  seg('v', d => { document.body.dataset.v = d.v; });
+  seg('s', d => { speed = +d.s; document.querySelectorAll('video').forEach(v => { v.playbackRate = speed; }); });
+})();
+</script>
+</body>
+</html>
