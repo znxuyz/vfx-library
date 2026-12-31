@@ -37,7 +37,8 @@
       const r = f.apply(this, arguments);
       if (!busy && this.P) {
         busy = true;
-        try { fn.apply(this, [r].concat([].slice.call(arguments))); } catch (e) { /* 特效出錯不影響遊戲 */ }
+        /* 特效 3.1(04w5~):這件遺物有自己的子彈 / 衝擊 / 地形樣子就交給它,不畫共用的遺物樣式 */
+        try { if (!(V.relicOwnFx && V.relicOwnFx(k, [].slice.call(arguments)))) fn.apply(this, [r].concat([].slice.call(arguments))); } catch (e) { /* 特效出錯不影響遊戲 */ }
         busy = false;
       }
       return r;

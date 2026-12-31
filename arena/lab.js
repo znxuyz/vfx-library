@@ -149,8 +149,11 @@
   const B = L.boss = { f: 3, phase: 1, last: null };
   let gate = null;
   function installGate() { const g = G(); if (g.bossAI && g.bossAI.__labGate) return; const f = g.bossAI; g.bossAI = function (e) { const q = gate; if (q && q.e === e && L.on) { if (q.frozen && !e.act) { e.face = Math.atan2(this.p.x - e.x, this.p.z - e.z); return; } if (q.basic) { e.kitOff = true; if (q.fired && !e.act) { q.frozen = true; q.basic = false; e.kitOff = false; return; } const s0 = e.step; const r = f.apply(this, arguments); if (e.step !== s0) q.fired = true; return r; } } return f.apply(this, arguments); }; g.bossAI.__labGate = true; }
+  /* 換到那一層的場地(地板、牆、燈光),看預警在每個地區的地板上清不清楚 */
+  let placed = 0;
+  function place(g, f) { const r = g.region(f); if (r === placed || !g.room) return; placed = r; try { g.floor = f; g.buildFloor(); g.clearArena(); g.buildRoom(); const im = g.floorImg && g.floorImg(r + 1); if (im && !im.complete) im.addEventListener('load', () => { if (placed === r && g.floor && g.region(g.floor) === r) g.buildRoom(); }, { once: true }); } catch (er) { console.warn('lab place', er); } }
   L.spawn = function (f, phase) {
-    hook(); installGate(); L.on = true; const g = G(), F3 = typeof ArcFx3 !== 'undefined' ? ArcFx3 : null;
+    hook(); place(G(), f); installGate(); L.on = true; const g = G(), F3 = typeof ArcFx3 !== 'undefined' ? ArcFx3 : null;
     P().stop(); P().clear(); P().freeze = false; g.floor = f; g.phase = 'fight'; g.p.x = 0; g.p.z = 2; (g.foeFx || []).slice().forEach(o => (o.meshes || []).forEach(m => g.removeMesh(m))); g.foeFx = []; g.hazards = []; g.later.length = 0; g.zones.forEach(z => { z.life = 0; });
     const on = F3 && F3.on; if (F3) F3.on = false; try { g.spawnBoss(g.floorKind(f)); } finally { if (F3) F3.on = on; }
     const e = g.boss; if (!e) return null; e._fxImmortal = true; e.cd = 99; if (e.spawn > 0) e.spawn = 0.01; e.x = 0; e.z = -4.5; if (e.mesh) e.mesh.position.set(e.x, 0, e.z); gate = { e, frozen: true };

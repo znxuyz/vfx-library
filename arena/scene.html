@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>秘儀地城 · 場地新舊對照</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0d0b16;color:#efeaff;font:15px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{padding:8px 10px 4px;display:grid;gap:6px}
+h1{font-size:17px;margin:0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+h1 a{color:#ffcf70;font-size:13px;font-weight:400}
+.seg{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
+.seg.row{gap:5px 14px;flex-wrap:wrap;overflow:visible}
+button{font:inherit;color:inherit;flex:none;background:#211d31;border:1px solid #3a3456;border-radius:99px;min-height:40px;padding:0 12px;cursor:pointer}
+button[aria-pressed=true]{background:#ffb020;color:#1b1306;font-weight:700;border-color:#ffb020}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 4px 4px;min-height:0;position:relative}
+main.one{grid-template-columns:1fr}
+.v{position:relative;border-radius:10px;overflow:hidden;background:#000}
+.v[hidden]{display:none}
+.v iframe{border:0;width:100%;height:100%;display:block;pointer-events:none}
+.v b{position:absolute;left:8px;top:8px;background:rgba(10,8,20,.75);border-radius:99px;padding:2px 12px;font-size:14px}
+#pad{position:absolute;inset:0;touch-action:none;cursor:grab}
+p{margin:0;color:#a9a2c4;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>場地新舊對照 <a href="fx.html">‹ 回特效總庫</a></h1>
+  <div class="seg" id="reg" role="group" aria-label="地區"></div>
+  <div class="seg" id="room" role="group" aria-label="房間"></div>
+  <div class="seg row"><span class="seg" id="tier" role="group" aria-label="畫質"></span><span class="seg" id="spot" role="group" aria-label="站哪裡"></span><span class="seg" id="side" role="group" aria-label="新舊"></span></div>
+  <p>在畫面上拖就會走動,兩邊同時走。這裡是真的地下城場地,不是影片;畫面太卡就選低畫質,或只看一邊。</p>
+</header>
+<main id="m"><div class="v" id="vo"><iframe title="以前的場地"></iframe><b>以前</b></div><div class="v" id="vn"><iframe title="現在的場地"></iframe><b>現在</b></div><div id="pad"></div></main>
+<script>
+(() => {
+  const $ = i => document.getElementById(i), Q = new URLSearchParams(location.search), wide = matchMedia('(min-width: 820px)').matches;
+  const REG = [['霧之迴廊', 5], ['霜之地窖', 15], ['熔火深層', 25], ['血影深淵', 35], ['沉沒水殿', 45], ['齒輪鐘樓', 55], ['菇菇毒沼', 65], ['雷霆天階', 75], ['星界書庫', 85], ['起源聖殿', 95]];
+  const ROOM = [['戰鬥房(門開著)', 'fight'], ['戰鬥房(門關著)', 'shut'], ['Boss 房', 'boss'], ['商店', 'shop'], ['事件', 'event'], ['營火', 'camp'], ['傳送門', 'portal'], ['起點', 'start']];
+  const SPOT = [['門口', [0, -12.5]], ['牆邊', [-13, -12]], ['中間', [0, 3]], ['角落', [22, 12]]];
+  const st = { f: +Q.get('f') || 5, room: Q.get('room') || 'fight', tier: Q.get('tier') || 'mid', x: 0, z: -12.5, side: Q.get('side') || (wide ? 'both' : 'new') };
+  const F = { old: $('vo').firstElementChild, new: $('vn').firstElementChild }, up = {};
+  const src = o => { const u = new URL('index.html', location.href); u.search = new URLSearchParams({ leg: 1, embed: 1, scene: 1, f: st.f, room: st.room, tier: st.tier, x: st.x, z: st.z, old: o }); ['dg'].forEach(k => Q.get(k) && u.searchParams.set(k, Q.get(k))); return u.href; };
+  const send = o => { for (const k of ['old', 'new']) if (up[k]) F[k].contentWindow.postMessage({ scene: o || { f: st.f, room: st.room, tier: st.tier, x: st.x, z: st.z, old: k === 'old' } }, '*'); };
+  const show = () => { const o = st.side !== 'new', n = st.side !== 'old'; $('vo').hidden = !o; $('vn').hidden = !n; $('m').classList.toggle('one', !(o && n)); if (o && !up.old) { up.old = 1; F.old.src = src(1); } if (n && !up.new) { up.new = 1; F.new.src = src(0); } };
+  const seg = (id, list, key, fn) => { const B = $(id); list.forEach(([t, v]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => { fn ? fn(v) : (st[key] = v); draw(); send(); const u = new URL(location.href); ['f', 'room', 'tier'].forEach(k => u.searchParams.set(k, st[k])); history.replaceState(null, '', u.href); }; b.dataset.v = v; B.append(b); }); const draw = () => [...B.children].forEach(b => b.setAttribute('aria-pressed', key ? String(st[key]) === b.dataset.v : false)); draw(); return draw; };
+  seg('reg', REG, 'f'); seg('room', ROOM, 'room', v => { st.room = v; if (/shop|event|camp|portal|start|boss/.test(v)) { st.x = 0; st.z = 5; } else { st.x = 0; st.z = -12.5; } });
+  seg('tier', [['低', 'low'], ['中', 'mid'], ['高', 'high']], 'tier'); seg('spot', SPOT, null, v => { st.x = v[0]; st.z = v[1]; });
+  seg('side', [['並排', 'both'], ['只看以前', 'old'], ['只看現在', 'new']], 'side', v => { st.side = v; show(); });
+  let d = null; const pad = $('pad'); pad.onpointerdown = e => { d = [e.clientX, e.clientY, st.x, st.z]; pad.setPointerCapture(e.pointerId); };
+  pad.onpointermove = e => { if (!d) return; const k = 24 / Math.max(300, pad.clientWidth / (st.side === 'both' ? 2 : 1)); st.x = Math.max(-25, Math.min(25, d[2] - (e.clientX - d[0]) * k)); st.z = Math.max(-16, Math.min(16, d[3] - (e.clientY - d[1]) * k)); send({ x: st.x, z: st.z }); };
+  pad.onpointerup = pad.onpointercancel = () => { d = null; }; show();
+})();
+</script>
+</body>
+</html>

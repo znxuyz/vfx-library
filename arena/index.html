@@ -197,6 +197,7 @@ body.lab .hd p{display:none}
     };
     window.__up0 = up0;
     window.__G = G;
+    if (Q.get('scene')) { document.body.classList.add('embed'); await load(SELF + 'scene-view.js?v=' + Date.now().toString(36).slice(0, 6)); return; }   // 場地對照(scene.html)
     if (EMBED) { embed(); hud(); return; }
     buildUI();
     setTimeout(() => { layout(); }, 300);

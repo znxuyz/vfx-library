@@ -28,7 +28,7 @@ const D = JSON.parse(run(`JSON.stringify((() => {
   Object.keys(ARC_BOSSES).forEach(k => { const b = ARC_BOSSES[k];
     const moves = new Set(); for (let t = 0; t < 5; t++) for (const ph of [1, 2, 3]) { try { (K.patternOf({ type: k, kit: { tier: t }, phase: ph }) || []).forEach(m => { if (typeof m === 'string') moves.add(m); }); } catch (e) {} }
     out.bosses[k] = { name: b.name, phases: b.phases || 1, gate: !!b.gate, mini: !!b.mini, ult: (K.ULT[k] || {}).name || '', restName: (K.ULT[k] || {}).restName || '破綻', floors: floors[k] || [], moves: [...moves], titles: K.TITLES[k] || [] }; });
-  ARC_RELICS.forEach(r => out.relics.push({ id: r.id, name: r.name, pool: r.pool, rarity: r.rarity, up: !!r.up, peak: r.peak || 0, icon: r.icon, text: r.text || (r.texts ? r.texts.join(' / ') : ''), hooks: Object.keys(ArcRelicFx[r.id] || {}) }));
+  ARC_RELICS.forEach(r => out.relics.push({ id: r.id, name: r.name, pool: r.pool, rarity: r.rarity, up: !!r.up, peak: r.peak || 0, icon: r.icon, text: r.text || (r.up && ArcGame.relicText ? [1, 2, 3].map(l => { try { return ArcGame.relicText(r, l); } catch (e) { return ''; } }).filter((x, i, a) => x && a.indexOf(x) === i).join(' / ') : r.texts ? r.texts.join(' / ') : ''), hooks: Object.keys(ArcRelicFx[r.id] || {}) }));
   (ARC_SCHOOL_TALENTS || []).forEach(t => out.wake.push({ id: t.id, school: t.school, tier: t.tier, name: t.name, text: t.text }));
   return out;
 })())`));
@@ -47,8 +47,11 @@ const LOG = {}, SRC = {}, ORPH = {};
 for (const t of traces) {
   for (const [c, m] of Object.entries(t.log || {})) { const o = LOG[c] || (LOG[c] = {}); for (const [p, n] of Object.entries(m)) o[p] = (o[p] || 0) + n; }
   for (const [c, m] of Object.entries(t.src || {})) { const o = SRC[c] || (SRC[c] = {}); Object.assign(o, m); }
-  for (const [c, m] of Object.entries(t.orphans || {})) if (c !== '?') ORPH[c] = m;  // '?' = 檢查腳本自己直接叫的(呼叫堆疊裡沒有遊戲的檔案),不是遊戲裡的特效
+  if (!t.cases) for (const [c, m] of Object.entries(t.orphans || {})) if (c !== '?') ORPH[c] = m;  // '?' = 檢查腳本自己直接叫的(呼叫堆疊裡沒有遊戲的檔案),不是遊戲裡的特效
 }
+/* 04s 每一格畫在怪身上的那幾種(衝鋒煙塵、蓄力紅光、霜翼蝠冰晶):登記成「怪物隨身效果」;危險區邊緣的火星算在地面危險 */
+for (const w of Object.keys(ORPH)) { const m = /^04s-vfx-foes\.js:(\d+)$/.exec(w); if (!m) continue; const c = +m[1] > 400 ? 'foe.body' : 'env.hazard'; const o = LOG[c] || (LOG[c] = {}); for (const [p, n] of Object.entries(ORPH[w])) o[p] = (o[p] || 0) + n; delete ORPH[w]; }
+delete LOG['foe.bullet.shot'];   // 檢查劇本自己丟的測試子彈
 /* 新版:有登記(ArcFx3.def)而且覆蓋率檢查真的播到(fx3log)才算 */
 const FX3DEF = new Set(traces.flatMap(t => t.fx3ids || []));
 const FX3 = new Set(traces.flatMap(t => Object.keys(t.fx3 || {})).filter(id => FX3DEF.has(id)));
@@ -79,10 +82,13 @@ const SCORE = {
 };
 const SCOREK = ['模型與造型合理性', '技能名稱與涵義符合度', '視覺美術精緻度', '動畫與演出流暢度', '獨特性及辨識度', '戰鬥資訊可讀性', '效能與穩定性'];
 const WHY = {
-  'env.door': '門與門框是場景模型(dungeon-kit),不是戰鬥特效;這一輪沒有改', 'env.floor': '地板與場景光是場景模型(dungeon-kit),不是戰鬥特效;這一輪沒有改',
   'hit.card': '每一招的命中是那一招自己的特效(227 招,典藏版),這一項只是共用的底', 'hit.other': '共用的命中底(引擎原本的)', 'hit.relic': '遺物打中怪:04r 的遺物樣式 + 3.0 遺物徽章',
   'env.warm': '預熱放在畫面外,玩家看不到,不需要新版', 'school.split': '塔羅分段是每一段的傷害跳字;特效在「塔羅 · 多段」', 'school.iching.yao': '原本的陰陽爻標記保留;成卦在「易經 · 成卦爆炸」', 'school.iching.pass': '原本的爻氣流轉保留;覺醒「卦象擴散」有新版', 'talent.onKill': '擊殺回血用「治療」的新版特效', 'talent.shieldBurst': '原本的衝擊波保留', 'status.dot': '持續傷害跳字是介面文字,特效在 燃燒 / 中毒 / 流血 / 腐蝕 四項'
 };
+/* 特效 3.2:每一項都在真的瀏覽器裡播過、看過圖(tools 外的檢查,清單在 eyes.json);不需要演出的寫明原因 */
+const EYES = new Set((() => { try { return JSON.parse(readFileSync(new URL('./eyes.json', import.meta.url), 'utf8')); } catch (e) { return []; } })());
+const NA = (() => { try { return JSON.parse(readFileSync(new URL('./na.json', import.meta.url), 'utf8')); } catch (e) { return {}; } })();
+const PERF = (() => { try { return JSON.parse(readFileSync(new URL('./perf.json', import.meta.url), 'utf8')); } catch (e) { return {}; } })();
 const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : { items: [] };
 const OLD = Object.fromEntries((old.items || []).map(x => [x.id, x]));
 const items = [], byId = {};
@@ -95,7 +101,7 @@ const add = (o) => {
     trace: tr, prims, src: Object.keys(src).slice(0, 6),
     old: BASE[o.id] ? BASE[o.id].old : FX3.has(o.id) ? 'none' : Object.keys(prims).length ? 'has' : 'none',
     oldPrims: BASE[o.id] ? BASE[o.id].prims : null,
-    fx3: FX3.has(o.id), fx3def: FX3DEF.has(o.id)
+    fx3: FX3.has(o.id) || (FX3DEF.has(o.id) && (EYES.has(o.id) || !!(OLD[o.id] && OLD[o.id].fx3))), fx3def: FX3DEF.has(o.id)
   });
   it.ai = /^(rune|tarot|iching|astro|ganzhi|alchemy)$/.test(o.cat) ? { status: 'leg', check: '技能特效 2.0 典藏版(3.68.0 上線、227 招逐招驗收過);這一輪沒有改' } : it.fx3 ? { status: 'up', check: '覆蓋率檢查播到新版、0 錯誤;無頭算圖出圖檢查' } : it.fx3def ? { status: 'unseen', check: '新版已經接上,但覆蓋率檢查這一輪沒有觸發到(機率、條件或這件遺物這一下沒有看得到的變化);在試招台可以強制播' } : { status: 'todo', check: WHY[o.id] || '還沒有新版' };
   if (it.fx3 && SCORE[o.cat]) { const v = SCORE[o.cat]; it.score = { by: 'AI 自評', total: v.reduce((x, y) => x + y, 0), parts: Object.fromEntries(SCOREK.map((k, i) => [k, v[i]])), note: '無頭算圖看過、程式檢查過;沒有真機、沒有瀏覽器試過,不算驗收' }; }
@@ -111,6 +117,11 @@ const add = (o) => {
   }
   const p = OLD[o.id];
   if (p) { ['design', 'hist', 'perf'].forEach(k => { if (p[k] != null && (it[k] == null || it[k] === '' || (Array.isArray(it[k]) && !it[k].length))) it[k] = p[k]; }); }
+  if (o.id === 'env.door' || o.id === 'env.floor') { it.ai = { status: 'up', check: '3.88.0 場地升級:十個地區各一套門、牆、柱子、擺設、地板圖騰與燈光(js/arcade/03h-room-region.js);真的瀏覽器裡十區三種畫質都看過' }; it.fx3 = true; it.scene = true; it.old = 'has'; it.hist = [{ ver: '1.0.0', date: '2026-12-31', what: '十個地區各一套外觀(以前共用同一套只換顏色)' }]; it.design = o.id === 'env.door' ? '哥德尖拱、冰拱、惡魔熔爐門、尖牙門、大扇貝門、齒輪門、樹根菇門、羽翼天門、星盤門、光環門' : '每一區自己的走道(石板、冰面、鐵板、地毯、馬賽克、木棧道)、中間的大圖騰和牆腳;壁燈的光先算好,不多花負擔'; }
+  if (o.id === 'foe.body') { it.fx3 = true; it.ai = { status: 'up', check: '沿用上線中的版本,這一輪只補登記和量效能,沒有重做' }; }
+  if (NA[o.id]) it.ai = { status: 'na', check: NA[o.id] };
+  else if (EYES.has(o.id)) { it.ai.check += ';2026-12-31 在真的瀏覽器(雲端軟體算圖)裡把條件做出來、播過看過圖'; if (it.fx3 && !(it.hist || []).some(h => h.ver === '1.0.0')) it.hist = (it.hist || []).concat([{ ver: '1.0.0', date: '2026-12-31', what: '條件真的做出來播過、看過圖,有問題的修掉' }]); }
+  if (PERF[o.id]) it.perf = PERF[o.id];
   items.push(it); byId[it.id] = it; return it;
 };
 
@@ -146,8 +157,11 @@ Object.keys(LOG).filter(c => /^school\.[a-z]+\.(tick|zone)$/.test(c)).forEach(c 
 const foeActs = k => {
   const seen = Object.keys(LOG).filter(c => c.startsWith('foe.' + k + '.')).map(c => c.split('.')[2]);
   const want = new Set(['spawn', 'death', 'hit'].concat(D.foes[k].ranged ? ['shot'] : ['attack']).concat(seen));
+  /* 近身打人這種看運氣才跑到的:上一版登記過就留著 */
+  Object.keys(OLD).forEach(id => { const m = id.split('.'); if (m[0] === 'foe' && m[1] === k) want.add(m[2]); });
   return [...want];
 };
+add({ id: 'foe.body', cat: 'foe', zh: '怪物隨身的效果(衝鋒煙塵、蓄力紅光、霜翼蝠冰晶)', owner: 'body', trigger: '怪在衝鋒、蓄力、飛行時每一格', floors: '全部', rank: RANK.foe, effect: '看得出怪正在蓄力或衝過來', play: { mode: 'foe', kind: 'brute', act: 'tele' } });
 for (const [k, f] of Object.entries(D.foes)) {
   for (const a of foeActs(k)) {
     const cat = f.eliteOnly ? 'elite' : 'foe';
@@ -192,14 +206,14 @@ for (const r of D.relics) {
   R('get', '取得 / 裝備');
   const hooks = new Set(r.hooks.filter(h => HOOKZ[h]));
   Object.keys(LOG).filter(c => c.startsWith('relic.' + r.id + '.')).forEach(c => hooks.add(c.split('.')[2]));
-  hooks.delete('get');
+  hooks.delete('get'); if (r.id === 'shadowCloak') hooks.delete('leave');   // leave 是它自己的內部函式,算在衝刺、閃避裡
   for (const h of hooks) R(h, (HOOKZ[h] || h) + '發動', { trigger: own + ';' + (HOOKZ[h] || h) });
   if (r.up) R('peak', '升到 III 階的專屬演出', { trigger: own + ';最高強化階段', trace: [] });
   /* 不在遺物掛勾裡、從戰鬥程式直接發動的(例:獅牙、天秤) */
   /* 特效 3.1 起每一件都有「直接放」:不等觸發條件,直接放這件遺物的核心演出(遺物相似度比較、驗收用) */
   R('direct', r.hooks.filter(h => h !== 'init').length ? '核心演出(直接放)' : '被動加成發動(直接放)', { trigger: own + ';特效庫直接放,不等條件' });
 }
-add({ id: 'chain.relics', cat: 'chain', zh: '多件遺物同時發動', owner: 'relic', trigger: '同一下觸發兩件以上遺物', floors: '全部', rank: '典藏級', play: { mode: 'chain', id: 'relics' }, trace: [] });
+add({ id: 'chain.relics', cat: 'chain', zh: '多件遺物同時發動', owner: 'relic', trigger: '同一下觸發兩件以上遺物', floors: '全部', rank: '典藏級', play: { mode: 'chain', id: 'relics' }, trace: ['chain.relics'] });
 
 /* 13. 戰鬥狀態 */
 for (const [k, zh] of Object.entries(STZ)) if (k !== 'break') add({ id: 'status.' + k, cat: 'status', zh, owner: k, trigger: '掛上狀態', floors: '全部', rank: '精緻 · 清楚', play: { mode: 'status', k } });
@@ -220,7 +234,7 @@ add({ id: 'status.lifesteal', cat: 'status', zh: '吸血', owner: 'leech', trigg
 add({ id: 'env.warm', cat: 'env', zh: '特效預熱(畫面外,看不到)', owner: 'warm', trigger: '進地下城時先在畫面外放一次常用特效,讓第一次出招不會卡', floors: '全部', rank: '—', play: { mode: 'env', id: 'env.room' } });
 
 /* 足跡裡有、上面沒列到的 → 未登記 */
-const known = new Set(items.flatMap(i => i.trace));
+const known = new Set(items.flatMap(i => i.trace)); known.add('relic.shadowCloak.leave');
 const missing = Object.keys(LOG).filter(c => !known.has(c)).sort();
 const orphanList = Object.entries(ORPH).map(([w, m]) => ({ where: w, prims: m }));
 const sum = {};

@@ -188,6 +188,8 @@ arcVfx2Defer(function () {
     const extra = owed.get(id) || 0; owed.delete(id);
     const P = poolOf(d), c = TIERC[tier] || P.c, big = Math.min(1.5, 1 + extra * 0.06);
     const id3 = 'relic.' + id + '.' + (hook || 'direct');
+    /* 特效 3.1(04w5~):這件遺物有自己的演出就用它的,不畫徽章 */
+    if (K.relicOwn) { let own = false; F.as(id3, () => { own = K.relicOwn(id, 'fire', { d, id, hook: hook || 'direct', tier, lv: R0 ? R0.lv : 1, big, quiet, a0: argNow[0], a1: argNow[1], a2: argNow[2] }); if (own) F.played(id3); }); if (own) { lastAny = null; return; } }
     F.as(id3, () => {
       const rec = medal(d, tier, { life: quiet ? 0.75 : [0, 0.95, 1.1, 1.35, 1.8][tier] || 1, s: (quiet ? 0.5 : 0.62 + tier * 0.05) * big });
       if (!rec) return;
@@ -208,10 +210,11 @@ arcVfx2Defer(function () {
 
   /* ── 拿到 / 升級 / 升到頂級 ── */
   function gain(id, lv0) {
-    const d = defOf(id), p = G.p; if (!d || !p || !F.on) return;
+    const d = defOf(id), p = G.p; if (!d || !p || !F.on || K.relicMute) return;
     const R0 = G.ownedRelic(id), lv = R0 ? R0.lv : 0, tier = tierOf(R0) || d.rarity || 1, P = poolOf(d), c = TIERC[tier] || P.c;
     const peak = d.up && lv >= 3 && lv0 != null && lv0 < 3, up = lv0 != null && lv > lv0;
     const id3 = 'relic.' + id + (peak ? '.peak' : '.get');
+    if (K.relicOwn) { let own = false; F.as(id3, () => { own = K.relicOwn(id, 'get', { d, id, hook: 'get', tier, lv, big: 1, peak, up, a0: null }); if (own) F.played(id3); }); if (own) return; }
     F.as(id3, () => {
       const rec = medal(d, tier, { life: peak ? 2.6 : 2, s: peak ? 1.05 : 0.9, drop: true });
       if (!rec) return;
@@ -238,11 +241,13 @@ arcVfx2Defer(function () {
   }
 
   /* ── 掛勾 ── */
-  let hookNow = null;
+  let hookNow = null, argNow = [];
+  /* 不在 emit 裡、由招式程式直接叫的那幾件:算回牠自己的時機 */
+  const LATE = { liCore: 'ember', kanVase: 'onShoot', gzKeRing: 'onCast' };
   const emit0 = G.emit;
-  G.emit = function (hook) { const h0 = hookNow; hookNow = hook; try { return emit0.apply(this, arguments); } finally { hookNow = h0; } };
+  G.emit = function (hook, a, b, c) { const h0 = hookNow, g0 = argNow; hookNow = hook; argNow = [a, b, c]; try { return emit0.apply(this, arguments); } finally { hookNow = h0; argNow = g0; } };
   const rf0 = G.relicFired;
-  G.relicFired = function (id, quiet) { const r = rf0.apply(this, arguments); try { fire(id, hookNow, quiet); } catch (er) { if (F.errs.length < 20) F.errs.push('relic ' + id + ': ' + ((er && er.message) || er)); } return r; };
+  G.relicFired = function (id, quiet) { const r = rf0.apply(this, arguments); try { fire(id, hookNow || LATE[id], quiet); } catch (er) { if (F.errs.length < 20) F.errs.push('relic ' + id + ': ' + ((er && er.message) || er)); } return r; };
   const ar0 = G.addRelic;
   G.addRelic = function (id) {
     const R0 = this.ownedRelic ? this.ownedRelic(id) : null, lv0 = R0 ? R0.lv : null;
@@ -262,6 +267,9 @@ arcVfx2Defer(function () {
     const hooks = Object.keys((typeof ArcRelicFx !== 'undefined' && ArcRelicFx[d.id]) || {}).filter(k => k !== 'init');
     hooks.concat(['direct']).forEach(h => F.def('relic.' + d.id + '.' + h, base + '翻出、浮在頭上再收進身體 + ' + mz + ';' + TZ[r1] + (d.up ? '(升級後框跟著換)' : '') + ';只改屬性的被動用小徽章、1.6 秒最多一次', (g) => fire(d.id, h, false)));
   });
+  K.relicDefs = (d) => d;
   F.def('chain.relics', '兩件遺物 0.3 秒內一起發動:兩枚徽章之間連一道金光、中間迸星');
   K.relicFire = fire; K.relicGain = gain;
+  /* 3.2(04wC):補放引擎沒算到的那一下,帶著那一下的對象(怪、子彈、地形) */
+  K.relicFireAt = (id, hook, quiet, a) => { const g0 = argNow; argNow = [a]; try { fire(id, hook, quiet); } finally { argNow = g0; } };
 });
