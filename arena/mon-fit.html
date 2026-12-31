@@ -51,11 +51,11 @@ dt{color:#a9a2c4}dd{margin:0}
 <p>影片依序是出場、攻擊、被打到、倒下。</p>
 <div class="list" id="foe"></div>
 <h2>Boss</h2>
-<p>影片依序是待機、蓄力、必殺技、進入第二階段。只有一個階段的 Boss,最後一段是待機或一般出招。</p>
+<p>影片依序是待機、蓄力、必殺技、進入第二階段。只有一個階段的 Boss，最後一段是待機或一般出招。</p>
 <div class="list" id="boss"></div>
 <h2>保留的 19 隻</h2>
 <ul class="keep" id="keep"></ul>
-<p>影片是在雲端瀏覽器用遊戲本身錄的(高畫質),不是 iPhone 或 iPad 上錄的。每一招都可以到<a href="fx.html?cat=boss">特效總庫</a>單獨播放。</p>
+<p>影片是在雲端瀏覽器用遊戲本身錄的(高畫質)，不是 iPhone 或 iPad 上錄的。每一招都可以到<a href="fx.html?cat=boss">特效總庫</a>單獨播放。</p>
 </main>
 <script>
 (() => {
@@ -88,11 +88,11 @@ dt{color:#a9a2c4}dd{margin:0}
   async function start(c) {
     if (c._on) return; c._on = 1; const ld = c.querySelector('.load');
     try {
-      const r = await fetch(ART + c.dataset.k + '.mp4?v=1'); if (!r.ok) throw 0;
+      const r = await fetch(ART + c.dataset.k + '.mp4?v=2', c._try ? { cache: 'reload' } : {}); if (!r.ok) throw 0;
       const v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', c.dataset.n + '修改前後的影片');
       v.src = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'video/mp4' })); v.defaultPlaybackRate = v.playbackRate = speed;
       c.prepend(v); c._v = v; v.onloadeddata = () => ld.remove(); v.play().catch(() => { v.controls = true; });
-    } catch (e) { c._on = 0; ld.textContent = '影片載不到，往上滑再滑回來會重試一次'; }
+    } catch (e) { c._on = 0; c._try = 1; ld.textContent = '影片載不到，往上滑再滑回來會重試一次'; }
   }
   const put = (box, L, kind) => L.forEach(([k, n, why, fix]) => {
     const c = el('article', 'card'), w = el('div', 'view'); w.dataset.k = k; w.dataset.n = n;
