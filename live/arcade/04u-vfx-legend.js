@@ -105,8 +105,10 @@ arcVfx2Defer(() => {
   };
 
   /* ═════════ 時鐘與畫質 ═════════ */
-  X.tier = () => (V.tier === 'low' || (V.G && V.G.low)) ? 'low' : V.tier === 'mid' ? 'mid' : 'high';
-  X.q = () => ({ high: 1, mid: 0.6, low: 0.3 })[X.tier()];
+  X.tier = () => (V.tier === 'low' || V.lowPC()) ? 'low' : V.tier === 'mid' ? 'mid' : 'high';
+  /* 玩家在滑桿自己選「高」、而且沒有因為太慢降下來:比自動判斷的高再多一層(04uE-rich.js) */
+  X.rich = () => V.picked === 'high' && X.tier() === 'high' && X.LP.lvl === 0;
+  X.q = () => X.rich() ? 1.35 : ({ high: 1, mid: 0.6, low: 0.3 })[X.tier()];
   X.n = (n) => Math.max(1, Math.round(n * X.q()));
   const up0 = V.update;
   V.update = function (dt) {
@@ -345,8 +347,19 @@ arcVfx2Defer(() => {
   const PS = X.PS = { n: 0 };
   const SHAPE = { dot: 0, spark: 1, star: 2, ring: 3, ember: 4, smoke: 5, feather: 6, shard: 7, rune: 8, bubble: 9 };
   X.SHAPE = SHAPE;
+  /* 特效選到高:粒子陣列從 5000 加到 9000,畫面上的粒子照留 */
+  const psGrow = () => {
+    if (!PS.mesh || PS.N >= 9000 || X.tier() !== 'high') return;
+    const N = 9000, old = PS.mesh.geometry, g = new THREE.InstancedBufferGeometry(), nm = { A: 'aA', B: 'aB', C: 'aC', Dd: 'aD', E: 'aE', F: 'aF', Gg: 'aG' };
+    g.setAttribute('position', old.attributes.position.clone()); g.setIndex(old.index.clone());
+    for (const k in nm) { const a = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4); a.setUsage(THREE.DynamicDrawUsage); a.array.set(PS.a[k].array); g.setAttribute(nm[k], a); PS.a[k] = a; }
+    for (let i = PS.N; i < N; i++) PS.a.B.array[i * 4 + 3] = -1;
+    g.instanceCount = N; PS.N = N; PS.lo = 1e9; PS.hi = -1; PS.mesh.geometry = g; old.dispose();
+  };
+  /* 玩家自己選特效等級:因為太慢收起來的後製(LP.lvl)重新從頭試 */
+  V.onPick.push(() => { LP.lvl = 0; LP.key = null; LP.perf.t = LP.perf.n = 0; psGrow(); });
   const psInit = () => {
-    if (PS.mesh) return PS;
+    if (PS.mesh) { psGrow(); return PS; }
     const N = PS.N = X.tier() === 'high' ? 9000 : 5000;
     const g = new THREE.InstancedBufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));

@@ -27,7 +27,7 @@ const ArcVfxSig = {};
   /* ═════════ 共用小工具 ═════════ */
   /* 固定種子的亂數(同一招每次長得一樣、不會抖) */
   V.seed = (s) => { let a = (s | 0) || 7; return () => { a = (a * 1664525 + 1013904223) | 0; return (a >>> 0) / 4294967296; }; };
-  V.lk = () => ((V.q < 1 || (V.G && V.G.low)) ? 0.55 : 1);
+  V.lk = () => ((V.q < 1 || V.lowPC()) ? 0.55 : 1);
   V.N = (n) => Math.max(1, Math.round(n * V.lk()));
   V.seq = (list) => list.forEach(([t, fn]) => (t <= 0 ? (() => { try { fn(); } catch (e) { console.warn('vfx', e); } })() : V.later(t, fn)));
   V.sig = () => (V._cur != null ? ArcVfxSig[V._cur] : null);

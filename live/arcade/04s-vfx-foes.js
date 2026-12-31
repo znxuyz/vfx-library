@@ -23,7 +23,7 @@ function arcFoeVfxSetup() {
   if (typeof ArcVfx === 'undefined' || typeof ArcGame === 'undefined' || typeof THREE === 'undefined') return false;
   arcFoeVfxSetup.done = true;
   const V = ArcVfx, G = ArcGame, T = THREE;
-  const low = () => V.tier === 'low' || (G && G.low);
+  const low = () => V.tier === 'low' || V.lowPC(G);
   const safe = fn => function () { try { return fn.apply(this, arguments); } catch (e) { return undefined; } };
   const col = c => new T.Color(c);
   const hotOf = c => { const k = col(c); k.lerp(new T.Color(0xffffff), 0.65); return k.getHex(); };
@@ -134,7 +134,7 @@ function arcFoeVfxSetup() {
        · 開場只先載常用的(命中、倒下、爆炸);選好流派時再預載這一派的卡牌與組合技用得到的圖
        · 其他第一次用到才載;總量超過畫質檔的上限就先丟最久沒用、現在沒在播的圖(之後用到再載)
        · 圖傳上顯示卡以後,畫布那一份就縮掉,不再多佔記憶體 */
-  const shBytes = {}, shLast = {}, shOn = {}, shPool = [];
+  const shBytes = {}, shLast = {}, shOn = {}, shPool = [], shFrom = {};   // shFrom:這張是從哪個資料夾載的('' 原圖、'm/' 0.7 倍)
   let shUsed = 0;
   const shBudget = () => (V.tier === 'low' ? 24e6 : V.tier === 'mid' ? 80e6 : 160e6);
   const CORE = { hit_spark: 1, defeat_poof: 1, smoke_puff: 1, hit_slash_x: 1, slash_fire: 1, slash_ice: 1, slash_thunder: 1, slash_dark: 1, holy_burst: 1, hit_shock: 1, explosion_big: 1, dark_burst: 1, tough_break: 1, super_break: 1, relic_gain: 1, heal_rise: 1, shield_up: 1, ult_ready: 1, arrive_warp: 1 };
@@ -149,9 +149,13 @@ function arcFoeVfxSetup() {
     }
   }
   const shCap = () => (V.tier === 'low' ? 4 : V.tier === 'mid' ? 10 : 18);
-  function loadSheet(id) {
-    if (shTex[id] !== undefined || typeof Image === 'undefined') return;
-    shTex[id] = null;
+  /* 換下來的圖:還有特效在播就等播完再丟 */
+  const retire = (id, t) => { if (shOn[id]) setTimeout(() => retire(id, t), 1000); else try { t.dispose(); } catch (e) { } };
+  /* again:玩家把特效選到高,之前載的 0.7 倍圖換成原圖(新的載好才換,中間照用舊的) */
+  function loadSheet(id, again) {
+    if ((shTex[id] !== undefined && !again) || typeof Image === 'undefined') return;
+    if (!again) shTex[id] = null;
+    const from = V.tier === 'high' ? '' : 'm/';
     const im = new Image();
     im.onload = () => {
       try {
@@ -162,15 +166,16 @@ function arcFoeVfxSetup() {
         const t = new T.CanvasTexture(c);
         /* 傳上顯示卡以後就把畫布縮成 1×1,不再多佔一份記憶體(iPad 的畫布記憶體有上限) */
         t.onUpdate = () => { try { if (typeof document !== 'undefined' && c.width > 1) { c.width = 1; c.height = 1; } } catch (e) { } };
-        shBytes[id] = bytes; shUsed += bytes;
+        if (again && shTex[id]) { shUsed -= shBytes[id] || 0; retire(id, shTex[id]); }
+        shBytes[id] = bytes; shUsed += bytes; shFrom[id] = from;
         t.generateMipmaps = false; t.minFilter = T.LinearFilter; t.magFilter = T.LinearFilter;
         t.wrapS = t.wrapT = T.ClampToEdgeWrapping;
         shTex[id] = t;
       } catch (e) { shTex[id] = false; }
     };
-    im.onerror = () => { shTex[id] = false; };
+    im.onerror = () => { if (!again) shTex[id] = false; };
     /* 3.36.23:高畫質用原圖;中畫質(觸控裝置預設)用 0.7 倍的圖(assets/vfx/m/),記憶體約一半,一派的圖都裝得進上限 */
-    im.src = SHEET_BASE + (V.tier === 'high' ? '' : 'm/') + id + '.webp?v=12';
+    im.src = SHEET_BASE + from + id + '.webp?v=12';
   }
   const preload = () => { for (const id in CORE) if (SH[id] && (!low() || LOW_SHEETS[id])) loadSheet(id); };
   /* 這一派的卡牌與組合技用得到哪些圖:讀它們特效函式裡寫的圖名 */
@@ -186,6 +191,11 @@ function arcFoeVfxSetup() {
     if (typeof ARC_DECKS !== 'undefined') { if (S === ARC_DECKS.alchemy) want.dot_detonate = 1; if (S === ARC_DECKS.iching) want.hex_burst = 1; if (S === ARC_DECKS.astro) { want.star_strike = 1; want.gd_starblade_explosion = 1; } if (S === ARC_DECKS.ganzhi) want.wuxing_flow = 1; if (S === ARC_DECKS.tarot) want.fate_slash = 1; }
     Object.keys(want).slice(0, 34).forEach(loadSheet);
   };
+  /* 玩家換特效等級:往上補還沒載的圖(選高再換成原圖);往下只把超過上限、現在沒在播的丟掉 */
+  V.onPick.push(t => {
+    if (t === 'high') Object.keys(shTex).forEach(id => { if (shTex[id] && shFrom[id] === 'm/') loadSheet(id, true); });
+    if (t === 'low') shEvict(0); else { preload(); warmSchool(G.S); shEvict(0); }
+  });
   const setSchool0 = G.setSchool;
   if (typeof setSchool0 === 'function') G.setSchool = function (id) { const r = setSchool0.apply(this, arguments); try { warmSchool(this.S); } catch (e) { } return r; };
   /* 3.36.33:序列圖兩格之間淡入淡出(遊戲 60 格、圖多半 20~30 格,不補的話看得出一格一格跳),多讀一次貼圖,記憶體不變 */

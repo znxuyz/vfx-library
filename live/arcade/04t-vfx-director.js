@@ -279,7 +279,7 @@ arcVfx2Defer(() => {
       el: k => (k === 0 || k === 1 ? k : Math.pow(2, -10 * k) * Math.sin((k * 10 - 0.75) * (TAU / 3)) + 1)
     };
     K.seg = (k, a, b) => K.clamp((k - a) / (b - a), 0, 1);       // k 在 a..b 之間的進度
-    K.low = () => V.tier === 'low' || V.q < 1 || (V.G && V.G.low);
+    K.low = () => V.tier === 'low' || V.q < 1 || V.lowPC();
     K.n = (n) => Math.max(1, Math.round(n * (K.low() ? 0.5 : V.tier === 'mid' ? 0.75 : 1)));
     K.G = () => V.G;
     /* 方向:引擎的 ang 往 (sin a, cos a) 走 */

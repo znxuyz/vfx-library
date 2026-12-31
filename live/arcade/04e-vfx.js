@@ -61,6 +61,21 @@ const ArcVfx = {
     if (!T.light && this.lights) this.lights.forEach(L => { L.t = 0; L.l.intensity = 0; });
     if (!auto) this._autoDrops = 0;
   },
+  /* 玩家自己選的特效等級(地下城「特效」滑桿,ClassroomSystem-plus 的 js/arcade/08e-levels.js);null = 沒選過,照裝置決定。
+     只管特效,跟場地外觀的 arc-gfx 分開記 */
+  picked: null,
+  /* 量過很慢的電腦(G.low)特效本來就用省的那一套;玩家自己選過等級就照玩家選的 */
+  lowPC(G) { G = G || this.G; return !!(G && G.low && !this.picked); },
+  onPick: [],         // 換等級時要跟著做事的(04q、04s、04u 登記:重新試、換圖、加粒子)
+  /* 玩家拉滑桿:馬上換(下一招就是新的樣子)。之前因為太慢被關掉、降下來的都重新試一次;還是太慢會再自動降 */
+  pickTier(t) {
+    if (!this.TIERS[t]) return;
+    this.picked = t;
+    if (!this.P) return;          // 還沒開局:init 會照 picked 設
+    this.setTier(t);
+    this._perf = { t: 0, n: 0, slow: 0 };
+    this.onPick.forEach(fn => { try { fn(t); } catch (e) { console.warn('vfx pick', e); } });
+  },
   gpuOn: true,
   lightOn: true,
 
@@ -514,8 +529,9 @@ const ArcVfx = {
   init(G) {
     const T = THREE;
     this.G = G;
-    /* 畫質檔跟場地外觀用同一個選擇(ArcRoomDecor.tier:學生自己選的 arc-gfx,沒選就省電低、觸控中、電腦高) */
-    try { this.setTier(typeof ArcRoomDecor !== 'undefined' && ArcRoomDecor.tier ? ArcRoomDecor.tier(G) : (G && G.low ? 'low' : 'high')); } catch (e) { this.setTier('high'); }
+    /* 玩家在「特效」滑桿選過就用那個;沒選過跟場地外觀用同一個選擇(ArcRoomDecor.tier:學生自己選的 arc-gfx,沒選就省電低、觸控中、電腦高) */
+    if (this.picked) this.setTier(this.picked);
+    else try { this.setTier(typeof ArcRoomDecor !== 'undefined' && ArcRoomDecor.tier ? ArcRoomDecor.tier(G) : (G && G.low ? 'low' : 'high')); } catch (e) { this.setTier('high'); }
     this.scene = G.scene;
     this.items = [];
     this.n = 0;

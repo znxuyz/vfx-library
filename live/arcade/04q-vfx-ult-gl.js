@@ -40,7 +40,14 @@
 
   const slowCount = () => { try { return +(localStorage.getItem(OFF_KEY) || 0); } catch (e) { return 0; } };
   const markSlow = () => { try { localStorage.setItem(OFF_KEY, String(slowCount() + 1)); } catch (e) { } };
-  const allowed = (G) => !U.dead && G && G.renderer && G.scene && G.camera && !G.low && V.q === 1 && V.gpuOn !== false && slowCount() < 2
+  /* 玩家自己把特效選到中或高:以前因為太慢關掉的這一層重新試一次(出錯關掉的不算) */
+  V.onPick.push(t => {
+    if (t === 'low') return;
+    try { localStorage.removeItem(OFF_KEY); } catch (e) { }
+    U.perf.t = U.perf.n = 0;
+    if (U.slow) { U.slow = U.dead = false; }
+  });
+  const allowed = (G) => !U.dead && G && G.renderer && G.scene && G.camera && !V.lowPC(G) && V.q === 1 && V.gpuOn !== false && slowCount() < 2
     && !!(G.renderer.properties && typeof G.renderer.properties.get === 'function')   // 真的 WebGL 才做(測試用的假畫面沒有)
     && typeof THREE !== 'undefined';
 
@@ -1301,7 +1308,7 @@
         U.dim = 0.42 * fade * Math.min(1, (U.actMax - U.act) / 0.25);
         /* 太慢就關:大招期間平均每格超過 34ms(低於 30fps) */
         U.perf.t += dt; U.perf.n++;
-        if (U.perf.n >= 24 && U.perf.t / U.perf.n > 0.034) { U.dead = true; markSlow(); U.act = 0; }
+        if (U.perf.n >= 24 && U.perf.t / U.perf.n > 0.034) { U.dead = U.slow = true; markSlow(); U.act = 0; }
       } else if (U.sk > 0) {         // 單招的泛光:很短,不暗場
         U.sk -= dt;
         U.bloomK = Math.max(0, U.bloomK - dt * 0.9);
@@ -1311,7 +1318,7 @@
         U.dim = 0.24 * U.skDim; U.vig = 0.12 * U.skDim; U.ca = 0;
         if (U.sk <= 0 && U.skDim > 0.015) U.sk = 1e-4;   // 等暗場退乾淨才切回一般畫面
         U.perf.t += dt; U.perf.n++;
-        if (U.perf.n >= 40 && U.perf.t / U.perf.n > 0.034) { U.dead = true; markSlow(); U.sk = 0; }
+        if (U.perf.n >= 40 && U.perf.t / U.perf.n > 0.034) { U.dead = U.slow = true; markSlow(); U.sk = 0; }
       }
       const G = this.G;
       if (PS) {

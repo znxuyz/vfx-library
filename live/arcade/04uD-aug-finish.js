@@ -31,6 +31,17 @@ arcVfx2Defer(function () {
     ganzhi: { c: 0xff5040, e: 0xffe0c0, sh: 'ink', g: 0.6 },
     alchemy: { c: 0xc060ff, e: 0xffd0ff, sh: 'drop', g: 0.6 }
   };
+  const colorOf = (def, nm, txt) => {
+    const EL = ELEM[def.elem || def.el];
+    if (EL) return { c: EL[0], e: EL[1] };
+    for (const t of [nm, txt]) for (const [re, c, e] of PAL) if (re.test(t)) return { c, e };
+    return { c: null, e: null };
+  };
+  /* 任何一招的主色(04uE 也用) */
+  X.palOf = (def) => {
+    const nm = String(def.name || '') + ' ' + (def.zh || ''), r = colorOf(def, nm, nm + ' ' + (def.desc || ''));
+    return r.c == null ? { c: 0xffb060, e: 0xfff0d0 } : r;
+  };
   const info = {};
   const build = () => {
     if (X._finB || typeof ARC_DECKS === 'undefined') return;
@@ -41,10 +52,7 @@ arcVfx2Defer(function () {
       if (!def || !def.id || X.defs[def.id]) return;
       const nm = String(def.name || '') + ' ' + (def.zh || ''), txt = nm + ' ' + (def.desc || '') + ' ' + ((meta[def.id] || {}).art || '');
       const hm = /化(.)/.exec(nm), sy = String(def.glyph || (hm && hm[1]) || (def.zh || nm.trim()).charAt(0)).replace(/[\uFE0E\uFE0F]/g, '');
-      let c = null, e = null; const EL = ELEM[def.elem || def.el];
-      if (EL) { c = EL[0]; e = EL[1]; }
-      if (c == null) for (const [re, c0, e0] of PAL) if (re.test(nm)) { c = c0; e = e0; break; }
-      if (c == null) for (const [re, c0, e0] of PAL) if (re.test(txt)) { c = c0; e = e0; break; }
+      const { c, e } = colorOf(def, nm, txt);
       const big = def.ult || /大招|究極|終極/.test(nm) || kind === 'ult' ? 'ult' : (kind === 'combo' || /組合|合|\+|＋/.test(nm) ? 'combo' : 'card');
       info[def.id] = { s, sy, c, e, big };
     })); }
