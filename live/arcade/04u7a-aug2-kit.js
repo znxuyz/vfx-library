@@ -10,6 +10,16 @@ arcVfx2Defer(() => {
   if (typeof ArcDirector === 'undefined' || !ArcDirector.X || !ArcDirector.X.on) return;
   const D = ArcDirector, X = D.X, A = X.aug, V = ArcVfx, TAU = Math.PI * 2;
   X.faceCam = (g) => { const c = V.G && V.G.camera; if (c) g.quaternion.copy(c.quaternion); return g; };
+  /* 方向一律從這裡拿(3.93.1;使用者 1/1:「部分技能特效展示的朝向並沒有正確」)
+     X.zoneA(z)      範圍類特效的方向:光束、牆有自己的 z.ang(每格都會更新)就用它;沒有的話看它在主角的哪一邊;
+                     貼著主角的就用主角面向。不要自己寫 atan2(z.x - h.x, z.z - h.z):貼著主角的範圍算出來永遠是 0(正下方)。
+     X.beside(a, side, fwd)  陪在主角身邊的靈獸、塑像:站在出手方向的左右側(side)、前後(fwd),
+                     面向跟著主角,轉身時平順轉過去。回傳每格呼叫的 () => ({ x, z, a })。
+     X.rollFace(g, a) 會滾的輪子:面對鏡頭,往出手方向滾(朝左就反著轉),直的方向再側一點看得出是往前滾。 */
+  X.zoneA = (z, dflt) => { if (z && typeof z.ang === 'number' && isFinite(z.ang)) return z.ang; const h = X.hero(); if (z && Math.hypot(z.x - h.x, z.z - h.z) > 0.25) return Math.atan2(z.x - h.x, z.z - h.z); return dflt != null ? dflt : h.a; };
+  X.turnTo = (from, to, k) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * k;
+  X.beside = (a, side, fwd) => { let cur = a, last = X.now; const first = X.hero().a; let moved = false; return () => { const h = X.hero(), dt = Math.max(0, Math.min(0.1, X.now - last)); last = X.now; if (!moved && Math.abs(Math.sin((h.a - first) / 2)) > 0.02) moved = true; cur = X.turnTo(cur, moved ? h.a : a, 1 - Math.exp(-dt * 9)); const p = X.at(h.x, h.z, cur, fwd || 0, side || 0); return { x: p.x, z: p.z, a: cur }; }; };
+  X.rollFace = (g, a, spin) => { X.faceCam(g); const s = Math.sin(a), c = Math.cos(a), dir = Math.abs(s) > 0.15 ? Math.sign(s) : 1, y = (1 - Math.abs(s)) * 1.0 * (c > 0 ? -1 : 1) * dir; g.rotateY(y); g.rotateZ(-spin * dir); return g; };
   /* 0.86:每招的加強層記成一串;X.swap2 可以把前面幾輪的加強層關掉,換成新的(模型重做用),第一輪的基礎層不動 */
   X._a2 = {};
   /* 0.86:模型重做過的招,前幾輪用基本幾何體拼的實體主體(X.solid / 導演層 K.solid)在這幾招裡不畫,光效、粒子照舊 */
@@ -95,7 +105,7 @@ arcVfx2Defer(() => {
     heart: (s, depth, m) => { const sh = new THREE.Shape(); sh.moveTo(0, -s); sh.bezierCurveTo(s * 1.3, -s * 0.2, s * 1.1, s * 0.9, 0, s * 0.45); sh.bezierCurveTo(-s * 1.1, s * 0.9, -s * 1.3, -s * 0.2, 0, -s); const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: depth * 0.5, bevelSize: s * 0.08, bevelSegments: 2 }); g.translate(0, 0, -depth / 2); return new THREE.Mesh(g, m); },
     crescent: (r, th, depth, m) => { const sh = new THREE.Shape(); sh.absarc(0, 0, r, Math.PI * 0.15, Math.PI * 1.85, false); sh.absarc(r * 0.35, 0, r * 0.78, Math.PI * 1.75, Math.PI * 0.25, true); const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: depth * 0.4, bevelSize: r * 0.04, bevelSegments: 1, curveSegments: 24 }); g.translate(0, 0, -depth / 2); return new THREE.Mesh(g, m); },
     /* 刀刃:o.len 長、o.w 寬,刀尖朝 +y */
-    blade: (len, w, m, o) => { o = o || {}; const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(-w / 2, len * 0.8); sh.lineTo(0, len); sh.lineTo(w / 2, len * 0.8); sh.lineTo(w / 2, 0); sh.lineTo(-w / 2, 0); const g = new THREE.ExtrudeGeometry(sh, { depth: o.th || w * 0.12, bevelEnabled: true, bevelThickness: w * 0.05, bevelSize: w * 0.12, bevelSegments: 1 }); g.translate(0, 0, -(o.th || w * 0.12) / 2); return new THREE.Mesh(g, m); },
+    blade: (len, w, m, o) => { o = o || {}; const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(-w / 2, len * 0.8); sh.lineTo(0, len); sh.lineTo(w / 2, len * 0.8); sh.lineTo(w / 2, 0); sh.lineTo(-w / 2, 0); const g = new THREE.ExtrudeGeometry(sh, { depth: o.th || w * 0.12, bevelEnabled: true, bevelThickness: w * 0.05, bevelSize: w * 0.12, bevelSegments: 1 }); g.translate(0, 0, -(o.th || w * 0.12) / 2); g.userData.tipY = len; return new THREE.Mesh(g, m); },
     /* 鐮刀刃:彎月形 */
     scythe: (r, m) => { const sh = new THREE.Shape(); sh.absarc(0, 0, r, 0, Math.PI * 0.75, false); sh.absarc(r * 0.2, -r * 0.15, r * 0.88, Math.PI * 0.72, 0.05, true); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.04, bevelSegments: 1, curveSegments: 20 }); return new THREE.Mesh(g, m); },
     rod: (len, r, m) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10), m); return q; },

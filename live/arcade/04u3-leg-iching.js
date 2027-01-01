@@ -63,7 +63,7 @@ arcVfx2Defer(() => {
      材質:半透明翻滾的蒸汽(柔和、不刺眼)、沸水面、熱浪 */
   X.def('iSteam', {
     cast(G, ctx) {
-      const h = X.hero(), a = X.aim(G, ctx), c = X.at(h.x, h.z, a, 4);
+      const h = X.hero(), a = X.aim(G, ctx), c = X.front(G, ctx, 4);
       const RED = 0xff4a20, BLUE = 0x3aa0ff, STEAM = 0xdfe8f0;
       /* 太極雙螺旋 */
       [[RED, 0], [BLUE, Math.PI]].forEach(([col, ph]) => {

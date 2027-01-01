@@ -348,7 +348,7 @@ arcVfx2Defer(() => {
       const pans = [-1, 1].map(sd => { const p = K.mesh(K.geo('lpan', () => { const s = new (T3().SphereGeometry)(0.32, 14, 6, 0, TAU, Math.PI * 0.6, Math.PI * 0.4); return s; }), K.solid({ c: 0xb0c8f0, e: 0xffffff, metal: 1, rim: 1.2, glow: 0.4 })); p.position.set(sd * 0.9, -0.5, 0); g.add(p); return p; });
       const dial = K.decal(K.ringTex(), G.p.x, G.p.z, { r: 0.9, c: 0x304080, e: 0xe0e8ff, a: 0, ov: 0.4, y: 0.08 });
       const needle = K.mesh(K.geo('lneedle', () => { const b = new (T3().BoxGeometry)(0.05, 0.02, 0.8); b.translate(0, 0, 0.4); return b; }), m);
-      K.put(g, 0.9, (k, dt, it, o, t) => { g.position.set(G.p.x, 2.2, G.p.z); K.face(g); const f = K.seg(k, 0.45, 0.85);
+      K.put(g, 0.9, (k, dt, it, o, t) => { g.position.set(G.p.x, 2.2, G.p.z); K.face(g); if (D.X && D.X.M) g.visible = false; const f = K.seg(k, 0.45, 0.85);
         beam.rotation.z = Math.sin(t * 6) * 0.15 * (1 - f); pans.forEach((p, i) => { p.position.set((i ? 1 : -1) * 0.9 * (1 - f), -0.5 + f * 0.3 - (i ? 1 : -1) * Math.sin(t * 6) * 0.13 * (1 - f), 0); });
         K.alpha(g, 1 - K.seg(k, 0.85, 1)); if (k > 0.85 && !it._s) { it._s = 1; F.ring(G.p.x, G.p.z, 0.9, { r0: 1.6, c: 0x6080d0, e: 0xffffff, life: 0.3 }); } });
       K.put(needle, 4.3, (k, dt, it, o, t) => { const on = G.time < (ArcCombat.heatHold || 0); needle.position.set(G.p.x, 0.1, G.p.z); dial.position.set(G.p.x, 0.08, G.p.z); K.alpha(dial, on ? 0.6 : Math.max(0, dial.material.uniforms.uA.value - dt * 3)); needle.visible = on; needle.rotation.y = 0.6; if (!on && t > 0.5) { it.dead = true; dial.visible = false; } });
@@ -396,7 +396,7 @@ arcVfx2Defer(() => {
       const K = D.K, pt = G._taurusPt || K.at(G.p.x, G.p.z, G.p.face, 3), g = K.group(), hm = K.solid({ c: 0x8a6a40, e: 0xffe0a0, h: 0xffffff, rim: 1.2, metal: 0.3, glow: 0.3 });
       [-1, 1].forEach(sd => g.add(K.mesh(bullHornGeo(sd), hm, { s: 1.5 })));
       const gl = K.board(glyphIcon('♉'), { w: 0.8, h: 0.8, c: 0x5a3a10, e: 0xffe8b0, ov: 0.35 }); gl.position.y = 0.5; g.add(gl);
-      K.put(g, 0.62, (k, dt, it, o, t) => { g.position.set(G.p.x, 1.7 - K.clamp(t / 0.5, 0, 1) * 0.5, G.p.z + 0.1); g.rotation.set(-K.clamp(t / 0.5, 0, 1) * 0.6, G.p.face + Math.PI, 0); K.face(gl); K.U(g, 'uDis', K.seg(t, 0.52, 0.62)); });
+      K.put(g, 0.62, (k, dt, it, o, t) => { g.position.set(G.p.x, 1.7 - K.clamp(t / 0.5, 0, 1) * 0.5, G.p.z + 0.1); g.rotation.set(K.clamp(t / 0.5, 0, 1) * 0.6, G.p.face, 0, 'YXZ'); K.face(gl); K.U(g, 'uDis', K.seg(t, 0.52, 0.62)); });
       for (let i = 0; i < K.n(12); i++) { const a = i / 12 * TAU, d = 2.6; K.p({ x: pt.x + Math.sin(a) * d, y: 0.15, z: pt.z + Math.cos(a) * d, vx: -Math.sin(a) * d / 0.5, vy: 0, vz: -Math.cos(a) * d / 0.5, cell: 'star', color: 0xfff0c0, color1: 0xffb040, size: 0.3, size1: 0.12, life: 0.5 }); }
       const ring = K.decal(K.ringTex(), pt.x, pt.z, { r: 2.6, c: 0x6a4a20, e: 0xffe0a0, a: 0, ov: 0.4 }); K.put(ring, 0.52, (k) => { K.alpha(ring, 0.6 * k); const s = 5.2 * (1.15 - 0.15 * k); ring.scale.set(s, 1, s); });
     },

@@ -92,7 +92,7 @@ arcVfx2Defer(function () {
       const p = tp(c), s = c.sc, y = p.e ? eh(p.e) : 0.9;
       if (ok(2) && X.beast) { const b = X.beast('bird', { pal: { base: 0x14141a, breast: 0x1a1a22, head: 0x14141a, beak: 0xd8a020, eye: 0xffd040, leg: 0xd8a020 }, opt: CROW_OPT });
         const sun = halo(0xffb020, 0.9, 0.7); b.add(sun); sun.position.set(0, 0.6, -0.3);
-        atPt(b, 0.6, p, 0, (t) => { const q = seg(t, 0, 0.3); b.position.y = y + 0.9 - Math.sin(q * Math.PI) * 0.4; b.rotation.set(Math.sin(q * Math.PI) * 0.6, face() + Math.PI, 0); b.scale.setScalar(s * 0.55); if (b.run) b.run(t, 0.6); }, { out: 0.2 }); }
+        atPt(b, 0.6, p, 0, (t) => { const q = seg(t, 0, 0.3); b.position.y = y + 0.9 - Math.sin(q * Math.PI) * 0.4; b.rotation.set(Math.sin(q * Math.PI) * 0.6, face(), 0, 'YXZ'); b.scale.setScalar(s * 0.55); if (b.run) b.run(t, 0.6); }, { out: 0.2 }); }
       [0, 1].forEach(i => later(0.2 + i * 0.12, () => { if (!ok()) return; const r0 = mesh(tor('gcRing', 0.5, 0.04, 4, 24), glow({ c: 0xff5010, e: 0xffd080, I: 1.6, flow: 6 })); atPt(r0, 0.5, p, y - 0.2 + i * 0.3, (t) => { r0.rotation.x = Math.PI / 2; r0.scale.setScalar(s * 0.7 * (0.6 + t)); fadeEn(r0.material, 1 - seg(t, 0.3, 0.5)); }, { in: 0.05, out: 0 }); burst(p.x, y, p.z, { n: 6, c: 0xffe0a0, c1: 0xff3000, shape: 'ember', speed: 2, life: 0.35, size: 0.06 }); }));
     }
   });
@@ -174,7 +174,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(0.4, t * 0.9, 0); },
     fire(c) {
       const s = c.sc, a = face();
-      if (ok()) { const g = this.model(c); show(g, 0.6, (t) => { const q = ease.inOut(seg(t, 0, 0.4)), h = heroAt(1.2 + Math.sin(q * Math.PI) * 0.4, 0.8, lerp(-0.6, 0.6, q)); g.position.copy(h); g.rotation.set(0.8, a, -0.3); g.scale.setScalar(s * 0.75); }, { out: 0.15 }); }
+      if (ok()) { const g = this.model(c); show(g, 0.6, (t) => { const q = ease.inOut(seg(t, 0, 0.4)), h = heroAt(1.2 + Math.sin(q * Math.PI) * 0.4, 0.8, lerp(-0.6, 0.6, q)); g.position.copy(h); g.rotation.set(-0.8, a, -0.3, 'YXZ'); g.scale.setScalar(s * 0.75); }, { out: 0.15 }); }
       if (ok()) { const st = mesh(taper('gbrStroke', [[-0.6, 0, 0], [-0.2, 0.25, 0], [0.2, 0.2, 0], [0.6, -0.05, 0]], [0.01, 0.06, 0.09, 0.03], 6), glow({ c: 0xff2010, e: 0xffd0a0, I: 1.6, core: 0.4 }));
         show(st, 0.7, (t) => { const h = heroAt(1.3, 0.8); st.position.copy(h); faceCam(st); st.scale.set(1.6 * s / BIG * ease.out(seg(t, 0, 0.4)) + 0.01, 1.6 * s / BIG, 1.6 * s / BIG); fadeEn(st.material, 1 - seg(t, 0.45, 0.7)); }, { in: 0, out: 0 }); }
       later(0.4, () => { const h = heroAt(1.2, 0.8, 0.6); burst(h.x, h.y, h.z, { n: 6, c: 0xff3020, c1: 0x600000, shape: 'bubble', speed: 2, life: 0.4, size: 0.05, grav: 4, a: a + Math.PI / 2, spread: 1 }); });
@@ -255,7 +255,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(0.2, t * 0.8, 0); },
     fire(c) {
       const s = c.sc, a = face(), p = tp(c);
-      if (ok(2) && X.beast) { const ox = X.beast('bull', { pal: { base: 0x2a2a30, belly: 0x3a3a40, horn: 0xd8c8a0 }, mat: { rim: 0xffc060, rimK: 1.6, em: 0x5a3a18, emI: 0.8 } }); show(ox, 0.5, (t) => { const f = at(P().x, P().z, a, 0.6 + ease.out(seg(t, 0, 0.3)) * 1.2); ox.position.set(f.x, 0, f.z); ox.rotation.set(0.15, a, 0); ox.scale.setScalar(s * 1.05); if (t > 0.1 && R() < 0.5) pt({ x: ox.position.x + rnd(-0.3, 0.3), y: 0.1, z: ox.position.z + rnd(-0.3, 0.3), vy: 0.5, life: 0.5, c: 0xc0a080, c1: 0x5a4a3a, shape: 'smoke', size: 0.12, size1: 0.3, I: 0.6 }); if (ox.run) ox.run(t, 1); }, { in: 0.05, out: 0.2 }); }
+      if (ok(2) && X.beast) { const ox = X.beast('bull', { pal: { base: 0x2a2a30, belly: 0x3a3a40, horn: 0xd8c8a0 }, mat: { rim: 0xffc060, rimK: 1.6, em: 0x5a3a18, emI: 0.8 } }); show(ox, 0.5, (t) => { const f = at(P().x, P().z, a, 0.6 + ease.out(seg(t, 0, 0.3)) * 1.2); ox.position.set(f.x, 0, f.z); ox.rotation.set(0.15, a, 0, 'YXZ'); ox.scale.setScalar(s * 1.05); if (t > 0.1 && R() < 0.5) pt({ x: ox.position.x + rnd(-0.3, 0.3), y: 0.1, z: ox.position.z + rnd(-0.3, 0.3), vy: 0.5, life: 0.5, c: 0xc0a080, c1: 0x5a4a3a, shape: 'smoke', size: 0.12, size1: 0.3, I: 0.6 }); if (ox.run) ox.run(t, 1); }, { in: 0.05, out: 0.2 }); }
       later(0.3, () => { const y = p.e ? eh(p.e) + 0.7 : 1.6; for (let i = 0; i < (lowQ() ? 3 : 5); i++) { if (!ok()) continue; const st = mesh(oct('gyStar', 0.1, 1), glow({ c: 0xffe080, e: 0xffffff, I: 1.6 })), a0 = i / 5 * TAU; atPt(st, 0.7, p, y, (t) => { st.position.x += Math.sin(a0 + t * 8) * 0.35; st.position.z += Math.cos(a0 + t * 8) * 0.35; }, { in: 0.1, out: 0.2 }); } });
     }
   });
@@ -272,7 +272,7 @@ arcVfx2Defer(function () {
       const s = c.sc;
       [-1, 1].forEach(sd => { if (!ok()) return; const hf = this.half(sd); show(hf, 0.8, (t) => { const q = ease.inQ(seg(t, 0, 0.25)), h = heroAt(2.3); hf.position.set(h.x, 2.3, h.z + sd * lerp(0.8, 0, q)); hf.rotation.y = face() + Math.PI / 2; hf.scale.setScalar(s * 0.8); }, { in: 0.05, out: 0.25 }); });
       later(0.25, () => { const h = heroAt(2.3); burst(h.x, 2.3, h.z, { n: 8, c: 0xfff0c0, c1: 0xffd060, shape: 'star', speed: 2, life: 0.3, size: 0.08 }); light(h.x, h.z, 0xff8040, 1.2, 0.3);
-        if (ok(2) && X.beast) { const tg = X.beast('cat', { pal: { base: 0xe8a040, belly: 0xfff0d0, stripe: 0x201008 }, mat: { rim: 0xffd080, rimK: 1, em: 0x6a3008, emI: 0.6 } }); show(tg, 0.6, (t) => { const b = at(P().x, P().z, face(), -0.9); tg.position.set(b.x, 0, b.z); tg.rotation.set(-0.3 * Math.sin(seg(t, 0, 0.4) * Math.PI), face(), 0); tg.scale.setScalar(s * 0.7); }, { in: 0.1, out: 0.3 }); }
+        if (ok(2) && X.beast) { const tg = X.beast('cat', { pal: { base: 0xe8a040, belly: 0xfff0d0, stripe: 0x201008 }, mat: { rim: 0xffd080, rimK: 1, em: 0x6a3008, emI: 0.6 } }); show(tg, 0.6, (t) => { const b = at(P().x, P().z, face(), -0.9); tg.position.set(b.x, 0, b.z); tg.rotation.set(-0.3 * Math.sin(seg(t, 0, 0.4) * Math.PI), face(), 0, 'YXZ'); tg.scale.setScalar(s * 0.7); }, { in: 0.1, out: 0.3 }); }
         if (ok()) { const aura = mesh(cyl('gtAura', 0.55, 0.45, 1.6, 16, true), glow({ c: 0xff4020, e: 0xffa040, I: 0.6, rim: 0.5, core: 0, flow: 6, ns: 4 })); show(aura, 0.9, (t) => { followHero(aura, 0.8, 0, 0); aura.rotation.y = t * 3; aura.scale.setScalar(s / BIG); fadeEn(aura.material, 0.8 * (1 - seg(t, 0.5, 0.9))); }, { in: 0.1, out: 0 }); } });
     }
   });
@@ -321,7 +321,7 @@ arcVfx2Defer(function () {
     fire(c) {
       const s = c.sc;
       if (ok(2) && X.creature) { const ck = X.beast ? X.beast('bird', { pal: { base: 0xe8b040, breast: 0xf0c050, head: 0xe8b040, beak: 0xf0c040, leg: 0xf0c040, crest: 0xd82018 }, opt: COCK_OPT }) : null;
-        if (ck) show(ck, 0.8, (t) => { followHero(ck, 1.8, 0, 0); ck.rotation.set(-0.4 * Math.sin(seg(t, 0.1, 0.5) * Math.PI), face(), 0); ck.scale.setScalar(s * 0.5); }, { in: 0.1, out: 0.25 }); }
+        if (ck) show(ck, 0.8, (t) => { followHero(ck, 1.8, 0, 0); ck.rotation.set(-0.4 * Math.sin(seg(t, 0.1, 0.5) * Math.PI), face(), 0, 'YXZ'); ck.scale.setScalar(s * 0.5); }, { in: 0.1, out: 0.25 }); }
       later(0.25, () => { const h = heroAt(0); [0, 0.15, 0.3].forEach((d, i) => later(d, () => ring(h.x, h.z, 3 + i * 1.5, { c: 0xffd060, life: 0.5, w: 0.06 }))); (G.enemies || []).filter(alive).slice(0, lowQ() ? 4 : 10).forEach((e, i) => later(0.2 + i * 0.03, () => sig('★', e.x, eh(e) + 0.6, e.z, { c: 0xffe080, e: 0xffffff, s: 0.3, life: 0.6, rise: 0.15, I: 1.5 }))); });
     },
     fx: { shock: false }

@@ -110,14 +110,14 @@ arcVfx2Defer(() => {
       X.put(g, 0.6, (k, t) => { const p = X.hero(); g.position.set(p.x, 0, p.z); g.rotation.y = a; g.scale.setScalar(1.6); m.uniforms.uA.value = Math.min(1, t / 0.06) * (1 - X.seg(k, 0.6, 1)); }); } });
 
   /* ᚲ 火炬:火球放大,外面加一圈往後甩的火舌(實體火焰錐) */
-  add2('kenaz', { cast(G, ctx) { const h = X.hero(), torch = new THREE.Group(), wood = X.solid({ c: 0x4a2a10, e: 0xff8040, metal: 0, rimK: 1, I: 1, vein: 0.8 }); const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 1.2, 8), wood); torch.add(shaft); const head = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.6, 10), X.energy({ c: FIRE, e: 0xffe0a0, I: 1.4, rim: 0.8, core: 1, flow: 8 })); head.position.y = 0.85; torch.add(head);
-      X.put(torch, 0.5, (k, t) => { const p = X.hero(); torch.position.set(p.x + 0.55, 0.9, p.z + 0.2); torch.rotation.set(-0.6 * X.ease.out(X.seg(t, 0.05, 0.2)), X.aim(G, ctx), 0, 'YXZ'); torch.scale.setScalar(1.8 * X.ease.back(X.seg(t, 0, 0.12)) * (1 - X.seg(t, 0.38, 0.5))); }); },
+  add2('kenaz', { cast(G, ctx) { const a0 = X.aim(G, ctx), torch = new THREE.Group(), wood = X.solid({ c: 0x4a2a10, e: 0xff8040, metal: 0, rimK: 1, I: 1, vein: 0.8 }); const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 1.2, 8), wood); torch.add(shaft); const head = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.6, 10), X.energy({ c: FIRE, e: 0xffe0a0, I: 1.4, rim: 0.8, core: 1, flow: 8 })); head.position.y = 0.85; torch.add(head);
+      X.put(torch, 0.5, (k, t) => { const p = X.hero(), q = X.at(p.x, p.z, a0, 0.2, 0.55); torch.position.set(q.x, 0.9, q.z); torch.rotation.set(0.6 * X.ease.out(X.seg(t, 0.05, 0.2)), a0, 0, 'YXZ'); torch.scale.setScalar(1.8 * X.ease.back(X.seg(t, 0, 0.12)) * (1 - X.seg(t, 0.38, 0.5))); }); },
     bullet(b) { if ((b.r || 0.3) < 0.31 && X.aug.kenaz && D.state('aug:kenaz').split) return; const f = X.ofB(b), g = new THREE.Group(), fm = X.solid({ c: 0xd83a10, e: 0xffc060, metal: 0.1, rimK: 2, I: 1.25, glow: 0.35 });
       for (let i = 0; i < 6; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.26, 1.5, 8), fm); const a = i / 6 * TAU; c.position.set(Math.cos(a) * 0.4, Math.sin(a) * 0.4, -0.8); c.rotation.x = -Math.PI / 2; g.add(c); }
       X.put(g, 1.7, (k, t) => { const p = f(); if (!p) { g.visible = false; return; } g.position.copy(p); g.rotation.y = Math.atan2(b.vx || 0, b.vz || -1); g.rotateZ(t * 8); g.scale.setScalar(1.3 + 0.15 * Math.sin(t * 30)); }); } });
 
   /* ᛉ 保護:鹿角符牆改成一排削尖的木樁柵欄(實體),中間立 ᛉ 石碑 */
-  add2('algiz', { zone(z) { const life = z.life || 4, h = X.hero(), a = Math.atan2(z.x - h.x, z.z - h.z), g = new THREE.Group(), wood = X.solid({ c: 0x6a4a28, e: 0x90ffb0, metal: 0, rimK: 1.1, I: 1.05, vein: 1, ns: 5 });
+  add2('algiz', { zone(z) { const life = z.life || 4, a = X.zoneA(z), g = new THREE.Group(), wood = X.solid({ c: 0x6a4a28, e: 0x90ffb0, metal: 0, rimK: 1.1, I: 1.05, vein: 1, ns: 5 });
       for (let i = -4; i <= 4; i++) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 1.6 + (4 - Math.abs(i)) * 0.08, 7), wood); p.geometry.translate(0, 0.8, 0); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.35, 7), wood); tip.position.y = 1.75 + (4 - Math.abs(i)) * 0.08; p.add(tip); const q = X.at(z.x, z.z, a, 0, i * 0.42); p.position.set(q.x, 0, q.z); p.rotation.set((Math.random() - 0.5) * 0.15, 0, (Math.random() - 0.5) * 0.15); g.add(p); }
       X.put(g, life, (k, t) => { g.children.forEach((p, i) => { p.scale.y = Math.max(0.01, X.ease.back(X.seg(t, Math.abs(i - 4) * 0.025, 0.25)) * (1 - X.seg(t, life - 0.35, life))); }); });
       raiseSlab('ᛉ', z.x, z.z, 0.7, 2.4, life, { rot: a, gc: 0x1a6a40, ge: 0xe0ffe8 }); } });
@@ -131,10 +131,11 @@ arcVfx2Defer(() => {
       X.put(w, 0.9, (k, t) => { const p = f(); if (!p) { w.visible = false; return; } w.position.copy(p); w.rotation.set(-1.25, Math.atan2(b.vx || 0, b.vz || -1) + Math.PI, 0, 'YXZ'); w.flap(Math.sin(t * 14) * 0.45, 0); w.mat.uniforms.uA && (w.mat.uniforms.uA.value = 1 - X.seg(k, 0.7, 1)); }); } });
 
   /* ᚱ 旅行:腳下一個滾動的大輪(實體木輪 + 輻條 + ᚱ 輪轂),跟著加速時間 */
-  add2('raidho', { cast() { const g = new THREE.Group(), wood = X.solid({ c: 0x6a4a28, e: 0x80e0ff, metal: 0.2, rimK: 1.3, I: 1.1 }), rim = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.11, 8, 36), wood); g.add(rim);
+  add2('raidho', { cast(G, ctx) { const a0 = X.aim(G, ctx), g = new THREE.Group(), wood = X.solid({ c: 0x6a4a28, e: 0x80e0ff, metal: 0.2, rimK: 1.3, I: 1.1 }), rim = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.11, 8, 36), wood); g.add(rim);
       for (let i = 0; i < 8; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.25, 0.08), wood); sp.rotation.z = i * Math.PI / 8; g.add(sp); }
       const hub = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.8), X.glyphMat('ᚱ', { c: 0x1a6a90, e: 0xe0f8ff, I: 1.6 })); hub.position.z = 0.05; g.add(hub);
-      X.put(g, 3, (k, t) => { const h = X.hero(); g.position.set(h.x, 1.25, h.z + 1.2); faceCam(g); g.rotateZ(-t * 9); g.scale.setScalar(X.ease.back(X.seg(t, 0, 0.2)) * (1 - X.seg(t, 2.7, 3))); }); } });
+      const at = X.beside(a0, 0, 0);   /* 輪子往移動、出手的方向滾(以前朝哪裡都是往右滾) */
+      X.put(g, 3, (k, t) => { const h = at(); g.position.set(h.x, 1.25, h.z + 1.2); X.rollFace(g, h.a, t * 9); g.scale.setScalar(X.ease.back(X.seg(t, 0, 0.2)) * (1 - X.seg(t, 2.7, 3))); }); } });
 
   /* ᚷ 禮物:鏈條環節放大,目標身上交叉的雙金環也放大 */
   add2('gebo', { zap(x1, y1, z1, x2, y2, z2) { const e = X.nearest(x2, z2, 1, 1.5)[0]; X.chain(() => { const h = X.hero(); return V3(h.x, 1.1, h.z); }, () => (e && e.hp > 0 ? V3(e.x, X.eh(e), e.z) : V3(x2, 0.9, z2)), { life: 0.6, n: 12, c: 0xa08050, e: GOLD, sag: 0.2, lr: 0.42 }); } });

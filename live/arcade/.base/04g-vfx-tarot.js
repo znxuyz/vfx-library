@@ -223,7 +223,8 @@
     },
     /* 月亮 XVIII:大大的月亮升起,藍色的霧鋪滿場地 */
     tMoon(G) {
-      V.emit({ x: G.p.x, y: 4.5, z: G.p.z - 1, cell: 'moon', color: 0xe8f0ff, color1: 0x8090d0, size: 3.6, life: 2.2, rot: -0.4, fadeIn: 0.2 });
+      /* 新版特效有實體的月亮(04u8b),這片光影月亮就不再疊在後面 */
+      if (!(typeof ArcDirector !== 'undefined' && ArcDirector.on && ArcDirector.X && ArcDirector.X.M)) V.emit({ x: G.p.x, y: 4.5, z: G.p.z - 1, cell: 'moon', color: 0xe8f0ff, color1: 0x8090d0, size: 3.6, life: 2.2, rot: -0.4, fadeIn: 0.2 });
     },
     /* 太陽 XIX:身前升起一輪太陽,射出燒灼的光束,地上一路焦黑 */
     tSun(G, c, m) {

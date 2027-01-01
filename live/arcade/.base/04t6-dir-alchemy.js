@@ -362,7 +362,7 @@ arcVfx2Defer(() => {
 
   /* ═════════ 汞銀嬗變 · 月華:銀汞月牙雙弧往三格外掃開;真的被凍的怪結一層銀霜殼,兩秒後崩碎 ═════════ */
   S.alLunar = {
-    shock(x, z, r) { if (!once('alLunar')) return; const K = D.K; [0, Math.PI].forEach((a0, i) => { const m = K.mesh(P.crescentGeo(), metal(0xc0c8e0, 0xffffff, { glow: 0.5, rim: 1.8 }), { s: 1.2 }); m.rotation.x = -Math.PI / 2; K.put(m, 0.4, (k) => { const a = a0 + k * Math.PI * 1.2, d = 0.5 + (r - 0.5) * K.ease.out(k); m.position.set(x + Math.sin(a) * d, 0.8, z + Math.cos(a) * d); m.rotation.z = -a; K.alpha(m, 1 - K.seg(k, 0.6, 1)); }); });
+    shock(x, z, r) { if (!once('alLunar')) return; const K = D.K; [0, Math.PI].forEach((a0, i) => { const m = K.mesh(P.crescentGeo(), metal(0xc0c8e0, 0xffffff, { glow: 0.5, rim: 1.8 }), { s: 1.2 }); m.rotation.x = -Math.PI / 2; K.put(m, 0.4, (k) => { const a = a0 + k * Math.PI * 1.2, d = 0.5 + (r - 0.5) * K.ease.out(k); m.position.set(x + Math.sin(a) * d, 0.8, z + Math.cos(a) * d); m.rotation.z = a; K.alpha(m, 1 - K.seg(k, 0.6, 1)); }); });
       F.ring(x, z, r, { c: 0x8090c0, e: 0xffffff, life: 0.4 }); K.spray(x, 0.6, z, { n: 14, cell: 'snow', color: 0xffffff, color1: 0xa0c0ff, speed: 4, size: 0.25, size1: 0.05, life: 0.5 }); },
     hit(e) { const K = D.K; K.later(0.02, () => { if (e.st && e.st.freeze && e.st.freeze.t > 0 && throttle(e, '_luS', 1.9)) shell(e, e.st.freeze.t, { c: 0xc0c8e0, e: 0xffffff }); }); }
   };
@@ -464,7 +464,7 @@ arcVfx2Defer(() => {
     cast(G) { const K = D.K, wheel = K.decal(P.sunTex(), G.p.x, G.p.z, { r: 1, c: 0x804010, e: 0xfff0a0, a: 0.6, ov: 0.3 }); F.follow(wheel, 6.3, F.heroPos, (k, dt, it, o, t) => { wheel.position.y = 0.07; wheel.rotation.y = t; K.alpha(wheel, 0.55 * K.clamp(t / 0.3, 0, 1) * (1 - K.seg(t, 5.8, 6.3))); });
       F.orbits(G, 'alCitrin3').forEach(ob => { const bl = K.mesh(K.geo('lSunBlade', () => { const T = T3(), s = new T.Shape(); s.moveTo(0, -0.35); s.quadraticCurveTo(0.22, 0, 0, 0.45); s.quadraticCurveTo(-0.08, 0, 0, -0.35); const g = new T.ExtrudeGeometry(s, { depth: 0.04, bevelEnabled: false }); g.rotateX(-Math.PI / 2); return g; }), metal(0xd8a020, 0xfff4c0, { glow: 0.6 }), { s: 1.4 });
         let lx = ob.x, lz = ob.z; K.put(bl, (ob.life || 6) + 0.3, (k, dt, it, o2, t) => { if (G.orbit.indexOf(ob) < 0) { if (it._e == null) { it._e = t; K.p({ x: ob.x, y: 0.8, z: ob.z, cell: 'flare', color: 0xfff0b0, size: 0.6, size1: 0.1, life: 0.1 }); } it.dead = true; return; } bl.position.set(ob.x, 0.8, ob.z); bl.rotation.y = Math.atan2(ob.x - G.p.x, ob.z - G.p.z); bl.scale.setScalar(1.4 * K.clamp(t / 0.2, 0, 1)); lx = ob.x; lz = ob.z; }); }); },
-    hit(e) { const K = D.K, G = K.G(); if (!throttle(e, '_c3H', 0.3)) return; const a = Math.atan2(e.x - G.p.x, e.z - G.p.z), m = K.mesh(P.crescentGeo(), K.glow({ c: 0xffb020, e: 0xffffff, a: 0.9, ov: 0.3, core: 0.6 }), { s: 0.7 }); m.rotation.x = -Math.PI / 2; K.put(m, 0.25, (k) => { m.position.set(e.x + Math.sin(a) * k * 0.6, 0.8, e.z + Math.cos(a) * k * 0.6); m.rotation.z = -a + Math.PI; K.alpha(m, 0.9 * (1 - k)); }); gainGold(e.x, e.z); },
+    hit(e) { const K = D.K, G = K.G(); if (!throttle(e, '_c3H', 0.3)) return; const a = Math.atan2(e.x - G.p.x, e.z - G.p.z), m = K.mesh(P.crescentGeo(), K.glow({ c: 0xffb020, e: 0xffffff, a: 0.9, ov: 0.3, core: 0.6 }), { s: 0.7 }); m.rotation.x = -Math.PI / 2; K.put(m, 0.25, (k) => { m.position.set(e.x + Math.sin(a) * k * 0.6, 0.8, e.z + Math.cos(a) * k * 0.6); m.rotation.z = a + Math.PI; K.alpha(m, 0.9 * (1 - k)); }); gainGold(e.x, e.z); },
     shock() { }
   };
 

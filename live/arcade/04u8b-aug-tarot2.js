@@ -72,7 +72,7 @@ arcVfx2Defer(() => {
   /* VIII 正義:一把 3.6 格的直立長劍浮在面前,劍柄掛著天秤,揮下時光束出發 */
   const sword = (len, mb, mh) => { const g = new THREE.Group(), b = Gm.blade(len, 0.32, mb); b.position.y = 0.3; g.add(b); const gd = Gm.box(1.0, 0.12, 0.14, mh); gd.position.y = 0.28; g.add(gd); const gr = Gm.rod(0.6, 0.06, mh); gr.position.y = -0.05; g.add(gr); const pm = Gm.ball(0.11, mh); pm.position.y = -0.4; g.add(pm); return g; };
   add2('justice', { cast(G, ctx) { const f = X.front(G, ctx, 1.2), sw = sword(3.2, M.silver(), M.gold()), life = 1.0;
-    X.pop(sw, life, (t) => { const q = X.ease.inOut(X.seg(t, 0.1, 0.3)); sw.position.set(f.x, 0.6 + 1.2 * (1 - q), f.z); sw.rotation.set(-Math.PI / 2 * q, f.a, 0, 'YXZ'); }, { s: 1 }); } });
+    X.pop(sw, life, (t) => { const q = X.ease.inOut(X.seg(t, 0.1, 0.3)); sw.position.set(f.x, 0.6 + 1.2 * (1 - q), f.z); sw.rotation.set(Math.PI / 2 * q, f.a, 0, 'YXZ'); /* 劍立起來後往前劈倒,劍尖朝施法方向(以前正負號寫反,往背後倒) */ }, { s: 1 }); } });
 
   /* IX 隱士:手提一盞 1.2 格的六角燈籠(燈裡一顆六芒星),隱身期間燈還亮著 */
   add2('hermit', { cast() { const life = 2.1, g = new THREE.Group(), gm = M.gold({ c: 0x8a6a30 }); const cage = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.7, 6, 1, true), M.glass({ c: 0xffe0a0, e: 0xfff0c0 })); cage.position.y = 0; g.add(cage); [0.38, -0.38].forEach(y => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 6), gm); r.position.y = y; g.add(r); }); const st = Gm.star(6, 0.22, 0.1, 0.06, M.gold({ glow: 1.1, e: 0xfff8d0 })); g.add(st); const hk = Gm.ring(0.12, 0.03, gm); hk.position.y = 0.55; g.add(hk);
@@ -117,7 +117,7 @@ arcVfx2Defer(() => {
     const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), M.stone({ c: 0x6a5a50, e: 0x80c0ff, vein: 2 })); X.pop(rock, 0.45, (t) => { const q = Math.min(1, t / 0.32); rock.position.set(f.x + 2.5 * (1 - q), 0.4 + 6 * (1 - q), f.z - 2 * (1 - q)); rock.rotation.set(t * 8, t * 6, 0); }, { in: 0.05, out: 0.12, d: 0.0 }); } });
 
   /* XVIII 月亮:頭頂一彎 3 格寬的銀色新月(帶側臉),月光霧從月下垂落 */
-  add2('moon', { cast() { const life = 2.2, cr = Gm.crescent(1.3, 0.1, 0.22, M.silver({ c: 0xc8d0e8 })); X.pop(cr, life, (t) => { const h = H(); cr.position.set(h.x + 0.3, 3.2, h.z - 1); fc(cr); cr.rotateZ(0.3 + Math.sin(t) * 0.05); }, { s: 1.2, in: 0.4 }); } });
+  add2('moon', { cast() { const life = 2.2, cr = Gm.crescent(1.3, 0.1, 0.22, M.silver({ c: 0xe0e8ff, glow: 0.45 })); X.pop(cr, life, (t) => { const h = H(); cr.position.set(h.x + 0.3, 3.2, h.z - 1); fc(cr); cr.rotateZ(0.3 + Math.sin(t) * 0.05); }, { s: 1.2, in: 0.4 }); } });
 
   /* XIX 太陽:身後一輪 3 格寬的實體金色日輪(盤面 + 一圈三角光芒),光束從日輪中心射出 */
   const sunDisc = (r) => { const g = new THREE.Group(), gm = M.gold({ c: 0xf0a020, e: 0xffe080, glow: 0.35 }); g.add(Gm.disc(r, 0.18, gm)); for (let i = 0; i < 16; i++) { const c = Gm.cone(r * 0.14, r * (i % 2 ? 0.5 : 0.8), gm, 4), a = i / 16 * TAU; c.position.set(Math.cos(a) * r * (i % 2 ? 1.2 : 1.35), Math.sin(a) * r * (i % 2 ? 1.2 : 1.35), 0); c.rotation.z = a - Math.PI / 2; g.add(c); } const f = new THREE.Mesh(new THREE.PlaneGeometry(r * 1.2, r * 1.2), X.glyphMat('☉', { c: 0x8a4a00, e: 0xfff0c0, I: 1.4 })); f.position.z = 0.1; g.add(f); return g; };
@@ -129,7 +129,7 @@ arcVfx2Defer(() => {
     const bell = new THREE.Mesh(new THREE.LatheGeometry(bp, 28), M.gold({ side: THREE.DoubleSide })); bell.rotation.z = -Math.PI / 2; bell.position.x = 1.05; g.add(bell);
     const coil = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.06, 8, 24), gm); coil.position.x = -0.3; coil.rotation.y = Math.PI / 2; g.add(coil); const mp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), gm); mp.position.x = -1.15; g.add(mp);
     const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.7), X.glyphMat('✚', { c: 0xa02020, e: 0xffe0e0, I: 1.5 })); flag.position.set(0.3, -0.5, 0); g.add(flag);
-    X.pop(g, 1.1, (t) => { g.position.set(x2 - 1.3, 2.6, z2 + 0.8); g.rotation.set(0, 0, -0.55 + 0.05 * Math.sin(t * 30)); }, { s: 1.2 }); } });
+    const sd = x2 >= X.hero().x - 0.3 ? 1 : -1;   /* 號角從主角那一側吹向目標 */ X.pop(g, 1.1, (t) => { g.position.set(x2 - 1.3 * sd, 2.6, z2 + 0.8); g.rotation.set(0, sd > 0 ? 0 : Math.PI, -0.55 + 0.05 * Math.sin(t * 30)); }, { s: 1.2 }); } });
 
   /* XXI 世界:時停時,身邊立起 3.6 格大的月桂花環(實體葉片圍成橢圓),整圈慢慢轉 */
   add2('world', { cast() { const life = 1.7, g = new THREE.Group(), lf = M.jade({ c: 0x5aa040, e: 0xe0ffb0 }), rb = M.red({ c: 0xc02040 });

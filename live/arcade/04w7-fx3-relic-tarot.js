@@ -76,7 +76,7 @@ arcVfx2Defer(function () {
     fire(c) {
       const s = c.sc, a = face(), pp = P();
       if (ok(2) && X.beast) { const L = X.beast('cat', { opt: { lion: true }, pal: { base: 0xd8a040, mane: 0x9a5a18, belly: 0xf0d090 }, mat: { rim: 0xffd080, rimK: 0.8, em: 0x5a3008, emI: 0.4 } });
-        show(L, 0.9, (t) => { const b = at(P().x, P().z, a, -0.5, 1.1); L.position.set(b.x, 0, b.z); L.rotation.set(-0.35 * Math.sin(seg(t, 0.1, 0.5) * Math.PI), a, 0); L.scale.setScalar(s * 0.75); if (L.run) L.run(t * 0.3, 0.2); }, { out: 0.35 }); }
+        show(L, 0.9, (t) => { const b = at(P().x, P().z, a, -0.5, 1.1); L.position.set(b.x, 0, b.z); L.rotation.set(-0.35 * Math.sin(seg(t, 0.1, 0.5) * Math.PI), a, 0, 'YXZ'); L.scale.setScalar(s * 0.75); if (L.run) L.run(t * 0.3, 0.2); }, { out: 0.35 }); }
       later(0.25, () => { if (!ok()) return; const m = new T.Mesh(gc('lfFan', () => new T.RingGeometry(0.4, 1, 24, 1, -0.5, 1)), add(new T.MeshBasicMaterial({ color: 0xffc040, side: T.DoubleSide, opacity: 0.6 })));
         show(m, 0.45, (t) => { const q = ease.out(seg(t, 0, 0.4)); m.position.set(pp.x, 0.7, pp.z); m.rotation.set(-Math.PI / 2, 0, a - Math.PI / 2); m.scale.setScalar(0.5 + q * 3.5 * s / BIG); m.material.opacity = 0.6 * (1 - q); }, { in: 0, out: 0 });
         X.shake && X.shake(0.05); burst(pp.x, 0.6, pp.z, { n: lowQ() ? 5 : 12, c: 0xffe0a0, c1: 0xb07020, shape: 'smoke', speed: 3, life: 0.5, size: 0.15, size1: 0.35, a, spread: 1.1, el: 0.1 }); });
@@ -136,7 +136,7 @@ arcVfx2Defer(function () {
       decal(p.x, p.z, 1.1, 3, { c: 0x6080c0, life: 2.4, I: 0.8 });
       if (ok()) { const mo = sprite(this.moonT(), 1.1 * s / BIG, 0xe8f0ff, 0.9); show(mo, 2.4, (t) => { mo.position.set(p.x, 2.3 + Math.sin(t * 2) * 0.08, p.z); }, { in: 0.3, out: 0.5 }); const rf = flatGround(this.moonT(), 0.6 * s / BIG, 0xa0c0ff, 0.6); show(rf, 2.4, (t) => { rf.position.set(p.x, 0.06, p.z + 0.1); rf.material.opacity = 0.5 + Math.sin(t * 5) * 0.15; }, { in: 0.3, out: 0.5 }); }
       if (!lowQ() && ok(2) && X.beast) [-1, 1].forEach(sd => { const d = X.beast('dog', { pal: { base: 0x283048, belly: 0x384058, ear: 0x1a2030 }, mat: { rim: 0xa0c0ff, rimK: 1, em: 0x101830, emI: 0.3 } });
-        show(d, 2.2, (t) => { const q = at(p.x, p.z, face() + Math.PI / 2 * sd, 1.3); d.position.set(q.x, 0, q.z); d.rotation.set(-0.5, Math.atan2(p.x - q.x, p.z - q.z), 0); d.scale.setScalar(s * 0.55); }, { in: 0.3, out: 0.5 }); });
+        show(d, 2.2, (t) => { const q = at(p.x, p.z, face() + Math.PI / 2 * sd, 1.3); d.position.set(q.x, 0, q.z); d.rotation.set(-0.5, Math.atan2(p.x - q.x, p.z - q.z), 0, 'YXZ'); d.scale.setScalar(s * 0.55); }, { in: 0.3, out: 0.5 }); });
       for (let i = 0; i < (lowQ() ? 5 : 12); i++) pt({ x: p.x + rnd(-1, 1), y: 0.1, z: p.z + rnd(-1, 1), vy: 0.3, life: 1.6, c: 0xc0d0ff, c1: 0x405080, shape: 'smoke', size: 0.3, size1: 0.6, I: 0.6, delay: i * 0.1 });
       if (c.get && ok()) { const g = this.model(c); above(g, 1, 2.4, () => g.scale.setScalar(s * 0.8)); }
     }
@@ -491,7 +491,7 @@ arcVfx2Defer(function () {
         /* 帽子裡噴出一把撲克牌,往上往外散成扇形(跟子彈分裂出去的方向一樣散) */
         const SU = [['♠', '#202028'], ['♥', '#d02030'], ['♦', '#d02030'], ['♣', '#202028']];
         for (let i = 0; i < (lowQ() ? 3 : 7); i++) { if (!ok()) continue; const su = SU[i % 4], cd = mesh(plane('mhCard', 0.26, 0.38), new T.MeshBasicMaterial({ map: suitT(su[0], su[1]), side: T.DoubleSide, transparent: true })), a = i / 7 * TAU + rnd(-0.2, 0.2), sp = rnd(1.6, 2.4);
-          show(cd, 0.75, (t) => { const q = ease.out(seg(t, 0, 0.6)); cd.position.set(p.x + Math.sin(a) * sp * q, 1.2 + Math.sin(q * Math.PI) * 0.9, p.z + Math.cos(a) * sp * q); cd.rotation.set(t * 9, a, t * 6); cd.scale.setScalar(s * 0.9); cd.material.opacity = 1 - seg(t, 0.5, 0.75); }, { in: 0.05, out: 0 }); } });
+          show(cd, 0.75, (t) => { const q = ease.out(seg(t, 0, 0.6)); cd.position.set(p.x + Math.sin(a) * sp * q, 1.2 + Math.sin(q * Math.PI) * 0.9, p.z + Math.cos(a) * sp * q); cd.rotation.set(t * 9, a, t * 6, 'YXZ'); cd.scale.setScalar(s * 0.9); cd.material.opacity = 1 - seg(t, 0.5, 0.75); }, { in: 0.05, out: 0 }); } });
     },
     fx: { bullet(b) { if (!ok()) return; const S0 = [['♠', '#202028'], ['♥', '#d02030'], ['♦', '#d02030'], ['♣', '#202028']][(Math.abs((b.ang || 0) * 10) | 0) % 4], cd = mesh(plane('mhCard', 0.26, 0.38), new T.MeshBasicMaterial({ map: suitT(S0[0], S0[1]), side: T.DoubleSide, transparent: true }));
         const g = group(cd, halo(b.color || 0xffd060, 0.6, 0.6)); K2.onBullet(b, g, { upd: (t) => { cd.rotation.set(-Math.PI / 2 + Math.sin(t * 12) * 0.5, 0, t * 15); } }); }, trail: false,

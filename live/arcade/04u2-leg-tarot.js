@@ -9,6 +9,7 @@ arcVfx2Defer(() => {
 
   /* 新月形刀刃(鐮刀、月刃):外弧到內弧的扁平彎刃,尖端收細 */
   const crescentGeo = (R, w, arc) => {
+    if (!arc) arc = 2.6;   /* 沒給弧度時以前算出來全是 NaN,月亮的月刃整個畫不出來 */
     const s = new THREE.Shape(), n = 28;
     for (let i = 0; i <= n; i++) { const k = i / n, an = -arc / 2 + arc * k; s[i ? 'lineTo' : 'moveTo'](Math.cos(an) * R, Math.sin(an) * R); }
     for (let i = n; i >= 0; i--) { const k = i / n, an = -arc / 2 + arc * k, ww = w * Math.sin(k * Math.PI) ** 0.7; s.lineTo(Math.cos(an) * (R - ww), Math.sin(an) * (R - ww)); }
@@ -43,7 +44,7 @@ arcVfx2Defer(() => {
       dis(1);
       X.put(piv, 0.75, (k, t) => {
         const raise = X.ease.out(X.seg(t, 0, 0.12)), sw = X.ease.inOut(X.seg(t, 0.1, 0.32));
-        piv.rotation.set(-0.25 + 0.25 * raise, a0 + (a1 - a0) * sw - Math.PI / 2, 0.15 * (1 - sw));
+        piv.rotation.set(-0.25 + 0.25 * raise, a0 + (a1 - a0) * sw - Math.PI / 2, 0.15 * (1 - sw), 'YXZ');
         dis(t < 0.08 ? 1 - t / 0.08 : X.ease.in(X.seg(t, 0.45, 0.72)));
         glowM.uniforms.uI.value = 0.8 + 1.4 * Math.sin(Math.min(1, sw) * Math.PI);
         if (t > 0.45 && Math.random() < 0.8 * X.q()) {
@@ -84,7 +85,7 @@ arcVfx2Defer(() => {
       const h = X.hero(), a = X.aim(G, ctx);
       let tgt = null, best = -1;
       (G.enemies || []).forEach(e => { if (e.hp > 0) { const d = Math.hypot(e.x - h.x, e.z - h.z); if (d < 9 && e.hp > best) { best = e.hp; tgt = e; } } });
-      const c = X.at(h.x, h.z, a, 3.4);
+      const c = X.front(G, ctx, 3.4);
       const s = st('tStarJudge'); Object.assign(s, { c, tgt });
       const GOLD = 0xffd060, STAR = 0xfff4d0, BLUE = 0x6a8aff;
       /* 星座:目標上空 6 顆星,0.3 秒內一條條連起來 */
@@ -111,7 +112,7 @@ arcVfx2Defer(() => {
       const spikes = new THREE.Mesh(new THREE.OctahedronGeometry(0.9, 0), X.energy({ c: GOLD, e: 0xffffff, I: 1.4, rim: 1.2, core: 0.3, flow: 4 }));
       spikes.scale.set(0.5, 1.4, 0.5);
       star.add(core, spikes);
-      const from = new THREE.Vector3(c.x - Math.sin(a) * 3 + 2, 9, c.z - Math.cos(a) * 3), to = new THREE.Vector3(c.x, 0.6, c.z);
+      const from = new THREE.Vector3(c.x - Math.sin(a) * 4, 11, c.z - Math.cos(a) * 4)   /* 跟基本層的流星(04g tcStarJudge)同一條路線,以前從右上角另外飛一顆,看起來像兩道 */, to = new THREE.Vector3(c.x, 0.6, c.z);
       const pos = new THREE.Vector3();
       X.put(star, 0.52, (k, t) => {
         const e = X.ease.in(k);

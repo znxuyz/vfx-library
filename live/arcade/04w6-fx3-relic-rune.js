@@ -45,7 +45,7 @@ arcVfx2Defer(function () {
         show(g, 1.15, (t) => {
           const q = seg(t, 0, 0.75), hop = Math.abs(Math.sin(q * Math.PI * 2.5)) * (1 - q) * 1.3;
           g.position.set(lerp(p.x, B.x, ease.out(q)), 0.18 + hop, lerp(p.z, B.z, ease.out(q)));
-          g.rotation.set(q < 1 ? t * 14 : Math.PI / 2, a, 0); g.scale.setScalar(s);
+          g.rotation.set(q < 1 ? t * 14 : Math.PI / 2, a, 0, 'YXZ'); g.scale.setScalar(s);
           if (!g.userData.h1 && q > 0.4) { g.userData.h1 = 1; burst(g.position.x, 0.1, g.position.z, { n: 7, c: 0xfff0a0, c1: 0xc08020, shape: 'ember', speed: 1.6, life: 0.4, size: 0.05, grav: 4, el: 0.9 }); }
           if (!g.userData.h2 && q >= 1) { g.userData.h2 = 1; burst(g.position.x, 0.12, g.position.z, { n: 10, c: 0xffffff, c1: 0xffd060, shape: 'star', speed: 1.2, life: 0.35, size: 0.08 }); }
         }, { in: 0.05, out: 0.25 });
@@ -241,7 +241,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(0.3, t * 0.9, 0); },
     fire(c) {
       const p = tp(c), s = c.sc * 0.9;
-      if (ok()) { const g = this.model(c); atPt(g, 0.7, p, 1.6, (t) => { g.scale.setScalar(s); g.rotation.set(-0.4 - Math.sin(Math.min(1, t / 0.3) * Math.PI) * 0.6, face(), 0); }, { out: 0.2 }); }
+      if (ok()) { const g = this.model(c); atPt(g, 0.7, p, 1.6, (t) => { g.scale.setScalar(s); g.rotation.set(-0.4 - Math.sin(Math.min(1, t / 0.3) * Math.PI) * 0.6, face(), 0, 'YXZ'); }, { out: 0.2 }); }
       later(0.2, () => burst(p.x, 1.6, p.z, { n: lowQ() ? 4 : 9, c: 0xffe080, c1: 0x80c040, shape: 'ember', speed: 2, life: 0.5, size: 0.06, grav: 3 }));
     },
     fx: { bullet(b) { if (!ok()) return; const ap = SIG.cornucopia.apple(); ap.scale.setScalar(1.3); K2.onBullet(b, ap, { y: 0.7, upd: (t, o) => { o.rotation.x = t * 12; } }); }, trail: false,
@@ -313,7 +313,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(0, t * 0.8, 0.1); },
     fire(c) {
       const p = tp(c), s = c.sc * 1.5, a = face();
-      if (ok()) { const g = this.model(c); atPt(g, 0.8, p, 0, (t) => { const dn = ease.inQ(seg(t, 0, 0.16)), up = seg(t, 0.45, 0.75); g.position.y = lerp(4, 1.0 * s, dn) + up * 1.5; g.rotation.set(0.35, a, 0); g.scale.setScalar(s); }, { out: 0.2 }); }
+      if (ok()) { const g = this.model(c); atPt(g, 0.8, p, 0, (t) => { const dn = ease.inQ(seg(t, 0, 0.16)), up = seg(t, 0.45, 0.75); g.position.y = lerp(4, 1.0 * s, dn) + up * 1.5; g.rotation.set(0.35, a, 0, 'YXZ'); g.scale.setScalar(s); }, { out: 0.2 }); }
       later(0.16, () => { X.shake && X.shake(0.08); burst(p.x, 0.2, p.z, { n: lowQ() ? 6 : 14, c: 0xffe0a0, c1: 0xff3010, shape: 'ember', speed: 3, life: 0.5, size: 0.06, el: 0.9 }); light(p.x, p.z, 0xff6020, 1.6, 0.4); });
     },
     fx: { zoneLook(z) { if (!z || !z.mesh) return; later(0, () => { if (!ok()) return; decal(z.x, z.z, z.r * 1.15, 0, { c: 0xff5010, life: Math.max(0.6, z.life || 1), I: 1.1, rot: face() });
@@ -396,8 +396,8 @@ arcVfx2Defer(function () {
     fire(c) {
       const pp = P(), a = face(), s = c.sc;
       if (ok()) { const g = this.model(c); show(g, 0.6, (t) => { followHero(g, 0.8, -0.1, 0.35); g.rotation.set(0, a, 0.5); g.scale.setScalar(s * 0.7); }, { out: 0.2 }); }
-      [-1, 1].forEach((sd, i) => later(0.15 + i * 0.06, () => { if (!ok()) return; const m = new T.Mesh(tor('twCr', 1.4, 0.05, 4, 24, Math.PI * 0.75), glow({ c: 0xfff0c0, e: 0xffffff, I: 1.8, core: 0.6, flow: 6 }));
-        show(m, 0.32, (t) => { const q = ease.out(seg(t, 0, 0.25)), f = at(pp.x, pp.z, a, 0.6 + q * 2.4); m.position.set(f.x, 0.9, f.z); m.rotation.set(sd * 0.7, a + Math.PI / 2, Math.PI * 0.125); m.scale.setScalar(s * 0.9); fadeEn(m.material, 1 - seg(t, 0.2, 0.32)); }, { in: 0, out: 0 });
+      [-1, 1].forEach((sd, i) => later(0.15 + i * 0.06, () => { if (!ok()) return; /* 月牙平躺、弧頂朝前(inner),再繞著前進方向一左一右傾斜 = 從正面看是一個 X */ const inner = new T.Mesh(tor('twCr', 1.4, 0.05, 4, 24, Math.PI * 0.75), glow({ c: 0xfff0c0, e: 0xffffff, I: 1.8, core: 0.6, flow: 6 })), m = new T.Group(); inner.rotation.set(Math.PI / 2, 0, Math.PI * 0.125); m.add(inner);
+        show(m, 0.32, (t) => { const q = ease.out(seg(t, 0, 0.25)), f = at(pp.x, pp.z, a, 0.6 + q * 2.4); m.position.set(f.x, 0.9, f.z); m.rotation.set(0, a, sd * 0.6); m.scale.setScalar(s * 0.9); fadeEn(inner.material, 1 - seg(t, 0.2, 0.32)); }, { in: 0, out: 0 });
         later(0.1, () => { const f = at(pp.x, pp.z, a, 2); decal(f.x, f.z, 1.2, 0, { c: 0xe8e0c0, life: 0.8, h: 0.14, rot: a + sd * 0.7 }); }); }));
     },
     fx: { shock: false }
@@ -450,7 +450,7 @@ arcVfx2Defer(function () {
     fire(c) {
       const z0 = c.a0 && c.a0.r != null && c.a0.x != null ? c.a0 : null, p = z0 ? { x: z0.x, z: z0.z } : tp(c), r = z0 ? z0.r : 1.6, s = c.sc * 0.8, CH = ['ᚷ', 'ᛚ', 'ᛞ', 'ᛗ'];
       for (let k = 0; k < (lowQ() ? 2 : 4); k++) { if (!ok()) continue; const a = k / 4 * TAU + 0.4, B = { x: p.x + Math.sin(a) * r, y: 0.2, z: p.z + Math.cos(a) * r }, kn = this.model(c); kn.scale.setScalar(s);
-        show(kn, 0.95, (t) => { const q = seg(t, 0, 0.25), qq = ease.inQ(q); kn.position.set(lerp(p.x, B.x, q), lerp(1.2, 0.25, qq) + Math.sin(q * Math.PI) * 0.4, lerp(p.z, B.z, q)); kn.rotation.set(Math.PI * 0.6, a, 0); kn.scale.setScalar(s);
+        show(kn, 0.95, (t) => { const q = seg(t, 0, 0.25), qq = ease.inQ(q); kn.position.set(lerp(p.x, B.x, q), lerp(1.2, 0.25, qq) + Math.sin(q * Math.PI) * 0.4, lerp(p.z, B.z, q)); kn.rotation.set(Math.PI * 0.6, a, 0, 'YXZ'); kn.scale.setScalar(s);
           if (q >= 1 && !kn.userData.f) { kn.userData.f = 1; if (X.stamp && ok()) X.stamp(CH[k], B.x, B.z, 0.35, { c: 0xd0e8ff, life: 0.9 }); burst(B.x, 0.1, B.z, { n: 5, c: 0xd0d8e0, c1: 0x707880, shape: 'shard', speed: 1.5, life: 0.35, size: 0.05, grav: 4, el: 0.8 }); } }, { in: 0.05, out: 0.3 }); }
     }
   });

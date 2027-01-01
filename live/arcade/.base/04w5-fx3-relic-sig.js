@@ -392,7 +392,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(0.25, t * 1.1, 0); },
     fire(c) {
       const s = c.sc, a = face();
-      if (ok()) { const g = this.model(c); show(g, 0.8, (t) => { followHero(g, 1.3, -0.35, -0.15); g.rotation.set(-0.35, a, 0.25); g.scale.setScalar(s * 0.9); }, { out: 0.2 }); }
+      if (ok()) { const g = this.model(c); show(g, 0.8, (t) => { followHero(g, 1.3, -0.35, -0.15); g.rotation.set(-0.35, a, 0.25, 'YXZ'); g.scale.setScalar(s * 0.9); }, { out: 0.2 }); }
       for (let i = 0; i < (lowQ() ? 1 : 3); i++) later(0.05 + i * 0.07, () => { if (!ok()) return; const ar = this.arrow(); ar.scale.setScalar(s * 0.9); show(ar, 0.45, (t) => { const h = heroAt(1.55 + 1.6 * ease.out(seg(t, 0, 0.3)), -0.35, (i - 1) * 0.12); ar.position.copy(h); ar.rotation.set(-Math.PI / 2, 0, 0); if (t > 0.3 && !ar.userData.f) { ar.userData.f = 1; burst(h.x, h.y, h.z, { n: 6, c: 0xffffff, c1: 0xffd060, shape: 'star', speed: 1.4, life: 0.4, size: 0.08, I: 2.2 }); } }, { in: 0.05, out: 0.12 }); });
     },
     fx: { bullet(b) { if (!ok()) return; const ar = SIG.quiver.arrow(); K2.onBullet(b, ar, { upd: (t) => { if (R() < 0.5) pt({ x: b.x, y: 0.9, z: b.z, vy: 0.2, life: 0.4, c: 0xfff6c0, c1: 0xffc040, shape: 'star', size: 0.06, I: 2 }); } }); }, trail: false,
@@ -535,7 +535,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.y = t * 0.9; },
     fire(c) {
       const p = P(), a = face(), s = c.sc * 1.15;
-      if (ok()) { const g = this.model(c); show(g, 1.1, (t) => { followHero(g, 1.6, 0.3, 0.45); g.rotation.set(-0.5 - 0.3 * ease.out(seg(t, 0, 0.3)), a, 0); g.scale.setScalar(s); g.position.y += Math.sin(t * 40) * 0.01 * seg(t, 0.3, 0.8); }, { out: 0.3 }); }
+      if (ok()) { const g = this.model(c); show(g, 1.1, (t) => { followHero(g, 1.6, 0.3, 0.45); g.rotation.set(-0.5 - 0.3 * ease.out(seg(t, 0, 0.3)), a, 0, 'YXZ'); g.scale.setScalar(s); g.position.y += Math.sin(t * 40) * 0.01 * seg(t, 0.3, 0.8); }, { out: 0.3 }); }
       /* 音爆:往前一層層扇形的聲波(平放在胸口高度,從上面看是一把張開的扇) */
       const fanT = tex('hornFan', 128, 16, (g2, W2, H2) => { const gr = g2.createLinearGradient(0, 0, 0, H2); gr.addColorStop(0, 'rgba(255,240,210,0)'); gr.addColorStop(0.5, 'rgba(255,230,190,1)'); gr.addColorStop(1, 'rgba(255,240,210,0)'); g2.fillStyle = gr; g2.fillRect(0, 0, W2, H2); });
       for (let i = 0; i < (lowQ() ? 2 : 5); i++) later(0.3 + i * 0.09, () => { if (!ok()) return; const m = add(new T.MeshBasicMaterial({ map: fanT, color: 0xffe8c0, transparent: true, opacity: 0.9, side: T.DoubleSide })), fn = mesh(gc('rg:hornFan', () => { const r2 = new T.RingGeometry(0.86, 1, 28, 1, -0.55, 1.1); r2.rotateX(-Math.PI / 2); return r2; }), m); fn.renderOrder = 27;
@@ -669,7 +669,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(0.5, t * 0.8, 0); g.userData.st.rotation.z = -0.6 + Math.max(0, Math.sin(t * 6)) * 0.9; },
     fire(c) {
       const s = c.sc, a = face();
-      if (ok()) { const g = this.model(c); show(g, 0.9, (t) => { followHero(g, 1.4, 0.7); g.rotation.set(1.1, a, 0); g.scale.setScalar(s * 0.9); g.userData.st.rotation.z = t < 0.18 ? -0.9 + t * 5 : 0.05 + (t - 0.18) * 0.5; }, { out: 0.25 });
+      if (ok()) { const g = this.model(c); show(g, 0.9, (t) => { followHero(g, 1.4, 0.7); g.rotation.set(1.1, a, 0, 'YXZ'); g.scale.setScalar(s * 0.9); g.userData.st.rotation.z = t < 0.18 ? -0.9 + t * 5 : 0.05 + (t - 0.18) * 0.5; }, { out: 0.25 });
         later(0.18, () => { const h = heroAt(1.55, 0.7); if (ok()) { const m = glow({ c: 0xffe0a0, e: 0xffffff, I: 1.6, rim: 0.6, core: 0.8 }), r = mesh(tor('drumRip', 0.2, 0.012, 4, 32), m); X.put(r, 0.35, (k) => { r.position.copy(h); r.rotation.set(Math.PI / 2 - 1.1, 0, 0); r.rotation.order = 'YXZ'; r.rotation.y = a; r.scale.setScalar(1 + k * 0.8); fadeEn(m, 1 - k); }); } X.shake(0.06); }); }
     },
     fx: { bullet(b) { if (!ok()) return; const m = glow({ c: 0xe8b070, e: 0xfff4d8, I: 1.4, rim: 0.5, core: 0.7, flow: 6, ns: 5, side: T.DoubleSide }), w = mesh(gc('cy:drumArc', () => new T.CylinderGeometry(1, 1, 0.5, 20, 1, true, -0.5, 1)), m); w.renderOrder = 27; const g = group(w);
@@ -831,7 +831,7 @@ arcVfx2Defer(function () {
       const s = c.sc, hit = c.hook === 'onHit';
       if (hit) { const e = tgt(c, 10); if (!e) return; burst(e.x, eh(e) + 1, e.z, { n: 16, c: 0xf0e0c0, c1: 0xb08a50, shape: 'feather', speed: 2.4, life: 0.7, size: 0.1, grav: 3, I: 1 }); burst(e.x, eh(e) + 1, e.z, { n: 6, c: 0xff5040, c1: 0x800000, shape: 'spark', speed: 3, life: 0.3, I: 2 }); return; }
       const pp = P(), es = (G.enemies || []).filter(e => e.hp > 0), el = es.find(e => e.elite || e.boss) || nearest(pp.x, pp.z, 30);
-      if (ok()) { const g = this.model(c); show(g, 1.3, (t) => { followHero(g, 1.2, 0.5, 0.4); g.rotation.set(0.9, face(), 0); g.userData.lid.rotation.x = -1.8 * ease.out(seg(t, 0, 0.3)); g.scale.setScalar(s); }, { out: 0.3 }); }
+      if (ok()) { const g = this.model(c); show(g, 1.3, (t) => { followHero(g, 1.2, 0.5, 0.4); g.rotation.set(0.9, face(), 0, 'YXZ'); g.userData.lid.rotation.x = -1.8 * ease.out(seg(t, 0, 0.3)); g.scale.setScalar(s); }, { out: 0.3 }); }
       if (!el) return; const L = Math.hypot(el.x - pp.x, el.z - pp.z), n = Math.min(18, Math.max(4, Math.round(L / 0.5)));
       for (let i = 0; i < n; i++) later(0.3 + i * 0.035, () => { const k = (i + 0.5) / n; const x = lerp(pp.x, el.x, k), z = lerp(pp.z, el.z, k); if (ok()) { const d = mesh(box('dash', 0.08, 0.01, 0.22), new T.MeshBasicMaterial({ color: 0xd04030, transparent: true, opacity: 0.9, depthWrite: false })); X.put(d, 1.6, (kk) => { d.position.set(x, 0.06, z); d.rotation.y = Math.atan2(el.x - pp.x, el.z - pp.z); d.material.opacity = 0.9 * (1 - seg(kk, 0.7, 1)); }); } });
       later(0.3 + n * 0.035, () => { if (!ok() || !alive(el)) return; const pn = this.pin(); show(pn, 2.5, (t) => { pn.position.set(el.x, eh(el) + 1.2 + 0.6 * (1 - ease.out(seg(t, 0, 0.2))), el.z); pn.rotation.y = t * 1.5; pn.scale.setScalar(1.6); }, { out: 0.3 }); sig('✕', el.x, 0.1, el.z, { c: 0xd04030, e: 0xffd0c0, s: 0.6, life: 1, rise: 0 }); });
@@ -903,7 +903,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(t * 3, t * 2, 0); },
     fire(c) {
       const s = c.sc, a = face(), pp = P(), x0 = pp.x, z0 = pp.z, B = at(x0, z0, a, 1.8), pick = ['⚔', '◎', '⌛'][Math.floor(R() * 3)];
-      if (ok()) { const g = this.model(c); X.put(g, 1.6, (k, t) => { const q = Math.min(1, t / 0.8); const d = ease.out(q); g.position.set(lerp(x0, B.x, d), 0.17 + Math.abs(Math.sin(q * Math.PI * 3)) * 0.8 * (1 - q), lerp(z0, B.z, d)); g.rotation.set((1 - q) * 14, a, (1 - q) * 9); g.scale.setScalar(s * 1.2); fadeSpr(g, 1); g.userData.mats[0].opacity = 1 - seg(t, 1.3, 1.6); });
+      if (ok()) { const g = this.model(c); X.put(g, 1.6, (k, t) => { const q = Math.min(1, t / 0.8); const d = ease.out(q); g.position.set(lerp(x0, B.x, d), 0.17 + Math.abs(Math.sin(q * Math.PI * 3)) * 0.8 * (1 - q), lerp(z0, B.z, d)); g.rotation.set((1 - q) * 14, a, (1 - q) * 9, 'YXZ'); g.scale.setScalar(s * 1.2); fadeSpr(g, 1); g.userData.mats[0].opacity = 1 - seg(t, 1.3, 1.6); });
         later(0.8, () => { burst(B.x, 0.2, B.z, { n: 8, c: 0xffd0a0, c1: 0x8a3a1a, shape: 'shard', speed: 1.5, life: 0.4, size: 0.06 }); sig(pick, B.x, 0.8, B.z, { c: 0xffa060, e: 0xffffff, s: 0.9, life: 1.1, rise: 0.8, I: 1.8 }); ring(B.x, B.z, 0.8, { c: 0xff9050, e: 0xffffff, I: 1.2, w: 0.04, life: 0.4 }); }); }
     }
   });
@@ -921,7 +921,7 @@ arcVfx2Defer(function () {
       const s = c.sc, h = c.hook;
       if (h === 'onKill') { const e0 = c.e || tp(c); const x = e0.x, z = e0.z; if (ok()) { const g = this.model(c); show(g, 1.2, (t) => { g.position.set(x, lerp(1.5, 0.2, ease.inQ(seg(t, 0, 0.2))) + 0.6 * ease.out(seg(t, 0.55, 0.8)), z); g.rotation.set(Math.PI, 0, 0); g.scale.setScalar(s * 1.2); }, { out: 0.25 });
         later(0.2, () => { X.shake(0.08); burst(x, 0.1, z, { n: 10, c: 0xd8c8a8, c1: 0x4a3a2a, shape: 'smoke', speed: 1.6, life: 0.5, size: 0.2 }); }); later(0.6, () => { for (let i = 0; i < 2; i++) { if (!ok()) break; const d = mesh(box('bDie', 0.14, 0.14, 0.14), M.stone({ c: 0xe8dcc0, vein: 0.3 }), [x + (i - 0.5) * 0.2, 0.08, z], [0, i, 0]); show(group(d), 0.8, null, { out: 0.3 }); } }); } return; }
-      if (ok()) { const g = this.model(c); show(g, 0.7, (t) => { followHero(g, 1.4, 0.3, 0.6); g.rotation.set(0.6 + Math.sin(t * 30) * 0.4, face(), 0); g.scale.setScalar(s); }, { out: 0.2 }); }
+      if (ok()) { const g = this.model(c); show(g, 0.7, (t) => { followHero(g, 1.4, 0.3, 0.6); g.rotation.set(0.6 + Math.sin(t * 30) * 0.4, face(), 0, 'YXZ'); g.scale.setScalar(s); }, { out: 0.2 }); }
     },
     fx: { bullet(b) { if (!ok()) return; const sp = boneSpike(); sp.scale.setScalar(1.3); K2.onBullet(b, sp); K2.bTrail(b, { w: 0.04, c: 0x8a2020, core: 0xe8dcc0, I: 1, dur: 0.12 }); }, trail: false,
       bulletEnd(b) { burst(b.x, 0.9, b.z, { n: 6, c: 0xe8dcc0, c1: 0x8a2020, shape: 'shard', speed: 2.2, life: 0.35, size: 0.06, grav: 6 }); } }
@@ -1084,7 +1084,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(0.3, t * 1.5, 0); },
     fire(c) {
       const s = c.sc, a = face();
-      for (let k2 = 0; k2 < 2; k2++) { if (!ok()) break; const g = this.model(c); const sd = k2 ? 1 : -1; show(g, 0.9, (t) => { const sl = 0.55 * ease.out(seg(t, 0.15, 0.45)) * (1 - ease.inQ(seg(t, 0.6, 0.85))); followHero(g, 1.5, 0.8, sd * sl); g.rotation.set(0.2, a + sd * 0.4, 0); g.scale.set(s * sd * -1 || s, s, s); g.scale.x = s * (k2 ? -1 : 1); }, { out: 0.2 }); }
+      for (let k2 = 0; k2 < 2; k2++) { if (!ok()) break; const g = this.model(c); const sd = k2 ? 1 : -1; show(g, 0.9, (t) => { const sl = 0.55 * ease.out(seg(t, 0.15, 0.45)) * (1 - ease.inQ(seg(t, 0.6, 0.85))); followHero(g, 1.5, 0.8, sd * sl); g.rotation.set(0.2, a + sd * 0.4, 0, 'YXZ'); g.scale.set(s * sd * -1 || s, s, s); g.scale.x = s * (k2 ? -1 : 1); }, { out: 0.2 }); }
       for (let i = 0; i < (lowQ() ? 2 : 5); i++) later(0.15 + i * 0.05, () => { if (!ok()) return; const m = X.ribbonMat({ c: i % 2 ? 0xffd070 : 0xb070ff, core: 0xffffff, I: 1.6, flow: 3, ns: 5, soft: 0.6, cw: 14 }), st = X.strip(12, m); st.renderOrder = 29;
         X.put(st, 0.6, (k, t) => { const A = heroAt(1.5 + (i - 2) * 0.08, 0.8, -0.5), B = heroAt(1.5 - (i - 2) * 0.08, 0.8, 0.5), pr = []; for (let j = 0; j < 12; j++) { const u = j / 11, P0 = A.clone().lerp(B, u); P0.y += Math.sin(u * Math.PI * 2 + t * 6 + i) * 0.12; pr.push([P0.x, P0.y + 0.01, P0.z, P0.x, P0.y - 0.01, P0.z]); } st.set(pr); if (m.uniforms.uA) m.uniforms.uA.value = 1 - seg(k, 0.6, 1); }); });
       later(0.75, () => { const h = heroAt(1.1, 0.4, 0.3); burst(h.x, h.y, h.z, { n: 10, c: 0xffffff, c1: 0xb070ff, shape: 'star', speed: 1.2, life: 0.4, size: 0.08, I: 2.2 }); });
@@ -1102,9 +1102,9 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.y = t * 0.8; },
     fire(c) {
       const s = c.sc, side = 0.7;
-      if (ok()) { const g = this.model(c); show(g, 1.1, (t) => { followHero(g, 1.2, 0.3, side); g.rotation.set(-0.4, face(), 0); const burp = 1 + 0.25 * Math.exp(-sq(t - 0.75) * 80); g.scale.set(s * burp, s / burp, s * burp); }, { out: 0.3 }); }
+      if (ok()) { const g = this.model(c); show(g, 1.1, (t) => { followHero(g, 1.2, 0.3, side); g.rotation.set(-0.4, face(), 0, 'YXZ'); const burp = 1 + 0.25 * Math.exp(-sq(t - 0.75) * 80); g.scale.set(s * burp, s / burp, s * burp); }, { out: 0.3 }); }
       for (let i = 0; i < (lowQ() ? 2 : 4); i++) later(0.05 * i, () => { if (!ok()) return; const cd = mesh(plane('card', 0.18, 0.26), add(new T.MeshBasicMaterial({ color: 0x8ab0ff, transparent: true, opacity: 0.85, side: T.DoubleSide }))); const an0 = R() * TAU;
-        X.put(cd, 0.6, (k, t) => { const C0 = heroAt(1.45, 0.3, side), r = (1 - ease.inQ(k)) * 1.2, an = an0 + t * 9; cd.position.set(C0.x + Math.sin(an) * r, C0.y + (1 - k) * 0.6, C0.z + Math.cos(an) * r); cd.rotation.set(t * 5, an, 0); cd.scale.setScalar(1 - k * 0.8); }); });
+        X.put(cd, 0.6, (k, t) => { const C0 = heroAt(1.45, 0.3, side), r = (1 - ease.inQ(k)) * 1.2, an = an0 + t * 9; cd.position.set(C0.x + Math.sin(an) * r, C0.y + (1 - k) * 0.6, C0.z + Math.cos(an) * r); cd.rotation.set(t * 5, an, 0, 'YXZ'); cd.scale.setScalar(1 - k * 0.8); }); });
       later(0.75, () => { const h = heroAt(1.55, 0.3, side); burst(h.x, h.y, h.z, { n: 14, c: 0xd8ecff, c1: 0x4a80ff, shape: 'dot', speed: 2.2, life: 0.6, size: 0.08, I: 1.8, grav: -1 }); });
     },
     fx: { puff: false }
@@ -1175,7 +1175,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(0.3, t * 1.4, 0); },
     fire(c) {
       const s = c.sc, burst2 = c.hook !== 'onShieldAbsorb';
-      if (ok()) { const g = this.model(c); show(g, burst2 ? 0.5 : 0.8, (t) => { followHero(g, 1.15, 0.2, 0.42); g.rotation.set(0.2, face(), 0.3); g.scale.set(s * (1 - 0.15 * Math.sin(t * 20)), s, s * (1 - 0.15 * Math.sin(t * 20))); g.userData.mats[0].emissiveIntensity = 0.15 + 0.6 * seg(t, 0, 0.5); }, { out: 0.2 }); }
+      if (ok()) { const g = this.model(c); show(g, burst2 ? 0.5 : 0.8, (t) => { followHero(g, 1.15, 0.2, 0.42); g.rotation.set(0.2, face(), 0.3, 'YXZ'); g.scale.set(s * (1 - 0.15 * Math.sin(t * 20)), s, s * (1 - 0.15 * Math.sin(t * 20))); g.userData.mats[0].emissiveIntensity = 0.15 + 0.6 * seg(t, 0, 0.5); }, { out: 0.2 }); }
       if (!burst2) return; const pp = P();
       later(0.3, () => { ring(pp.x, pp.z, 2.6 * s, { c: 0xc02020, e: 0xffd0c0, I: 1.5, w: 0.08, life: 0.45 }); X.shake(0.12);
         if (ok()) for (let i = 0; i < (lowQ() ? 4 : 8); i++) { const m = X.ribbonMat({ c: 0xe8dcc8, core: 0xfff8f0, I: 0.9, flow: 2, ns: 3, soft: 0.3, cw: 3, fill: 0.95 }), st = X.strip(8, m), an = i / 8 * TAU + R() * 0.3; st.renderOrder = 28;

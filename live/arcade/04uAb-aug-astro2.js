@@ -105,7 +105,7 @@ arcVfx2Defer(() => {
 
   /* ♆ 海王星:巨浪前方舉起一把 3.2 格的金三叉戟,隨浪往前刺 */
   const trident = (m) => { const g = new THREE.Group(), sh = Gm.rod(3.0, 0.11, m); sh.position.y = 1.5; g.add(sh); const bar = Gm.box(0.9, 0.14, 0.14, m); bar.position.y = 3.0; g.add(bar); [-0.4, 0, 0.4].forEach(x => { const p = Gm.cone(0.13, x ? 0.6 : 0.8, m, 4); p.position.set(x, x ? 3.25 : 3.32, 0); g.add(p); }); return g; };
-  add2('pNeptune', { cast(G, ctx) { const a = X.aim(G, ctx), g = trident(brass({ e: 0x90e0ff })); X.pop(g, 0.9, (t) => { const h = H(), k = X.ease.out(X.seg(t, 0.05, 0.35)); g.position.set(h.x + Math.sin(a) * (0.6 + 1.2 * k), 1.8, h.z + Math.cos(a) * (0.6 + 1.2 * k) + 0.8); g.rotation.set(Math.PI / 2 - 0.5, a, 0, 'YXZ'); }, { s: 1.9 }); } });
+  add2('pNeptune', { cast(G, ctx) { const a = X.aim(G, ctx), g = trident(brass({ e: 0x90e0ff })); X.pop(g, 0.9, (t) => { const h = H(), k = X.ease.out(X.seg(t, 0.05, 0.35)); g.position.set(h.x + Math.sin(a) * (0.6 + 1.2 * k), 1.8, h.z + Math.cos(a) * (0.6 + 1.2 * k) + 0.3); g.rotation.set(Math.PI / 2 - 0.5, a, 0, 'YXZ'); }, { s: 1.9 }); } });
 
   /* ♇ 冥王星:冥王印上方一把 2.8 格的黑鐵雙叉戟(冥王的權杖)倒插下去 */
   add2('pPluto', { zone(z) { if (!once('pPluto', 1)) return; const g = new THREE.Group(), m = M.dark({ c: 0x4a2a60, e: 0xd080ff, glow: 0.2, rimK: 2.8 }); const sh = Gm.rod(2.6, 0.11, m); sh.position.y = 1.3; g.add(sh); const bar = Gm.box(0.6, 0.14, 0.14, m); bar.position.y = 2.6; g.add(bar); [-0.22, 0.22].forEach(x => { const p = Gm.cone(0.13, 0.65, m, 4); p.position.set(x, 2.85, 0); g.add(p); });
@@ -166,7 +166,7 @@ arcVfx2Defer(() => {
     X.pop(g, life, (t) => { g.position.set(h.x, -3.6 * (1 - X.ease.out(X.seg(t, 0, 0.35))), h.z - 1.4); s.rotation.z = t * 0.8; }, { s: 1.15, in: 0 }); } });
 
   /* 九星連珠‧黃道天罰:九顆實體行星沿射線排成一直線(大小、顏色、星環各自不同) */
-  add2('aNine', { zone(z) { if (!once('aNine', 3)) return; const life = Math.min(3.2, z.life || 3), h = H(), st9 = ArcDirector.state ? ArcDirector.state('aNine') : {}, a = st9.a != null ? st9.a : (Math.atan2(z.x - h.x, z.z - h.z) || Math.PI);
+  add2('aNine', { zone(z) { if (!once('aNine', 3)) return; const life = Math.min(3.2, z.life || 3), h = H(), st9 = ArcDirector.state ? ArcDirector.state('aNine') : {}, a = st9.a != null ? st9.a : X.zoneA(z);
     const P = [[0.25, 0x9a8a80], [0.35, 0xe0c080], [0.38, 0x4a90d0], [0.3, 0xc04020], [0.6, 0xc8a070], [0.5, 0xd8c08a, 1], [0.42, 0x80d0e0], [0.42, 0x3a60d0], [0.22, 0xb0a090]];
     P.forEach(([r, c, ring], i) => { const p = planet(r, c, 0xfff0d0, { ring: ring ? 2.0 : 0, vein: 0.6 }); if (p.userData.ring) p.userData.ring.rotation.x = Math.PI / 2 - 0.4; const d = 1.0 + i * 0.9;
       X.pop(p, life, (t) => { p.position.set(h.x + Math.sin(a) * d, 2.4, h.z + Math.cos(a) * d); p.rotation.y = t * (0.5 + i * 0.1); }, { s: 1.3, d: i * 0.05, in: 0.25 }); }); } });

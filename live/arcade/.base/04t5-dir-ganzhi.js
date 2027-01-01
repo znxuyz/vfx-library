@@ -161,7 +161,7 @@ arcVfx2Defer(() => {
   const swing = (x, z, a0, a1, o) => {
     const K = D.K, piv = K.group(); piv.position.set(x, o.y || 0.9, z); piv.rotation.order = 'YXZ';
     const sw = P.sword({ L: o.L || 2.4, W: o.W || 0.45, e: o.e || 0xe0f0ff, c: o.c || 0x6a7080, key: o.key || 'gz', stripe: 0.5 });
-    sw.g.rotation.x = -Math.PI / 2; sw.g.position.z = 0.35; const tilt = K.group(); tilt.rotation.x = o.tilt == null ? -0.3 : o.tilt; tilt.add(sw.g); piv.add(tilt);
+    sw.g.rotation.x = Math.PI / 2; /* 劍尖朝外(+y 轉到 +z);以前寫成負的,劍尖朝自己背後 */ sw.g.position.z = 0.35; const tilt = K.group(); tilt.rotation.x = o.tilt == null ? -0.3 : o.tilt; tilt.add(sw.g); piv.add(tilt);
     const dur = o.dur || 0.14, life = o.life || 0.42;
     K.put(piv, life, (k, dt, it, ob, t) => { const s = K.ease.inOut(K.clamp(t / dur, 0, 1)); if (o.thrust) { piv.rotation.y = a0; sw.g.position.z = 0.35 - 1 + s * (o.reach || 2.2); } else piv.rotation.y = a0 + (a1 - a0) * s; K.U(piv, 'uDis', K.seg(k, 0.6, 1)); if (o.follow) { const G = K.G(); piv.position.x = G.p.x; piv.position.z = G.p.z; } });
     if (!o.thrust) { const fan = K.decal(P.fanTex(), x, z, { r: o.r || 3, c: o.fc || 0x405060, e: o.fe || 0xd8e8ff, a: 0.45, ov: 0.35, rot: (a0 + a1) / 2, y: 0.5 }); K.put(fan, 0.3, (k) => { K.alpha(fan, 0.45 * (1 - k)); fan.rotation.y = a0 + (a1 - a0) * K.clamp(k * 2, 0, 1); }); }
@@ -289,7 +289,7 @@ arcVfx2Defer(() => {
     zone(z) {
       const K = D.K, d = K.decal(swirlTex(), z.x, z.z, { r: z.r, c: 0x0a2a60, e: 0xa8e0ff, a: 0, ov: 0.4 }), kun = K.mesh(P.kunGeo(), K.solid({ c: 0x0a2a50, e: 0x60b0ff, rim: 1.2, glow: 0.2, ov: 0.7 }), { s: 0.9 });
       K.put(d, (z.max || 0.75) + 0.2, (k, dt, it, o, t) => { d.rotation.y = -t * 6; const s = z.r * 2 * (1 - k * 0.5); d.scale.set(s, 1, s); K.alpha(d, 0.8 * K.clamp(t / 0.15, 0, 1) * (1 - K.seg(k, 0.85, 1)));
-        const a = t * 5, r = z.r * 0.6 * (1 - k * 0.6); kun.position.set(z.x + Math.sin(a) * r, 0.1, z.z + Math.cos(a) * r); kun.rotation.y = a + Math.PI / 2; K.alpha(kun, 0.8 * (1 - K.seg(k, 0.8, 1))); });
+        const a = t * 5, r = z.r * 0.6 * (1 - k * 0.6); kun.position.set(z.x + Math.sin(a) * r, 0.1, z.z + Math.cos(a) * r); kun.rotation.y = a; K.alpha(kun, 0.8 * (1 - K.seg(k, 0.8, 1))); });
       K.put(kun, (z.max || 0.75) + 0.2, () => { });
     },
     shock(x, z, r) { const K = D.K; K.p({ x, y: 0.6, z, cell: 'glow', color: 0x4090ff, size: 1.6, size1: 0.3, life: 0.12 }); K.later(0.06, () => { for (let i = 0; i < K.n(18); i++) { const a = i / 18 * TAU; K.p({ x, y: 0.5, z, vx: Math.sin(a) * r * 4, vy: 2.5, vz: Math.cos(a) * r * 4, cell: 'drop', color: 0xe0f4ff, color1: 0x3080d0, size: 0.3, size1: 0.1, life: 0.4, grav: -12, blend: 1, drag: 1 }); } F.ring(x, z, r, { c: 0x2060c0, e: 0xe0f4ff, life: 0.3 }); K.shake(0.12); }); },
@@ -492,7 +492,7 @@ arcVfx2Defer(() => {
   /* ═════════ 甲己合・化土 · 天柱崩:甲己兩字熔成土色山柱,多層岩塊朝鎖定處塌下;塌陷邊界就是真的三格 ═════════ */
   S.gzHeEarth = {
     cast(G) { const K = D.K, h = K.hero(); glyphAt('甲', h.x - 0.5, 2.3, h.z + 0.3, { c: 0x203818, e: 0xd8ffc0, s: 0.6 }); glyphAt('己', h.x + 0.5, 2.3, h.z + 0.3, { c: 0x3a2810, e: 0xffe8b0, s: 0.6 }); },
-    spike(x, z) { const K = D.K, st = D.state('gzHeEarth'), i = st.n++; const r = K.mesh(K.geo('gzBlock', () => F.jitter(new (T3().BoxGeometry)(0.9, 0.7, 0.9, 2, 2, 2))), K.solid({ c: 0x9a8264, e: 0xffe0a0, rim: 0.8, ns: 6 }), { s: 1.1 + (i % 3) * 0.2 });
+    spike(x, z) { const K = D.K, st = D.state('gzHeEarth'), i = st.n = (st.n || 0) + 1; const r = K.mesh(K.geo('gzBlock', () => F.jitter(new (T3().BoxGeometry)(0.9, 0.7, 0.9, 2, 2, 2))), K.solid({ c: 0x9a8264, e: 0xffe0a0, rim: 0.8, ns: 6 }), { s: 1.1 + (i % 3) * 0.2 });
       const sx = x + (Math.random() - 0.5) * 1.5, sz = z - 2.5; K.put(r, 0.9, (k, dt, it, o, t) => { const f = K.clamp(t / 0.12, 0, 1); r.position.set(sx + (x - sx) * f, 4 * (1 - f) + 0.35 - K.seg(t, 0.5, 0.9) * 0.7, sz + (z - sz) * f); r.rotation.set(t * 3, i, t * 2); if (t > 0.5) K.U(r, 'uDis', K.seg(t, 0.5, 0.9)); }); return true; },
     shock(x, z, r) { const K = D.K, st = D.state('gzHeEarthS'); if (st.n++) return; K.later(0.1, () => { const c = K.decal(P.crackTex(11), x, z, { r, c: 0x2a1c10, e: 0xffd890, a: 1, ov: 0.6 }); K.put(c, 1.3, (k) => K.alpha(c, 1 - K.seg(k, 0.4, 1))); F.ring(x, z, r, { c: 0x8a6a40, e: 0xffe8b0, life: 0.4 }); K.p({ x, y: 0.4, z, cell: 'smoke', color: 0xc8b898, size: 3, size1: 5, life: 0.7, alpha: 0.4, blend: 1 }); K.shake(0.3); K.stop(0.05); }); },
     hit(e) { if (e.st && e.st.stun && e.st.stun.t > 0 && throttle(e, '_heI', 1)) F.icon(e, F.iconTex('daze'), { dur: 1, c: 0xd8c8a0, e: 0xffffff, w: 0.5 }); }
@@ -602,7 +602,7 @@ arcVfx2Defer(() => {
   const tideTex = () => D.K.tex('gzTide', 256, 256, (g, W) => { g.clearRect(0, 0, W, W); g.strokeStyle = 'rgba(255,255,255,1)'; g.lineWidth = 2; for (let i = 0; i < 14; i++) { const y = (i + 0.5) / 14 * W; g.beginPath(); for (let x = 0; x <= W; x += 8) g.lineTo(x, y + Math.sin(x / W * TAU * 2 + i) * 5); g.stroke(); } });
   const passBy = (kind, o) => { const K = D.K, G = K.G(), m = standBeast(kind, { c: o.c, e: o.e, s: o.s || 3, ov: 0.3 }); K.put(m, o.life || 2.5, (k) => { m.position.set(G.p.x - 8 + 16 * k, o.y || 3.2, G.p.z - (o.dz || 5)); K.face(m); K.alpha(m, 0.5 * Math.sin(k * Math.PI)); }); };
   S.gzSanWater = {
-    zone(z) { sanFloor(z, { tex: tideTex, c: 0x0a2a5a, e: 0xa0d8ff, a: 0.22, scroll: 0.6 }); passBy('dragonhead', { c: 0x0a3060, e: 0x9ae0ff, s: 3, life: 3 }); const K = D.K, G = K.G(), kun = K.mesh(P.kunGeo(), K.solid({ c: 0x0a2a50, e: 0x60b0ff, rim: 1.2, glow: 0.2, ov: 0.5 }), { s: 1.8 }); K.put(kun, 3.5, (k) => { kun.position.set(G.p.x + 8 - 16 * k, 0.05, G.p.z + 3); kun.rotation.y = -Math.PI / 2; K.alpha(kun, 0.5 * Math.sin(k * Math.PI)); }); },
+    zone(z) { sanFloor(z, { tex: tideTex, c: 0x0a2a5a, e: 0xa0d8ff, a: 0.22, scroll: 0.6 }); passBy('dragonhead', { c: 0x0a3060, e: 0x9ae0ff, s: 3, life: 3 }); const K = D.K, G = K.G(), kun = K.mesh(P.kunGeo(), K.solid({ c: 0x0a2a50, e: 0x60b0ff, rim: 1.2, glow: 0.2, ov: 0.5 }), { s: 1.8 }); K.put(kun, 3.5, (k) => { kun.position.set(G.p.x + 8 - 16 * k, 0.05, G.p.z + 3); kun.rotation.y = Math.PI; K.alpha(kun, 0.5 * Math.sin(k * Math.PI)); }); },
     puff(x, z) { if (inView(x, z)) D.K.spray(x, 0.3, z, { n: 6, cell: 'splash', color: 0xe8f8ff, color1: 0x3080c0, speed: 3, up: 1.5, size: 0.35, size1: 0.1, life: 0.4, grav: -10, blend: 1 }); },
     hit(e) { if (throttle(e, '_swH', 0.9)) { D.K.spray(e.x, D.K.eh(e), e.z, { n: 4, cell: 'drop', color: 0xd8f0ff, speed: 3, size: 0.22, size1: 0.06, life: 0.35, grav: -10, blend: 1 }); F.icon(e, dropIcon(), { dur: 1.1, c: 0x2060c0, e: 0xd8f0ff, w: 0.3 }); } }
   };
@@ -632,7 +632,7 @@ arcVfx2Defer(() => {
   S.gzQiHeaven = {
     spike(x, z) { woodSpike(x, z, { s: 1.5, hold: 0.5 }); return true; },
     shock(x, z, r) { const st = D.state('gzQiHeaven'); if (st.p++) return; pillarDrop(x, z, { s: 1.5, r, shake: 0.4, hold: 0.6 }); },
-    slash(o) { const st = D.state('gzQiHeaven'); if (st.s++) return; const w = (o.wide || 2.6) / 2; swing(o.x, o.z, o.ang + w + 0.3, o.ang - w - 0.3, { L: o.r * 0.9, W: 0.8, key: 'ganjiangBig', e: 0xfff0b0, c: 0x8a7050, r: o.r, dur: 0.16, life: 0.55, tilt: -0.2 }); const K = D.K, cr = K.mesh(P.crescentGeo(), K.glow({ c: 0xffc040, e: 0xffffff, a: 1, ov: 0.3, core: 0.7 }), { s: o.r * 0.9 }); cr.rotation.x = -Math.PI / 2; K.put(cr, 0.4, (k) => { const q = K.at(o.x, o.z, o.ang, 1 + k * o.r * 0.8); cr.position.set(q.x, 0.8, q.z); cr.rotation.z = -o.ang + Math.PI; K.alpha(cr, 1 - k); }); K.shake(0.3); },
+    slash(o) { const st = D.state('gzQiHeaven'); if (st.s++) return; const w = (o.wide || 2.6) / 2; swing(o.x, o.z, o.ang + w + 0.3, o.ang - w - 0.3, { L: o.r * 0.9, W: 0.8, key: 'ganjiangBig', e: 0xfff0b0, c: 0x8a7050, r: o.r, dur: 0.16, life: 0.55, tilt: -0.2 }); const K = D.K, cr = K.mesh(P.crescentGeo(), K.glow({ c: 0xffc040, e: 0xffffff, a: 1, ov: 0.3, core: 0.7 }), { s: o.r * 0.9 }); cr.rotation.x = -Math.PI / 2; K.put(cr, 0.4, (k) => { const q = K.at(o.x, o.z, o.ang, 1 + k * o.r * 0.8); cr.position.set(q.x, 0.8, q.z); cr.rotation.z = o.ang + Math.PI; K.alpha(cr, 1 - k); }); K.shake(0.3); },
     hit(e) { const K = D.K; K.p({ x: e.x, y: K.eh(e), z: e.z, cell: 'flare', color: 0xfff0c0, size: 1, size1: 0.2, life: 0.1 }); if (e.st && e.st.stun && e.st.stun.t > 0 && throttle(e, '_qhI', 1.4)) F.icon(e, F.iconTex('daze'), { dur: 1.5, c: 0xd8c8a0, e: 0xffffff, w: 0.5 }); }
   };
 

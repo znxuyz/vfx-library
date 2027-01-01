@@ -335,7 +335,8 @@
     const S = { x: G.p.x, y: 1, z: G.p.z };
     const track = () => (S.done || !G.p.dash ? null : S);
     const life = 0.6;
-    body(S.x, 1, S.z, E, { shape, s: 1.1, life, fin: 0.04, fout: 0.15, track });
+    let da = (G.p.dash && G.p.dash.ang != null) ? G.p.dash.ang : G.p.face;
+    body(S.x, 1, S.z, E, { shape, s: 1.1, life, fin: 0.04, fout: 0.15, track, dir: () => { if (G.p.dash && G.p.dash.ang != null) da = G.p.dash.ang; return da; } });   /* 3.93.1:貼身的造型朝衝刺方向,以前是自己亂轉 */
     V.ribbon({ track, color: E.c, hot: E.h, w: 1.1, n: 14, life: 0.3 });
     let acc = 0;
     V.add(new THREE.Object3D(), life, (k, dt, it) => {

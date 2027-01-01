@@ -163,7 +163,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(Math.sin(t * 2) * 0.3, t, 0); },
     fire(c) {
       const p = tp(c), s = c.sc, pp = P();
-      if (ok()) { const g = this.model(c); show(g, 0.65, (t) => { followHero(g, 1.6, 0.3, 0.4); g.rotation.set(0.6 - Math.sin(seg(t, 0, 0.3) * Math.PI) * 1.6, face(), 0); g.scale.setScalar(s * 0.75); }, { out: 0.2 }); }
+      if (ok()) { const g = this.model(c); show(g, 0.65, (t) => { followHero(g, 1.6, 0.3, 0.4); g.rotation.set(0.6 - Math.sin(seg(t, 0, 0.3) * Math.PI) * 1.6, face(), 0, 'YXZ'); g.scale.setScalar(s * 0.75); }, { out: 0.2 }); }
       const list = [p.e].concat((G.enemies || []).filter(e => alive(e) && e !== p.e).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)).slice(0, lowQ() ? 1 : 3)).filter(Boolean);
       let prev = heroAt(1.3, 0.5, 0.4);
       list.forEach((e, i) => later(0.12 + i * 0.08, () => { const to = v3(e.x, eh(e), e.z); for (let k = 0; k < (lowQ() ? 1 : 3); k++) bolt(prev.clone().add(v3(rnd(-0.1, 0.1), rnd(-0.1, 0.1), 0)), to, { c: k ? 0xffffff : 0xa0d0ff, w: 0.02, life: 0.16, jag: 0.35 }); burst(to.x, to.y, to.z, { n: 5, c: 0xffffff, c1: 0xa0d0ff, shape: 'spark', speed: 2.5, life: 0.2, size: 0.04 }); prev = to; }));

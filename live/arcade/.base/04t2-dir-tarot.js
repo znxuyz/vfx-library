@@ -386,7 +386,7 @@ arcVfx2Defer(() => {
       blade.position.set(G.p.x, 0.7, G.p.z); blade.rotation.y = a;
       K.put(blade, 0.45, (k) => { blade.scale.set(1.1 * (0.4 + 0.6 * pw) * (1 - k * 0.5), 1, L * K.ease.out(Math.min(1, k * 5))); K.alpha(blade, (0.5 + 0.5 * pw) * (1 - K.seg(k, 0.4, 1))); });
       const sw = D.P.sword({ L: 1.6, W: 0.22, e: 0xe0e8ff, c: 0xc0c8d8, key: 'justice' });
-      sw.g.rotation.x = -Math.PI / 2; const pv = K.group(); pv.add(sw.g); pv.position.set(G.p.x, 0.9, G.p.z); pv.rotation.y = a;
+      sw.g.rotation.x = Math.PI / 2; /* 劍尖朝前(+y 轉到 +z);以前寫成負的,劍尖朝背後 */ const pv = K.group(); pv.add(sw.g); pv.position.set(G.p.x, 0.9, G.p.z); pv.rotation.y = a;
       K.put(pv, 0.5, (k) => { sw.g.position.z = 0.3 + k * 1.2; K.U(sw.g, 'uDis', K.seg(k, 0.5, 1)); K.U(sw.g, 'uGlow', 0.6 * pw); });
       K.shake(0.12);
     },
@@ -513,7 +513,7 @@ arcVfx2Defer(() => {
       F.follow(g, 4.2, F.heroPos, (k, dt, it, o, t) => {
         const vul = buffOn(G, 'devil'); if (!vul && t > 0.3 && it._e == null) it._e = t;
         const out = it._e == null ? 0 : K.clamp((t - it._e) / 0.3, 0, 1); if (out >= 1) { it.dead = true; return; }
-        links.forEach((l, i) => { const a = -t * 1.2 + i / 5 * TAU; l.position.set(Math.sin(a) * 0.6, 0.3, Math.cos(a) * 0.6); l.rotation.set(Math.PI / 2, a, i % 2 ? 0.8 : 0); l.visible = t > 1.0; });
+        links.forEach((l, i) => { const a = -t * 1.2 + i / 5 * TAU; l.position.set(Math.sin(a) * 0.6, 0.3, Math.cos(a) * 0.6); l.rotation.set(Math.PI / 2, a, i % 2 ? 0.8 : 0, 'YXZ'); l.visible = t > 1.0; });
         K.U(g, 'uDis', out);
       });
     },
@@ -533,7 +533,8 @@ arcVfx2Defer(() => {
   S.tower = {
     cast(G) {
       const K = D.K, h = K.hero(), tw = K.mesh(towerGeo(), D.F.stoneMat(0xb0b8ff, { c: 0x8a8690 }), { x: h.x, y: 0, z: h.z - 1.6, s: 0.8 });
-      K.put(tw, 1.1, (k, dt, it, o, t) => { tw.scale.y = 0.8 * K.ease.out(K.clamp(t / 0.2, 0, 1)); if (t > 0.22 && !it._c) { it._c = 1; F.shards(h.x, 2.3, h.z - 1.6, { n: 10, color: 0xd0c8d8, color1: 0x5a5660, speed: 4 }); F.bolt(h.x, 7, h.z - 1.8, h.x, 2.2, h.z - 1.6, { w: 0.08, fork: 2 }); } K.U(tw, 'uDis', K.seg(k, 0.6, 1)); });
+      K.put(tw, 1.1, (k, dt, it, o, t) => { if (D.X && D.X.M) tw.visible = false;   /* 04u8b 有實體的塔了,這座半透明的不再疊在旁邊 */
+        tw.scale.y = 0.8 * K.ease.out(K.clamp(t / 0.2, 0, 1)); if (t > 0.22 && !it._c) { it._c = 1; F.shards(h.x, 2.3, h.z - 1.6, { n: 10, color: 0xd0c8d8, color1: 0x5a5660, speed: 4 }); F.bolt(h.x, 7, h.z - 1.8, h.x, 2.2, h.z - 1.6, { w: 0.08, fork: 2 }); } K.U(tw, 'uDis', K.seg(k, 0.6, 1)); });
     },
     ringMark(x, z, r, color, dur) {
       const K = D.K, d = K.decal(K.ringTex(), x, z, { r, c: 0x4050c0, e: 0xe0e4ff, a: 0.4, ov: 0.35 });
@@ -564,7 +565,7 @@ arcVfx2Defer(() => {
   /* ═════════ XVIII 月亮:遠處浮一個會盈虧的月;低亮的霧絲只在受影響的怪身邊游動(不讓整個畫面變矇) ═════════ */
   const moonVeil = (G, x, z, r, dur, o) => {
     const K = D.K, moon = K.mesh(D.P.crescentGeo(), K.glow({ c: 0x7080d0, e: 0xffffff, a: 0.8, ov: 0.3, core: 0.5 }), { s: 1.4 });
-    K.put(moon, dur, (k, dt, it, ob, t) => { moon.position.set(x, 6.5, z - 6); K.face(moon); moon.rotateZ(Math.sin(t) * 0.2); K.alpha(moon, Math.min(1, t * 3) * (1 - K.seg(k, 0.85, 1)) * 0.8); });
+    K.put(moon, dur, (k, dt, it, ob, t) => { moon.position.set(x, 6.5, z - 6); K.face(moon); if (D.X && D.X.M) moon.visible = false; moon.rotateZ(Math.sin(t) * 0.2); K.alpha(moon, Math.min(1, t * 3) * (1 - K.seg(k, 0.85, 1)) * 0.8); });
     (G.enemies || []).forEach(e => { if (Math.hypot(e.x - x, e.z - z) > r) return; const g = K.group();
       F.follow(g, dur, K.trackE(e), (k, dt) => { if (Math.random() < dt * 4) { const a = Math.random() * TAU; K.p({ x: g.position.x + Math.sin(a) * 0.6, y: 0.5 + Math.random() * 0.6, z: g.position.z + Math.cos(a) * 0.6, vx: Math.cos(a) * 0.5, vy: 0.1, vz: -Math.sin(a) * 0.5, cell: 'wisp', color: o && o.c || 0xb8c0ff, size: 0.8, size1: 0.3, life: 0.9, alpha: 0.4, rot: a }); } }); });
   };
@@ -769,7 +770,7 @@ arcVfx2Defer(() => {
   S.tKarma = {
     cast(G) {
       const K = D.K, sc = scales(); sc.g.scale.setScalar(1.6);
-      F.follow(sc.g, 0.9, F.heroPos, (k, dt, it, o, t) => { sc.g.position.y = 1.4; K.face(sc.g); sc.tip(t < 0.5 ? Math.cos(t / 0.5 * Math.PI) : -1); K.U(sc.g, 'uDis', K.seg(k, 0.6, 1)); });
+      F.follow(sc.g, 0.9, F.heroPos, (k, dt, it, o, t) => { if (D.X && D.X.M) sc.g.visible = false; sc.g.position.y = 1.4; K.face(sc.g); sc.tip(t < 0.5 ? Math.cos(t / 0.5 * Math.PI) : -1); K.U(sc.g, 'uDis', K.seg(k, 0.6, 1)); });
     },
     shock(x, z, r) {
       const K = D.K, G = K.G();
@@ -823,7 +824,7 @@ arcVfx2Defer(() => {
     shock(x, z, r) {
       const K = D.K, G = K.G(), st = D.state('tBabel'); if (st.n++) return;
       const tw = K.mesh(babelGeo(), D.F.stoneMat(0xc080ff, { c: 0x3a3048, rim: 0.8 }), { x, y: 3, z: z - 3, s: 0.8 });
-      K.put(tw, 1.2, (k, dt, it, o, t) => { tw.position.y = 3 - t * t * 6; K.U(tw, 'uDis', K.seg(k, 0.3, 1)); if (Math.random() < 0.6) K.p({ x: x + (Math.random() - 0.5) * 2, y: 2 + Math.random() * 3, z: z - 3 + (Math.random() - 0.5), vx: (Math.random() - 0.5) * 2, vy: -4, vz: (Math.random() - 0.5) * 2, cell: 'shard', color: 0xd8b060, color1: 0x2a2030, size: 0.35, size1: 0.2, life: 0.7, grav: -10, spin: 8, blend: 1 }); });
+      K.put(tw, 1.2, (k, dt, it, o, t) => { if (D.X && D.X.M) tw.visible = false; tw.position.y = 3 - t * t * 6; K.U(tw, 'uDis', K.seg(k, 0.3, 1)); if (Math.random() < 0.6) K.p({ x: x + (Math.random() - 0.5) * 2, y: 2 + Math.random() * 3, z: z - 3 + (Math.random() - 0.5), vx: (Math.random() - 0.5) * 2, vy: -4, vz: (Math.random() - 0.5) * 2, cell: 'shard', color: 0xd8b060, color1: 0x2a2030, size: 0.35, size1: 0.2, life: 0.7, grav: -10, spin: 8, blend: 1 }); });
       const fr = K.mesh(K.geo('band', () => { const t = new (T3().TorusGeometry)(0.55, 0.03, 5, 32); t.rotateX(Math.PI / 2); return t; }), K.glow({ c: 0xd09020, e: 0xfff4c0, a: 0.9, ov: 0.3, core: 1 }));
       F.follow(fr, 2.2, F.heroPos, (k, dt, it, o, t) => { fr.position.y = 0.5 + Math.sin(t * 4) * 0.4; K.alpha(fr, G.p.invuln > 0 ? 0.8 : 0); if (G.p.invuln <= 0 && t > 0.5) it.dead = true; });
       K.shake(0.45);

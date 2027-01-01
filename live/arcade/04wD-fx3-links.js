@@ -118,7 +118,7 @@ arcVfx2Defer(function () {
     as('talent.shieldBurst', () => {
       const x = p.x, z = p.z, n = K.low() ? 6 : K.high() ? 14 : 10;
       if (K.budget(1)) { const g = new T.Group(), m = K.mat('ice'), L = []; for (let i = 0; i < n; i++) { const a = i / n * TAU + (i % 2) * 0.2, q = new T.Mesh(hexG(), m); g.add(q); L.push([q, a, 0.5 + (i % 3) * 0.45, 0.85 + Math.random() * 0.3]); }
-        k2.show(g, 0.62, (tt, k) => { const f = X.ease.out(k); L.forEach(([q, a, y, s]) => { const R0 = 0.7 + 1.9 * f * s; q.position.set(x + Math.sin(a) * R0, y + Math.sin(k * Math.PI) * 0.35, z + Math.cos(a) * R0); q.rotation.set(k * 4 * s, a, k * 3); q.scale.setScalar(Math.max(0.01, 1.15 * (1 - X.seg(k, 0.55, 1)))); }); }, { in: 0, out: 0 }); }
+        k2.show(g, 0.62, (tt, k) => { const f = X.ease.out(k); L.forEach(([q, a, y, s]) => { const R0 = 0.7 + 1.9 * f * s; q.position.set(x + Math.sin(a) * R0, y + Math.sin(k * Math.PI) * 0.35, z + Math.cos(a) * R0); q.rotation.set(k * 4 * s, a, k * 3, 'YXZ'); q.scale.setScalar(Math.max(0.01, 1.15 * (1 - X.seg(k, 0.55, 1)))); }); }, { in: 0, out: 0 }); }
       K.ring(x, z, 2.6, { c: 0x6ab8ff, e: 0xffffff, I: 1.5, w: 0.08, life: 0.42 });
       K.burst(x, 0.9, z, { c: 0xffffff, c1: 0x5aa8ff, shape: 'shard', n: 16, speed: 5, el: 0.25, life: 0.4, I: 1.6 });
     });

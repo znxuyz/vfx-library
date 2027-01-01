@@ -1119,7 +1119,7 @@ arcVfx2Defer(() => {
         crown.rotation.y = t * 0.8; crown.scale.setScalar(1.7 * K.ease.back(inK));
         bands.forEach((b, i) => { b.rotation.y = t * (i ? -1 : 1); K.alpha(b, (0.8 + 0.2 * Math.sin(t * 6 + i)) * inK * (1 - out)); });
         runes.forEach((r, i) => { const a = t * 1.2 + i / 3 * TAU; r.position.set(Math.sin(a) * 0.58, 0.9, Math.cos(a) * 0.58); r.rotation.y = a; });
-        flames.forEach((m, i) => { m.position.set(Math.sin(fa + Math.PI + (i - 1.5) * 0.35) * 0.35, 0.55, Math.cos(fa + Math.PI + (i - 1.5) * 0.35) * 0.35); m.rotation.set(0.9, fa + Math.PI, 0); m.scale.set(1.6, 1.6 * (0.8 + 0.3 * Math.sin(t * 14 + i)), 1.6); });
+        flames.forEach((m, i) => { m.position.set(Math.sin(fa + Math.PI + (i - 1.5) * 0.35) * 0.35, 0.55, Math.cos(fa + Math.PI + (i - 1.5) * 0.35) * 0.35); m.rotation.set(0.9, fa + Math.PI, 0, 'YXZ'); m.scale.set(1.6, 1.6 * (0.8 + 0.3 * Math.sin(t * 14 + i)), 1.6); });
         K.U(g, 'uDis', (1 - inK) * 0.8 + out);
       });
     },
@@ -1137,7 +1137,7 @@ arcVfx2Defer(() => {
         if (d > 0.4) {
           const a = Math.atan2(G.p.x - last.x, G.p.z - last.z);
           for (const sd of [-1, 1]) { const q = K.at(last.x, last.z, a, 0, sd * 0.3), m = K.mesh(featherGeo(), fm, { s: 0.8 });
-            m.position.set(q.x, 0.5, q.z); m.rotation.set(-1.2, a + Math.PI, sd * 0.4);
+            m.position.set(q.x, 0.5, q.z); m.rotation.set(1.2, a + Math.PI, sd * 0.4, 'YXZ');
             K.put(m, 0.6, (kk) => { m.position.y = 0.5 + kk * 0.3; K.U(m, 'uDis', kk); }); }
           K.p({ x: last.x, y: 0.6, z: last.z, vx: 0, vy: 0.2, vz: 0, cell: 'wisp', color: 0xe8fff8, color1: 0x80c8b0, size: 0.9, size1: 0.2, life: 0.4, rot: a, alpha: 0.6 });
           last = { x: G.p.x, z: G.p.z };

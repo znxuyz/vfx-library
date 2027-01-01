@@ -329,7 +329,7 @@ arcVfx2Defer(() => {
       fish.forEach(f => K.put(f, (z.max || 1.2) + 0.1, () => { }));
       K.put(d, (z.max || 1.2) + 0.1, (k, dt, it, o, t) => {
         const c = K.clamp(t / (z.max || 1.2), 0, 1); d.rotation.y = t * (2 + c * 8); K.alpha(d, 0.75 * K.clamp(t / 0.2, 0, 1)); const s = z.r * 2 * (1.4 - c * 0.5); d.scale.set(s, 1, s);
-        fish.forEach((f, i) => { const a = d.rotation.y + i * Math.PI, rr = z.r * (1.2 - c); f.position.set(z.x + Math.sin(a) * rr, 0.5, z.z + Math.cos(a) * rr); f.rotation.set(0, a + Math.PI / 2, 0); });
+        fish.forEach((f, i) => { const a = d.rotation.y + i * Math.PI, rr = z.r * (1.2 - c); f.position.set(z.x + Math.sin(a) * rr, 0.5, z.z + Math.cos(a) * rr); f.rotation.set(0, a, 0); });
       });
     },
     shock(x, z, r) {

@@ -188,7 +188,7 @@
     const mat = V.basic(brushTex(), o.color == null ? INK : o.color, o.add ? null : { blending: THREE.NormalBlending });
     const m = new THREE.Mesh(V.plane(), mat);
     m.rotation.x = -Math.PI / 2;
-    m.rotation.z = -ang;
+    m.rotation.z = ang + Math.PI;   /* 平躺的面(rotation.x = -90°)要轉 ang + 180°,+y 才會朝 (sin ang, cos ang)。以前寫 -ang,正上下左右看不出來,斜的方向筆畫就左右相反 */
     m.renderOrder = 8;
     const w = o.w || 1, dur = o.dur || 0.15, a0 = o.alpha == null ? 0.9 : o.alpha, y = o.y == null ? 0.09 : o.y;
     const sx = Math.sin(ang), sz = Math.cos(ang);

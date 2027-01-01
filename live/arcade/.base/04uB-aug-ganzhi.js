@@ -50,9 +50,9 @@ arcVfx2Defer(() => {
     zone(z) { const life = z.life || 1.5, g = new THREE.Group(), m = bronze({ c: 0x6a2a10, e: 0xff8040 });
       const head = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.4, 0.8), m); g.add(head); const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.12, 0.6), m); jaw.position.set(0, -0.25, 0.1); g.add(jaw);
       [-1, 1].forEach(sd => { const eye = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), X.energy({ c: 0xffd040, e: 0xffffff, I: 2, core: 1.5, rim: 0.5 })); eye.position.set(sd * 0.18, 0.12, 0.38); g.add(eye); const horn = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.5, 5), m); horn.position.set(sd * 0.15, 0.35, -0.2); horn.rotation.x = -0.8; g.add(horn); });
-      X.put(g, life, (k, t) => { const h = X.hero(), a = Math.atan2(z.x - h.x, z.z - h.z); g.position.set(h.x - Math.sin(a) * 0.2, 1.8, h.z - Math.cos(a) * 0.2); g.rotation.set(0.25, a, 0, 'YXZ'); g.scale.setScalar(X.ease.back(X.seg(t, 0, 0.2)) * (1 - X.seg(t, life - 0.2, life))); jaw.rotation.x = 0.3 + 0.1 * Math.sin(t * 20); });
+      X.put(g, life, (k, t) => { const h = X.hero(), a = X.zoneA(z); g.position.set(h.x - Math.sin(a) * 0.2, 1.8, h.z - Math.cos(a) * 0.2); g.rotation.set(0.25, a, 0, 'YXZ'); g.scale.setScalar(X.ease.back(X.seg(t, 0, 0.2)) * (1 - X.seg(t, life - 0.2, life))); jaw.rotation.x = 0.3 + 0.1 * Math.sin(t * 20); });
       const mat = X.ribbonMat({ c: FIRE, core: 0xfff0b0, I: 1.8, flow: 12, ns: 6, cw: 8, fill: 1 }), beam = X.strip(2, mat);
-      X.put(beam, life, (k, t) => { const h = X.hero(), a = Math.atan2(z.x - h.x, z.z - h.z), p0 = X.at(h.x, h.z, a, 0.5), p1 = X.at(h.x, h.z, a, 6), w = 0.16, sx = Math.cos(a) * w, sz = -Math.sin(a) * w; beam.set([[p1.x + sx, 0.8, p1.z + sz, p1.x - sx, 0.8, p1.z - sz], [p0.x + sx, 1.7, p0.z + sz, p0.x - sx, 1.7, p0.z - sz]]); mat.uniforms.uA.value = Math.min(1, t / 0.1) * (1 - X.seg(t, life - 0.2, life)); }); },
+      X.put(beam, life, (k, t) => { const h = X.hero(), a = X.zoneA(z), L = z.len || 6, p0 = X.at(h.x, h.z, a, 0.5), p1 = X.at(h.x, h.z, a, L), w = 0.16, sx = Math.cos(a) * w, sz = -Math.sin(a) * w; /* 火柱的亮芯:跟真正的光束(04m gzDing)同一條線、同高、同長。以前方向算成固定朝下、長度寫死 6,就變成多出來的第二根(使用者 1/1 回報) */ beam.set([[p1.x + sx, 0.82, p1.z + sz, p1.x - sx, 0.82, p1.z - sz], [p0.x + sx, 1.02, p0.z + sz, p0.x - sx, 1.02, p0.z - sz]]); mat.uniforms.uA.value = Math.min(1, t / 0.1) * (1 - X.seg(t, life - 0.2, life)); }); },
     hit(e) { X.ring(e.x, X.eh(e), e.z, { n: 5, speed: 2, c: HOT, c1: FIRE, I: 1.6, size: 0.05, shape: 'ember', life: 0.3 }); }
   };
 
@@ -202,19 +202,24 @@ arcVfx2Defer(() => {
       X.trail((t) => (t < 0.37 ? from.clone().lerp(to, X.ease.in(t / 0.37)) : null), { w: 0.5, c: FIRE, core: HOT, I: 1.6, dur: 0.2, life: 0.55, cw: 5, n: 16 }); },
     zone(z) { X.ground(z.x, z.z, z.r || 2.2, 0, { c: FIRE, e: 0xffc060, d: 0x120402, I: 1, life: z.life || 3, hold: 0.8 }); X.heat(z.x, z.z, 1.6, 2, z.life || 3, 0.6); } };
 
+  /* 3.93.1:組合技借單招的第一輪加強層時,要拿這裡記下來的「原本那一份」。
+     直接寫 A.pig.cast() 的話,拿到的是後面幾輪接上去之後的整串,連單招自己的神獸模型也一起叫出來,
+     跟組合技自己的那隻疊成兩隻(虎豬合多一隻豬、鼠牛合兩頭牛疊在一起、燭照九幽每隻金烏兩隻)。 */
+  const B1 = { ox: A.ox, pig: A.pig, rabbit: A.rabbit, monkey: A.monkey, bing: A.bing, xin: A.xin };
+
   /* 鼠牛合:鐵牛背上坐靈鼠,牛角沿路徑衝撞 */
-  A.gzRatOx = { cast(G, ctx) { A.ox.cast(G, ctx); const B = beast({ c: 0x8a8070, e: 0xfff0c0, ears: 0.1, tail: 0.3, s: 0.8 }); X.put(B.g, 0.6, (k, t) => { const p = X.hero(); B.g.position.set(p.x, 1.25 + Math.abs(Math.sin(t * 22)) * 0.1, p.z); B.g.rotation.y = X.aim(G, ctx); B.g.scale.setScalar(1 - X.seg(k, 0.75, 1)); }); },
+  A.gzRatOx = { cast(G, ctx) { B1.ox.cast(G, ctx); const B = beast({ c: 0x8a8070, e: 0xfff0c0, ears: 0.1, tail: 0.3, s: 0.8 }); X.put(B.g, 0.6, (k, t) => { const p = X.hero(); B.g.position.set(p.x, 1.25 + Math.abs(Math.sin(t * 22)) * 0.1, p.z); B.g.rotation.y = X.aim(G, ctx); B.g.scale.setScalar(1 - X.seg(k, 0.75, 1)); }); },
     hit(e) { A.ox.hit(e); X.burst(e.x, X.eh(e), e.z, { n: 4, speed: 2, c: 0xfff0b0, c1: GOLD, I: 1.6, size: 0.06, shape: 'ring', life: 0.5, grav: -6 }); } };
 
   /* 虎豬合:福豬玉盾護身,虎首從盾後張口發五格嘯波 */
-  A.gzTigerPig = { cast() { A.pig.cast(); const h = X.hero(); for (let i = 0; i < 3; i++) X.later(i * 0.04, () => X.shock(h.x, h.z, 5, { c: 0xff9a20, e: HOT, I: 1.1 - i * 0.25, life: 0.4, w: 0.05, dist: i === 0 })); X.sigil('寅', h.x, 2.6, h.z, { c: 0xc06010, e: HOT, s: 1, life: 0.6 }); },
+  A.gzTigerPig = { cast(G, ctx) { B1.pig.cast(G, ctx); const h = X.hero(); for (let i = 0; i < 3; i++) X.later(i * 0.04, () => X.shock(h.x, h.z, 5, { c: 0xff9a20, e: HOT, I: 1.1 - i * 0.25, life: 0.4, w: 0.05, dist: i === 0 })); X.sigil('寅', h.x, 2.6, h.z, { c: 0xc06010, e: HOT, s: 1, life: 0.6 }); },
     hit(e) { X.mark(e, '▼', { c: 0xff9a20, e: HOT, life: 4, s: 0.4 }); } };
 
   /* 兔犬合:月兔留原處,四隻赤焰天狗從月環飛出追咬 */
-  A.gzRabbitDog = { cast(G) { A.rabbit.cast(G); }, bullet(b) { ride(b, { c: FIRE, e: 0xffd080, ears: 0.15, tail: 0.3, s: 1.1, y: 0.9 }); X.trail(() => X.ofB(b, 0.9)(), { w: 0.12, c: FIRE, core: HOT, I: 1.4, dur: 0.18, life: 1.8, cw: 6, n: 10 }); } };
+  A.gzRabbitDog = { cast(G, ctx) { B1.rabbit.cast(G, ctx); }, bullet(b) { ride(b, { c: FIRE, e: 0xffd080, ears: 0.15, tail: 0.3, s: 1.1, y: 0.9 }); X.trail(() => X.ofB(b, 0.9)(), { w: 0.12, c: FIRE, core: HOT, I: 1.4, dur: 0.18, life: 1.8, cw: 6, n: 10 }); } };
 
   /* 蛇猴合:靈猴幻身化真分身,騰蛇尾化鎖定區的低毒霧;每次毒傷由蛇紋閃動 */
-  A.gzSnakeMonkey = { cast() { A.monkey.cast(); },
+  A.gzSnakeMonkey = { cast(G, ctx) { B1.monkey.cast(G, ctx); },
     zone(z) { const life = z.life || 4; X.ground(z.x, z.z, z.r || 2.4, 3, { c: 0x3a8a30, e: 0xd0ffa0, d: 0x020600, I: 0.8, life, hold: 0.85 });
       X.trail((t) => (t < life ? V3(z.x + Math.sin(t * 2) * (z.r || 2.4) * 0.6, 0.15, z.z + Math.cos(t * 3) * (z.r || 2.4) * 0.5) : null), { w: 0.1, c: 0x2a8a30, core: 0xd0ffa0, I: 1.2, dur: 0.8, life, cw: 6, n: 20 }); },
     tick(z) { X.ringRise(z.x, z.z, (z.r || 2.4) * 0.7, { n: 6, fill: 1, c: 0xd0ff80, c1: 0x2a6a10, I: 1.3, size: 0.1, shape: 'bubble', up: 0.5, life: 0.5 }); } };
@@ -250,12 +255,12 @@ arcVfx2Defer(() => {
   A.gzQiEarth = { zone(z) { const h = X.hero(), life = z.life || 4, eye = new THREE.Mesh(new THREE.SphereGeometry(0.6, 20, 14), X.solid({ c: 0x200400, e: 0xffa020, metal: 0.2, rimK: 3, I: 1.4 }));
       X.put(eye, life, (k, t) => { eye.position.set(h.x, 4, h.z - 6); eye.scale.set(2, X.ease.out(X.seg(t, 0, 0.4)) * (1 - X.seg(t, life - 0.4, life)) + 0.05, 1); });
       X.ground(h.x, h.z, 7, 0, { c: 0x6a2808, e: 0xffa040, d: 0x080200, I: 0.45, life, hold: 0.9, fadeIn: 0.6 }); },
-    bullet(b) { A.bing.bullet(b); }, end(b) { A.bing.end(b); } };
+    bullet(b) { B1.bing.bullet(b); }, end(b) { A.bing.end(b); } };
 
   /* 人之奇:北冥鯤浪推滿場 → 鯤身翻成鵬翼回護 → 羽翼分解出六把莫邪飛劍 */
   A.gzQiHuman = { cast() { const h = X.hero(); X.later(0.02, () => { X.shock(h.x, h.z, 6, { c: WATER, e: 0xe8f8ff, I: 1.2, life: 0.5, w: 0.06, ds: 1.2 }); X.ground(h.x, h.z, 6, 3, { c: 0x1a3a90, e: 0xc8e0ff, d: 0x000208, I: 0.6, life: 1.2, hold: 0.5 }); });
       X.later(0.42, () => { const w = X.wings({ span: 3.2, c: 0x4a80ff, e: 0xe8f0ff, I: 0.9, n: 11 }); X.put(w, 0.9, (k, t) => { const p = X.hero(); w.position.set(p.x, 1.2, p.z - 0.2); w.flap(0.5 * Math.sin(t * 8), 0); w.mat.uniforms.uA && (w.mat.uniforms.uA.value = 1 - X.seg(k, 0.7, 1)); }); X.toHero(h.x, 1.5, h.z, { n: 8, jit: 2, c: 0x4a90ff, e: 0xe0f0ff, I: 1.6 }); }); },
-    bullet(b) { A.xin.bullet(b); } };
+    bullet(b) { B1.xin.bullet(b); } };
 
   const K = { gzSanWater: 0.55, gzSanWood: 0.55, gzSanMetal: 0.6, gzQiHeaven: 0.45, gzQiEarth: 0.55, gzQiHuman: 0.55 };
   Object.keys(K).forEach(id => { if (A[id]) A[id].k = K[id]; });

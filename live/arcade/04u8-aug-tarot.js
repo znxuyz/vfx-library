@@ -214,7 +214,7 @@ arcVfx2Defer(() => {
       const h = X.hero(), g = new THREE.Group(), m = X.solid({ c: 0x6a6070, e: 0xffd060, metal: 0.1, rimK: 1, I: 1, vein: 1.2 });
       for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.35 - i * 0.03, 0.38 - i * 0.03, 0.5, 8), m); b.position.y = 2.6 + i * 0.5; g.add(b); }
       g.position.set(h.x, 0, h.z);
-      X.put(g, 0.9, (k, t) => { g.children.forEach((b, i) => { if (t > 0.27 && i >= 2) { b.position.x = (i - 1.5) * (t - 0.27) * 1.6; b.position.y -= 0.02; b.rotation.z = (i - 2.5) * (t - 0.27) * 2; } }); });
+      /* 這個主體後來重做過一次(04u8b),兩座同時畫就變成一招兩座;重做版在的時候只留一座 */ if (!X.M) X.put(g, 0.9, (k, t) => { g.children.forEach((b, i) => { if (t > 0.27 && i >= 2) { b.position.x = (i - 1.5) * (t - 0.27) * 1.6; b.position.y -= 0.02; b.rotation.z = (i - 2.5) * (t - 0.27) * 2; } }); });
       X.nearest(h.x, h.z, 12).forEach((e, i) => { X.circle(e.x, e.z, 0.7, { c: 0x2a3a90, e: 0xd8e4ff, I: 1, n: 3, k: 1, runes: '⚡⚡⚡⚡⚡⚡⚡⚡⚡⚡', spin: 2, life: 0.3 + i * 0.08 + 0.3, rings: 1 }); });
     },
     zap(x1, y1, z1, x2, y2, z2) { X.bolt(V3(x2 + 0.2, 7, z2), V3(x2, 0.2, z2), { life: 0.25, w: 0.12, branches: 3, c: 0x6a80ff, core: 0xffffff, I: 2.6 }); X.burst(x2, 0.4, z2, { n: 10, speed: 4, el: 0.8, c: 0xb0a090, c1: 0x3a3040, I: 0.9, size: 0.1, shape: 'shard', life: 0.7, grav: -10 }); X.shock(x2, z2, 1, { c: 0x6a80ff, e: 0xffffff, I: 1.2, life: 0.3, w: 0.1, dist: false }); }
@@ -233,7 +233,7 @@ arcVfx2Defer(() => {
   /* XVIII 月亮:遠景浮起盈虧月輪,低亮霧絲在受影響的怪周圍游動 */
   A.moon = { cast() {
     const h = X.hero(), moon = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), X.solid({ c: 0xc8d0e0, e: 0xa8c0ff, metal: 0.1, rimK: 2.2, I: 1.1, vein: 0.5, ns: 2 }));
-    X.put(moon, 4, (k, t) => { moon.position.set(h.x + 2.5, 4.2, h.z - 4.5); moon.scale.setScalar(1.1 * X.ease.out(X.seg(t, 0, 0.5)) * (1 - X.seg(t, 3.6, 4))); moon.rotation.y = t * 0.2; });
+    if (!X.M) X.put(moon, 4, (k, t) => { moon.position.set(h.x + 2.5, 4.2, h.z - 4.5); moon.scale.setScalar(1.1 * X.ease.out(X.seg(t, 0, 0.5)) * (1 - X.seg(t, 3.6, 4))); moon.rotation.y = t * 0.2; });
     X.nearest(h.x, h.z, 10).forEach((e, i) => { for (let j = 0; j < 2; j++) X.trail((t) => (t < 4 && e.hp > 0 ? V3(e.x + Math.sin(t * 2.4 + j * Math.PI + i) * 0.6, 0.5 + 0.3 * Math.sin(t * 3 + j), e.z + Math.cos(t * 2.4 + j * Math.PI + i) * 0.6) : null), { w: 0.06, c: 0x5a6ab0, core: 0xd0d8ff, I: 1, dur: 0.7, life: 4, cw: 6, fill: 0.6, n: 16 }); });
   } };
 
@@ -334,7 +334,7 @@ arcVfx2Defer(() => {
   /* 誓約之戒:雙人玫瑰戒環打開成扇形誓約波,中招的小怪掛交叉愛心印 */
   A.tVow = {
     slash(o) { const h = X.hero(), a = o && o.ang != null ? o.ang : h.a;
-      [0, 1].forEach(i => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.05, 8, 28), X.solid({ c: i ? 0xd0a040 : 0xc0c0d0, e: ROSE, metal: 1, rimK: 1.5, I: 1.3 })); X.put(r, 0.6, (k, t) => { const p = X.hero(); r.position.set(p.x + Math.sin(a) * 0.7 + (i ? 0.12 : -0.12), 1.3, p.z + Math.cos(a) * 0.7); r.rotation.set(0.3, a + (i ? 0.6 : -0.6) + t * 4, 0); r.scale.setScalar(1 + k * 2); }); });
+      [0, 1].forEach(i => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.05, 8, 28), X.solid({ c: i ? 0xd0a040 : 0xc0c0d0, e: ROSE, metal: 1, rimK: 1.5, I: 1.3 })); X.put(r, 0.6, (k, t) => { const p = X.hero(); r.position.set(p.x + Math.sin(a) * 0.7 + (i ? 0.12 : -0.12), 1.3, p.z + Math.cos(a) * 0.7); r.rotation.set(0.3, a + (i ? 0.6 : -0.6) + t * 4, 0, 'YXZ'); r.scale.setScalar(1 + k * 2); }); });
       for (let i = 0; i < X.n(22); i++) { const an = a + (Math.random() - 0.5) * 1.5, sp = 3 + Math.random() * 3; X.p({ x: h.x, y: 1, z: h.z, vx: Math.sin(an) * sp, vy: 0.4, vz: Math.cos(an) * sp, life: 0.7, c: 0xffc0d8, c1: ROSE, I: 1.8, size: 0.12, size1: 0.07, shape: 'feather', drag: 1.6, turb: 0.4 }); } },
     hit(e) { X.mark(e, '⚔', { c: ROSE, e: HOT, life: 3, s: 0.45 }); }
   };
@@ -354,7 +354,7 @@ arcVfx2Defer(() => {
     const beam = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.06, 0.06), m); g.add(beam);
     const pans = [-1, 1].map(sd => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.2, 0.08, 16), m); p.position.set(sd * 1.1, -0.5, 0); g.add(p); return p; });
     const wt = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 0.3), X.solid({ c: 0x3a3040, e: 0xffa040, metal: 0.8, I: 1.2 }));
-    X.put(g, 1.1, (k, t) => { g.position.set(h.x, 3, h.z); const tilt = Math.sin(t * 10) * 0.4 * (1 - X.seg(t, 0.4, 0.5)); beam.rotation.z = tilt; pans.forEach((p, i) => { p.position.y = -0.5 + (i ? 1 : -1) * tilt * 1.1; }); });
+    if (!X.M) X.put(g, 1.1, (k, t) => { g.position.set(h.x, 3, h.z); const tilt = Math.sin(t * 10) * 0.4 * (1 - X.seg(t, 0.4, 0.5)); beam.rotation.z = tilt; pans.forEach((p, i) => { p.position.y = -0.5 + (i ? 1 : -1) * tilt * 1.1; }); });
     X.put(wt, 0.55, (k, t) => { wt.position.set(h.x, 6 - 5.7 * X.ease.in(X.seg(t, 0.25, 0.52)), h.z); wt.rotation.y = t * 4; });
     X.later(0.52, () => { X.circle(h.x, h.z, 6, { c: 0x7a5010, e: HOT, I: 1, n: 2, k: 1, runes: '⚖⚖⚖⚖⚖⚖⚖⚖⚖⚖', spin: 0.3, life: 1.2, open: 0.1, rings: 2 }); X.wave(h.x, h.z, 0.8, 0.5, 0.6); X.shake(0.25); X.aura({ c: 0xffb040, e: HOT, I: 0.35, life: 5, rise: 0.2, shape: 'ring', on: 1, oI: 0.8, shell: false }); });
   } };
@@ -362,7 +362,8 @@ arcVfx2Defer(() => {
   /* 死神之鐮:黑鐮回旋投擲,去程紫、回程銀(兩色軌跡),擊殺時靈魂光絲回流 */
   A.tReaper = {
     bullet(b) { const s = st('tReaper'); s.n = 0; const f = X.ofB(b, 1); const scy = new THREE.Mesh(X.crescentGeo ? X.crescentGeo(0.7, 0.18) : new THREE.TorusGeometry(0.5, 0.06, 6, 20, Math.PI), X.solid({ c: 0x2a2030, e: 0xc080ff, metal: 1, rimK: 1.8, I: 1.3, side: THREE.DoubleSide }));
-      X.put(scy, 1.8, (k, t) => { const p = f(); if (!p) { scy.visible = false; return; } scy.position.copy(p); scy.rotation.set(-Math.PI / 2, 0, -t * 16); });
+      /* 飛出去的鐮刀只有一把:大鐮刀在 04u8b 畫,這裡的小彎刃(以前因為算式沒給弧度,本來就畫不出來)不再放進場景 */
+      if (!X.M) X.put(scy, 1.8, (k, t) => { const p = f(); if (!p) { scy.visible = false; return; } scy.position.copy(p); scy.rotation.set(-Math.PI / 2, 0, -t * 16); });
       const sx = b.x, sz = b.z; X.trail((t) => { const p = f(); return p; }, { w: 0.45, c: 0x5a20a0, core: 0xe0c0ff, I: 1.4, dur: 0.14, life: 1.8, cw: 5, fill: 0.5, n: 16, wk: (t) => 1 }); },
     hit(e) { X.ring(e.x, X.eh(e), e.z, { n: 8, speed: 2.4, c: 0xd8b0ff, c1: DARK, I: 1.8, size: 0.06, shape: 'shard', life: 0.4 }); if (e.hp <= 0) X.toHero(e.x, X.eh(e), e.z, { n: 4, jit: 0.4, c: 0xa080ff, e: 0xf0e8ff, I: 2 }); }
   };
@@ -386,7 +387,7 @@ arcVfx2Defer(() => {
     cast() { const h = X.hero(), g = new THREE.Group(), m = X.solid({ c: 0x2a2030, e: 0xffb040, metal: 0.3, rimK: 1.2, I: 1.1, vein: 1.4 });
       const blocks = []; for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.9 - i * 0.1, 1 - i * 0.1, 0.7, 8), m); b.position.set(0, 4 + i * 0.7, -3); g.add(b); blocks.push({ b, v: V3((Math.random() - 0.5) * 3, 0, (Math.random() - 0.5) * 3), r: Math.random() * 3 }); }
       g.position.set(h.x, 0, h.z);
-      X.put(g, 1.4, (k, t) => { blocks.forEach((q, i) => { if (t > 0.1 + i * 0.03) { const dt = t - 0.1 - i * 0.03; q.b.position.x = q.v.x * dt; q.b.position.z = -3 + q.v.z * dt; q.b.position.y = 4 + i * 0.7 - 6 * dt * dt; q.b.rotation.set(q.r * dt, 0, q.r * dt * 0.7); } }); m.uniforms.uDis.value = X.seg(t, 1, 1.4); });
+      if (!X.M) X.put(g, 1.4, (k, t) => { blocks.forEach((q, i) => { if (t > 0.1 + i * 0.03) { const dt = t - 0.1 - i * 0.03; q.b.position.x = q.v.x * dt; q.b.position.z = -3 + q.v.z * dt; q.b.position.y = 4 + i * 0.7 - 6 * dt * dt; q.b.rotation.set(q.r * dt, 0, q.r * dt * 0.7); } }); m.uniforms.uDis.value = X.seg(t, 1, 1.4); });
       X.aura({ c: 0xffb040, e: HOT, I: 0.35, life: 2, rise: 0.2, on: 1, oI: 1, shell: true }); },
     hit(e) { X.pillar(e.x, e.z, 0.4, 2.2, { c: 0x3a0a50, e: 0xff6020, I: 1, life: 0.6, rim: 1.2, core: 0.8, flow: 6, grow: 0.08 }); X.ground(e.x, e.z, 0.7, 4, { c: 0x6a1a8a, e: 0xff8040, d: 0x020004, I: 1, life: 1, hold: 0.4 }); }
   };

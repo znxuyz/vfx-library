@@ -81,7 +81,7 @@ arcVfx2Defer(function () {
       const geo = kind === 'card' ? new THREE.BoxGeometry(0.22, 0.34, 0.015) : new THREE.BoxGeometry(i % 2 ? 0.16 : 0.38, 0.06, 0.06);
       const g = new THREE.Mesh(geo, m), a = i / n * TAU + Math.random() * 0.5, v = (1.8 + Math.random()) * sc, vy = 2 + Math.random() * 1.5, sp = (Math.random() - 0.5) * 14;
       if (kind === 'bar' && i % 2) { const g2 = g.clone(); g2.position.x = 0.24; g.add(g2); }
-      X.pop(g, 0.55, (t) => { g.position.set(x + Math.sin(a) * v * t, y + vy * t - 6 * t * t, z + Math.cos(a) * v * t); g.rotation.set(t * sp, a, t * sp * 0.6); }, { s: sc, in: 0.04, out: 0.25 });
+      X.pop(g, 0.55, (t) => { g.position.set(x + Math.sin(a) * v * t, y + vy * t - 6 * t * t, z + Math.cos(a) * v * t); g.rotation.set(t * sp, a, t * sp * 0.6, 'YXZ'); }, { s: sc, in: 0.04, out: 0.25 });
     }
   };
   const init0 = ArcVfx.init;

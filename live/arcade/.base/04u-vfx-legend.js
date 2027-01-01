@@ -105,8 +105,10 @@ arcVfx2Defer(() => {
   };
 
   /* ═════════ 時鐘與畫質 ═════════ */
-  X.tier = () => (V.tier === 'low' || (V.G && V.G.low)) ? 'low' : V.tier === 'mid' ? 'mid' : 'high';
-  X.q = () => ({ high: 1, mid: 0.6, low: 0.3 })[X.tier()];
+  X.tier = () => (V.tier === 'low' || V.lowPC()) ? 'low' : V.tier === 'mid' ? 'mid' : 'high';
+  /* 玩家在滑桿自己選「高」、而且沒有因為太慢降下來:比自動判斷的高再多一層(04uE-rich.js) */
+  X.rich = () => V.picked === 'high' && X.tier() === 'high' && X.LP.lvl === 0;
+  X.q = () => X.rich() ? 1.35 : ({ high: 1, mid: 0.6, low: 0.3 })[X.tier()];
   X.n = (n) => Math.max(1, Math.round(n * X.q()));
   const up0 = V.update;
   V.update = function (dt) {
@@ -345,8 +347,19 @@ arcVfx2Defer(() => {
   const PS = X.PS = { n: 0 };
   const SHAPE = { dot: 0, spark: 1, star: 2, ring: 3, ember: 4, smoke: 5, feather: 6, shard: 7, rune: 8, bubble: 9 };
   X.SHAPE = SHAPE;
+  /* 特效選到高:粒子陣列從 5000 加到 9000,畫面上的粒子照留 */
+  const psGrow = () => {
+    if (!PS.mesh || PS.N >= 9000 || X.tier() !== 'high') return;
+    const N = 9000, old = PS.mesh.geometry, g = new THREE.InstancedBufferGeometry(), nm = { A: 'aA', B: 'aB', C: 'aC', Dd: 'aD', E: 'aE', F: 'aF', Gg: 'aG' };
+    g.setAttribute('position', old.attributes.position.clone()); g.setIndex(old.index.clone());
+    for (const k in nm) { const a = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4); a.setUsage(THREE.DynamicDrawUsage); a.array.set(PS.a[k].array); g.setAttribute(nm[k], a); PS.a[k] = a; }
+    for (let i = PS.N; i < N; i++) PS.a.B.array[i * 4 + 3] = -1;
+    g.instanceCount = N; PS.N = N; PS.lo = 1e9; PS.hi = -1; PS.mesh.geometry = g; old.dispose();
+  };
+  /* 玩家自己選特效等級:因為太慢收起來的後製(LP.lvl)重新從頭試 */
+  V.onPick.push(() => { LP.lvl = 0; LP.key = null; LP.perf.t = LP.perf.n = 0; psGrow(); });
   const psInit = () => {
-    if (PS.mesh) return PS;
+    if (PS.mesh) { psGrow(); return PS; }
     const N = PS.N = X.tier() === 'high' ? 9000 : 5000;
     const g = new THREE.InstancedBufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
@@ -1118,7 +1131,7 @@ arcVfx2Defer(() => {
   };
   X.seg = (k, a, b) => clamp((k - a) / (b - a), 0, 1);
   X.hero = () => { const G = V.G; return G ? { x: G.p.x, z: G.p.z, a: G.p.face } : { x: 0, z: 0, a: 0 }; };
-  X.aim = (G, ctx) => (ctx && ctx.aim != null ? ctx.aim : G.p.face);
+  X.aim = (G, ctx) => { G = G || V.G; return ctx && ctx.aim != null ? ctx.aim : G ? G.p.face : 0; };
   X.at = (x, z, a, d, side) => ({ x: x + Math.sin(a) * d + Math.cos(a) * (side || 0), z: z + Math.cos(a) * d - Math.sin(a) * (side || 0) });
   X.v3 = (x, y, z) => new THREE.Vector3(x, y, z);
   X.eh = (e) => 0.55 + (e && e.r ? e.r * 0.6 : 0.3);
@@ -1238,7 +1251,11 @@ arcVfx2Defer(() => {
     });
   };
   /* 英雄當下的瞄準方向與前方點 */
-  X.front = (G, ctx, d) => { const h = X.hero(), a = X.aim(G, ctx); return Object.assign(X.at(h.x, h.z, a, d || 3), { a, hx: h.x, hz: h.z }); };
+  /* 出手點前方 d 格。這一招有鎖定落點(arcTargetPoint)的話,就用真正的落點,不用固定的 d:
+     以前固定放在前面 3 格左右,敵人站得遠一點,砸下來的東西就和傷害圈分成兩處(3.93.1) */
+  X.front = (G, ctx, d) => { const h = X.hero(), a = X.aim(G, ctx), g = G || V.G, tp = d >= 2.8 && g && g._tp && Math.abs(g._tp.t - g.time) < 0.001 ? g._tp : null;
+    if (tp) return { x: tp.x, z: tp.z, a, hx: h.x, hz: h.z };
+    return Object.assign(X.at(h.x, h.z, a, d || 3), { a, hx: h.x, hz: h.z }); };
   X.nearest = (x, z, n, r) => { const G = V.G; return (G && G.enemies || []).filter(e => e.hp > 0 && (r == null || Math.hypot(e.x - x, e.z - z) < r)).sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z)).slice(0, n || 99); };
   /* 加強層的亮度:疊在原本特效上面時整體壓低,保住層次不刷白(首批 18 招不受影響) */
   X.augK = 0.62;

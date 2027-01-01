@@ -28,7 +28,7 @@ arcVfx2Defer(() => {
     X.put(g, 0.9, (k, t) => { const p = f(); if (!p) { g.visible = false; return; } g.position.copy(p); fc(g); g.scale.setScalar(big * X.ease.back(X.seg(t, 0, 0.1))); }); } });
 
   /* ☷ 坤:土牆加一道 3.6 格長的夯土城牆(實體),牆面浮雕 ☷ */
-  add2('kun', { zone(z) { if (!once('kun', 1)) return; const life = Math.min(4, z.life || 4), h = H(), a = Math.atan2(z.x - h.x, z.z - h.z), g = new THREE.Group(), m = earth();
+  add2('kun', { zone(z) { if (!once('kun', 1)) return; const life = Math.min(4, z.life || 4), h = H(), a = X.zoneA(z), g = new THREE.Group(), m = earth();
     const wall = Gm.box(3.6, 1.5, 0.6, m); wall.position.y = 0.75; g.add(wall); for (let i = -3; i <= 3; i++) { const c = Gm.box(0.32, 0.32, 0.62, m); c.position.set(i * 0.55, 1.65, 0); if (i % 2 === 0) g.add(c); } const t = trigram(TRI.kun, 0.9, bronze({ glow: 0.4 })); t.position.set(0, 0.85, 0.32); g.add(t);
     X.pop(g, life, (tt) => { g.position.set(z.x, -1.6 * (1 - X.ease.out(X.seg(tt, 0, 0.25))), z.z); g.rotation.y = a; }, { in: 0 }); } });
 

@@ -172,7 +172,7 @@ arcVfx2Defer(() => {
   /* ᛉ 保護:鹿角狀符文連成前方實體石木屏障(石板 + 木紋能量牆),子彈打到才在碰點泛起波紋 */
   A.algiz = {
     zone(z) {
-      const life = z.life || 4, h = X.hero(), a = Math.atan2(z.x - h.x, z.z - h.z);
+      const life = z.life || 4, a = X.zoneA(z);
       const wall = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.0, 1, 1), X.energy({ c: 0x3a8a60, e: 0xd0ffe0, I: 0.6, rim: 0.6, core: 0.4, flow: -1, ns: 3, band: 1 }));
       wall.position.set(z.x, 1.0, z.z); wall.rotation.y = a;
       X.put(wall, life, (k, t) => { wall.scale.y = X.ease.back(X.seg(t, 0, 0.25)) * (1 - X.seg(t, life - 0.3, life)); wall.material.uniforms.uI.value = 0.6 + 0.2 * Math.sin(t * 3); });

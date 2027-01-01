@@ -45,7 +45,8 @@ arcVfx2Defer(() => {
      刃沿 +Y,護手在 y=0,握柄往 -Y。L 刃長、W 刃寬。回傳 { g, blade, glyph } */
   P.swordGeo = (L, W, key) => K().geo('sword:' + key + ':' + L + ':' + W, () => {
     const h = W / 2, pts = [[-h, 0], [-h * 0.92, L * 0.62], [-h * 0.55, L * 0.88], [0, L], [h * 0.55, L * 0.88], [h * 0.92, L * 0.62], [h, 0]];
-    return K().extrude(pts, W * 0.16, W * 0.06);
+    const g = K().extrude(pts, W * 0.16, W * 0.06); if (g && g.userData) g.userData.tipY = L;   /* 劍尖在 +y:朝向檢查(tools/audit-facing.mjs)用 */
+    return g;
   });
   P.sword = (o) => {
     const k = K(), T = THREE, g = new T.Group();

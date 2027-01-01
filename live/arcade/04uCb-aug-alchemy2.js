@@ -58,7 +58,7 @@ arcVfx2Defer(() => {
     X.pop(g, 1.5, (t) => { g.position.set(e.x, 1.6, e.z + 0.4); fc(g); g.rotateZ(t * 0.6); }, { s: 1.2 }); } });
 
   add2('iron', { cast(G, ctx) { const a = X.aim(G, ctx), g = new THREE.Group(), m = M.silver({ c: 0x4a3a34, e: 0xff7030, metal: 0.4, glow: 0.05, rimK: 2.6 }); for (let i = 0; i < 7; i++) { const n = new THREE.Group(), sp = Gm.cone(0.09, 1.3, m, 4); sp.rotation.x = Math.PI / 2; n.add(sp); const hd = Gm.disc(0.18, 0.07, m); hd.rotation.x = 0; hd.position.z = -0.65; n.add(hd); n.rotation.y = (i - 3) * 0.16; n.position.set(Math.sin((i - 3) * 0.16) * 0.6, 0, Math.cos((i - 3) * 0.16) * 0.6); g.add(n); }
-    X.pop(g, 0.45, (t) => { const h = H(); g.position.set(h.x + Math.sin(a) * (1.4 + 2 * t) + 1.2, 1.8, h.z + Math.cos(a) * (1.4 + 2 * t) + 0.8); g.rotation.y = a; }, { s: 2.0, in: 0.06, out: 0.15 }); } });
+    X.pop(g, 0.45, (t) => { const h = H(), q = X.at(h.x, h.z, a, 1.9 + 2 * t); g.position.set(q.x, 1.8, q.z); g.rotation.y = a; /* 整把釘子在出手線上;以前固定往畫面右下偏 1.4 格,朝上、朝左放就飛在旁邊 */ }, { s: 2.0, in: 0.06, out: 0.15 }); } });
 
   /* ☉ 金:穿透金光的前端是一塊 1.2 格的金錠翻轉著飛 */
   add2('gold', { cast(G, ctx) { const a = X.aim(G, ctx), ig = ingot(goldM({ glow: 0.4 })); X.pop(ig, 0.55, (t) => { const h = H(), k = X.ease.in(X.seg(t, 0.15, 0.5)); ig.position.set(h.x + Math.sin(a) * 3 * k, 2.2 - 1.2 * k, h.z + Math.cos(a) * 3 * k); ig.rotation.set(t * 3, a, 0, 'YXZ'); }, { s: 2.4, in: 0.1, out: 0.1 }); },
@@ -116,7 +116,7 @@ arcVfx2Defer(() => {
 
   /* 錫鐵嬗變‧百煉鋼:每一發是一根 1.2 格的亮鋼長針 */
   add2('alSteel', { cast(G, ctx) { const a = X.aim(G, ctx), g = new THREE.Group(), m = chrome({ c: 0x6a7288, e: 0x70a8ff, glow: 0.08 }); for (let i = 0; i < 12; i++) { const n = Gm.cone(0.07, 1.6, m, 4); n.rotation.x = Math.PI / 2; const an = (i - 5.5) * 0.09; n.position.set(Math.sin(an) * 0.8, (i % 3) * 0.15, Math.cos(an) * 0.8); n.rotation.y = an; g.add(n); }
-    X.pop(g, 0.45, (t) => { const h = H(); g.position.set(h.x + Math.sin(a) * (1.2 + 2.5 * t) - 1.2, 1.8, h.z + Math.cos(a) * (1.2 + 2.5 * t) + 0.8); g.rotation.y = a; }, { s: 2.1, in: 0.05, out: 0.12 }); },
+    X.pop(g, 0.45, (t) => { const h = H(), q = X.at(h.x, h.z, a, 1.7 + 2.5 * t); g.position.set(q.x, 1.8, q.z); g.rotation.y = a; /* 同上:以前固定往畫面左下偏 */ }, { s: 2.1, in: 0.05, out: 0.12 }); },
     bullet(b) { const g = Gm.cone(0.05, 1.2, chrome({ e: 0xa0d0ff }), 4); follow(b, 0.9, g, () => { g.rotation.set(Math.PI / 2, Math.atan2(b.vx || 0, b.vz || -1), 0, 'YXZ'); g.scale.setScalar(2.2); }, 1.5); } });
 
   /* 鐵銅嬗變‧青銅巨人:身後立起一尊 3.2 格高的青銅巨人上半身(胸甲、頭盔、雙臂) */

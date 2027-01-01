@@ -88,7 +88,7 @@ arcVfx2Defer(() => {
     cast() { const h = X.hero(), g = new THREE.Group(), m = X.solid({ c: 0xb0b8d0, e: STAR, metal: 1, rimK: 1.6, I: 1.2 });
       const beam = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 0.04), m); g.add(beam);
       const pans = [-1, 1].map(sd => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.14, 0.05, 14), m); p.position.set(sd * 0.8, -0.4, 0); g.add(p); return p; });
-      X.put(g, 1.4, (k, t) => { const p = X.hero(); g.position.set(p.x, 2.6, p.z); pans.forEach((q, i) => { const f = X.seg(t, 0.7, 1.2); q.position.set((i ? 1 : -1) * 0.8 * (1 - f), -0.4 - f * 1.4, 0); }); beam.scale.x = 1 - X.seg(t, 0.7, 1.1) * 0.9; });
+      if (!X.M) X.put(g, 1.4, (k, t) => { const p = X.hero(); g.position.set(p.x, 2.6, p.z); pans.forEach((q, i) => { const f = X.seg(t, 0.7, 1.2); q.position.set((i ? 1 : -1) * 0.8 * (1 - f), -0.4 - f * 1.4, 0); }); beam.scale.x = 1 - X.seg(t, 0.7, 1.1) * 0.9; });
       X.later(1.1, () => X.aura({ c: 0x6a90ff, e: 0xe8f0ff, I: 0.4, life: 2.5, rise: 0.2, on: 1, oI: 1 }));
       ring(h.x, h.z, 1.3, '♎♎♎♎♎♎', { life: 1.4, spin: 0 }); }
   };
@@ -310,7 +310,7 @@ arcVfx2Defer(() => {
   /* 九星連珠:依實際行星形成黃道長軸(一排行星沿射線),每 0.5 秒亮起局部刻痕 */
   A.aNine = {
     /* 3.68.0:九星連珠的光柱固定在放招的地方(3.62.0),行星與光帶也固定在那條線上,方向用出手時的瞄準 */
-    zone(z) { const h = X.hero(), st = ArcDirector.state ? ArcDirector.state('aNine') : {}, a = st.a != null ? st.a : (Math.atan2(z.x - h.x, z.z - h.z) || h.a), life = z.life || 3;
+    zone(z) { const h = X.hero(), st = ArcDirector.state ? ArcDirector.state('aNine') : {}, a = st.a != null ? st.a : X.zoneA(z), life = z.life || 3;
       const cols = [[0xd0a040, 0xffe0a0], [0xc8ccd8, 0xffffff], [0x8a90a0, 0xe8f0ff], [0xe0a0c0, 0xfff0f8], [0xb04020, 0xff9060], [0xc09a70, 0xffd8a0], [0xc0b080, 0xfff0c0], [0x60c0d0, 0xe0ffff], [0x2a50c0, 0xc8e0ff]];
       cols.forEach(([c, e], i) => { const p = planet(0.14 + (i === 5 ? 0.12 : 0.04), c, e); X.put(p, life, (k, t) => { const q = X.at(h.x, h.z, a, 1 + i * 0.75); p.position.set(q.x, 2.2 + Math.sin(t * 3 + i) * 0.1, q.z); p.scale.setScalar(X.ease.back(X.seg(t, i * 0.03, 0.2 + i * 0.03)) * (1 - X.seg(t, life - 0.25, life))); }); });
       const L = 8, mat = X.ribbonMat({ c: 0xa080ff, core: 0xffffff, I: 1.4, flow: 8, ns: 5, cw: 10, fill: 1 }), beam = X.strip(2, mat);

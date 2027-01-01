@@ -55,7 +55,7 @@ arcVfx2Defer(() => {
   /* ☷ 坤:黃土長牆(實體土塊一排)嵌著三斷爻,擋彈處濺土 */
   A.kun = {
     zone(z) {
-      const h = X.hero(), a = Math.atan2(z.x - h.x, z.z - h.z), life = z.life || 4, g = new THREE.Group(), m = X.solid({ c: 0x8a6a40, e: 0xffd090, metal: 0, rimK: 0.8, I: 1, vein: 0.6, ns: 4 });
+      const a = X.zoneA(z), life = z.life || 4, g = new THREE.Group(), m = X.solid({ c: 0x8a6a40, e: 0xffd090, metal: 0, rimK: 0.8, I: 1, vein: 0.6, ns: 4 });
       const blocks = []; for (let i = -4; i <= 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.9 + Math.random() * 0.3, 0.45), m); b.geometry.translate(0, 0.45, 0); const p = X.at(z.x, z.z, a, 0, i * 0.42); b.position.set(p.x, -1, p.z); b.rotation.y = a + (Math.random() - 0.5) * 0.15; g.add(b); blocks.push({ b, d: Math.abs(i) * 0.02 }); }
       X.put(g, life, (k, t) => { blocks.forEach(q => { q.b.position.y = -1 + X.ease.back(X.seg(t, q.d, q.d + 0.2)) - 1.1 * X.seg(t, life - 0.4, life); }); });
       blocks.forEach(q => X.later(q.d, () => ink(q.b.position.x, 0.1, q.b.position.z, 3, { c: 0x8a7050, c1: 0x3a2a18, shape: 'shard', I: 0.7 })));

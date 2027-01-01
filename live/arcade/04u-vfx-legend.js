@@ -1131,7 +1131,7 @@ arcVfx2Defer(() => {
   };
   X.seg = (k, a, b) => clamp((k - a) / (b - a), 0, 1);
   X.hero = () => { const G = V.G; return G ? { x: G.p.x, z: G.p.z, a: G.p.face } : { x: 0, z: 0, a: 0 }; };
-  X.aim = (G, ctx) => (ctx && ctx.aim != null ? ctx.aim : G.p.face);
+  X.aim = (G, ctx) => { G = G || V.G; return ctx && ctx.aim != null ? ctx.aim : G ? G.p.face : 0; };
   X.at = (x, z, a, d, side) => ({ x: x + Math.sin(a) * d + Math.cos(a) * (side || 0), z: z + Math.cos(a) * d - Math.sin(a) * (side || 0) });
   X.v3 = (x, y, z) => new THREE.Vector3(x, y, z);
   X.eh = (e) => 0.55 + (e && e.r ? e.r * 0.6 : 0.3);
@@ -1251,7 +1251,11 @@ arcVfx2Defer(() => {
     });
   };
   /* 英雄當下的瞄準方向與前方點 */
-  X.front = (G, ctx, d) => { const h = X.hero(), a = X.aim(G, ctx); return Object.assign(X.at(h.x, h.z, a, d || 3), { a, hx: h.x, hz: h.z }); };
+  /* 出手點前方 d 格。這一招有鎖定落點(arcTargetPoint)的話,就用真正的落點,不用固定的 d:
+     以前固定放在前面 3 格左右,敵人站得遠一點,砸下來的東西就和傷害圈分成兩處(3.93.1) */
+  X.front = (G, ctx, d) => { const h = X.hero(), a = X.aim(G, ctx), g = G || V.G, tp = d >= 2.8 && g && g._tp && Math.abs(g._tp.t - g.time) < 0.001 ? g._tp : null;
+    if (tp) return { x: tp.x, z: tp.z, a, hx: h.x, hz: h.z };
+    return Object.assign(X.at(h.x, h.z, a, d || 3), { a, hx: h.x, hz: h.z }); };
   X.nearest = (x, z, n, r) => { const G = V.G; return (G && G.enemies || []).filter(e => e.hp > 0 && (r == null || Math.hypot(e.x - x, e.z - z) < r)).sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z)).slice(0, n || 99); };
   /* 加強層的亮度:疊在原本特效上面時整體壓低,保住層次不刷白(首批 18 招不受影響) */
   X.augK = 0.62;

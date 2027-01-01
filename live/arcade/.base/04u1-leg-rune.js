@@ -159,7 +159,7 @@ arcVfx2Defer(() => {
       const a0 = a + wide * 0.62 + 0.25, a1 = a - wide * 0.62 - 0.25;
       X.put(piv, 0.55, (k, t) => {
         const e = X.ease.out(X.seg(t, 0.04, 0.18));
-        piv.rotation.set(Math.PI / 2 - 0.12, a0 + (a1 - a0) * e, 0.0);
+        piv.rotation.set(Math.PI / 2 - 0.12, a0 + (a1 - a0) * e, 0.0, 'YXZ');
         sw.dis(t < 0.05 ? 1 - t / 0.05 : X.ease.in(X.seg(t, 0.26, 0.5)));
       });
       X.sweep(() => [sw.base(new THREE.Vector3()), sw.tip(new THREE.Vector3())], { c: 0x3a70ff, core: 0xfff2c8, I: 1.8, dur: 0.12, life: 0.4, edge: 2.8, fill: 0.18, cw: 3, ns: 3, flow: 3, n: 22 });
@@ -200,7 +200,7 @@ arcVfx2Defer(() => {
   const crystal = (h, r) => { const g = new THREE.ConeGeometry(r, h, 5, 1); g.translate(0, h / 2, 0); return g; };
   X.def('absZero', {
     cast(G, ctx) {
-      const s = st('absZero'), h = X.hero(), a = X.aim(G, ctx), c = X.at(h.x, h.z, a, 3.2);
+      const s = st('absZero'), h = X.hero(), a = X.aim(G, ctx), c = X.front(G, ctx, 3.2);
       Object.assign(s, { a, c, t0: X.now }); s.frozen = s.frozen || [];
       X.ground(c.x, c.z, 3.2, 1, { c: 0x5ac0ff, e: 0xf0fcff, d: 0x0a2238, I: 1.2, life: 2.6, hold: 0.8, fadeIn: 0.35 });
       X.circle(c.x, c.z, 2.8, { c: 0x2a70c0, e: 0xd8f6ff, I: 0.9, n: 6, k: 1, runes: 'ᛁᛁᚺᛁᛁᚺᛁᛁᚺᛁᛁᚺ', spin: 0.15, life: 2.5, open: 0.35, close: 0.5, rings: 2 });

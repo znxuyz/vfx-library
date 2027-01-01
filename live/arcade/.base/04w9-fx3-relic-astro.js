@@ -118,7 +118,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { faceCam(g); g.rotateZ(Math.sin(t) * 0.2); },
     fire(c) {
       const s = c.sc, a = face(), pp = P();
-      if (ok()) { const g = this.model(c); show(g, 0.55, (t) => { const h = heroAt(1.1, 0.6); g.position.copy(h); g.rotation.set(-Math.PI / 2, 0, -a + Math.PI); g.scale.setScalar(s * 1.2); }, { out: 0.15 }); }
+      if (ok()) { const g = this.model(c); show(g, 0.55, (t) => { const h = heroAt(1.1, 0.6); g.position.copy(h); g.rotation.set(-Math.PI / 2, 0, a + Math.PI); g.scale.setScalar(s * 1.2); }, { out: 0.15 }); }
       later(0.15, () => { if (!ok()) return; const ar = group(mesh(cone('cbTip', 0.07, 0.25, 6), glow({ c: 0xd0e8ff, e: 0xffffff, I: 2, core: 0.8 })), halo(0x80a0ff, 0.6, 0.8)); ar.children[0].rotation.x = Math.PI / 2;
         show(ar, 0.45, (t) => { const f = at(pp.x, pp.z, a, 0.6 + t * 14); ar.position.set(f.x, 1, f.z); ar.rotation.y = a; for (let j = 0; j < 2; j++) pt({ x: f.x, y: 1, z: f.z, vx: -Math.sin(a) * 2, vz: -Math.cos(a) * 2, life: 0.5, c: 0xd0e8ff, c1: 0x4060ff, shape: 'dot', size: 0.14, size1: 0.02, I: 1.6 }); }, { in: 0, out: 0.05 }); });
     }
@@ -327,7 +327,7 @@ arcVfx2Defer(function () {
     idle: (g, t) => { g.rotation.set(0.4, t * 1.3, 0); },
     fire(c) {
       const s = c.sc, r = 1.5 * s / BIG;
-      if (ok()) { const g = this.model(c); show(g, 0.7, (t) => { const h = heroAt(0), a = face() + ease.inOut(seg(t, 0, 0.55)) * TAU; g.position.set(h.x + Math.sin(a) * r * 0.75, 0.5, h.z + Math.cos(a) * r * 0.75); g.rotation.set(0.9, a + Math.PI / 2, 0); g.scale.setScalar(s * 1.25); for (let i = 0; i < (lowQ() ? 1 : 2); i++) pt({ x: g.position.x + rnd(-0.15, 0.15), y: 0.12, z: g.position.z + rnd(-0.15, 0.15), life: 0.7, c: 0xfff0c0, c1: 0xd0a040, shape: 'star', size: 0.13, I: 1.6 }); }, { out: 0.15 }); }
+      if (ok()) { const g = this.model(c); show(g, 0.7, (t) => { const h = heroAt(0), a = face() + ease.inOut(seg(t, 0, 0.55)) * TAU; g.position.set(h.x + Math.sin(a) * r * 0.75, 0.5, h.z + Math.cos(a) * r * 0.75); g.rotation.set(0.9, a + Math.PI / 2, 0, 'YXZ'); g.scale.setScalar(s * 1.25); for (let i = 0; i < (lowQ() ? 1 : 2); i++) pt({ x: g.position.x + rnd(-0.15, 0.15), y: 0.12, z: g.position.z + rnd(-0.15, 0.15), life: 0.7, c: 0xfff0c0, c1: 0xd0a040, shape: 'star', size: 0.13, I: 1.6 }); }, { out: 0.15 }); }
       later(0.3, () => { const h = heroAt(0); for (let i = 0; i < (lowQ() ? 6 : 14); i++) { const a = R() * TAU; pt({ x: h.x + Math.sin(a) * r * 0.8, y: 0.1, z: h.z + Math.cos(a) * r * 0.8, vx: Math.sin(a) * 2.5, vz: Math.cos(a) * 2.5, life: 0.4, c: 0xfff6d0, c1: 0xc0a040, shape: 'spark', size: 0.05, I: 1.5 }); } });
     }
   });

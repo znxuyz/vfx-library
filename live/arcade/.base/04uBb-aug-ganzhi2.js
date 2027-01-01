@@ -72,7 +72,7 @@ arcVfx2Defer(() => {
 
   /* 丁 燭龍:英雄頭頂浮出一顆 2.6 格的朱漆燭龍頭(額上一支燭火),噴火期間跟著轉 */
   add2('ding', { zone(z) { if (!once('ding', 1)) return; const life = Math.min(1.7, z.life || 1.5), g = dragonHead(lacq(), gilt()); const cd = Gm.rod(0.35, 0.06, porc()); cd.position.set(0, 0.55, 0); g.add(cd); const fl = Gm.cone(0.1, 0.3, fireM({ glow: 1.2 }), 8); fl.position.set(0, 0.85, 0); g.add(fl);
-    X.pop(g, life, () => { const h = H(); g.position.set(h.x, 2.0, h.z); g.rotation.y = Math.atan2(z.x - h.x, z.z - h.z); }, { s: 2.2 }); } });
+    X.pop(g, life, () => { const h = H(); g.position.set(h.x, 2.0, h.z); g.rotation.y = X.zoneA(z); }, { s: 2.2 }); } });
 
   /* 戊 不周山:鎖定處砸下一根 4 格高的斷裂天柱(石柱、裂紋發光) */
   add2('wu', { spike(x, z) { if (!once('wu', 0.6)) return; const g = new THREE.Group(), m = rockM({ e: 0xffa040, vein: 2 }); const c = Gm.rod(3.6, 0.5, m); c.position.y = 1.8; g.add(c); const cap = Gm.box(1.3, 0.35, 1.3, m); cap.position.y = 3.7; g.add(cap); const br = Gm.box(1.0, 0.3, 1.0, m); br.position.set(0.3, 4.1, 0); br.rotation.z = 0.5; g.add(br);
@@ -105,19 +105,20 @@ arcVfx2Defer(() => {
   /* 寅 嘯虎:前方一頭 2.4 格的金紋猛虎塑像,虎嘯時前爪撲起 */
   add2('tiger', { slash() { if (!once('tiger', 0.6)) return; const h = H(), a = h.a; stand('tiger', 0.9, 1.7, () => { const q = H(); return { x: q.x + Math.sin(a) * 1.2, z: q.z + Math.cos(a) * 1.2, a }; }, (t, o) => { o.rotation.x = -0.4 * Math.sin(Math.min(1, t / 0.3) * Math.PI); }); } });
   /* 卯 月兔:替身是一隻 1.6 格的白玉月兔(長耳)捧著玉杵,身後一輪銀月 */
-  add2('rabbit', { cast() { const h = H(), life = 2.5; stand('rabbit', life, 1.7, () => ({ x: h.x, z: h.z, a: Math.PI })); const moon = Gm.disc(1.1, 0.1, M.silver({ c: 0xe0e8f8, glow: 0.35 })); X.pop(moon, life, () => { moon.position.set(h.x, 2.4, h.z - 0.8); fc(moon); moon.rotateX(Math.PI / 2); }, { s: 1, in: 0.3 }); } });
+  add2('rabbit', { cast(G, ctx) { const h = H(), life = 2.5, a = X.aim(G, ctx); stand('rabbit', life, 1.7, () => ({ x: h.x, z: h.z, a })); const moon = Gm.disc(1.1, 0.1, M.silver({ c: 0xe0e8f8, glow: 0.35 })); X.pop(moon, life, () => { moon.position.set(h.x, 2.4, h.z - 0.8); fc(moon); moon.rotateX(Math.PI / 2); }, { s: 1, in: 0.3 }); } });
   /* 巳 騰蛇:追蹤騰蛇是一條 3 格長的實體赤鱗蛇(蛇頭 + 七節身) */
   /* 管狀身體變粗細:尾巴細、身體中段粗、近頭略收(TubeGeometry 每一圈的頂點以中心線縮放) */
   const taper = (tg, crv, tub, rad, fn) => { const P = tg.attributes.position, c = new THREE.Vector3(), v = new THREE.Vector3();
     for (let i = 0; i <= tub; i++) { const k = i / tub; crv.getPointAt(k, c); const f = fn(k); for (let j = 0; j <= rad; j++) { const n = i * (rad + 1) + j; v.fromBufferAttribute(P, n).sub(c).multiplyScalar(f).add(c); P.setXYZ(n, v.x, v.y, v.z); } }
     P.needsUpdate = true; tg.computeVertexNormals(); };
-  add2('snake', { cast() { const h = H(), pts = []; for (let i = 0; i <= 40; i++) { const k = i / 40; pts.push(V3(Math.cos(k * TAU * 2.2) * 0.55 * (1 - k * 0.4), 0.2 + k * 2.4, Math.sin(k * TAU * 2.2) * 0.55 * (1 - k * 0.4))); } const g = new THREE.Group(), m = lacq({ c: 0xc03020, e: 0xffd070, glow: 0.2 }); const crv = new THREE.CatmullRomCurve3(pts), tg = new THREE.TubeGeometry(crv, 80, 0.15, 10, false); taper(tg, crv, 80, 10, (k) => 0.25 + 0.95 * Math.sin(Math.min(1, k * 1.15) * Math.PI * 0.62)); g.add(new THREE.Mesh(tg, m)); const hd = X.creature('snakeHead', { pal: { base: 0xc03020, belly: 0xf0c070 }, mat: { rim: 0xffd070 } }); hd.scale.setScalar(1.6); hd.position.copy(pts[40]); { const tn = crv.getTangentAt(1); hd.rotation.order = 'YXZ'; hd.rotation.set(0.2, Math.atan2(tn.x, tn.z), 0); hd.position.y -= 0.05; } g.add(hd); g.userData.mats = hd.userData.mats;
-    X.pop(g, 0.9, (t) => { g.position.set(h.x - 0.9, 0, h.z - 0.3); g.rotation.y = t * 2; }, { s: 1.2, in: 0.15 }); },
+  add2('snake', { cast(G, ctx) { const h = H(), a = X.aim(G, ctx), pts = []; let hy = 0; for (let i = 0; i <= 40; i++) { const k = i / 40; pts.push(V3(Math.cos(k * TAU * 2.2) * 0.55 * (1 - k * 0.4), 0.2 + k * 2.4, Math.sin(k * TAU * 2.2) * 0.55 * (1 - k * 0.4))); } const g = new THREE.Group(), m = lacq({ c: 0xc03020, e: 0xffd070, glow: 0.2 }); const crv = new THREE.CatmullRomCurve3(pts), tg = new THREE.TubeGeometry(crv, 80, 0.15, 10, false); taper(tg, crv, 80, 10, (k) => 0.25 + 0.95 * Math.sin(Math.min(1, k * 1.15) * Math.PI * 0.62)); g.add(new THREE.Mesh(tg, m)); const hd = X.creature('snakeHead', { pal: { base: 0xc03020, belly: 0xf0c070 }, mat: { rim: 0xffd070 } }); hd.scale.setScalar(1.6); hd.position.copy(pts[40]); { const tn = crv.getTangentAt(1); hd.rotation.order = 'YXZ'; hy = Math.atan2(tn.x, tn.z); hd.rotation.set(0.2, hy, 0); hd.position.y -= 0.05; } g.add(hd); g.userData.mats = hd.userData.mats;
+    /* 盤在主角身旁(跟著施放方向),蛇頭轉過來對準要咬的方向 */
+    const o = X.beside(a, -0.9, -0.3); X.pop(g, 0.9, (t) => { const q = o(); g.position.set(q.x, 0, q.z); g.rotation.y = a - hy - (1 - X.ease.out(Math.min(1, t / 0.35))) * 2; }, { s: 1.2, in: 0.15 }); },
     bullet(b) { const f = X.ofB(b, 0.6), g = new THREE.Group(), m = lacq({ c: 0xc03020, e: 0xffd070 }), hd = X.creature('snakeHead', { pal: { base: 0xc03020, belly: 0xf0c070 }, mat: { rim: 0xffd070 } }); hd.scale.setScalar(1.7); g.add(hd); const segs = []; for (let i = 0; i < 18; i++) { const s = Gm.ball(0.15 * (1 - Math.pow(i / 18, 1.6) * 0.75), m); g.add(s); segs.push(s); } const hist = [];
     X.put(g, 2, (k, t) => { const p = f(); if (!p) { g.visible = false; return; } hist.unshift(p.clone()); if (hist.length > 40) hist.pop(); hd.position.copy(p); hd.rotation.y = Math.atan2(b.vx || 0, b.vz || -1); let hi = 0, acc = 0; segs.forEach((s, i) => { const want = (i + 1) * 0.16; while (hi < hist.length - 1 && acc + hist[hi].distanceTo(hist[hi + 1]) < want) { acc += hist[hi].distanceTo(hist[hi + 1]); hi++; } const q = hist[hi].clone(); if (hi < hist.length - 1) { const d = hist[hi].distanceTo(hist[hi + 1]) || 1; q.lerp(hist[hi + 1], Math.min(1, (want - acc) / d)); } s.position.copy(q); const w = Math.sin(t * 14 - i * 0.6) * 0.14 * Math.min(1, i / 4); s.position.x += Math.cos(hd.rotation.y) * w; s.position.z -= Math.sin(hd.rotation.y) * w; s.visible = hist.length > 1 && acc + 0.01 >= want - 0.17; }); hd.scale.setScalar(1.9); segs.forEach(q => q.scale.setScalar(1.8)); }); } });
   add2('horse', { cast(G, ctx) { const a = X.aim(G, ctx), h = H(), e = X.at(h.x, h.z, a, 4.5); stand('horse', 0.55, 1.8, (t) => { const k = Math.min(1, t / 0.45); return { x: h.x + (e.x - h.x) * k, z: h.z + (e.z - h.z) * k, a }; }, (t, o) => o.run(t, 22)); } });
   /* 未 祥羊:身邊一頭 1.8 格的白瓷祥羊(金捲角),背上一枚如意 */
-  add2('goat', { cast() { const h = H(); stand('goat', 1.6, 1.8, () => { const q = H(); return { x: q.x + 1.3, z: q.z - 0.2, a: -Math.PI / 2 }; }); } });
+  add2('goat', { cast(G, ctx) { stand('goat', 1.6, 1.8, X.beside(X.aim(G, ctx), 1.3, 0.1)); } });
   /* 申 靈猴:分身旁立起一根 3.2 格的如意金箍棒,仙桃是實體大桃 */
   /* 申 靈猴:主角身旁一隻金毛靈猴(頭戴金箍)右手拄著紅身金箍的長棍,面朝施法方向;拔毛變出的分身也是一樣的靈猴站在替身處 */
   const monkeyWithStaff = () => { const g = new THREE.Group(), mk = X.creature('monkey', { pal: { fur: 0xc08a38, face: 0xf4d0a8 }, mat: { rim: 0xffe0a0, rimK: 0.7 } }), st = new THREE.Group(), r = Gm.rod(2.6, 0.065, lacq({ c: 0xc02818, glow: 0.25 }));
@@ -126,10 +127,10 @@ arcVfx2Defer(() => {
       const G = V.G; X.later(0.05, () => { (G && G.decoys || []).slice(-3).forEach(d => { const c = monkeyWithStaff(); X.pop(c, Math.max(1, d.t || 3), () => { c.position.set(d.x, 0, d.z); c.rotation.y = a; }, { s: 1.35, in: 0.25 }); }); }); },
     bullet(b) { const f = X.ofB(b, 1.0), g = new THREE.Group(), pe = Gm.ball(0.32, M.red({ c: 0xf8a0a0, e: 0xfff0d0, glow: 0.2 })); pe.scale.y = 1.1; g.add(pe); const lf = Gm.ball(0.12, jadeM()); lf.scale.set(1.6, 0.3, 0.8); lf.position.set(0.15, 0.32, 0); g.add(lf); X.put(g, 2, (k, t) => { const p = f(); if (!p) { g.visible = false; return; } g.position.copy(p); g.rotation.set(t * 6, t * 4, 0); g.scale.setScalar(1.6); }); } });
   /* 酉 金雞:頭頂一隻 1.8 格的金雞(紅冠、長尾羽)展翅報曉 */
-  add2('rooster', { cast() { const g = bird({ m: gilt({ c: 0xe0a030 }), comb: 1, span: 2.4, wc: 0xffb040, we: 0xfff0c0, tm: lacq({ c: 0x2a8050, e: 0xa0ffc0 }) }); X.pop(g, 1.2, (t) => { const h = H(); g.position.set(h.x, 2.6, h.z - 0.3); g.rotation.set(-0.5, Math.PI, 0); g.userData.w.flap(0.6 + Math.sin(t * 10) * 0.3, 0); }, { s: 1.3 }); } });
+  add2('rooster', { cast(G, ctx) { const at = X.beside(X.aim(G, ctx), 0, 0), g = bird({ m: gilt({ c: 0xe0a030 }), comb: 1, span: 2.4, wc: 0xffb040, we: 0xfff0c0, tm: lacq({ c: 0x2a8050, e: 0xa0ffc0 }) }); X.pop(g, 1.2, (t) => { const h = at(); g.position.set(h.x, 2.6, h.z - 0.3); g.rotation.set(-0.3, h.a, 0, 'YXZ'); g.userData.w.flap(0.6 + Math.sin(t * 10) * 0.3, 0); }, { s: 1.3 }); } });
   add2('dog', { bullet(b) { ride(b, 'dog', 2.2, 0); } });
   /* 亥 福豬:身邊一頭 1.8 格的粉瓷福豬,額頭一枚金錢 */
-  add2('pig', { cast() { const a = stand('pig', 4, 1.6, () => { const q = H(); return { x: q.x - 1.3, z: q.z - 0.1, a: Math.PI / 2 }; }); const coin = Gm.disc(0.2, 0.05, gilt({ glow: 0.5 })); coin.position.set(0, 1.4, 1.1); a.add(coin); } });
+  add2('pig', { cast(G, ctx) { const a = stand('pig', 4, 1.6, X.beside(X.aim(G, ctx), -1.3, 0.1)); const coin = Gm.disc(0.2, 0.05, gilt({ glow: 0.5 })); coin.position.set(0, 0.98, 0.62); coin.rotation.x = 0.9; coin.scale.setScalar(0.8); a.add(coin); } });
 
   /* 甲己合‧天柱崩:鎖定處一整座 3 格的岩山崩落(上層先裂開滑下) */
   const peak = (m) => { const g = new THREE.Group(); [[1.4, 1.2, 0], [1.0, 1.1, 1.0], [0.55, 1.0, 1.9]].forEach(([r, hh, y], i) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.55, r, hh, 7), m); c.position.set((i - 1) * 0.15, y + hh / 2, 0); c.rotation.y = i; g.add(c); }); return g; };
@@ -146,9 +147,9 @@ arcVfx2Defer(() => {
   /* 子丑合‧鼠牛奔金:鐵牛塑像背上坐著一隻靈鼠 */
   add2('gzRatOx', { cast(G, ctx) { const a = X.aim(G, ctx), ox = stand('ox', 0.9, 2.1, () => { const h = H(); return { x: h.x, z: h.z, a }; }, (t, o) => o.run(t, 20)), rat = ANIM.rat(); rat.position.set(0, 1.3, -0.1); rat.scale.setScalar(0.7); ox.add(rat); } });
   /* 寅亥合‧虎嘯山林:身邊左虎右豬兩尊塑像 */
-  add2('gzTigerPig', { cast() { stand('tiger', 1.4, 1.4, () => { const q = H(); return { x: q.x - 1.4, z: q.z - 0.3, a: Math.PI }; }); stand('pig', 1.4, 1.4, () => { const q = H(); return { x: q.x + 1.4, z: q.z - 0.3, a: Math.PI }; }); } });
+  add2('gzTigerPig', { cast(G, ctx) { const a = X.aim(G, ctx); stand('tiger', 1.4, 1.4, X.beside(a, -1.4, 0.2)); stand('pig', 1.4, 1.4, X.beside(a, 1.4, 0.2)); } });
   /* 卯戌合‧天狗逐月:替身旁一輪銀月,四隻天狗是實體漆犬 */
-  add2('gzRabbitDog', { cast() { const h = H(); stand('rabbit', 3, 1.5, () => ({ x: h.x, z: h.z, a: Math.PI })); const moon = Gm.disc(1.1, 0.1, M.silver({ c: 0xe0e8f8, glow: 0.35 })); X.pop(moon, 3, () => { moon.position.set(h.x, 2.4, h.z - 0.8); fc(moon); moon.rotateX(Math.PI / 2); }, { s: 1, in: 0.3 }); },
+  add2('gzRabbitDog', { cast(G, ctx) { const h = H(), a = X.aim(G, ctx); stand('rabbit', 3, 1.5, () => ({ x: h.x, z: h.z, a })); const moon = Gm.disc(1.1, 0.1, M.silver({ c: 0xe0e8f8, glow: 0.35 })); X.pop(moon, 3, () => { moon.position.set(h.x, 2.4, h.z - 0.8); fc(moon); moon.rotateX(Math.PI / 2); }, { s: 1, in: 0.3 }); },
     bullet(b) { ride(b, 'dog', 1.3, 0); } });
   /* 巳申合‧毒瘴幻身:分身旁的金箍棒 + 一條盤起的青蛇 */
   /* 巳申合‧毒瘴幻身:靈猴拄棍站在身旁,一條青蛇沿棍盤上去、蛇頭在棍頂朝施法方向吐信 */
@@ -157,7 +158,8 @@ arcVfx2Defer(() => {
       const crv = new THREE.CatmullRomCurve3(pts), tg = new THREE.TubeGeometry(crv, 72, 0.075, 8, false); taper(tg, crv, 72, 8, (k) => 0.3 + 0.8 * Math.sin(Math.min(1, k * 1.1) * Math.PI * 0.6));
       const sm = jadeM({ c: 0x3a9038, e: 0xd0ff80, glow: 0.2 }); g.add(new THREE.Mesh(tg, sm));
       const hd = X.creature('snakeHead', { pal: { base: 0x3a9038, belly: 0xe0f0a0 }, mat: { rim: 0xd0ff80 } }); hd.scale.setScalar(0.85); hd.position.copy(pts[36]); hd.rotation.order = 'YXZ'; hd.rotation.set(0.25, 0, 0); g.add(hd); g.userData.mats = g.userData.mats.concat(hd.userData.mats);
-      X.pop(g, 3, () => { const q = H(); g.position.set(q.x + Math.cos(a) * 0.9, 0, q.z - Math.sin(a) * 0.9); g.rotation.y = a; }, { s: 1.5, in: 0.25 }); } });
+      X.pop(g, 3, () => { const q = H(); g.position.set(q.x + Math.cos(a) * 0.9, 0, q.z - Math.sin(a) * 0.9); g.rotation.y = a; }, { s: 1.5, in: 0.25 });
+      const G = V.G; X.later(0.05, () => { (G && G.decoys || []).slice(-3).forEach(d => { const c = monkeyWithStaff(); X.pop(c, Math.max(1, d.t || 3), () => { c.position.set(d.x, 0, d.z); c.rotation.y = a; }, { s: 1.35, in: 0.25 }); }); }); } });
   /* 午未合‧日月交輝:頭頂並排一輪金日、一輪銀月,各 2 格 */
   add2('gzHorseGoat', { cast() { const s = Gm.disc(0.9, 0.12, gilt({ glow: 0.4 })), m = Gm.crescent(0.9, 0.1, 0.14, M.silver({ glow: 0.3 })); X.pop(s, 1.4, () => { const h = H(); s.position.set(h.x - 1.1, 2.6, h.z - 0.5); fc(s); s.rotateX(Math.PI / 2); }, { s: 1 }); X.pop(m, 1.4, () => { const h = H(); m.position.set(h.x + 1.1, 2.6, h.z - 0.5); fc(m); }, { s: 1.1 }); } });
   /* 申子辰‧北冥大潮:一條 6 格長的巨鯤繞全場游 */
@@ -169,11 +171,11 @@ arcVfx2Defer(() => {
   /* 甲戊庚‧開天闢地:第三段的劍氣是一把 4.5 格的巨型干將橫掃 */
   add2('gzQiHeaven', { slash() { if (!once('gzQiHeaven', 1)) return; const h = H(), a = h.a, s = sword(4.5, bronze({ e: 0xffe0a0, glow: 0.25 }), gilt()); X.pop(s, 0.6, (t) => { const k = X.ease.out(X.seg(t, 0, 0.3)); s.position.set(h.x + Math.sin(a) * 0.8, 1.2, h.z + Math.cos(a) * 0.8); s.rotation.set(Math.PI / 2, 0, 0); s.rotation.order = 'YXZ'; s.rotation.y = a - 1.4 + 2.8 * k; }, { s: 1, in: 0.05 }); } });
   /* 乙丙丁‧燭照九幽:全場上空一顆 4 格的燭龍頭俯瞰,五隻金烏是實體鳥 */
-  add2('gzQiEarth', { zone(z) { if (!once('gzQiEarth', 3)) return; const life = Math.min(4, z.life || 4), h = H(), g = dragonHead(lacq(), gilt()); const fl = Gm.cone(0.12, 0.4, fireM({ glow: 1.2 }), 8); fl.position.set(0, 0.7, 0); g.add(fl); X.pop(g, life, (t) => { g.position.set(h.x, 3.4, h.z - 2.4); g.rotation.set(0.6, 0.3 * Math.sin(t), 0); }, { s: 3, in: 0.5 }); },
+  add2('gzQiEarth', { zone(z) { if (!once('gzQiEarth', 3)) return; const life = Math.min(4, z.life || 4), h = H(), a = h.a, g = dragonHead(lacq(), gilt()); const fl = Gm.cone(0.12, 0.4, fireM({ glow: 1.2 }), 8); fl.position.set(0, 0.7, 0); g.add(fl); X.pop(g, life, (t) => { g.position.set(h.x, 3.4, h.z - 2.4); g.rotation.set(0.35, a + 0.3 * Math.sin(t), 0, 'YXZ'); }, { s: 3, in: 0.5 }); },
     bullet(b) { if ((b.r || 0.4) < 0.3) return; const f = X.ofB(b, 1.2), g = bird({ m: gilt({ c: 0xe8a020 }), legs: 3, span: 2.2, wc: 0xff9020, we: 0xffe0a0 }); X.put(g, 2.5, (k, t) => { const p = f(); if (!p) { g.visible = false; return; } g.position.copy(p); g.rotation.y = Math.atan2(b.vx || 0, b.vz || -1); g.userData.w.flap(Math.sin(t * 16) * 0.5, 0); g.scale.setScalar(1.1); }); } });
   /* 壬癸辛‧鯤鵬化劍:先一條巨鯤躍出,化成展翼 5 格的大鵬,最後六把莫邪飛劍 */
-  add2('gzQiHuman', { cast() { const h = H(), k = kun(waterM({ c: 0x1a4a90, e: 0x80d0ff })); X.pop(k, 0.9, (t) => { k.position.set(h.x, 0.5 + 3 * Math.sin(Math.min(1, t / 0.9) * Math.PI), h.z - 2); k.rotation.set(-0.8 + 1.6 * t, 0, 0); }, { s: 1 });
-    X.later(0.8, () => { const p = bird({ slim: 1, m: M.silver({ c: 0x4a6a90, e: 0xb0e0ff, glow: 0.15 }), span: 5, wc: 0x6090d0, we: 0xe0f0ff }); X.pop(p, 1.4, (t) => { const q = H(); p.position.set(q.x, 3.2, q.z - 1.5); p.rotation.set(-0.9, Math.PI, 0); p.userData.w.flap(Math.sin(t * 6) * 0.5 + 0.3, 0); }, { s: 1.3 }); }); },
+  add2('gzQiHuman', { cast(G, ctx) { const h = H(), a = X.aim(G, ctx), k = kun(waterM({ c: 0x1a4a90, e: 0x80d0ff })); X.pop(k, 0.9, (t) => { const q = X.at(h.x, h.z, a, -2 + 3.4 * Math.min(1, t / 0.9)); k.position.set(q.x, 0.5 + 3 * Math.sin(Math.min(1, t / 0.9) * Math.PI), q.z); k.rotation.set(-0.8 + 1.6 * t, a, 0, 'YXZ'); }, { s: 1 });
+    X.later(0.8, () => { const p = bird({ slim: 1, m: M.silver({ c: 0x4a6a90, e: 0xb0e0ff, glow: 0.15 }), span: 5, wc: 0x6090d0, we: 0xe0f0ff }); X.pop(p, 1.4, (t) => { const q = H(); p.position.set(q.x, 3.2, q.z - 0.6); p.rotation.set(-0.25, a, 0, 'YXZ'); p.userData.w.flap(Math.sin(t * 6) * 0.5 + 0.3, 0); }, { s: 1.3 }); }); },
     bullet(b) { const f = X.ofB(b, 1.0), s = sword(1.6, M.silver({ c: 0xd0d8e8, e: 0xa0d0ff, glow: 0.2 }), gilt()); X.put(s, 2.4, (k, t) => { const p = f(); if (!p) { s.visible = false; return; } s.position.copy(p); s.rotation.set(Math.PI / 2, 0, 0); s.rotation.order = 'YXZ'; s.rotation.y = Math.atan2(b.vx || 0, b.vz || -1); s.scale.setScalar(1.1); }); } });
   if (X.aug.gzTigerPig) X.aug.gzTigerPig.k = 0.35;
 });
